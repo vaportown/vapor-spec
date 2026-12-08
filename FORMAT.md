@@ -153,7 +153,7 @@ The tool derives two states for each statement and component, and nobody writes 
 | Command | Run in | Does |
 | --- | --- | --- |
 | `vapor-spec build [--check] [--editorial]` | this repository | Parses every entry and writes `index.json`. `--check` fails when the committed `index.json` differs from a fresh build |
-| `vapor-spec check [--diff-base REF]` | either | In this repository: every format, id, and vocabulary rule, and `index.json` matches a fresh build; `--diff-base` also holds statement text and ids to `index.json` at `REF` and reports each wording-only edit, with the old and new text, and each change to `status`, `applies`, `evidence`, or `critical` since `REF`. In a product repository: the gates below |
+| `vapor-spec check [--diff-base REF] [--all]` | either | In this repository: every format, id, and vocabulary rule, and `index.json` matches a fresh build; `--diff-base` also holds statement text and ids to `index.json` at `REF` and reports each wording-only edit, with the old and new text, and each change to `status`, `applies`, `evidence`, or `critical` since `REF`. In a product repository: the gates below |
 | `vapor-spec terms` | either | Lists terms with their retired names |
 | `vapor-spec show ID_OR_TERM` | either | Prints one term or statement |
 | `vapor-spec find WORDS` | either | Searches terms and statements |
@@ -173,7 +173,7 @@ The tool derives two states for each statement and component, and nobody writes 
 6. A statement in the ledger's `verified` list is no longer verified.
 7. `.spec/repo.json` or `.spec/ledger.json` holds an unknown key, an unknown component, or an exception with no reason.
 
-`check` reports and never fails on: accepted statements in scope with no `impl` marker, statements with `impl` and no `verify`, `impl` markers on proposed statements, verified statements with no evidence pointer for a kind other than `test`, refused synonyms, counts that sit below the ledger, skipped files, and exceptions that match no use. With `--diff-base`, it also reports what a new pin changed in the spec (commit, terms, retired names, statements) and, for review, statements that left the `verified` list, new or wider `exclude` patterns, a narrower `include`, components that left, and new exceptions.
+`check` reports and never fails on: accepted statements in scope with no `impl` marker, statements with `impl` and no `verify`, `impl` markers on proposed statements, verified statements with no evidence pointer for a kind other than `test`, refused synonyms, counts that sit below the ledger, skipped files, and exceptions that match no use. When more than three statements lack an `impl` marker, or more than three refused synonyms are in use, the text output gives each group one line with its count and three examples; `check --all` lists every item, and `check --json` always holds every item. With `--diff-base`, it also reports what a new pin changed in the spec (commit, terms, retired names, statements) and, for review, statements that left the `verified` list, new or wider `exclude` patterns, a narrower `include`, components that left, and new exceptions.
 
 Every `check` in a product repository ends with a summary: the pinned commit and the first 12 hex digits of its SHA-256, the number of files read, and, for each retired name, the count, the ledger's number, and the uses that exceptions removed.
 

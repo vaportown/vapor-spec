@@ -142,7 +142,44 @@ def statement_changes(old: Optional[dict], new: dict, ref: str) -> List[dict]:
     return report
 
 
-def emit(problems: List[Problem], report: List[dict], as_json: bool, mode: str, out, summary=None) -> int:
+# Report kinds that a newly pinned repository has by the dozen. The text output
+# gives one line for each of them unless --all asks for every item.
+GROUPED = {
+    "no-impl": ("accepted statements in scope with no impl marker", "id"),
+    "synonym": ("refused synonyms in use", "synonym"),
+}
+GROUP_ABOVE = 3
+
+
+def grouped(report: List[dict]) -> List[dict]:
+    """The report with each long run of a grouped kind folded into one line."""
+    counts = {}
+    for item in report:
+        counts[item["kind"]] = counts.get(item["kind"], 0) + 1
+    out: List[dict] = []
+    done = set()
+    for item in report:
+        kind = item["kind"]
+        if kind not in GROUPED or counts[kind] <= GROUP_ABOVE:
+            out.append(item)
+            continue
+        if kind in done:
+            continue
+        done.add(kind)
+        label, key = GROUPED[kind]
+        same = [other for other in report if other["kind"] == kind]
+        if kind == "synonym":
+            same.sort(key=lambda other: (-other["count"], other[key]))
+            names = ["%s %d" % (other[key], other["count"]) for other in same[:GROUP_ABOVE]]
+        else:
+            names = [other[key] for other in same[:GROUP_ABOVE]]
+        out.append({"message": "%d %s: %s, and %d more; list them with check --all" % (
+            len(same), label, ", ".join(names), len(same) - GROUP_ABOVE)})
+    return out
+
+
+def emit(problems: List[Problem], report: List[dict], as_json: bool, mode: str, out, summary=None,
+         every: bool = False) -> int:
     problems = sorted(problems, key=Problem.sort_key)
     code = exit_code(problems)
     if as_json:
@@ -161,7 +198,7 @@ def emit(problems: List[Problem], report: List[dict], as_json: bool, mode: str, 
         out.write(p.text() + "\n")
     if report:
         out.write("report:\n")
-        for item in report:
+        for item in (report if every else grouped(report)):
             where = ""
             if "file" in item:
                 where = "%s:%d  " % (item["file"], item["line"])
@@ -217,9 +254,9 @@ def cmd_check(args, cwd, out) -> int:
                 if f.read() != fresh:
                     problems.append(Problem("index.json", 1, "index.json differs from a fresh build",
                                             "run vapor-spec build (with --editorial for a wording-only change) and commit index.json"))
-        return emit(problems, report, args.json, "spec", out)
+        return emit(problems, report, args.json, "spec", out, every=args.all)
     problems, report, summary = check_product(root, diff_base=args.diff_base)
-    return emit(problems, report, args.json, "product", out, summary=summary)
+    return emit(problems, report, args.json, "product", out, summary=summary, every=args.all)
 
 
 def cmd_terms(args, cwd, out) -> int:
@@ -399,6 +436,7 @@ def parser() -> argparse.ArgumentParser:
     s = sub.add_parser("check", help="run every rule for this repository")
     s.add_argument("--diff-base", metavar="REF", help="compare with REF: list added lines that raise a count")
     s.add_argument("--json", action="store_true", help="print a JSON result for machines")
+    s.add_argument("--all", action="store_true", help="list every report item instead of one line for each long group")
     s.set_defaults(func=cmd_check)
     s = sub.add_parser("terms", help="list terms with their retired names")
     s.set_defaults(func=cmd_terms)

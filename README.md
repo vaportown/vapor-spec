@@ -140,7 +140,7 @@ Code cites a statement with a marker in a comment or a test name: `spec[impl nam
 - A statement in the ledger's `verified` list loses its evidence.
 - `.spec/repo.json` or `.spec/ledger.json` holds something the format does not allow.
 
-It reports, without failing, accepted statements with no `impl` marker, `impl` without `verify`, verified statements with no evidence pointer for a kind other than `test`, refused synonyms, counts below the ledger, files it skipped, and exceptions that match nothing. Every check ends with a summary: the pinned spec commit, the number of files read, and each retired name's count beside the ledger's.
+It reports, without failing, accepted statements with no `impl` marker, `impl` without `verify`, verified statements with no evidence pointer for a kind other than `test`, refused synonyms, counts below the ledger, files it skipped, and exceptions that match nothing. A long group of statements without markers or of refused synonyms takes one line, and `check --all` lists each item. Every check ends with a summary: the pinned spec commit, the number of files read, and each retired name's count beside the ledger's.
 
 With `--diff-base`, `check` also fails when a ledger count rose since `REF`, or when `.spec/index.json` changed under the same spec commit. It lists for review what a new pin changed and any change to the scan scope, the exceptions, or the `verified` list, so a reviewer sees each change that lowers what the check counts.
 
