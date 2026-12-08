@@ -115,7 +115,19 @@ A statement lives in one file, and other files cite its id. An id starts with a 
    python3 vapor-spec.pyz ledger --init
    ```
 
-6. Add `python3 vapor-spec.pyz check` to the required CI step. On a pull request, `check --diff-base origin/main` lists the exact lines a change added when a count rises.
+6. Run the check in the repository's required CI job with the action this repository provides, pinned to a full commit SHA:
+
+   ```yaml
+   - uses: vaportown/vapor-spec@<full SHA>
+   ```
+
+   The action reads the spec commit from `.spec/lock.json`, fetches vapor-spec at that commit, compares its index with the pinned copy, and runs `check` with that commit's tool. A pull request therefore cannot change the tool that checks it. On a pull request the check compares with the base branch and lists the exact lines a change added when a count rises.
+
+7. Run the same check before pushing, from the product repository's root, with a local clone of this repository:
+
+   ```sh
+   VAPOR_SPEC_DIR=../vapor-spec sh ../vapor-spec/tool/ci-check.sh origin/main
+   ```
 
 Code cites a statement with a marker in a comment or a test name: `spec[impl naming.rename.thorough]` on the code that implements it, `spec[verify naming.rename.thorough]` on the test that checks it, and `spec[ref ...]` for a mention.
 

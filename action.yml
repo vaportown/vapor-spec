@@ -1,0 +1,19 @@
+name: Check against the pinned Vapor spec
+description: Runs the vapor-spec check from the spec commit that .spec/lock.json names
+inputs:
+  base:
+    description: Git ref to compare with. Defaults to the base of the pull request, when there is one.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Check against the pinned spec
+      shell: sh
+      env:
+        VAPOR_SPEC_BASE: ${{ inputs.base || github.event.pull_request.base.sha }}
+      run: |
+        if [ -n "$VAPOR_SPEC_BASE" ]; then
+          git fetch -q --depth 1 origin "$VAPOR_SPEC_BASE"
+        fi
+        sh "$GITHUB_ACTION_PATH/tool/ci-check.sh" "$VAPOR_SPEC_BASE"
