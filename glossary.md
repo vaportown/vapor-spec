@@ -183,7 +183,7 @@ term[fuel meter]
 The component that computes a session's fuel from native records. One fuel meter settles fuel at a time, and a setting names it.
 - status: proposed
 - since: 2026-12-07
-- source: decisions/0109-adapters-in-vapor-trail-one-settling-meter.md
+- source: decisions/0109-vapor-trail-stays-one-settling-meter.md
 - note: A provider login's quota counters are its "usage meters", a different thing.
 
 term[primer]

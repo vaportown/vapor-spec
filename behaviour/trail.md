@@ -104,7 +104,7 @@ Vapor context MUST be recorded as context from Vapor and MUST NOT count as a pro
 spec[trail.adapter.only-reader]
 A component that is neither an adapter nor the current fuel meter MUST NOT read a client's native session format.
 - status: proposed
-- source: decisions/0109-adapters-in-vapor-trail-one-settling-meter.md
+- source: decisions/0109-vapor-trail-stays-one-settling-meter.md
 - applies: trail, core, tui, mac, ios, trail-ui
 - evidence: test
 
@@ -325,14 +325,14 @@ A reader MUST be able to subscribe to a lane of a running session and receive ea
 spec[trail.read.old-daemon]
 When the CLI meets a daemon without trail routes, every trail command that worked with that daemon before MUST still work.
 - status: proposed
-- source: decisions/0109-adapters-in-vapor-trail-one-settling-meter.md
+- source: decisions/0109-vapor-trail-stays-one-settling-meter.md
 - applies: core
 - evidence: test
 
 spec[trail.cli.staged-forms+2]
 Every command form that Vapor Trail's documents describe MUST keep its meaning when the CLI passes it to Vapor Trail.
 - status: proposed
-- source: decisions/0109-adapters-in-vapor-trail-one-settling-meter.md
+- source: decisions/0109-vapor-trail-stays-one-settling-meter.md
 - applies: core, trail
 - evidence: test
 
