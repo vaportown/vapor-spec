@@ -112,6 +112,13 @@ Programs and plugins built for a released version MUST keep receiving events in 
 
 ## Trigger sources and schedules
 
+spec[trigger.definition]
+A trigger MUST bind one or more event sources to one or more actions, with optional conditions and one overlap policy.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core
+- evidence: test
+
 spec[trigger.lifecycle.built-in]
 Vapor MUST provide its own lifecycle events, such as those of sessions, missions, harnesses, and notifications, and the lifecycle events of trails as built-in trigger sources.
 - status: accepted
@@ -142,12 +149,106 @@ When a recurring schedule names no exact time, Vapor MUST choose the moment insi
 - applies: core
 - evidence: test, model
 
+spec[trigger.schedule.once-per-period]
+A recurring schedule MUST fire at most once in each of its periods.
+- status: proposed
+- source: decisions/0203-loose-schedules-in-the-daemon.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
+spec[trigger.schedule.exact]
+When a schedule names an exact time and the machine is awake at that time, the trigger MUST fire at that time.
+- status: proposed
+- source: decisions/0203-loose-schedules-in-the-daemon.md
+- applies: core
+- evidence: test, budget
+
+spec[trigger.schedule.reason]
+When Vapor defers or misses a scheduled firing, it MUST record the reason and show it to the person on request.
+- status: proposed
+- source: decisions/0203-loose-schedules-in-the-daemon.md
+- applies: core, tui, mac
+- evidence: test, journey
+
+spec[trigger.schedule.no-machine-wake]
+Vapor MUST NOT wake a sleeping machine to fire a trigger.
+- status: proposed
+- source: decisions/0203-loose-schedules-in-the-daemon.md
+- applies: core
+- evidence: test
+
+spec[trigger.schedule.survives-sleep]
+When the machine wakes or Vapor restarts, Vapor MUST evaluate every trigger schedule whose time passed in the meantime.
+- status: proposed
+- source: decisions/0203-loose-schedules-in-the-daemon.md
+- applies: core
+- evidence: test
+- note: This statement covers the schedules of every trigger, including triggers with no mission.
+
 spec[trigger.catch-up.latest]
 When several periods of a schedule passed while the host slept or Vapor was stopped, the trigger MUST fire at most once for them unless the person chose otherwise, and the firing MUST report how many were missed.
 - status: proposed
 - source: decisions/0203-loose-schedules-in-the-daemon.md
 - applies: core
 - evidence: test, model
+
+spec[trigger.manual.fire]
+A person MUST be able to fire a trigger by hand.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core, tui, mac
+- evidence: test
+
+spec[trigger.manual.test]
+A person MUST be able to evaluate a trigger against a recorded event without running its actions.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core
+- evidence: test
+
+spec[trigger.match.patterns]
+A trigger MUST be able to select events by type, by the session, mission, or harness they concern, and by patterns over the event's data, without running code.
+- status: proposed
+- source: decisions/0211-patterns-not-an-expression-language.md
+- applies: core
+- evidence: test
+
+spec[trigger.match.check]
+A trigger MAY name a program that decides whether it fires, and Vapor MUST run that program isolated and under a deadline.
+- status: proposed
+- source: decisions/0211-patterns-not-an-expression-language.md
+- applies: core, plugins
+- evidence: test
+
+spec[trigger.match.unknown-type]
+When a trigger names an event type that is neither registered nor a former name, Vapor MUST refuse the trigger and say why.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core
+- evidence: test
+
+spec[trigger.match.no-legacy]
+A trigger MUST NOT match an event marked legacy unless the trigger names that mark.
+- status: proposed
+- source: decisions/0205-local-requests-need-a-token-and-no-page.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[trigger.condition.outcomes]
+Each condition of a trigger MUST answer allow, defer, or deny, and a deferred firing MUST be evaluated again when the condition can change.
+- status: proposed
+- source: decisions/0203-loose-schedules-in-the-daemon.md
+- applies: core
+- evidence: test
+
+spec[trigger.condition.harness]
+When a trigger requires a harness with usage left and none has any, Vapor MUST defer the firing until a usage limit resets.
+- status: proposed
+- source: decisions/0203-loose-schedules-in-the-daemon.md
+- applies: core
+- evidence: test
 
 spec[trigger.condition.fuel]
 While a mission's fuel budget is spent, a wake from that mission's trigger MUST be recorded and held, and the manager MUST be woken with it when the fuel replenishes.
@@ -156,6 +257,48 @@ While a mission's fuel budget is spent, a wake from that mission's trigger MUST 
 - applies: core
 - evidence: test, model
 - note: The manager still makes the decision that `manager.wake.decides-run` gives it, later. The owner states that a paused session continues when fuel replenishes, which is `mission.session.continues`. Holding the wake is a design choice.
+
+spec[trigger.condition.hold]
+When a trigger holds a firing for its conditions, Vapor MUST keep the firing pending until the conditions pass or the hold ends, and MUST record which happened.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core
+- evidence: test
+
+spec[trigger.flow.debounce]
+When a trigger sets a quiet interval, Vapor MUST merge the events that arrive inside it into one firing that reports how many it merged.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core
+- evidence: test
+
+spec[trigger.flow.rate]
+When a trigger exceeds its rate limit, Vapor MUST merge the excess into the next allowed firing and MUST record that it did.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core
+- evidence: test
+
+spec[trigger.flow.stale]
+When an event is older than a trigger's age limit at the time Vapor evaluates it, the trigger MUST NOT fire and Vapor MUST record why.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core
+- evidence: test
+
+spec[trigger.loop.self]
+A trigger MUST NOT fire on an event that its own action caused, unless the person allowed it.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core
+- evidence: test, model
+
+spec[trigger.loop.depth]
+Vapor MUST stop a chain of triggers that grows past a fixed length, and MUST report where it stopped.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core
+- evidence: test, model
 
 ## Missions and overlap
 
@@ -181,6 +324,13 @@ When a session of a mission ends, Vapor MUST wake the manager and tell it how ma
 - applies: core
 - evidence: test, model
 
+spec[trigger.overlap.policy]
+Each trigger MUST have one overlap policy that says what a firing does while the trigger's target is busy, and the policy MUST be to merge into one pending firing unless the person chose another.
+- status: proposed
+- source: decisions/0212-overlap-defaults-to-coalesce.md
+- applies: core
+- evidence: test
+
 spec[trigger.mission.inbox-once]
 Vapor MUST deliver each firing of a mission's trigger to that mission exactly once, as a recorded wake.
 - status: proposed
@@ -197,12 +347,41 @@ When a mission's trigger fires, the wake MUST name the trigger, the period, how 
 - evidence: test, model
 - note: A mission converted from the earlier version meets this only after a person gives it a manager.
 
+spec[trigger.owner.required]
+Every enabled trigger MUST belong to a person, a mission, a plugin, or Vapor itself.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core
+- evidence: test
+
+spec[trigger.owner.person-controls]
+A person MUST be able to list, disable, and remove any trigger that is not built in.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core, tui, mac
+- evidence: test
+
+spec[trigger.owner.from-token]
+Vapor MUST take a trigger's owner from the token that wrote it, and never from a value the caller supplies.
+- status: proposed
+- source: decisions/0205-local-requests-need-a-token-and-no-page.md
+- applies: core
+- evidence: test
+- critical: yes
+
 ## Firing and actions
 
 spec[trigger.action.chain]
 A trigger MAY name a chain of actions, and Vapor MUST run them in order.
 - status: accepted
 - source: owner 2026-12-07
+- applies: core
+- evidence: test
+
+spec[trigger.action.chain-stops]
+When an action in a trigger's chain fails, Vapor MUST NOT run the actions after it.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
 - applies: core
 - evidence: test
 
@@ -222,6 +401,20 @@ When an action starts a session, wakes a mission, or opens a notification, Vapor
 - evidence: test, model
 - critical: yes
 
+spec[trigger.fire.unknown-reported]
+If Vapor cannot tell whether an action ran, it MUST tell the person.
+- status: proposed
+- source: decisions/0202-firing-recorded-once-effect-keyed.md
+- applies: core
+- evidence: test
+
+spec[trigger.fire.unknown-no-repeat]
+If Vapor cannot tell whether an action ran, it MUST NOT run the action again unless the trigger marks it safe to repeat.
+- status: proposed
+- source: decisions/0202-firing-recorded-once-effect-keyed.md
+- applies: core
+- evidence: test
+
 spec[trigger.inspect.why]
 For each trigger, Vapor MUST show its recent firings, the firings it suppressed or deferred, and the reason for each.
 - status: proposed
@@ -229,10 +422,32 @@ For each trigger, Vapor MUST show its recent firings, the firings it suppressed 
 - applies: core, tui, mac
 - evidence: test, journey
 
+spec[trigger.action.kinds]
+A trigger's action MUST be able to wake a mission's manager, start a session, open a notification, run a command, or call a plugin's capability.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core, plugins
+- evidence: test
+
 ## Trigger safety
 
 spec[trigger.owner.agent-scope]
 A trigger written with the token of a session in a mission MUST be able to wake only that mission.
+- status: proposed
+- source: decisions/0205-local-requests-need-a-token-and-no-page.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[trigger.owner.agent-limits]
+A trigger written with the token of a session in a mission MUST carry an expiry and a limit on how often it fires.
+- status: proposed
+- source: decisions/0210-triggers-are-stored-records.md
+- applies: core
+- evidence: test
+
+spec[trigger.write.token]
+Vapor MUST refuse a request that creates, changes, or fires a trigger unless it carries a token that Vapor issued.
 - status: proposed
 - source: decisions/0205-local-requests-need-a-token-and-no-page.md
 - applies: core
@@ -265,6 +480,72 @@ Content received from outside the host MUST reach an agent only when the trigger
 
 spec[trigger.webhook.proof]
 A webhook listener MUST refuse a request that carries neither the listener's token nor a valid signature for it.
+- status: proposed
+- source: decisions/0204-webhooks-loopback-then-relay.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[trigger.webhook.proof-limit]
+When requests to a webhook listener fail their proof more often than its limit allows, Vapor MUST refuse further requests to that listener until the limit's interval ends, and MUST tell the person.
+- status: proposed
+- source: decisions/0204-webhooks-loopback-then-relay.md
+- applies: core
+- evidence: test
+
+spec[trigger.webhook.page-guard]
+A webhook listener on the machine MUST refuse a request sent by a web page.
+- status: proposed
+- source: decisions/0204-webhooks-loopback-then-relay.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[trigger.webhook.replay]
+A webhook listener MUST refuse a signed request whose signed time is outside the allowed interval.
+- status: proposed
+- source: decisions/0204-webhooks-loopback-then-relay.md
+- applies: core
+- evidence: test
+
+spec[trigger.webhook.duplicate]
+A webhook listener MUST treat a request with a delivery id it has already received as received, and MUST NOT record a second event for it.
+- status: proposed
+- source: decisions/0204-webhooks-loopback-then-relay.md
+- applies: core
+- evidence: test
+
+spec[trigger.webhook.store-before-ack]
+A webhook listener MUST answer success only after the request's event is durably recorded.
+- status: proposed
+- source: decisions/0204-webhooks-loopback-then-relay.md
+- applies: core, web
+- evidence: test
+- critical: yes
+
+spec[trigger.webhook.overload]
+If a webhook listener cannot store a request, it MUST refuse the request with an error, and it MUST NOT discard a request it has accepted.
+- status: proposed
+- source: decisions/0204-webhooks-loopback-then-relay.md
+- applies: core, web
+- evidence: test
+
+spec[trigger.webhook.secret]
+Vapor MUST keep a webhook listener's secret in the operating system's secret store and MUST NOT write it to an event, a trigger, or a diagnostic file.
+- status: proposed
+- source: decisions/0204-webhooks-loopback-then-relay.md
+- applies: core
+- evidence: test
+
+spec[trigger.webhook.relay-holds]
+When a person enables an internet address for a webhook listener, the relay MUST hold each accepted request while the machine is unreachable and deliver it when the machine reconnects.
+- status: proposed
+- source: decisions/0204-webhooks-loopback-then-relay.md
+- applies: core, web
+- evidence: test, journey
+
+spec[trigger.webhook.relay-verify]
+The machine MUST verify the signature of each request that the relay delivers.
 - status: proposed
 - source: decisions/0204-webhooks-loopback-then-relay.md
 - applies: core
