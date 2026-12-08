@@ -338,6 +338,21 @@ The state of a session, mission, or request that cannot continue until a person 
 - never: blocked, waiting, attention
 - note: Shown as "Needs you" in interfaces.
 
+term[approval request]
+A client's question to the person before it runs a command, edits a file, or uses a tool.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/0409-vapor-answers-approval-requests.md
+- never: permission prompt, approval prompt
+- note: Owner: "auto mode works differently across coding agents, agy gives the most permission prompts".
+
+term[judge]
+The model Vapor asks whether to approve an approval request, run on a harness from the pool.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/0409-vapor-answers-approval-requests.md
+- never: classifier, approver
+
 term[relay]
 The service on vapor.town that forwards requests and live data between a host and the person's other devices.
 - status: proposed

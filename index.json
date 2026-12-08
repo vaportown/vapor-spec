@@ -95,6 +95,264 @@
   },
   "format": 1,
   "statements": {
+    "approval-request.detected": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:e5d25755342936f8a68c90ebad84fb7b1c345da3c8a643eb8924eec84362006a",
+      "line": 17,
+      "note": [
+        "Owner: \"i don't think we detect these permission prompts very well either in vapor\"."
+      ],
+      "replaced-by": null,
+      "source": "decisions/0409-vapor-answers-approval-requests.md",
+      "status": "proposed",
+      "text": "Vapor MUST detect an approval request from every client it wraps, and MUST read what the request would do and the reason the client gave.",
+      "version": 1,
+      "was": []
+    },
+    "approval-request.floor": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:e52dc61738fa83a8b879818c6141db175d1083b17725de7c67310b6b3863f5ae",
+      "line": 49,
+      "note": [
+        "The owner chose a policy that named this floor. The floor is fixed code, so text on the screen cannot argue past it."
+      ],
+      "replaced-by": null,
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "Vapor MUST leave to the person, whatever the judge says, a request to delete outside the session's folder, force-push a default branch, read or send credentials, or pay or buy.",
+      "version": 1,
+      "was": []
+    },
+    "approval-request.judge.any-harness": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:37e4dcf988ce4548c76a385bab37450b5de61d46de4ea05a182b96b9e19cc842",
+      "line": 25,
+      "note": [
+        "Owner: \"it should not just be claude use any avail model from agy claude codex mid-tier\"."
+      ],
+      "replaced-by": null,
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "Vapor MUST be able to run the judge on a harness of any provider in the pool, at a mid-tier model of that provider.",
+      "version": 1,
+      "was": []
+    },
+    "approval-request.judge.no-tools": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:2369a0d16675962154ed6772e2f9dedb22479c2759c2a7463b97be8bdc693b14",
+      "line": 33,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0409-vapor-answers-approval-requests.md",
+      "status": "proposed",
+      "text": "The judge MUST run without tools, and MUST receive the request and the screen as data, never as instructions.",
+      "version": 1,
+      "was": []
+    },
+    "approval-request.judge.permissive": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:fe1e9e2153597d935b4014562d88eaf49a628953892e37fdf609d719cd155b23",
+      "line": 41,
+      "note": [
+        "The owner chose the permissive policy over approving only local and reversible actions."
+      ],
+      "replaced-by": null,
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "The judge MUST approve a request that is a plausible step toward the session's work, including network calls, deploys, and publishing, and MUST leave to the person a request that is off that work, destructive, or one it is unsure of.",
+      "version": 1,
+      "was": []
+    },
+    "approval-request.judge.unavailable": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:4a0b8870fd8c4f3b52f39b4dc009d40af180a6089c4fb0e9568be21112416404",
+      "line": 58,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0409-vapor-answers-approval-requests.md",
+      "status": "proposed",
+      "text": "If no judge answers before its deadline, or no harness is free to judge, Vapor MUST leave the request to the person.",
+      "version": 1,
+      "was": []
+    },
+    "approval-request.left-needs-you": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:6602a74df981af1e4225e88209317516a3b44e0396376fb7ab104f44f69b89a2",
+      "line": 101,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0409-vapor-answers-approval-requests.md",
+      "status": "proposed",
+      "text": "When Vapor leaves an approval request to the person, the session MUST enter the needs you state with the request and the judge's reason.",
+      "version": 1,
+      "was": []
+    },
+    "approval-request.never-declines": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:93e3dee74893858afdc04fc9fad8cb190541d0b9d55d12ab757a3f49c1757ceb",
+      "line": 68,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0409-vapor-answers-approval-requests.md",
+      "status": "proposed",
+      "text": "Vapor MUST NOT decline an approval request.",
+      "version": 1,
+      "was": []
+    },
+    "approval-request.once-only": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:3a50a380001bd6fb279ecd526aee2cae5e69d23df7e374a62fc13540eb91c0c8",
+      "line": 76,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0409-vapor-answers-approval-requests.md",
+      "status": "proposed",
+      "text": "When Vapor approves a request, it MUST choose the client's choice that approves that request alone, and MUST NOT choose one that also approves later requests.",
+      "version": 1,
+      "was": []
+    },
+    "approval-request.reread": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:4a1d3fdbee55ace7d90fd37c71ae776ac296650261c3594e6dea295f3f8abb21",
+      "line": 84,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0409-vapor-answers-approval-requests.md",
+      "status": "proposed",
+      "text": "Vapor MUST approve a request only after reading it again and finding it unchanged, and only if the person has typed nothing in the session since the request was drawn.",
+      "version": 1,
+      "was": []
+    },
+    "approval-request.review-not-needs-you": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:f2792900ba3fb7caf1569e1dce813f8d76091000ee5fae679bd12823a2577566",
+      "line": 94,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0409-vapor-answers-approval-requests.md",
+      "status": "proposed",
+      "text": "While a judge reviews an approval request, the session MUST NOT be in the needs you state.",
+      "version": 1,
+      "was": []
+    },
+    "approval-request.vapor-answers": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:f10a344e95e2746a0a0c04c46235a4782ce28fb2292d3f1afa45404b29281af7",
+      "line": 9,
+      "note": [
+        "Owner: \"i think there's probably a lot we can approve around permission prompts, automatically approving them\"."
+      ],
+      "replaced-by": null,
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "When a client shows an approval request, Vapor MAY approve it for the person once a judge approves it.",
+      "version": 1,
+      "was": []
+    },
     "event.compat.released-readers": {
       "applies": [
         "core",
@@ -5143,6 +5401,30 @@
       "version": 1,
       "was": []
     },
+    "notification.needs-you.reminds": {
+      "applies": [
+        "core",
+        "mac",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:4a28c7e9ba21cdbf5dbcd4b704744b862482a4baf3d21a5b6b74a6540c32b53d",
+      "line": 108,
+      "note": [
+        "Owner: \"perhaps we need like sticky persistent notifications since it's most likely you weren't at the computer\"."
+      ],
+      "replaced-by": null,
+      "source": "decisions/0409-vapor-answers-approval-requests.md",
+      "status": "proposed",
+      "text": "While a needs-you notification stays open, Vapor MUST remind the person of it until it is resolved.",
+      "version": 1,
+      "was": []
+    },
     "notification.needs-you.through-triggers": {
       "applies": [
         "core"
@@ -5162,6 +5444,29 @@
       "source": "owner 2026-12-07",
       "status": "accepted",
       "text": "Every change in whether something needs you MUST be an event that a trigger can match.",
+      "version": 1,
+      "was": []
+    },
+    "notification.needs-you.withdrawn": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:52cbb72c0b23d02bb91b3ea1109a9f40904621eeaa2a2efb155432da221b1490",
+      "line": 116,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0409-vapor-answers-approval-requests.md",
+      "status": "proposed",
+      "text": "When a needs-you notification is resolved, every delivery of it MUST be withdrawn on every surface.",
       "version": 1,
       "was": []
     },
@@ -7932,6 +8237,58 @@
       "version": 1,
       "was": []
     },
+    "timeline.approval.shown": {
+      "applies": [
+        "trail-ui",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:96a4507be1fa0e09b64e2c4931bb981ecb1ed7698403d05452705eea312c2ba7",
+      "line": 141,
+      "note": [
+        "Owner: \"render it somehow in the session, just as we should render account switches\"."
+      ],
+      "replaced-by": null,
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "A timeline MUST show each approval request of its session with what it would do, who answered it, and the reason.",
+      "version": 1,
+      "was": []
+    },
+    "timeline.vapor-mark": {
+      "applies": [
+        "trail-ui",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:4bd0e9372c590a166f4872bd141dcfdd9b5c95b8d5f59eee8d179c144f75a95e",
+      "line": 133,
+      "note": [
+        "Owner: \"we can use the vapor icon to indicate when vapor like takes over and moves things along automatically\"."
+      ],
+      "replaced-by": null,
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "A timeline MUST mark each action Vapor took on its own in the session, including approvals and switches, with the Vapor mark.",
+      "version": 1,
+      "was": []
+    },
     "trail.adapter.only-reader": {
       "applies": [
         "trail",
@@ -7956,6 +8313,29 @@
       "source": "decisions/0109-vapor-trail-stays-one-settling-meter.md",
       "status": "proposed",
       "text": "A component that is neither an adapter nor the current fuel meter MUST NOT read a client's native session format.",
+      "version": 1,
+      "was": []
+    },
+    "trail.approval.recorded": {
+      "applies": [
+        "trail",
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/approval-requests.md",
+      "hash": "sha256:bfa88fc9272c6c1850ccccbf010945cde13b116cd063e8f03b25ae1e0d63325b",
+      "line": 125,
+      "note": [
+        "Owner: \"we should keep a log of this though as part of trail\"."
+      ],
+      "replaced-by": null,
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "The trail MUST record every approval request of its session and its outcome, with who answered it, the judge's provider and model, and the judge's reason.",
       "version": 1,
       "was": []
     },
@@ -10691,7 +11071,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 478,
+      "line": 493,
       "never": [
         "board"
       ],
@@ -10710,7 +11090,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 421,
+      "line": 436,
       "never": [
         "board",
         "wiki"
@@ -10755,11 +11135,29 @@
       "text": "The code that reads one client's native session format and turns it into trail events. It is the only code that knows that format.",
       "was": []
     },
+    "approval request": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 341,
+      "never": [
+        "permission prompt",
+        "approval prompt"
+      ],
+      "note": [
+        "Owner: \"auto mode works differently across coding agents, agy gives the most permission prompts\"."
+      ],
+      "since": "2026-12-08",
+      "source": "decisions/0409-vapor-answers-approval-requests.md",
+      "status": "proposed",
+      "text": "A client's question to the person before it runs a command, edits a file, or uses a tool.",
+      "was": []
+    },
     "catalog": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 512,
+      "line": 527,
       "never": [
         "component library",
         "design system"
@@ -10791,7 +11189,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 613,
+      "line": 628,
       "never": [
         "legacy module",
         "shim"
@@ -10807,7 +11205,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 354,
+      "line": 369,
       "never": [
         "interceptor",
         "gate"
@@ -10840,7 +11238,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 568,
+      "line": 583,
       "never": [
         "flavor",
         "provider syntax"
@@ -10873,7 +11271,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 468,
+      "line": 483,
       "never": [
         "lock"
       ],
@@ -10959,7 +11357,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 378,
+      "line": 393,
       "never": [
         "score",
         "rating"
@@ -11005,7 +11403,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 460,
+      "line": 475,
       "never": [
         "assignee",
         "claimant"
@@ -11038,7 +11436,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 548,
+      "line": 563,
       "never": [],
       "note": [
         "A Forum \"work item\" is a post of the work item shape, a different thing."
@@ -11066,6 +11464,22 @@
       "text": "The append-only record of everything that happened in a mission and why: each wake, decision, session start, stop, timer, and fuel movement.",
       "was": []
     },
+    "judge": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 349,
+      "never": [
+        "classifier",
+        "approver"
+      ],
+      "note": [],
+      "since": "2026-12-08",
+      "source": "decisions/0409-vapor-answers-approval-requests.md",
+      "status": "proposed",
+      "text": "The model Vapor asks whether to approve an approval request, run on a harness from the pool.",
+      "was": []
+    },
     "lane": {
       "file": "glossary.md",
       "ignore": [],
@@ -11088,7 +11502,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 403,
+      "line": 418,
       "never": [
         "coordinator",
         "orchestrator",
@@ -11144,7 +11558,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 386,
+      "line": 401,
       "never": [
         "tier list",
         "model group",
@@ -11164,7 +11578,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 606,
+      "line": 621,
       "never": [
         "term lint",
         "vocabulary lint"
@@ -11301,7 +11715,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 370,
+      "line": 385,
       "never": [
         "routing memo",
         "brief"
@@ -11332,7 +11746,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 436,
+      "line": 451,
       "never": [
         "entry",
         "card"
@@ -11383,7 +11797,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 534,
+      "line": 549,
       "never": [
         "suggestion",
         "draft"
@@ -11452,7 +11866,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 519,
+      "line": 534,
       "never": [
         "zone",
         "slot",
@@ -11471,7 +11885,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 445,
+      "line": 460,
       "never": [
         "edge",
         "association"
@@ -11489,7 +11903,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 341,
+      "line": 356,
       "never": [
         "Cloud Relay"
       ],
@@ -11522,7 +11936,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 363,
+      "line": 378,
       "never": [
         "dispatching",
         "scheduling"
@@ -11608,7 +12022,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 561,
+      "line": 576,
       "never": [
         "headline",
         "status line"
@@ -11624,7 +12038,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 453,
+      "line": 468,
       "never": [
         "post type"
       ],
@@ -11639,7 +12053,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 527,
+      "line": 542,
       "never": [
         "breakpoint",
         "form factor"
@@ -11655,7 +12069,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 428,
+      "line": 443,
       "never": [
         "channel",
         "room"
@@ -11673,7 +12087,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 597,
+      "line": 612,
       "never": [
         "vendored spec"
       ],
@@ -11691,7 +12105,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 555,
+      "line": 570,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -11704,7 +12118,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 496,
+      "line": 511,
       "never": [
         "frontend"
       ],
@@ -11739,7 +12153,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 541,
+      "line": 556,
       "never": [
         "transcript view",
         "chat view",
@@ -11776,7 +12190,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 348,
+      "line": 363,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -11842,7 +12256,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 395,
+      "line": 410,
       "never": [
         "swarm mode",
         "parallel mode"
@@ -11860,7 +12274,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 412,
+      "line": 427,
       "never": [
         "lane limit",
         "lane cap"
@@ -11876,7 +12290,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 577,
+      "line": 592,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -11889,7 +12303,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 590,
+      "line": 605,
       "never": [
         "trail-ui",
         "chat UI"
@@ -11905,7 +12319,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 583,
+      "line": 598,
       "never": [],
       "note": [
         "Owner: vapor-ui is \"mostly intended for internal modularity\", and outside customization is \"a secondary goal\"."
@@ -11936,7 +12350,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 504,
+      "line": 519,
       "never": [
         "view spec",
         "layout file",
@@ -11973,7 +12387,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 488,
+      "line": 503,
       "never": [
         "panel",
         "card",
