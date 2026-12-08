@@ -583,10 +583,10 @@ An agent or a manager MUST be able to open a report or a problem notification th
 - applies: core
 - evidence: test
 
-spec[notification.count.same-everywhere]
-Every surface MUST derive its needs-you count from the open notifications, so that all surfaces show the same count.
+spec[notification.count.same-everywhere+2]
+Every surface MUST derive its needs-you count from the open needs-you notifications that are not passive, so that all surfaces show the same count.
 - status: proposed
-- source: decisions/0206-notification-is-the-record.md
+- source: decisions/0905-followups-are-passive.md
 - applies: core, tui, mac, ios
 - evidence: test, journey
 
