@@ -180,10 +180,10 @@ The code that reads one client's native session format and turns it into trail e
 - note: Alone, the word means a trail adapter. Per-client code that sets up ultra mode is an "ultra mode adapter".
 
 term[fuel meter]
-The component that computes a session's fuel from native records. One fuel meter is named at a time, and the earlier one retires in stages.
+The component that computes a session's fuel from native records. One fuel meter settles fuel at a time, and a setting names it.
 - status: proposed
 - since: 2026-12-07
-- source: decisions/0108-two-meters-retire-in-stages.md
+- source: decisions/0109-adapters-in-vapor-trail-one-settling-meter.md
 - note: A provider login's quota counters are its "usage meters", a different thing.
 
 term[primer]

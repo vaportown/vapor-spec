@@ -7809,7 +7809,7 @@
       "line": 104,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0108-two-meters-retire-in-stages.md",
+      "source": "decisions/0109-adapters-in-vapor-trail-one-settling-meter.md",
       "status": "proposed",
       "text": "A component that is neither an adapter nor the current fuel meter MUST NOT read a client's native session format.",
       "version": 1,
@@ -7821,21 +7821,19 @@
         "trail"
       ],
       "critical": false,
-      "editorial": [
-        "sha256:f93ca0f3624ea96f1c4a5871943fdf796e55f5e434c5f94f639dd5fff286745f"
-      ],
+      "editorial": [],
       "evidence": [
         "test"
       ],
       "file": "behaviour/trail.md",
-      "hash": "sha256:93d6e2c094e1e096972c733ff9c178e9bd546ac7024db42144e26e7bd38ca1d1",
+      "hash": "sha256:cda170d349763d3b762c5f5042189cadb3e6ad6c749183c1e66619ee9a1eb82b",
       "line": 332,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0108-two-meters-retire-in-stages.md",
+      "source": "decisions/0109-adapters-in-vapor-trail-one-settling-meter.md",
       "status": "proposed",
-      "text": "Until the earlier fuel meter is retired, every Vapor Trail command form that its documents describe MUST keep its meaning.",
-      "version": 1,
+      "text": "Every command form that Vapor Trail's documents describe MUST keep its meaning when the CLI passes it to Vapor Trail.",
+      "version": 2,
       "was": []
     },
     "trail.content.default": {
@@ -8401,7 +8399,7 @@
       "line": 325,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0108-two-meters-retire-in-stages.md",
+      "source": "decisions/0109-adapters-in-vapor-trail-one-settling-meter.md",
       "status": "proposed",
       "text": "When the CLI meets a daemon without trail routes, every trail command that worked with that daemon before MUST still work.",
       "version": 1,
@@ -10009,9 +10007,9 @@
         "A provider login's quota counters are its \"usage meters\", a different thing."
       ],
       "since": "2026-12-07",
-      "source": "decisions/0108-two-meters-retire-in-stages.md",
+      "source": "decisions/0109-adapters-in-vapor-trail-one-settling-meter.md",
       "status": "proposed",
-      "text": "The component that computes a session's fuel from native records. One fuel meter is named at a time, and the earlier one retires in stages.",
+      "text": "The component that computes a session's fuel from native records. One fuel meter settles fuel at a time, and a setting names it.",
       "was": []
     },
     "grade": {
