@@ -14,7 +14,7 @@ Provider means one of the supported products, and vendor means the company, in e
 
 ## Alternatives
 
-- **Rename Vapor Trail's tables in place.** A migration of data no native file can rebuild, in code that is being replaced.
+- **Rename Vapor Trail's tables in place.** A migration of data no native file can rebuild.
 - **Call the provider column "client".** Client is the agent program a harness runs, which is a different concept.
 
 ## Consequences

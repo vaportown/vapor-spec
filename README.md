@@ -8,7 +8,7 @@ The Vapor products share words such as harness, session, trail, and fuel. They h
 
 - **One name per concept.** [`glossary.md`](glossary.md) defines 75 terms. When a concept is renamed, its entry records the old name, and the tool counts every use that is left in each repository until the count is zero.
 - **Behaviour as short statements.** [`behaviour/`](behaviour) holds 431 statements in 15 files. Each has a stable id such as `mission.fuel.stop`, one or two sentences that say what MUST, MUST NOT, or MAY happen, and the components it applies to.
-- **Reasons beside the rules.** [`decisions/`](decisions) holds 81 decision records. Each explains why a term or a statement reads as it does and which alternatives were set aside.
+- **Reasons beside the rules.** [`decisions/`](decisions) holds 82 decision records. Each explains why a term or a statement reads as it does and which alternatives were set aside.
 - **A check that uses no model.** The `vapor-spec` tool builds `index.json` from these files. A product repository pins a copy, cites statements from its code and tests, and runs `vapor-spec check` in CI. The tool uses no network and no model.
 
 [`components.json`](components.json) maps each of the 13 components to the repositories that implement it. [`FORMAT.md`](FORMAT.md) defines the exact syntax the tool accepts.
