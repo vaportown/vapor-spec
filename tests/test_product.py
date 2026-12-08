@@ -221,6 +221,35 @@ class Ledger(TempDirTest):
         self.assertEqual(code, 2)
 
 
+    def test_first_pin_lists_everything_that_lowers_the_count(self):
+        if shutil.which("git") is None:
+            self.skipTest("git is not installed")
+        root = os.path.join(self.tmp, "product")
+        write(root, "src/lib.rs", "struct AccountRecord;\n")
+        write(root, "docs/guide.md", "An account.\n")
+        git = ["git", "-C", root, "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-q", "-m", "before any pin"], check=True)
+        spec = self.built_spec()
+        self.make_product(spec, repo={
+            "components": ["core"], "scan": {"exclude": ["docs/**"]},
+            "exceptions": [{"name": "account", "path": "src/**", "reason": "renamed with the pool crate"}]})
+        code, data = self.check_json(root, "--diff-base", "HEAD")
+        self.assertEqual(code, 0, data)
+        reviews = [r["message"] for r in data["report"] if r["kind"] == "review"]
+        self.assertEqual(reviews, [
+            "HEAD has no spec pin; this change adds the first one, at spec %s" % COMMIT[:12],
+            "scan.exclude added docs/** since HEAD",
+            "exception added for account at src/** since HEAD",
+        ])
+        # Once the pin is in the base, an unchanged pin lists nothing.
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-q", "-m", "pin"], check=True)
+        code, data = self.check_json(root, "--diff-base", "HEAD")
+        self.assertEqual([r for r in data["report"] if r["kind"] == "review"], [])
+
+
 class IgnoresAndExceptions(TempDirTest):
     def test_ignore_pattern_removes_only_the_use_it_matches(self):
         product = self.make_product(self.built_spec(), files={
@@ -427,6 +456,40 @@ class Report(TempDirTest):
         code, out = run(["check"], product)
         self.assertEqual(code, 0, out)
         self.assertEqual(out.count("refused synonym \""), 2, out)
+
+    def test_uses_lists_files_then_lines(self):
+        spec = self.built_spec()
+        product = self.make_product(spec, files={
+            "docs/a.md": "One account and a second account.\n",
+            "docs/b.md": "An account.\nA task here.\n",
+            "src/pool.rs": "struct AccountRecord;\n",
+        }, repo={"components": ["core"], "exceptions": [
+            {"name": "account", "path": "src/**", "reason": "renamed with the pool crate"}]})
+        code, out = run(["uses"], product)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out.splitlines(), [
+            "account: 3, 1 more excepted", "      2  docs/a.md", "      1  docs/b.md",
+            "task: 1", "      1  docs/b.md"])
+        code, out = run(["uses", "task", "--lines"], product)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out.splitlines(), ["task: 1", "  docs/b.md:2  task"])
+        code, out = run(["uses", "seat"], product)
+        self.assertEqual(code, 2, out)
+        self.assertIn("seat is not a retired name in the pinned spec", out)
+        self.assertIn("choose one of: account, task", out)
+
+    def test_skipped_files_read_as_a_sentence(self):
+        spec = self.built_spec()
+        files = {"img/%d.bin" % n: "\x00\x01binary" for n in range(7)}
+        product = self.make_product(spec, files=files)
+        code, out = run(["check"], product)
+        self.assertEqual(code, 0, out)
+        self.assertIn("skipped 7 binary files: img/0.bin, img/1.bin, img/2.bin, img/3.bin, img/4.bin, and 2 more", out)
+        os.remove(os.path.join(product, "img/0.bin"))
+        for n in range(2, 7):
+            os.remove(os.path.join(product, "img/%d.bin" % n))
+        code, out = run(["check"], product)
+        self.assertIn("skipped 1 binary file: img/1.bin\n", out)
 
     def test_text_output_format(self):
         spec = self.built_spec()

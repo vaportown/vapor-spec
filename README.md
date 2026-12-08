@@ -144,6 +144,12 @@ It reports, without failing, accepted statements with no `impl` marker, `impl` w
 
 With `--diff-base`, `check` also fails when a ledger count rose since `REF`, or when `.spec/index.json` changed under the same spec commit. It lists for review what a new pin changed and any change to the scan scope, the exceptions, or the `verified` list, so a reviewer sees each change that lowers what the check counts.
 
+To see where the counted uses of a retired name are, run `uses`. It lists files with the most uses first, and `uses account --lines` lists each use of one name:
+
+```sh
+python3 vapor-spec.pyz uses
+```
+
 `check --json` prints one object with `ok`, `exit`, `mode`, `errors`, and `report`. Each error holds its file, its line, a message, a fix, and the number of the check that failed. In a product repository the object also holds `summary`, with `pinned`, `files`, and `names`.
 
 ## How a rename works

@@ -17,6 +17,7 @@ from .check import (
     is_product_repository,
     ledger_command,
     load_product,
+    name_rules,
     renamed_to,
     require_lock,
     sync,
@@ -409,6 +410,37 @@ def cmd_sync(args, cwd, out) -> int:
     return 0
 
 
+def cmd_uses(args, cwd, out) -> int:
+    """List where the counted uses of retired names are, so a rename or an exception can be planned."""
+    root, _ = need("product", cwd)
+    state, _problems = load_product(root)
+    wanted = args.name.lower() if args.name else None
+    by_name: dict = {}
+    for use in state.scan.occurrences:
+        if wanted is None or use.name.lower() == wanted:
+            by_name.setdefault(use.name, []).append(use)
+    known = sorted(rule.name for rule in name_rules(state.index))
+    if wanted is not None and wanted not in (n.lower() for n in known):
+        raise usage("%s is not a retired name in the pinned spec" % args.name,
+                    "choose one of: %s" % ", ".join(known))
+    for name in sorted(by_name):
+        uses = by_name[name]
+        excepted = state.scan.excepted.get(name, 0)
+        out.write("%s: %d%s\n" % (name, len(uses), ", %d more excepted" % excepted if excepted else ""))
+        if args.lines:
+            for use in sorted(uses, key=lambda u: (u.path, u.line, u.identifier)):
+                out.write("  %s:%d  %s\n" % (use.path, use.line, use.identifier))
+            continue
+        files: dict = {}
+        for use in uses:
+            files[use.path] = files.get(use.path, 0) + 1
+        for path, count in sorted(files.items(), key=lambda item: (-item[1], item[0])):
+            out.write("  %5d  %s\n" % (count, path))
+    if not by_name:
+        out.write("no counted uses\n")
+    return 0
+
+
 def cmd_ledger(args, cwd, out) -> int:
     root, _ = need("product", cwd)
     changes = ledger_command(root, init=args.init)
@@ -454,6 +486,11 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("index", metavar="INDEX_JSON")
     s.add_argument("--commit", required=True, metavar="SHA")
     s.set_defaults(func=cmd_sync)
+    s = sub.add_parser("uses", help="list the files that hold counted uses of retired names")
+    s.add_argument("name", metavar="NAME", nargs="?", help="one retired name; every retired name when left out")
+    s.add_argument("--lines", action="store_true", help="list each use with its line and identifier")
+    s.set_defaults(func=cmd_uses)
+
     s = sub.add_parser("ledger", help="write the first ledger, or lower stored counts")
     g = s.add_mutually_exclusive_group(required=True)
     g.add_argument("--init", action="store_true", help="write the ledger, or add names it lacks")
