@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Spec and tool (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Tool tests
+        run: python3 -m unittest discover -s tests
+      - name: The committed index matches the specification
+        run: python3 tool/vapor_spec build --check
+      - name: Check the specification
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then
+            python3 tool/vapor_spec check --diff-base "$BASE_SHA"
+          else
+            python3 tool/vapor_spec check
+          fi
+      - name: The single-file tool is reproducible and runs alone
+        run: |
+          python3 tool/package.py
+          cp dist/vapor-spec.pyz "$RUNNER_TEMP/first.pyz"
+          python3 tool/package.py
+          cmp dist/vapor-spec.pyz "$RUNNER_TEMP/first.pyz"
+          python3 -I dist/vapor-spec.pyz status > /dev/null
+
+  hygiene:
+    name: Repository hygiene
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the repository
+        run: scripts/verify-repo.sh
+
+  Required:
+    if: always()
+    needs: [check, hygiene]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Every blocking job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            if [ "$result" != success ]; then
+              echo "A blocking job finished with: $result"
+              exit 1
+            fi
+          done

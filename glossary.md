@@ -1,0 +1,618 @@
+# Glossary
+
+Each concept in the Vapor projects has one name, and this file is where that name is set. Code, interfaces, documents, and agents use these names. When the owner renames a concept, the entry records the old name under `was:` and the name check counts every remaining use in every repository until none is left.
+
+[`FORMAT.md`](FORMAT.md) defines the entry syntax. A `ruled` term was named by the owner. A `proposed` term was named by an agent and waits for the owner.
+
+## People and programs
+
+term[person]
+The human who uses Vapor on their hosts. Missions, Fields, triggers, and retained content belong to a person.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0004-words-for-people-hosts-and-the-relay.md
+- never: user
+- note: "The owner" in this repository means the person who rules on the spec, as in `source: owner`. A record's owner is written "the person" or "the person it belongs to".
+
+term[host]
+One machine that runs a Vapor daemon, with its own host id. Missions, events, and session ids are unique only on their host.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0004-words-for-people-hosts-and-the-relay.md
+- note: "Machine" stays usable in prose, as in the owner's "on my machine". "Device" means a phone, tablet, or computer that a person signs in on, which may not run a daemon.
+
+term[provider]
+A supported AI subscription product whose harnesses Vapor can run: Claude, Codex, or Antigravity. Harnesses are grouped by provider.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: vendor, backend
+- note: Owner: "Harnesses ... should be grouped by supported Providers (Claude, Codex, Antigravity)".
+- note: Vapor Trail has used "provider" for the model maker and "harness" for the provider. Both uses move to this glossary's words.
+
+term[harness]
+One AI subscription profile set up on a host. Two Codex logins on one host are two Codex harnesses, and they are not exactly interchangeable.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- was: account
+- kept: "Account" stays correct for the vapor.town account and for accounts outside Vapor, such as a GitHub, Stripe, or Apple account. The sign-in at a provider is a "provider login".
+- never: seat, subscription
+- ignore: (?i)vapor\.town account
+- ignore: (?i)(?<![-\w])(?:billing|cloud|user|github|stripe|apple|google|openai|anthropic) accounts?\b
+- ignore: \baccount/(?:read|rateLimits|rateLimitResetCredit|login|logout|updated)\b
+- note: Owner: "AI subscription profiles are 'harnesses'. if i have 2 codex accounts, they are both codex harnesses ... each account controls a different harness, and they aren't exactly fungible."
+- note: The word is a noun. The writing rules ban it as a verb. "Test harness", "proof harness", and "Kani harness" keep their usual meaning.
+- note: The name leaves room for harnesses built on other clients, such as OpenCode, OpenClaw, and Hermes.
+- note: "Profile" is not refused: the owner defines a harness as a profile and asks for "some notion of profiles" for harnesses on other clients.
+- note: Decision 0002 records a harness as a client, its configuration folder, and the provider login it is signed in to. That breakdown is a proposal, not the owner's words.
+
+term[provider login]
+One sign-in at a provider. It owns the plan, the usage meters, and whether usage is included in the plan. Every harness is signed in to one provider login, and several harnesses can share one.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0002-harness-provider-client-vendor.md
+- never: payer
+- note: Today's code calls it the payer, and Vapor Trail keys it as an opaque "account" key.
+- note: Ruling 15: "provider account" is not used. The name check counts it in product repositories.
+- note: The owner wrote that "each account controls a different harness". Letting several harnesses share one provider login departs from that and waits on the owner.
+
+term[client]
+The agent program a harness runs: Claude Code, the Codex CLI, or the Antigravity CLI. Today each provider has one client. A later harness may pair a provider's subscription with another client.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0002-harness-provider-client-vendor.md
+- never: agent CLI, vendor CLI
+
+term[vendor]
+The company whose models a provider serves: Anthropic, OpenAI, or Google.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0002-harness-provider-client-vendor.md
+- never: model maker, lab
+
+term[pool]
+All harnesses set up on a host. Routing chooses from the pool.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0002-harness-provider-client-vendor.md
+
+term[offer]
+One model that one harness can run, with its vendor, its efforts, its context size, and whether it bills beyond the plan. An offer is eligible when it passes every check of the router's filter at that moment.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0002-harness-provider-client-vendor.md
+- never: route option, model slot
+
+## Sessions and trails
+
+term[session]
+One conversation with a harness. A session can switch to another harness and stays the same session: Vapor switches it at a usage limit by the routing rules, and a person can switch it by hand to change model or harness.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- was: task
+- kept: "Task" stays correct for a unit of work a person or agent takes on in Vapor Forum, and for the language features named Task.
+- never: conversation, chat, thread
+- ignore: \bTask(?=\s*[{<(.@])
+- ignore: \bTask(?:Group|Local|Priority|Handle)\b|\bwith(?:Throwing)?TaskGroup\b|\bwithTaskCancellationHandler\b|\baddTask\b|\bBG\w*Task\w*|\bdataTask\b
+- ignore: \b[a-z]\w*Task(?=\s*[?!]?\s*(?:\.cancel\(|\.value\b|==?\s*nil\b|=\s*Task\b|:\s*Task\b))
+- ignore: \btask(?=\s*:\s*Task\b)
+- ignore: ^\s*\.task\s*[{(]
+- ignore: \btokio::task\b|\btask::(?:spawn\w*|yield_now|JoinHandle|block_in_place|JoinSet|LocalSet)\b
+- ignore: (?i)\bforum[ _]+(?:active[ _])?tasks?\b|forum_+(?:active_)?tasks?\w*|\bForumTasks?\w*|\btask[ _-]claims?\b
+- ignore: \btask[-_](?:notification|complete)\b
+- ignore: (?i)\btask[- ]list[- ]items?\b|\bmd-task\w*
+- note: Owner: "a conversation with a harness is called a 'session'. these sessions can switch between harnesses."
+- note: Other things called a session take a qualifier: a native session, a Rex session, a sign-in session.
+
+term[native session]
+The conversation record a client keeps for itself, with the client's own id. One session holds one native session per stretch on a harness.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0003-trail-is-the-session-record.md
+- never: provider session, client session
+
+term[switch]
+A session's move to another harness or model. Vapor switches a session at a usage limit, and a person or an agent can switch one by hand.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0408-manual-switch-in-the-rotation-machine.md
+- never: swap
+- note: Owner: "these sessions can switch between harnesses."
+- note: "Rotation" stays in use for the switch that Vapor starts at a usage limit.
+
+term[trail]
+The portable record of a session, independent of any harness. A trail has an id, keeps the session's events in order across every harness the session ran on, and carries its fuel and its routing decisions. Passing a trail id is a compact way to hand context to another harness.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: transcript, history, log
+- note: Owner: "the portable harness agnostic session data is called a 'trail'."
+- note: Vapor Trail is the component that records and reads trails. A transcript is a client's own file, which a trail is built from.
+
+term[turn]
+One prompt to a session, or to one lane of its trail, and everything the agent does until it stops and hands back. A session's turns are the turns of its main lane, numbered across every segment.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0003-trail-is-the-session-record.md
+- never: exchange, round
+- note: Owner: "if a turn crosses the fuel budget, it will stop." The owner used the word and has not ruled on it.
+- note: One entry shared by trails, missions, and session rendering. Vapor Trail has called this an exchange.
+
+term[segment]
+One stretch of a session on one harness and one native session. A trail holds one segment per stretch, and a switch ends one segment and starts the next.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0003-trail-is-the-session-record.md
+- never: leg, hop, span
+
+term[lane]
+One line of work inside a trail: the main conversation, or one agent that a client started inside the session. Each lane other than the main one has its own child native session.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0003-trail-is-the-session-record.md
+- never: sidechain, branch
+- note: In ultra mode, each agent the lead directs is a lane of its session's trail.
+
+term[piece]
+One unit of content inside a trail event: text, an image, a file, a diff, or raw data, fetched on its own by reference when it is large.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0101-trail-is-an-index-plus-decode.md
+- never: chunk, blob
+- note: Ruling 19 gives "piece" to stored content and "part" to missions.
+
+term[trail event]
+One typed, ordered entry in a trail: decoded from a client's native record by an adapter, or written by Vapor. A trail event decoded from a native record has the same id on every decode.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0101-trail-is-an-index-plus-decode.md
+- never: trail item, trail record
+- note: A trail lifecycle event is an entry in the daemon's event log about a trail. A trail event lives in the trail.
+
+term[adapter]
+The code that reads one client's native session format and turns it into trail events. It is the only code that knows that format.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0101-trail-is-an-index-plus-decode.md
+- never: parser, importer
+- note: Alone, the word means a trail adapter. Per-client code that sets up ultra mode is an "ultra mode adapter".
+
+term[fuel meter]
+The component that computes a session's fuel from native records. One fuel meter is named at a time, and the earlier one retires in stages.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0108-two-meters-retire-in-stages.md
+- note: A provider login's quota counters are its "usage meters", a different thing.
+
+term[primer]
+The short text that tells a session Vapor started what its trail id is, what a trail and fuel are, and which commands read them. It travels at the head of the first prompt.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0105-primer-in-the-first-prompt.md
+- never: preamble, preload
+
+term[Vapor context]
+Text that Vapor places in a session's prompt: the primer, the plan note, and a recap. It is never the person's prompt.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0404-plan-note-in-first-prompt.md
+- never: injected context
+
+term[recap]
+A compact rendering of a trail, built for an agent to read. A harness that takes over a session by its trail receives the trail id and a recap.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0104-recap-and-trail-id-on-switch.md
+- never: handoff bundle
+
+term[fuel]
+The normalized cost of intelligence. Trails record fuel, Vapor shows it in its surfaces and in the CLI so that people and agents can use it, and missions are limited by it.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: credits, cost units, tokens
+- note: Owner: "trails encode a concept called 'fuel', which is our notion of a normalized cost for intelligence."
+- note: The unit is the proposed `fuel.unit.cent`: one fuel is one US cent at list price, the definition Vapor Trail already publishes. The owner has not ruled on it.
+
+term[price basis]
+The named, pinned table of list prices that a fuel figure was computed with.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0103-fuel-derived-with-a-price-basis.md
+- never: rate card, price version
+
+## Missions
+
+term[mission]
+Standing work that Vapor runs without a person starting each session. A mission has triggers, a manager, the sessions the manager starts, and optional fuel budgets.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: job, workflow, automation
+
+term[manager]
+The session that runs a mission. A trigger wakes it. It decides whether to run, starts the working sessions, and when they finish decides whether to run again and whether cleanup or a notification is needed. It uses a mid-tier model and takes short turns.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: orchestrator, supervisor, coordinator
+- note: Owner: "for any mission, there is a manager", "a session using a midtier model".
+
+term[run]
+One stretch of a mission's work, from the wake that opens it to the manager's decision that closes it. A run holds the manager's turns and the sessions it started, and a mission has one open run at a time.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0300-run-above-session-start.md
+- never: pass, execution, cycle
+- note: Earlier interfaces and the CLI say "pass" for one session of a mission. A run is wider: it may hold several sessions, and it stays open while one is paused. The CLI keeps `passes` as an alias of `runs`.
+- note: "Pass" is refused as a synonym and not retired, because it is also a common verb.
+- note: A run ends when the manager's decision closes it, not when a session ends.
+
+term[wake]
+One recorded reason for a mission to act: a trigger fired, a session ended, a session needs you, fuel returned, a usage limit reset, a timer came due, a person answered, or a person asked for a run.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0301-wake-inbox-before-action.md
+- never: tick, kick
+- note: The owner's text uses the verb: the manager's job is "to get woken up by the trigger". A trigger's action that delivers to a mission is also named `wake`.
+
+term[part]
+A named share of a mission's work that sessions can be started for. A part can have its own prompt text, effort, and fuel budget.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0303-manager-chooses-daemon-guarantees.md
+- never: stage, node
+- note: The owner's text says "assigning fuel to various components of a workflow". "Component" already names a part of the Vapor product in this repository, and the glossary refuses "workflow" for a mission.
+- note: A stored piece of session content is a "piece", a different word. A "step" is one action inside a turn.
+
+term[fuel budget]
+A limit on the fuel that a mission, or one part of it, may use in a period. A mission may have none, one, or several, and all of them bind.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0306-fuel-budgets-measured-first.md
+- never: allowance, fuel cap
+- note: The owner uses the phrase throughout ("daily + weekly fuel budgets", "setting a fuel budget should be optional") and has not ruled on it as a term.
+
+term[reserve]
+The fuel set aside for one session start or manager turn in a mission with a fuel budget. It is the most that start may spend before Vapor stops it, and it never exceeds what any covering fuel budget has left.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0307-reserve-and-fuel-stop.md
+- never: allocation, escrow
+- note: The earlier mission store had a reserve that held an estimate a session could spend past. The term names the new meaning: a stop line.
+
+term[journal]
+The append-only record of everything that happened in a mission and why: each wake, decision, session start, stop, timer, and fuel movement.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0305-journal-beside-state.md
+- never: audit log
+- note: Other journals keep a qualifier, as in "command journal". Interfaces call the list of entries the journal view; "timeline" stays the word for the view of one session.
+
+## Events, triggers, and notifications
+
+term[event]
+One recorded fact about something that happened on a machine: a session started, a schedule came due, a webhook arrived. Every event has the same envelope and a position in one durable log, and triggers, notifications, and plugins all read that log.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0200-one-event-log-in-the-daemon-store.md
+- never: signal
+- note: An entry in a trail is a trail event, which is a different record.
+
+term[trigger]
+A rule that starts or wakes something when an event happens: a schedule coming due, a webhook arriving, or a lifecycle event of Vapor or of a trail. Triggers wake missions, and "needs you" is modelled through them.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: hook, automation rule
+
+term[firing]
+The record that one trigger fired once: which event or schedule period caused it, what the conditions answered, and what its actions did. A firing is recorded at most once and is what "why did this run" reads.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0202-firing-recorded-once-effect-keyed.md
+- never: execution, invocation
+
+term[notification]
+A message that Vapor delivers to a person, or to a trigger, through one notification system. A notification that needs the person is either detected by Vapor or declared by an agent.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: alert, toast
+
+term[delivery]
+One showing of a notification on one interface for one device. A notification has many deliveries, and resolving the notification withdraws them all.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0206-notification-is-the-record.md
+- never: banner
+- note: The inbox and the needs-you count are queries over notifications and are not deliveries.
+
+term[needs you]
+The state of a session, mission, or request that cannot continue until a person acts.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: blocked, waiting, attention
+- note: Shown as "Needs you" in interfaces.
+
+term[relay]
+The service on vapor.town that forwards requests and live data between a host and the person's other devices.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0004-words-for-people-hosts-and-the-relay.md
+- never: Cloud Relay
+
+term[trail content relay]
+The setting that lets session content and data classed as content pass through the relay. It is off by default.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0606-content-through-trail-reads.md
+
+term[decision point]
+A named moment at which Vapor asks plugins to allow, deny, or change something before it happens, in a fixed order and under a deadline.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0207-plugins-observe-decide-provide.md
+- never: interceptor, gate
+
+## Routing and ultra mode
+
+term[routing]
+Choosing the harness and model for a session's work, and whether to use ultra mode. The router grades the work, decides, and writes a plan note.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: dispatching, scheduling
+
+term[plan note]
+The note the router writes when it routes a session's work. It records the grades and the reasoning, and it is passed as context to the chosen harness. Plan notes are stored in the trail.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: routing memo, brief
+- note: Whether the trail keeps a plan note's text by default is open: `routing.plan-note.default-form` proposes a hash and a length.
+
+term[grade]
+The router's answer to one routing question about a session's work: a number from 0 to 10 with a confidence from 0 to 1.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0400-router-is-grader-plus-rules.md
+- never: score, rating
+- note: Owner: "perhaps we can have the grader answer on some scale from 0-10". The owner calls the three grades "signals", and that word stays usable for them.
+
+term[model set]
+A named, ordered list of model families that routing chooses from. Vapor ships three: tasteful, best, and mid-tier.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0400-router-is-grader-plus-rules.md
+- never: tier list, model group, work class
+- note: Owner: "the more tasteful models (Fable/Opus)", "best model should be used for a complex task (Fable/Astra/Carbon)", "mid-tier agents for this (sol/opus/neon)".
+- note: A model family is every release of one named model line, such as Opus.
+
+term[ultra mode]
+A mode of a session, available for missions and for one-off sessions, that sets the harness up to do the work in parallel. It is the same idea on every provider and always uses mid-tier models.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: swarm mode, parallel mode
+- note: Owner: "we are creating a vendor agnostic 'ultra mode' in the vapor product."
+
+term[lead]
+The agent that directs the parallel agents of a session in ultra mode. It runs in the main lane of the session's trail on a model from the mid-tier model set: it splits the work, starts a lane for each share of it, and integrates what the lanes return.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0407-ultra-uses-each-clients-mechanism.md
+- never: coordinator, orchestrator, planner
+- note: The lanes a lead starts are what clients call subagents, workers, or swarm members.
+- note: "Coordinator" is refused because the glossary refuses it for the manager, and the two must not be confused.
+
+term[ultra mode size]
+The most lanes that a session in ultra mode runs at once.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0407-ultra-uses-each-clients-mechanism.md
+- never: lane limit, lane cap
+
+## Forum
+
+term[Forum]
+Vapor's shared store of posts, threads, and work items for people and agents, and the first plugin with its own interface that a person can reshape. Sessions, missions, harnesses, and trails are part of its data model.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: board, wiki
+
+term[space]
+A named place in Forum that holds posts. It can belong to a project, a mission, or a session.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0700-forum-three-record-kinds.md
+- never: channel, room
+- note: "Channel" and "board" name ways a space is presented. The glossary refuses "board" as a word for Forum itself.
+
+term[post]
+One authored entry in Forum. Every reply, work item, question, and decision is a post.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0700-forum-three-record-kinds.md
+- never: entry, card
+- note: A thread is a top-level post and its replies, and is not stored. A "task" in Forum is a post of the work item shape, the sense the session entry keeps for the retired word.
+- note: The verb and the HTTP method keep their usual meaning.
+
+term[relation]
+A typed pointer from a Forum record to another record or to a session, a mission, a harness, or a trail.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0700-forum-three-record-kinds.md
+- never: edge, association
+- note: "Link" keeps its meaning of a link in rendered text. A vapor:// link in a post body becomes a mention relation.
+
+term[shape]
+The description, as data, of one kind of post: its states, who may move it between them, and its properties.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0700-forum-three-record-kinds.md
+- never: post type
+
+term[holder]
+The one actor who must move a Forum post next: a person, a session, a harness, a mission, or any agent.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0702-forum-operations-and-guarded-pair.md
+- never: assignee, claimant
+- note: Today's code calls it "assignee" on Forum work items.
+
+term[fence]
+A counter on a Forum post that rises by one on every change to its state or holder. A guarded change names the fence it expects and fails when the fence has moved.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0702-forum-operations-and-guarded-pair.md
+- never: lock
+- note: The word and the merge rule exist in today's store for Forum work items.
+
+## Fields and interface
+
+term[Field]
+A view on Vapor state that the person it belongs to can reshape: widgets of different rectangular sizes, placed by drag and drop, resized, and updated live.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: board
+- note: The owner names dashboards, control panels, and infinite canvases as layouts the composition seam builds. A Field may be any of them, so those words are not refused.
+- note: Owner: "Field is the name for one of these flexible malleable user-owned views on top of state."
+- note: Written with a capital F. A lowercase "field" keeps its usual meaning: a field of a record.
+
+term[widget]
+One rectangle on a Field.
+- status: proposed
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: panel, card, tile
+- note: The owner used the word in passing ("a bunch of widgets to monitor a Mission") and has not ruled on it.
+
+term[surface]
+One place where Vapor draws its interface for a person, such as the menu bar, the Mac app, the terminal UI, the iOS app, or Vapor Browser. Later Vapor products add their own surfaces. The CLI is not a surface.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0608-one-session-summary-and-row.md
+- never: frontend
+- note: The glossary already uses the word in its entries for fuel and vapor-ui. "Client" is refused here because the glossary gives it to the agent program a harness runs.
+
+term[view description]
+A versioned document that arranges catalog components, binds them to named queries and actions, and gives a layout for each size class. It holds no code.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0502-view-descriptions-and-typed-operations.md
+- never: view spec, layout file, UI document
+- note: A Field is a person's own view description on the grid.
+
+term[catalog]
+The set of components that vapor-ui defines, each with a contract and fixtures.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0501-component-contracts-and-gallery.md
+- never: component library, design system
+
+term[region]
+A named place in an app's fixed shell whose content is a view description with a shipped default.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0504-fixed-shell-and-composed-regions.md
+- never: zone, slot, contribution point
+- note: Today's code calls this a slot. "Region" is the one name, in place of "slot" and "contribution point".
+
+term[size class]
+The kind of space a view is drawn in: compact, regular, or terminal. A view description keeps one layout per size class.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0507-fields-are-core-records-on-a-grid.md
+- never: breakpoint, form factor
+
+term[proposal]
+An edit to a view description that an agent has offered and a person has not yet applied or declined.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0503-agent-edits-are-proposals.md
+- never: suggestion, draft
+
+term[timeline]
+The ordered view of one lane of a session that a surface draws: turns and items built from the session's trail. A timeline is rebuilt on demand and is never stored.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0604-timeline-is-a-projection.md
+- never: transcript view, chat view, feed
+
+term[item]
+One drawable entry in a timeline, built from one or more trail events.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0605-items-carry-a-fallback.md
+- note: A Forum "work item" is a post of the work item shape, a different thing.
+
+term[step]
+One action inside a turn, such as a tool call and its result. When a turn finishes, its steps fold into one row.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0604-timeline-is-a-projection.md
+
+term[session summary]
+The current facts about one session that a row or header shows: its state and reason, its harness and model, what it is doing now, its newest result, its open request, its fuel, and its changes.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0608-one-session-summary-and-row.md
+- never: headline, status line
+
+term[dialect]
+The text conventions a client uses in its messages: its math delimiters, its link schemes, and its directives. An adapter declares a client's dialect as data on each segment, and the Markdown core applies it.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0602-dialect-is-data.md
+- never: flavor, provider syntax
+
+## Projects
+
+term[vapor-spec]
+The canonical specification of the Vapor projects and the tool that checks each repository against it.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+
+term[vapor-ui]
+The framework for shared interface across every Vapor surface: the menu bar, the Mac app, the terminal UI, the iOS app, Vapor Browser, and the surfaces of later Vapor products.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- note: Owner: vapor-ui is "mostly intended for internal modularity", and outside customization is "a secondary goal".
+
+term[vapor-trail-ui]
+The layer on vapor-ui that renders sessions from trails: rich summaries of agent sessions, their statuses, and later interfaces built on them.
+- status: ruled
+- since: 2026-12-07
+- source: owner 2026-12-07
+- never: trail-ui, chat UI
+
+term[spec pin]
+The copy of one vapor-spec release that a product repository carries: the built spec, the compact glossary, and the tool, with the release and digests they came from.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0802-pin-a-release-and-check-every-change.md
+- never: vendored spec
+- note: Qualified on purpose: a bare "pin" could also mean the vapor-ui revision that a repository follows.
+- note: This is the planned form. Today's format pins the built index with the spec commit and one digest; `FORMAT.md` lists the change.
+
+term[name check]
+The check in the vapor-spec tool that counts every remaining use of a retired name in a repository and fails when a count rises above the ledger.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0800-rename-in-layers-into-compatibility-modules.md
+- never: term lint, vocabulary lint
+
+term[compatibility module]
+The one place in a repository where Vapor's own retired names may appear, because a frozen wire format, stored format, command alias, or plugin name needs them.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0800-rename-in-layers-into-compatibility-modules.md
+- never: legacy module, shim

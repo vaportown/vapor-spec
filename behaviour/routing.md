@@ -1,0 +1,273 @@
+# Routing
+
+Routing chooses the harness, the model, the effort, and whether to use ultra mode for every session Vapor starts. The router filters the pool's offers, grades the work on three questions, applies a table of rules, picks a harness, writes a plan note, and stores its routing decision in the trail.
+
+The owner frames routing as part of a wider aim: "abstract complexity away from the user as much as possible". A person who never opens the routing configuration still gets a sensible choice for every session.
+
+## One router
+
+spec[routing.router.single]
+One router MUST choose the harness, the model, and whether to use ultra mode for every session that Vapor starts.
+- status: accepted
+- source: owner 2026-12-07
+- applies: core
+- evidence: test
+
+spec[routing.router.effort]
+The router MUST choose the effort for every session that Vapor starts.
+- status: proposed
+- source: decisions/0400-router-is-grader-plus-rules.md
+- applies: core
+- evidence: test
+- note: The owner's text names the harness, the model, and ultra mode as the router's choices. Effort is a design addition.
+
+spec[routing.explain.output]
+Vapor MUST be able to show, for a prompt and without starting a session, the grades, every candidate with its status and reason, the rule that fired, and the choice.
+- status: proposed
+- source: decisions/0400-router-is-grader-plus-rules.md
+- applies: core, tui, mac
+- evidence: test, journey
+
+## Eligible offers
+
+Before any grading, the router removes every offer that cannot run the work now, and keeps the reason for each. One filter comes from missions: `fuel.budget.metered-only`.
+
+spec[routing.filter.extra-billing]
+The router MUST NOT choose an offer that bills beyond its provider login's plan unless a person chose that offer.
+- status: proposed
+- source: decisions/0400-router-is-grader-plus-rules.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[routing.plugin.bounded]
+A plugin that takes part in routing MUST NOT cause the router to choose an offer that is not eligible.
+- status: proposed
+- source: decisions/0400-router-is-grader-plus-rules.md
+- applies: core, plugins
+- evidence: test
+
+## Who asked
+
+Some choices need a person: an offer that bills beyond the plan, or a move to a more costly model set. Vapor works out who asked from how the request arrived, because an agent inside a session can reach every local route a person can.
+
+spec[routing.caller.derived]
+Vapor MUST decide whether a routing request came from a person, an agent, or Vapor itself from the path the request arrived by, and MUST NOT take it from the request's content.
+- status: proposed
+- source: decisions/0402-who-asked-from-ingress.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[routing.caller.session-is-agent]
+A request that carries a session's token, or comes from a process that a session's client started, MUST count as an agent's request.
+- status: proposed
+- source: decisions/0402-who-asked-from-ingress.md
+- applies: core
+- evidence: test
+- critical: yes
+
+## Grades
+
+The owner's three questions are the three grades a person sees. A grader answers each question by choosing among described levels, and the router scales the answer to 0 to 10.
+
+For the complexity question the owner asks to "consider other ways to assess complexity". Decision 0400 grades complexity from described levels; other measures, such as the size of the change or the number of systems it touches, remain open for the owner.
+
+spec[routing.grade.questions]
+The router MUST grade the work on three questions: whether it requires taste, whether it is a challenging software engineering problem, and whether parallel work would finish it sooner.
+- status: accepted
+- source: owner 2026-12-07
+- applies: core
+- evidence: test
+
+spec[routing.grade.taste]
+The taste question MUST ask whether the work involves writing, visual design, audio design, or music, or requires sophisticated high-level systems architecture design.
+- status: accepted
+- source: owner 2026-12-07
+- applies: core
+- evidence: test
+
+spec[routing.grade.scale]
+Each grade MUST be a number from 0 to 10.
+- status: proposed
+- source: decisions/0400-router-is-grader-plus-rules.md
+- applies: core
+- evidence: test
+- note: Owner: "perhaps we can have the grader answer on some scale from 0-10". The owner hedged the scale, so it waits on the owner.
+
+spec[routing.grade.inspectable]
+The router MUST receive each grade as a value that its rules read, not as prose.
+- status: accepted
+- source: owner 2026-12-07
+- applies: core
+- evidence: test
+
+spec[routing.grade.where]
+The grader MUST run on the device or on a harness in the pool, and prompt text MUST NOT be sent anywhere else for grading.
+- status: proposed
+- source: decisions/0401-grader-on-device-first.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[routing.grade.deadline]
+If grading fails or passes its deadline, the router MUST still start the session, using the default rule, and MUST record that grading did not finish.
+- status: proposed
+- source: decisions/0401-grader-on-device-first.md
+- applies: core
+- evidence: test
+- note: The default rule is `routing.rule.default`.
+
+spec[routing.grade.fuel-counted]
+When the router grades work for a mission, the fuel the grader used MUST count toward that mission's fuel.
+- status: proposed
+- source: decisions/0401-grader-on-device-first.md
+- applies: core, trail
+- evidence: test
+
+## Rules and model sets
+
+The owner names three model sets. The rules pick a set from the grades; harness selection then picks an offer inside it.
+
+spec[routing.sets.defaults]
+Vapor MUST ship three model sets: tasteful (Fable, Opus), best (Fable, Astra, Carbon), and mid-tier (Sol, Opus, Neon).
+- status: accepted
+- source: owner 2026-12-07
+- applies: core
+- evidence: test
+
+spec[routing.rule.tasteful]
+When the taste grade is at or above its threshold, the router MUST choose from the tasteful model set.
+- status: accepted
+- source: owner 2026-12-07
+- applies: core
+- evidence: test
+
+spec[routing.rule.best]
+When the complexity grade is at or above its threshold, the router MUST choose from the best model set.
+- status: accepted
+- source: owner 2026-12-07
+- applies: core
+- evidence: test
+
+spec[routing.rule.manager]
+The routing rule for managers MUST choose only mid-tier offers that can run a turn with no person at a terminal and whose fuel Vapor can measure while they run.
+- status: proposed
+- source: decisions/0400-router-is-grader-plus-rules.md
+- applies: core
+- evidence: test
+- note: It applies the owner's rule `manager.model.mid-tier`. The owner names "neon/sol/opus" for managers. Leaving out Antigravity, and with it Neon, until Vapor meters Antigravity launches is a limit for the owner to rule on.
+- note: A manager turn runs with no terminal because of `manager.turn.no-terminal`.
+
+spec[routing.rule.ultra]
+While ultra mode is on for a session, the router MUST choose the session's model from the mid-tier model set, whatever the taste and complexity grades say.
+- status: proposed
+- source: decisions/0400-router-is-grader-plus-rules.md
+- applies: core
+- evidence: test
+- note: Owner: ultra mode "should always use mid-tier agents". This settles how `routing.rule.tasteful` and `routing.rule.best` combine with `routing.ultra.mid-tier`. Among mid-tier families, ones that are also tasteful come first when the taste grade is high.
+
+spec[routing.rule.default]
+When no other rule fires, including when a grade is unknown, the router MUST choose from the mid-tier model set.
+- status: proposed
+- source: decisions/0400-router-is-grader-plus-rules.md
+- applies: core
+- evidence: test
+
+spec[routing.rule.step-down]
+When the chosen model set has no eligible offer, the router MAY choose from a less costly set and MUST NOT choose from a more costly one.
+- status: proposed
+- source: decisions/0400-router-is-grader-plus-rules.md
+- applies: core
+- evidence: test
+
+## Plan notes
+
+The router writes the plan note from a fixed template and places it, after the primer, in front of the first prompt on every provider.
+
+spec[routing.plan-note.written]
+When the router routes a session's work, it MUST write a plan note.
+- status: accepted
+- source: owner 2026-12-07
+- applies: core
+- evidence: test
+
+spec[routing.plan-note.passed]
+The plan note MUST be passed as context to the chosen harness with the first prompt of the session.
+- status: accepted
+- source: owner 2026-12-07
+- applies: core
+- evidence: test, journey
+
+spec[routing.plan-note.envelope]
+Vapor context MUST sit inside one envelope with a versioned opening line and a closing line, placed before the person's prompt.
+- status: proposed
+- source: decisions/0404-plan-note-in-first-prompt.md
+- applies: core, trail
+- evidence: test
+- note: Trail adapters decode the envelope as context that Vapor wrote, so the trail never counts it as the person's prompt.
+
+## Stored routing decisions
+
+Each routing decision is stored in the trail, as `routing.decision.in-trail` requires, so that later data can improve routing.
+
+spec[routing.decision.candidates]
+A stored routing decision MUST hold every offer that was considered, the rule that fired, and the fallback order.
+- status: proposed
+- source: decisions/0403-routing-record-keeps-candidates.md
+- applies: core, trail
+- evidence: test
+
+spec[routing.decision.no-prompt-text]
+A stored routing decision MUST NOT hold the text of the prompt it routed.
+- status: proposed
+- source: decisions/0403-routing-record-keeps-candidates.md
+- applies: core, trail
+- evidence: test
+- critical: yes
+
+spec[routing.plan-note.default-form]
+At the default content setting, a stored routing decision MUST hold its plan note only as a hash and a length.
+- status: proposed
+- source: decisions/0403-routing-record-keeps-candidates.md
+- applies: core, trail
+- evidence: test
+- note: Conflict: the ruled plan note entry says plan notes are stored in the trail, and this statement keeps only a hash and a length by default. Until the owner rules on whether the trail keeps the note's text by default, the ruled entry stands and this statement stays proposed.
+
+## Launch plans
+
+Every launch Vapor builds, for a session, a manager turn, or the grader, comes from one launch plan, so every launch is metered the same way.
+
+spec[routing.launch.plan]
+Every launch that Vapor builds MUST come from one launch plan that names the mode, the model, the effort, the ultra mode settings, and whether the launch starts, forks, or continues a native session.
+- status: proposed
+- source: decisions/0405-launch-plan-replaces-argv-patterns.md
+- applies: core
+- evidence: test
+- note: Continuing a native session is the variant that `mission.session.continues` relies on.
+
+## Configuration
+
+The routing configuration is its own file, shown in onboarding and editable from the interface, the CLI, and an agent.
+
+spec[routing.config.visible]
+After Add Harnesses, onboarding MUST go to Setup Routing, which shows the default routing configuration.
+- status: accepted
+- source: owner 2026-12-07
+- applies: core, tui, mac
+- evidence: journey
+
+spec[routing.config.conditional-write]
+A change to the routing configuration MUST be saved only if the configuration has not changed since the writer read it.
+- status: proposed
+- source: decisions/0406-router-config-own-file.md
+- applies: core
+- evidence: test
+
+spec[routing.sets.earlier-file-kept]
+Vapor MUST NOT rewrite an earlier routing file that a person wrote.
+- status: proposed
+- source: decisions/0406-router-config-own-file.md
+- applies: core
+- evidence: test
+- critical: yes

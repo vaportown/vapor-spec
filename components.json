@@ -1,0 +1,18 @@
+{
+  "components": {
+    "core": {"repositories": ["vaportown/vapor"], "is": "The daemon, the wrapper, the CLI, and the store"},
+    "tui": {"repositories": ["vaportown/vapor"], "is": "The terminal UI"},
+    "mac": {"repositories": ["vaportown/vapor-mac"], "is": "The Mac app: main window and menu bar"},
+    "ios": {"repositories": ["vaportown/vapor-mac"], "is": "The iOS app"},
+    "browser": {"repositories": ["vaportown/vapor-browser"], "is": "Vapor Browser"},
+    "web": {"repositories": ["vaportown/vaportown"], "is": "vapor.town: the site, the relay, and the registry"},
+    "trail": {"repositories": ["vaportown/vapor-trail", "vaportown/vapor"], "is": "Trails: the record of each session and its fuel"},
+    "forum": {"repositories": ["vaportown/vapor", "vaportown/vapor-forum"], "is": "Vapor Forum"},
+    "ui": {"repositories": ["vaportown/vapor-ui", "vaportown/vapor", "vaportown/vapor-mac"], "is": "vapor-ui: tokens, components, and view descriptions shared by every surface"},
+    "trail-ui": {"repositories": ["vaportown/vapor", "vaportown/vapor-mac"], "is": "vapor-trail-ui: session rendering built on vapor-ui"},
+    "plugins": {"repositories": ["vaportown/vapor"], "is": "The plugin seam"},
+    "guides": {"repositories": ["vaportown/.github"], "is": "The org style guides and shared repository instructions"},
+    "spec": {"repositories": ["vaportown/vapor-spec"], "is": "This repository and its tool"}
+  },
+  "areas": ["naming", "onboarding", "routing", "ui", "markdown", "plugin", "spec"]
+}

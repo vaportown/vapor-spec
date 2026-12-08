@@ -1,0 +1,311 @@
+# vapor-ui
+
+vapor-ui is the shared interface of every Vapor surface: tokens, component contracts, view descriptions, and registries of named queries and actions, which each surface draws with its own native toolkit. These statements cover what the surfaces, the daemon, plugins, and the relay rely on.
+
+The owner sets the priority: vapor-ui is "mostly intended for internal modularity", and outside customization is "a secondary goal" to giving the suite the right seam for reuse. The owner also treats this work as a chance to revisit every component, layout, and interaction and to "hillclimb closer to optimality". That aim guides the catalog and is not a statement, because no check can show it was met.
+
+## The framework
+
+Every surface takes the same shared data and draws it natively.
+
+spec[ui.surfaces.shared]
+Every Vapor surface, including the menu bar, the Mac app, the terminal UI, the iOS app, Vapor Browser, and the surfaces of later Vapor products, MUST take its tokens and shared components from vapor-ui.
+- status: accepted
+- source: owner 2026-12-07
+- applies: ui, mac, ios, tui, browser
+- evidence: test
+- note: Checked by a test in each repository that its manifest depends on vapor-ui and that its literal count does not rise.
+
+spec[ui.seam.data]
+Surfaces MUST share tokens, component contracts, view descriptions, and registries as data, and each surface MUST draw them with its own native toolkit.
+- status: proposed
+- source: decisions/0500-vapor-ui-shared-data-native-drawing.md
+- applies: ui, mac, ios, tui, browser
+- evidence: test
+
+spec[ui.catalog.daemon-version]
+The daemon MUST validate view descriptions against the catalog it was released with, and MUST NOT take a catalog from a surface.
+- status: proposed
+- source: decisions/0500-vapor-ui-shared-data-native-drawing.md
+- applies: core, ui
+- evidence: test
+- critical: yes
+
+spec[ui.design.shared-language]
+Vapor Browser MUST draw its own browser controls with the same tokens, glyphs, and component variants as the other Vapor surfaces.
+- status: proposed
+- source: decisions/0500-vapor-ui-shared-data-native-drawing.md
+- applies: browser, ui
+- evidence: test
+- note: Owner: vapor-ui should "bring the design language of vapor-browser more in line with vapor". Using the same tokens, glyphs, and variants goes further than that and waits on the owner.
+
+spec[ui.compose.layouts]
+vapor-ui MUST let a person or an agent compose catalog components into dashboards, control panels, infinite canvases, and other layouts around agentic work.
+- status: accepted
+- source: owner 2026-12-07
+- applies: ui, core, mac, ios, tui
+- evidence: test, journey
+- note: Owner: "simple ergonomic interfaces for flexibly composing the standard library UI components for rendering dashboards/control panels/infinite canvases/whatever we ultimately imagine". `field.grid.no-overlap` may narrow this for Fields.
+
+## Components
+
+Each shared component has one contract in the catalog, and the catalog only grows.
+
+spec[ui.component.revisit]
+Every component, layout, and interaction that a Vapor surface draws MUST be revisited as part of vapor-ui.
+- status: retired
+- source: owner 2026-12-07
+- applies: ui, mac, ios, tui, browser
+- evidence: none
+- note: Retired because the owner calls this "an opportunity" and no check can show it was met. The aim stays in the commentary at the top of this file.
+
+spec[ui.component.contract]
+Every shared component MUST have a contract that states its props, children, events, sizes for each size class, terminal form, fallback, and accessibility role.
+- status: proposed
+- source: decisions/0501-component-contracts-and-gallery.md
+- applies: ui
+- evidence: test
+
+spec[ui.component.additive]
+The props of a component MUST only grow, and an incompatible redesign MUST take a new component name.
+- status: proposed
+- source: decisions/0501-component-contracts-and-gallery.md
+- applies: ui
+- evidence: test
+
+spec[needs-you.mark.single]
+Every surface MUST show needs you with the same glyph and the same colour token.
+- status: proposed
+- source: decisions/0501-component-contracts-and-gallery.md
+- applies: ui, mac, ios, tui, browser
+- evidence: test
+
+## View descriptions
+
+A view description is data. The daemon checks every write, and surfaces draw what they can.
+
+spec[ui.view.document]
+A view description MUST be a versioned document that names its schema version, its catalog version, its elements, its queries, and its layout.
+- status: proposed
+- source: decisions/0502-view-descriptions-and-typed-operations.md
+- applies: ui, core
+- evidence: test
+
+spec[ui.view.no-code]
+A view description MUST NOT contain code, expressions, or query language text.
+- status: proposed
+- source: decisions/0502-view-descriptions-and-typed-operations.md
+- applies: ui, core, plugins
+- evidence: test
+- critical: yes
+
+spec[ui.view.strict-write]
+The daemon MUST refuse a write that fails validation, and MUST return every error with a code, a path, and a message.
+- status: proposed
+- source: decisions/0502-view-descriptions-and-typed-operations.md
+- applies: core, ui
+- evidence: test
+
+spec[ui.view.budgets]
+The daemon MUST refuse a view description that exceeds the catalog's budgets for widgets, elements, nesting, queries, or size.
+- status: proposed
+- source: decisions/0502-view-descriptions-and-typed-operations.md
+- applies: core, ui
+- evidence: test
+- critical: yes
+
+spec[ui.view.tolerant-draw]
+When a surface meets a component it does not know, it MUST draw the component's fallback or a placeholder, and MUST draw the rest of the view.
+- status: proposed
+- source: decisions/0502-view-descriptions-and-typed-operations.md
+- applies: mac, ios, tui, browser
+- evidence: test
+
+spec[ui.view.newer-read-only]
+When a surface meets a view description whose schema version is newer than it knows, it MUST show the view read-only and say that an update is needed.
+- status: proposed
+- source: decisions/0502-view-descriptions-and-typed-operations.md
+- applies: mac, ios, tui, browser
+- evidence: test
+
+spec[ui.view.operations]
+Every change to a view description MUST be a batch of typed operations against a stated revision, applied atomically as one new revision.
+- status: proposed
+- source: decisions/0502-view-descriptions-and-typed-operations.md
+- applies: core, ui
+- evidence: test
+
+## Agent edits and fixed surfaces
+
+An agent may change how the app is laid out while a person uses it. The proposed design limits this to regions and views, has edits arrive as proposals, and keeps the screens that ask a person for approval out of reach. Those limits narrow the owner's statement and wait on the owner.
+
+spec[ui.region.redesign]
+An agent MAY change how the app is laid out while a person uses it.
+- status: accepted
+- source: owner 2026-12-07
+- applies: core, ui, mac, ios, tui
+- evidence: test, journey
+- note: Owner: "an agent can redesign how the app itself is laid out, while you use it." The proposed limits are `ui.proposal.default` and `ui.screens.fixed`.
+
+spec[ui.edit.token-required]
+The daemon MUST refuse a view edit that carries no token Vapor issued.
+- status: proposed
+- source: decisions/0503-agent-edits-are-proposals.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[ui.edit.origin-from-token]
+The daemon MUST record the origin of a view edit from the caller's token, and MUST NOT take an agent or plugin origin from the caller's own claim.
+- status: proposed
+- source: decisions/0503-agent-edits-are-proposals.md
+- applies: core
+- evidence: test
+
+spec[ui.proposal.default]
+An edit from a caller that holds a session or plugin token MUST enter as a proposal unless the person has turned on live edits for that view.
+- status: proposed
+- source: decisions/0503-agent-edits-are-proposals.md
+- applies: core
+- evidence: test
+- critical: yes
+- note: Turning agent edits into proposals by default narrows `ui.region.redesign`. The owner decides.
+
+spec[ui.proposal.person-applies]
+The daemon MUST refuse to apply a proposal, turn on live edits, reset a region or page, or delete a view for a caller that holds a session or plugin token.
+- status: proposed
+- source: decisions/0503-agent-edits-are-proposals.md
+- applies: core
+- evidence: test
+- critical: yes
+- note: An agent that reads the person's local token file acts as the person, inside the trust boundary of the person's user. This statement covers every agent and plugin on the normal path.
+
+spec[ui.screens.fixed]
+Approval, sign-in, permission, confirmation, onboarding, and Settings MUST be drawn by fixed app code, and a view description MUST NOT change them.
+- status: proposed
+- source: decisions/0504-fixed-shell-and-composed-regions.md
+- applies: mac, ios, tui, browser
+- evidence: test
+- critical: yes
+- was: ui.host-surface.fixed
+- note: Keeping these screens out of an agent's reach narrows `ui.region.redesign`. The owner decides.
+
+spec[ui.region.reset]
+A person MUST be able to restore any region to its shipped default from a control that no view description can change.
+- status: proposed
+- source: decisions/0504-fixed-shell-and-composed-regions.md
+- applies: core, mac, ios, tui
+- evidence: test
+- critical: yes
+
+spec[ui.copy.own]
+Editing a shipped region or page MUST make the person's own copy, and a later release MUST NOT overwrite that copy.
+- status: proposed
+- source: decisions/0504-fixed-shell-and-composed-regions.md
+- applies: core, ui
+- evidence: test
+
+spec[ui.local.origin-check]
+The daemon MUST refuse a view request or a subscription socket that carries a browser origin, or a host name other than its own loopback address and port.
+- status: proposed
+- source: decisions/0506-live-socket-for-subscriptions.md
+- applies: core
+- evidence: test
+- critical: yes
+
+## Queries, live data, and the relay
+
+Views read data only through named queries. Each query has a data class that decides whether its result may leave the host.
+
+spec[ui.query.named]
+A view MUST read data only through named queries with typed arguments from the registry.
+- status: proposed
+- source: decisions/0505-named-queries-and-data-classes.md
+- applies: core, ui, plugins
+- evidence: test
+
+spec[ui.query.live]
+A subscription MUST deliver a snapshot and then ordered changes, and MUST deliver a fresh snapshot when the subscriber falls behind.
+- status: proposed
+- source: decisions/0506-live-socket-for-subscriptions.md
+- applies: core
+- evidence: test
+
+spec[ui.query.one-socket]
+Every live subscription to a named query MUST use the one subscription socket.
+- status: proposed
+- source: decisions/0506-live-socket-for-subscriptions.md
+- applies: core, ui, trail-ui, mac, ios, tui
+- evidence: test
+
+spec[ui.query.local-class]
+A query classed as local MUST NOT be served through the relay.
+- status: proposed
+- source: decisions/0505-named-queries-and-data-classes.md
+- applies: core, web
+- evidence: test
+- critical: yes
+
+spec[ui.query.owner-class]
+A query classed as owner MUST be served through the relay only to a device that the person signed in.
+- status: proposed
+- source: decisions/0505-named-queries-and-data-classes.md
+- applies: core, web
+- evidence: test
+- critical: yes
+
+spec[ui.query.content-class]
+A query classed as content MUST be served through the relay only while trail content relay is on.
+- status: proposed
+- source: decisions/0505-named-queries-and-data-classes.md
+- applies: core, web
+- evidence: test
+- critical: yes
+
+spec[ui.relay.typed]
+Through the relay, query results, live changes, and view descriptions MUST be serialized through their typed public schemas.
+- status: proposed
+- source: decisions/0505-named-queries-and-data-classes.md
+- applies: core
+- evidence: test
+- critical: yes
+- note: The test includes a live change to a field outside the public schema, such as a transcript path, and checks that no frame carries its name or value.
+
+## Actions
+
+A component acts only through named actions, and a view description can never fire one by itself.
+
+spec[ui.action.gesture]
+An action bound in a view description MUST run only from a person's gesture on a drawn component.
+- status: proposed
+- source: decisions/0505-named-queries-and-data-classes.md
+- applies: mac, ios, tui, browser
+- evidence: test
+- critical: yes
+
+spec[ui.action.confirm-spend]
+An action bound in a view description that spends fuel or starts work MUST show a confirmation drawn by the app before it runs.
+- status: proposed
+- source: decisions/0505-named-queries-and-data-classes.md
+- applies: mac, ios, tui
+- evidence: test
+- critical: yes
+
+## Plugins
+
+Plugin interface reaches the app as data, and the daemon composes it into regions.
+
+spec[plugin.view.first-format]
+A plugin interface written in the node format of released plugins MUST keep drawing, by conversion to a view description.
+- status: proposed
+- source: decisions/0504-fixed-shell-and-composed-regions.md
+- applies: plugins, core, mac, ios, tui
+- evidence: test
+
+spec[plugin.region.compose-data]
+The daemon MUST compose each region from the data that plugins contribute to it.
+- status: proposed
+- source: decisions/0504-fixed-shell-and-composed-regions.md
+- applies: plugins, core
+- evidence: test
+- note: `plugin.isolation.out-of-process` keeps plugin code out of the daemon's process, and `plugin.ui.data-only` makes every contribution data.
