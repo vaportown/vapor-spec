@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import unittest
 
-from helpers import BEHAVIOUR, COMMIT, TempDirTest, run, write
+from helpers import BEHAVIOUR, COMMIT, GLOSSARY, TempDirTest, run, write
 
 
 def gates(data):
@@ -401,6 +401,32 @@ class Report(TempDirTest):
         self.assertIn(("synonym", "seat"), items)
         self.assertIn(("synonym", "agent CLI"), items)
         self.assertIn(("synonym", "profile"), items)
+
+    def test_text_output_folds_long_groups_and_all_lists_them(self):
+        spec = self.built_spec(glossary=GLOSSARY + "\nterm[trail]\nThe record of one session.\n- status: proposed\n"
+                               "- since: 2026-12-07\n- source: owner 2026-12-07\n- never: history, log\n")
+        product = self.make_product(spec, files={
+            "notes.md": "A seat, a profile, the agent CLI, some history, a log, and one more log.\n",
+        })
+        code, data = self.check_json(product)
+        synonyms = [r for r in data["report"] if r["kind"] == "synonym"]
+        self.assertGreater(len(synonyms), 3, data)
+        code, out = run(["check"], product)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out.count("refused synonym"), 1, out)
+        self.assertIn("  %d refused synonyms in use: " % len(synonyms), out)
+        self.assertIn("and %d more; list them with check --all" % (len(synonyms) - 3), out)
+        self.assertIn("in use: log 2, ", out)
+        code, out = run(["check", "--all"], product)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out.count("refused synonym"), len(synonyms), out)
+
+    def test_text_output_keeps_a_short_group_whole(self):
+        spec = self.built_spec()
+        product = self.make_product(spec, files={"notes.md": "A seat and a profile.\n"})
+        code, out = run(["check"], product)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out.count("refused synonym \""), 2, out)
 
     def test_text_output_format(self):
         spec = self.built_spec()
