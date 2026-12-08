@@ -612,9 +612,12 @@ def check_product(root: str, diff_base: Optional[str] = None):
                        "locations": [{"file": f, "line": n} for f, n in hits],
                        "message": "refused synonym \"%s\" of %s: %d (%s%s)" % (phrase, term, len(hits), first, ", ..." if len(hits) > 3 else "")})
     for reason, paths in sorted(state.scan.skipped.items()):
-        label = {"large": "over 2 MiB", "binary": "binary", "link": "symbolic link"}[reason]
+        one, many = {"large": ("file over 2 MiB", "files over 2 MiB"), "binary": ("binary file", "binary files"),
+                     "link": ("symbolic link", "symbolic links")}[reason]
+        more = ", and %d more" % (len(paths) - 5) if len(paths) > 5 else ""
         report.append({"kind": "skipped", "reason": reason, "files": paths,
-                       "message": "skipped %d %s%s: %s" % (len(paths), label, "" if len(paths) == 1 else "s", ", ".join(paths[:5]))})
+                       "message": "skipped %d %s: %s%s" % (len(paths), one if len(paths) == 1 else many,
+                                                          ", ".join(paths[:5]), more)})
     for i, (name, glob) in enumerate(state.cfg.exceptions):
         if i not in state.scan.exceptions_used:
             report.append({"kind": "unused-exception", "name": name, "path": glob.pattern,
@@ -665,6 +668,15 @@ def _json_at(root: str, ref: str, rel: str):
         return None
 
 
+def _ref_exists(root: str, ref: str) -> bool:
+    try:
+        done = subprocess.run(["git", "-C", root, "rev-parse", "--verify", "--quiet", ref + "^{commit}"],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        return False
+    return done.returncode == 0
+
+
 def compare_with_base(root: str, ref: str, lock: dict, index: dict, ledger: dict, ledger_text: str, cfg: RepoConfig):
     """Compare .spec/ with its state at ref. Returns (problems, report)."""
     problems: List[Problem] = []
@@ -712,6 +724,10 @@ def compare_with_base(root: str, ref: str, lock: dict, index: dict, ledger: dict
 
     # Scope and exceptions decide what is counted.
     old_repo = _json_at(root, ref, REPO)
+    if old_repo is None and old_lock is None and _ref_exists(root, ref):
+        # The first pin: everything that lowers the count is new, so list all of it.
+        review("pin", "%s has no spec pin; this change adds the first one, at spec %s" % (ref, lock["commit"][:12]))
+        old_repo = {}
     if isinstance(old_repo, dict):
         old_scan = old_repo.get("scan") if isinstance(old_repo.get("scan"), dict) else {}
         old_exclude = set(x for x in old_scan.get("exclude", []) if isinstance(x, str))
