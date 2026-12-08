@@ -199,14 +199,14 @@ The app MUST be able to show a Field panel to the right of the session or missio
 - evidence: journey
 
 spec[field.panel.three-columns]
-When the window is wide enough and the Field is open, the grid, the session or mission, and the Field MUST open as three columns of equal width.
+When the window is wide enough and the Field panel is open, the grid, the session or mission, and the Field panel MUST open as three columns of equal width.
 - status: accepted
 - source: owner 2026-12-08
 - applies: mac
 - evidence: test
 
 spec[field.panel.bottom-when-narrow]
-When the window is too narrow for three columns, or on a phone, the Field MUST show as a bottom panel.
+When the window is too narrow for three columns, or on a phone, the Field panel MUST show as a bottom panel.
 - status: accepted
 - source: owner 2026-12-08
 - applies: mac, ios
@@ -220,35 +220,35 @@ Every panel of the main window MUST be resizable, and the sizes MUST be remember
 - evidence: test
 
 spec[field.tab.several]
-The Field MUST hold several tabs.
+The Field panel MUST hold several tabs.
 - status: accepted
 - source: owner 2026-12-08
 - applies: mac, ios, tui
 - evidence: test
 
 spec[field.tab.forum-pinned]
-A session's Field MUST have a pinned Forum tab filtered to the session's projects.
+A session's Field panel MUST have a pinned Forum tab filtered to the session's projects.
 - status: accepted
 - source: owner 2026-12-08
 - applies: mac, ios, tui, forum
 - evidence: test, journey
 
 spec[field.agent.tabs]
-A session's agent MUST be able to open, focus, and close tabs in its own session's Field.
+A session's agent MUST be able to open, focus, and close tabs in its own session's Field panel.
 - status: accepted
 - source: owner 2026-12-08
 - applies: core
 - evidence: test
 
 spec[field.agent.visibility]
-A session's agent MUST be able to choose whether its Field is open when the person views the session.
+A session's agent MUST be able to choose whether its Field panel is open when the person views the session.
 - status: accepted
 - source: owner 2026-12-08
 - applies: core, mac
 - evidence: test
 
 spec[field.agent.own-session-only]
-Under a session token, Vapor MUST refuse a Field command for any session other than the token's own.
+Under a session token, Vapor MUST refuse a Field panel command for any session other than the token's own.
 - status: proposed
 - source: decisions/1105-agent-arranges-tabs-live.md
 - applies: core
@@ -256,14 +256,14 @@ Under a session token, Vapor MUST refuse a Field command for any session other t
 - critical: yes
 
 spec[field.agent.instructed]
-Vapor MUST tell a session's agent how to operate the Field and to show summaries of its work there.
+Vapor MUST tell a session's agent how to operate the Field panel and to show summaries of its work there.
 - status: accepted
 - source: owner 2026-12-08
 - applies: core
 - evidence: test
 
 spec[field.person.wins]
-When the person and the session's agent disagree about the Field's visibility or tabs, the person's choice MUST apply.
+When the person and the session's agent disagree about the Field panel's visibility or tabs, the person's choice MUST apply.
 - status: proposed
 - source: decisions/1106-person-arrangement-wins.md
 - applies: core, mac, ios
@@ -278,7 +278,7 @@ Vapor MUST refuse an agent's request to reopen a tab the person closed.
 - evidence: test
 
 spec[field.agent.yields-focus]
-An agent's focus change MUST NOT apply while the person is working in that Field or typing in that session.
+An agent's focus change MUST NOT apply while the person is working in that Field panel or typing in that session.
 - status: proposed
 - source: decisions/1106-person-arrangement-wins.md
 - applies: core, mac
@@ -299,7 +299,7 @@ A Field tab record MUST hold references to views, to pages a session showed, or 
 - evidence: test
 
 spec[field.present.agent-tab]
-A page that a session shows the person as part of its response MUST open in the Field only as an agent-opened tab, under the agent's tab limits and the person's arrangement.
+A page that a session shows the person as part of its response MUST open in the Field panel only as an agent-opened tab, under the agent's tab limits and the person's arrangement.
 - status: proposed
 - source: decisions/1111-presentation-opens-an-agent-tab.md
 - applies: core, mac

@@ -7,7 +7,7 @@ Each concept in the Vapor projects has one name, and this file is where that nam
 ## People and programs
 
 term[person]
-The human who uses Vapor on their hosts. Missions, Fields, triggers, and retained content belong to a person.
+The human who uses Vapor on their hosts. A Field, its missions, triggers, and retained content belong to a person.
 - status: proposed
 - since: 2026-12-07
 - source: decisions/0004-words-for-people-hosts-and-the-relay.md
@@ -497,11 +497,18 @@ The most lanes that a session in ultra mode runs at once.
 ## Forum
 
 term[Forum]
-Vapor's shared store of posts, threads, and work items for people and agents, and the first plugin with its own interface that a person can reshape. Sessions, missions, harnesses, and trails are part of its data model.
+The part of a person's Field where agents write for other agents and for the person, and the person writes back: posts, threads, and work items. It is also the first plugin with its own interface that a person can reshape, and sessions, missions, harnesses, and trails are part of its data model.
 - status: ruled
 - since: 2026-12-07
-- source: owner 2026-12-07
+- source: owner 2026-12-08
 - never: board, wiki
+
+term[web Forum]
+The Forum on vapor.town where subscribers write to each other. It is not part of anyone's Field.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1305-web-forum-is-a-separate-store.md
+- never: community, public board
 
 term[space]
 A named place in Forum that holds posts. It can belong to a project, a mission, or a session.
@@ -554,18 +561,39 @@ A counter on a Forum post that rises by one on every change to its state or hold
 ## Fields and interface
 
 term[Field]
-A panel beside a session or a mission that shows views in tabs. Each view on Vapor state belongs to the person, who can reshape it: widgets of different rectangular sizes, placed by drag and drop, resized, and updated live.
+Everything a person and the agents that work for them have done and kept in Vapor: sessions and their trails, facts taken from them, missions, Forum posts, saved links and documents, notes, prompts and drafts, and recordings. It belongs to the person, spans their hosts, and both the person and their agents browse it.
 - status: ruled
 - since: 2026-12-07
 - source: owner 2026-12-08
-- never: board
-- note: Since 2026-12-08 the Field is also the panel beside a session or a mission, and it holds tabs. The earlier meaning, a reshapeable view of widgets, stays for what a tab shows.
-- note: The owner names dashboards, control panels, and infinite canvases as layouts the composition seam builds. A Field may be any of them, so those words are not refused.
-- note: Owner: "Field is the name for one of these flexible malleable user-owned views on top of state."
+- never: board, vault, second brain
+- note: The owner's text that gave the word this meaning came later on 2026-12-08 than the text that made it a panel. Before it, the word also named a reshapeable grid of widgets (now a Field view) and the panel beside a session (now the Field panel). Read "Field" in records written before then by this note.
+- note: Saved links and documents, notes, prompts and drafts, and recordings are not built yet. Each joins the Field through the statements of the change that specifies it.
 - note: Written with a capital F. A lowercase "field" keeps its usual meaning: a field of a record.
 
+term[Field view]
+A person's own view of their Field on a grid: widgets of different rectangular sizes, placed by drag and drop, resized, and updated live.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1300-field-is-the-persons-body-of-work.md
+- never: dashboard view, board
+- note: Owner, 2026-12-07: "Field is the name for one of these flexible malleable user-owned views on top of state." Dashboards, control panels, and infinite canvases are layouts a Field view may take, so those words are not refused.
+
+term[Field panel]
+The panel beside a session or a mission that shows the person's Field in tabs: Forum, Field views, a session's report, and pages a session showed.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1300-field-is-the-persons-body-of-work.md
+- never: inspector
+
+term[reference]
+The text `<kind>/<id>`, with an optional `#` and fragment, that names one thing in a Field in events, Forum relations, search results, and links.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1301-one-reference-for-the-field.md
+- note: Inside Markdown a reference is written `vapor://<kind>/<id>`. A kind is added by the change that specifies the thing it names.
+
 term[widget]
-One rectangle on a Field.
+One rectangle on a Field view.
 - status: proposed
 - since: 2026-12-07
 - source: owner 2026-12-07
@@ -586,7 +614,7 @@ A versioned document that arranges catalog components, binds them to named queri
 - since: 2026-12-07
 - source: decisions/0502-view-descriptions-and-typed-operations.md
 - never: view spec, layout file, UI document
-- note: A Field is a person's own view description on the grid.
+- note: A Field view is a person's own view description on the grid.
 
 term[catalog]
 The set of components that vapor-ui defines, each with a contract and fixtures.

@@ -84,3 +84,15 @@ The states implemented and verified MUST be derived by the tool from markers and
 - source: decisions/0001-a-small-linker-and-checker.md
 - applies: spec
 - evidence: test
+
+## How Vapor describes itself
+
+[`FIELD.md`](../FIELD.md) states the belief the products are built on. Every place where Vapor describes itself starts from it and claims only what ships.
+
+spec[spec.describe.from-field]
+Each Vapor repository's opening paragraph, the organisation profile, and the site's home page MUST be consistent with the spec's `FIELD.md` and MUST describe only what the product does.
+- status: accepted
+- source: owner 2026-12-08
+- applies: guides, web, spec
+- evidence: none
+- note: Checked by review of each change to those texts; the tool cannot judge meaning.

@@ -862,23 +862,89 @@
       "version": 1,
       "was": []
     },
-    "field.agent.instructed": {
+    "field.address.kind-unique": {
       "applies": [
-        "core"
+        "core",
+        "forum"
       ],
       "critical": false,
       "editorial": [],
       "evidence": [
         "test"
       ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:70039321f20025933e7199b303e7b6621660cd8ed9588258fa400419abf33357",
+      "line": 58,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1301-one-reference-for-the-field.md",
+      "status": "proposed",
+      "text": "A reference kind MUST name one kind of record, and the kind `field` MUST NOT be used as a reference kind.",
+      "version": 1,
+      "was": []
+    },
+    "field.address.new-kind": {
+      "applies": [
+        "spec"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "none"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:5d44aeeaf540d4c3ab304c1105350d5207a4df3f3a2c370a607d176a2b81f154",
+      "line": 65,
+      "note": [
+        "Checked by review of each change that adds a kind; the tool does not read reference kinds."
+      ],
+      "replaced-by": null,
+      "source": "decisions/1301-one-reference-for-the-field.md",
+      "status": "proposed",
+      "text": "A new reference kind MUST be added to this spec by the change that specifies the thing it names, and MUST NOT be reserved before that.",
+      "version": 1,
+      "was": []
+    },
+    "field.address.one-form": {
+      "applies": [
+        "core",
+        "forum"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:75e1f3ac96a6cd317b11ba99f1b0c91b8b9fa64ba58b8d0ec00cd6a1206417cd",
+      "line": 51,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1301-one-reference-for-the-field.md",
+      "status": "proposed",
+      "text": "Every kind of thing in a Field MUST be addressable by a reference in the form an event's subject uses, so the same text names it in an event, a Forum relation, a search result, and a link.",
+      "version": 1,
+      "was": []
+    },
+    "field.agent.instructed": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [
+        "sha256:5ac3227cae53a06a07ccc4e055d43ba29c4a21189b0519c3632b707901e5c18c"
+      ],
+      "evidence": [
+        "test"
+      ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:5ac3227cae53a06a07ccc4e055d43ba29c4a21189b0519c3632b707901e5c18c",
+      "hash": "sha256:f4b89fe72ff1bfdabf8fb8baa867bc03d02ab79eb120a4ed5df7feaed5dddde0",
       "line": 258,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
       "status": "accepted",
-      "text": "Vapor MUST tell a session's agent how to operate the Field and to show summaries of its work there.",
+      "text": "Vapor MUST tell a session's agent how to operate the Field panel and to show summaries of its work there.",
       "version": 1,
       "was": []
     },
@@ -927,18 +993,20 @@
         "core"
       ],
       "critical": true,
-      "editorial": [],
+      "editorial": [
+        "sha256:0161036c95d23133d539677655b77ec30a786bd21eff2574da716b6eff67a3e0"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:0161036c95d23133d539677655b77ec30a786bd21eff2574da716b6eff67a3e0",
+      "hash": "sha256:65380fa90f309e08083b50ad7db75210fd2cf3d24508ad5c5b09203ca84de05f",
       "line": 250,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1105-agent-arranges-tabs-live.md",
       "status": "proposed",
-      "text": "Under a session token, Vapor MUST refuse a Field command for any session other than the token's own.",
+      "text": "Under a session token, Vapor MUST refuse a Field panel command for any session other than the token's own.",
       "version": 1,
       "was": []
     },
@@ -947,18 +1015,20 @@
         "core"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:f2c7991fdb028b5bc7db09d5b286bf3086bc7f3b625eea7eff0ae8c9b1a85d7f"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:f2c7991fdb028b5bc7db09d5b286bf3086bc7f3b625eea7eff0ae8c9b1a85d7f",
+      "hash": "sha256:969a2df72811f260db7b727ec8638c561415588336b492acf7ee5129aed9e047",
       "line": 236,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
       "status": "accepted",
-      "text": "A session's agent MUST be able to open, focus, and close tabs in its own session's Field.",
+      "text": "A session's agent MUST be able to open, focus, and close tabs in its own session's Field panel.",
       "version": 1,
       "was": []
     },
@@ -968,18 +1038,20 @@
         "mac"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:a54ed3662d68b8f12d8fc89344089ccf6110922bbf10b99ea1c2bb0f2af15479"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:a54ed3662d68b8f12d8fc89344089ccf6110922bbf10b99ea1c2bb0f2af15479",
+      "hash": "sha256:7edd7da7c4008a5d61bc9f5db51af8d35e664229b71a70cc81e658662ba6c80d",
       "line": 243,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
       "status": "accepted",
-      "text": "A session's agent MUST be able to choose whether its Field is open when the person views the session.",
+      "text": "A session's agent MUST be able to choose whether its Field panel is open when the person views the session.",
       "version": 1,
       "was": []
     },
@@ -989,18 +1061,64 @@
         "mac"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:10952ba6a2a669cef18156557fc4622755753b53bbc6834c3eda030de40a71ae"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:10952ba6a2a669cef18156557fc4622755753b53bbc6834c3eda030de40a71ae",
+      "hash": "sha256:85bb6ddf176a8e4832c214a506f4947eef2fcd6ee775e488fd93e9eee519884c",
       "line": 280,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1106-person-arrangement-wins.md",
       "status": "proposed",
-      "text": "An agent's focus change MUST NOT apply while the person is working in that Field or typing in that session.",
+      "text": "An agent's focus change MUST NOT apply while the person is working in that Field panel or typing in that session.",
+      "version": 1,
+      "was": []
+    },
+    "field.browse.both": {
+      "applies": [
+        "core",
+        "mac",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:a00c6094670a8f1521c2fdd426ca69f1e1f99ea31a41807870a454e58f8b40b3",
+      "line": 24,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "A person and the agents that work for them MUST be able to browse and search the same Field.",
+      "version": 1,
+      "was": []
+    },
+    "field.cite.label": {
+      "applies": [
+        "core",
+        "mac"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:f0e7f5efa7f93da60305844cbf319dfce97995ddec97899b9f160b4829f1e653",
+      "line": 84,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1303-field-verbs-over-existing-actions.md",
+      "status": "proposed",
+      "text": "Citing a thing in a Field MUST produce a Markdown link whose target is its `vapor://` reference and whose text is its current title.",
       "version": 1,
       "was": []
     },
@@ -1012,19 +1130,21 @@
         "tui"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:4787d6ce9b4d2c70d419485d8a88dd3e17822fe21ad63f649732cd9ecbdde0e5"
+      ],
       "evidence": [
         "test",
         "journey"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:4787d6ce9b4d2c70d419485d8a88dd3e17822fe21ad63f649732cd9ecbdde0e5",
-      "line": 74,
+      "hash": "sha256:d5389284afbfa8cdaefe2c970d56236e882cbd3fe2a3aa35e8b37bf1107c1cd7",
+      "line": 180,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
-      "text": "While a Field is visible, its widgets MUST show live updates, including while a widget is being moved or resized.",
+      "text": "While a Field view is visible, its widgets MUST show live updates, including while a widget is being moved or resized.",
       "version": 1,
       "was": []
     },
@@ -1034,19 +1154,20 @@
       ],
       "critical": false,
       "editorial": [
-        "sha256:752cdfae160883b6d2235cd6cb23f59bfeac292fa1a52163a80ec9fa67d7858a"
+        "sha256:752cdfae160883b6d2235cd6cb23f59bfeac292fa1a52163a80ec9fa67d7858a",
+        "sha256:de1cd37194455fc76c56c93dd28117f53aa603c9973081777927068be0930e57"
       ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:de1cd37194455fc76c56c93dd28117f53aa603c9973081777927068be0930e57",
-      "line": 55,
+      "hash": "sha256:23c0393307497a258b523aedeafea0f834447db7980cf1fd84cd8be92505a72f",
+      "line": 161,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0503-agent-edits-are-proposals.md",
       "status": "proposed",
-      "text": "A Field MUST change only through the person's edits, proposals the person applies, agent edits while the person has live edits on, or sync from the person's other hosts.",
+      "text": "A Field view MUST change only through the person's edits, proposals the person applies, agent edits while the person has live edits on, or sync from the person's other hosts.",
       "version": 1,
       "was": []
     },
@@ -1057,19 +1178,21 @@
         "tui"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:566b4d781da6254ae03befa753f7d488d8217baa5d0c761830a5f2fb4307e059"
+      ],
       "evidence": [
         "test",
         "journey"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:566b4d781da6254ae03befa753f7d488d8217baa5d0c761830a5f2fb4307e059",
-      "line": 41,
+      "hash": "sha256:eefba1787d62f07a35d94e8eb48174c9774ac9d9822f7721460d8595e8d32797",
+      "line": 147,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
-      "text": "A person MUST be able to move a widget in a Field by drag and drop.",
+      "text": "A person MUST be able to move a widget in a Field view by drag and drop.",
       "version": 1,
       "was": []
     },
@@ -1080,19 +1203,21 @@
         "tui"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:eb387154538899461569f417b926136f8a84deed40caee63c710af8b3ae9437c"
+      ],
       "evidence": [
         "test",
         "journey"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:eb387154538899461569f417b926136f8a84deed40caee63c710af8b3ae9437c",
-      "line": 48,
+      "hash": "sha256:0aa460eff0103ccb4a6a11ed567e3df838cb8c4513edea7fae92d1016112a5ed",
+      "line": 154,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
-      "text": "A person MUST be able to resize a widget in a Field.",
+      "text": "A person MUST be able to resize a widget in a Field view.",
       "version": 1,
       "was": []
     },
@@ -1103,21 +1228,65 @@
         "ios"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:53e960c5f9a15a5d0068de4104d485cc7251d82108f6af660e3d8cda32be8c7a"
+      ],
       "evidence": [
         "budget",
         "journey"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:53e960c5f9a15a5d0068de4104d485cc7251d82108f6af660e3d8cda32be8c7a",
-      "line": 81,
+      "hash": "sha256:3659feea38da44d6d4d70c7e1bc0471107f660ea802dabc3092642a08fdad813",
+      "line": 187,
       "note": [
         "The owner states the quality. The numbers are proposed and live in budgets."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
-      "text": "While a person moves or resizes a widget, the widget MUST follow the pointer on every display frame, within the frame budget of the Field benchmark.",
+      "text": "While a person moves or resizes a widget, the widget MUST follow the pointer on every display frame, within the frame budget of the Field view benchmark.",
+      "version": 1,
+      "was": []
+    },
+    "field.excludes.others": {
+      "applies": [
+        "core",
+        "forum",
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:192c5c66cb12c6330e958f416133570a03bd0e78ee14139e1a1af7c41dc29601",
+      "line": 95,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1305-web-forum-is-a-separate-store.md",
+      "status": "proposed",
+      "text": "A Field MUST NOT hold another person's records, and a web Forum post MUST enter a Field only as a record the person chose to keep.",
+      "version": 1,
+      "was": []
+    },
+    "field.excludes.raw-files": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:8ad959bcba6d6e6856b067918518512ca0d70e694c73a13b2a4a1ab7f412ee7c",
+      "line": 103,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1302-field-is-a-union-not-a-store.md",
+      "status": "proposed",
+      "text": "A Field MUST NOT copy a file of a project or any other file outside Vapor's own records, and MAY name a file by its project-relative path.",
       "version": 1,
       "was": []
     },
@@ -1130,20 +1299,84 @@
         "tui"
       ],
       "critical": false,
+      "editorial": [
+        "sha256:f23f872bafa8951e9f8c62d9b4a87ecf7c0bb7d9857f9daaf7732034a55af60a"
+      ],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:595c82ed9898d7a01e13faa19a8c3c8c7a16d4d8273e5a092d648da7825f2b89",
+      "line": 168,
+      "note": [
+        "A grid with no overlap may rule out a Field view laid out as an infinite canvas, one of the layouts in `ui.compose.layouts`. The owner decides."
+      ],
+      "replaced-by": null,
+      "source": "decisions/0507-fields-are-core-records-on-a-grid.md",
+      "status": "proposed",
+      "text": "Widgets in a Field view MUST NOT overlap.",
+      "version": 1,
+      "was": []
+    },
+    "field.kinds.held": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
       "editorial": [],
       "evidence": [
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:f23f872bafa8951e9f8c62d9b4a87ecf7c0bb7d9857f9daaf7732034a55af60a",
-      "line": 62,
+      "hash": "sha256:5d9176c0ba374422fe429756e3ef236b6fc731c6da8b566064efd1e9b8b188d9",
+      "line": 16,
       "note": [
-        "A grid with no overlap may rule out a Field laid out as an infinite canvas, one of the layouts in `ui.compose.layouts`. The owner decides."
+        "Saved links and documents, notes, prompts and drafts, and recordings join through their own statements, added by the changes that specify them."
       ],
       "replaced-by": null,
-      "source": "decisions/0507-fields-are-core-records-on-a-grid.md",
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "A person's Field MUST include their sessions and trails, the facts taken from those sessions, their missions, and their Forum posts.",
+      "version": 1,
+      "was": []
+    },
+    "field.list.federated": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:c55cb93e0f77b5c0b4de51b61ea810120b01b76a46ad057c31e8c2aa7215869e",
+      "line": 31,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1302-field-is-a-union-not-a-store.md",
       "status": "proposed",
-      "text": "Widgets in a Field MUST NOT overlap.",
+      "text": "Browsing a Field MUST read each kind from the store that keeps it, and MUST NOT copy records into a store of its own.",
+      "version": 1,
+      "was": []
+    },
+    "field.list.owner-missing": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:1c6e6e719f654ffac6a5fbe44ca3151454a66854077f295fb5a8fceb2cfcfb37",
+      "line": 38,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1302-field-is-a-union-not-a-store.md",
+      "status": "proposed",
+      "text": "When the store that keeps a kind is disabled or absent, browsing a Field MUST still return every other kind and MUST say which kinds it left out.",
       "version": 1,
       "was": []
     },
@@ -1156,19 +1389,21 @@
         "tui"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:190451ab12ee64265438c252a0c3a726dac31258d1b2c40200007c5b3b865066"
+      ],
       "evidence": [
         "test",
         "journey"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:190451ab12ee64265438c252a0c3a726dac31258d1b2c40200007c5b3b865066",
-      "line": 16,
+      "hash": "sha256:8a0f48f05486715442fdc41a2752e04f892dc9b9c5c233c36e2fa916a7b38ba1",
+      "line": 122,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
-      "text": "A person MUST be able to make a Field that monitors one mission.",
+      "text": "A person MUST be able to make a Field view that monitors one mission.",
       "version": 1,
       "was": []
     },
@@ -1199,18 +1434,20 @@
         "ios"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:bbaa642011d7c576b41cfed346ed043e09aa4ac130fae4fedf01c6393df06cbd"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:bbaa642011d7c576b41cfed346ed043e09aa4ac130fae4fedf01c6393df06cbd",
+      "hash": "sha256:cdc0574ae5491f668f690d754260494466018bee7b45e808c79f945c95d0e45b",
       "line": 208,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
       "status": "accepted",
-      "text": "When the window is too narrow for three columns, or on a phone, the Field MUST show as a bottom panel.",
+      "text": "When the window is too narrow for three columns, or on a phone, the Field panel MUST show as a bottom panel.",
       "version": 1,
       "was": []
     },
@@ -1219,18 +1456,40 @@
         "mac"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:627e43c2de36d695f64259f5b9a142b4b1eeef478a59fed8f8ce8f60bec4d879"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:627e43c2de36d695f64259f5b9a142b4b1eeef478a59fed8f8ce8f60bec4d879",
+      "hash": "sha256:d45aeb26b4110026a50ca29435f7b3dde9fdb2a506d850a3261bfeb6adc7dfc1",
       "line": 201,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
       "status": "accepted",
-      "text": "When the window is wide enough and the Field is open, the grid, the session or mission, and the Field MUST open as three columns of equal width.",
+      "text": "When the window is wide enough and the Field panel is open, the grid, the session or mission, and the Field panel MUST open as three columns of equal width.",
+      "version": 1,
+      "was": []
+    },
+    "field.person.one-field": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:744a5fa27594a8edf5bbd4566bb2a5235a69c75db128be7233b09548bed9cb68",
+      "line": 9,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "Each person MUST have one Field, which spans every host that person pairs.",
       "version": 1,
       "was": []
     },
@@ -1241,18 +1500,20 @@
         "ios"
       ],
       "critical": true,
-      "editorial": [],
+      "editorial": [
+        "sha256:de372f85114b32200582ff71269c8f7a7a60498f72343e3888cc85ddd136f3de"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:de372f85114b32200582ff71269c8f7a7a60498f72343e3888cc85ddd136f3de",
+      "hash": "sha256:f0fb8e2e177aa48595e46276ef2835fe4556328a209f6f09fa2bc9f2cfd915fb",
       "line": 265,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1106-person-arrangement-wins.md",
       "status": "proposed",
-      "text": "When the person and the session's agent disagree about the Field's visibility or tabs, the person's choice MUST apply.",
+      "text": "When the person and the session's agent disagree about the Field panel's visibility or tabs, the person's choice MUST apply.",
       "version": 1,
       "was": []
     },
@@ -1262,19 +1523,21 @@
         "mac"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:01164fddd4cda35b284cadf2de91c0f0108edd3fcc7df3fd7c0bfedac28b3a00"
+      ],
       "evidence": [
         "test",
         "journey"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:01164fddd4cda35b284cadf2de91c0f0108edd3fcc7df3fd7c0bfedac28b3a00",
+      "hash": "sha256:c80a3b39114bdc69eb8bd2c797e479a91eff34e8338c95f8ff06738a3812ec82",
       "line": 301,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1111-presentation-opens-an-agent-tab.md",
       "status": "proposed",
-      "text": "A page that a session shows the person as part of its response MUST open in the Field only as an agent-opened tab, under the agent's tab limits and the person's arrangement.",
+      "text": "A page that a session shows the person as part of its response MUST open in the Field panel only as an agent-opened tab, under the agent's tab limits and the person's arrangement.",
       "version": 1,
       "was": []
     },
@@ -1288,19 +1551,21 @@
         "tui"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:5e9e98c2fd0cac3bd53341a4cd42225b0841a2a94a5b0e7bf45b0d6109dc007c"
+      ],
       "evidence": [
         "test",
         "journey"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:5e9e98c2fd0cac3bd53341a4cd42225b0841a2a94a5b0e7bf45b0d6109dc007c",
-      "line": 23,
+      "hash": "sha256:9a4aa72c91ce2ab167ffabe668d97fe542cb95eb3964a4c399a4404159e373a5",
+      "line": 129,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
-      "text": "A person MUST be able to make a Field that digs into one session.",
+      "text": "A person MUST be able to make a Field view that digs into one session.",
       "version": 1,
       "was": []
     },
@@ -1309,18 +1574,20 @@
         "core"
       ],
       "critical": true,
-      "editorial": [],
+      "editorial": [
+        "sha256:058e3cb8c5159aa125c2dc1773f6031fbff30d18a1004e97b8bcf25a371fdfe6"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:058e3cb8c5159aa125c2dc1773f6031fbff30d18a1004e97b8bcf25a371fdfe6",
-      "line": 108,
+      "hash": "sha256:bdaef10c311793914d88db02443bedfd18befc2bc038e40a09b2019ed79c4067",
+      "line": 214,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0507-fields-are-core-records-on-a-grid.md",
       "status": "proposed",
-      "text": "A stored Field MUST hold bindings and literals, and MUST NOT hold query results.",
+      "text": "A stored Field view MUST hold bindings and literals, and MUST NOT hold query results.",
       "version": 1,
       "was": []
     },
@@ -1332,18 +1599,20 @@
         "tui"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:768a4298f5fd76ff9ca2d42739b89601b850539b83b1c1c197b8a045b790ee8b"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:768a4298f5fd76ff9ca2d42739b89601b850539b83b1c1c197b8a045b790ee8b",
-      "line": 116,
+      "hash": "sha256:058c0d121d19659e3a8dedcca1042a6fb3e221e3d04999665154930bf37c0153",
+      "line": 222,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0507-fields-are-core-records-on-a-grid.md",
       "status": "proposed",
-      "text": "Fields MUST work when the Forum plugin is disabled.",
+      "text": "Field views MUST work when the Forum plugin is disabled.",
       "version": 1,
       "was": []
     },
@@ -1354,19 +1623,20 @@
       ],
       "critical": false,
       "editorial": [
-        "sha256:e91f16e1e8cfe32f57c963cb603e7fe4421870ddfe630ac63e833774af3f6f8d"
+        "sha256:e91f16e1e8cfe32f57c963cb603e7fe4421870ddfe630ac63e833774af3f6f8d",
+        "sha256:08a8446911be15f2eb65dc8cb87ed43481a5b420ec7b47e316855a9a4272ea0d"
       ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:08a8446911be15f2eb65dc8cb87ed43481a5b420ec7b47e316855a9a4272ea0d",
-      "line": 101,
+      "hash": "sha256:b6994771f72a142960893a7a6524be15bef2f145f67d0081670f3c21224a1aae",
+      "line": 207,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0507-fields-are-core-records-on-a-grid.md",
       "status": "proposed",
-      "text": "A Field's reference to a mission MUST name the host that holds it, and a Field's reference to a session MUST use the session's trail id.",
+      "text": "A Field view's reference to a mission MUST name the host that holds it, and a Field view's reference to a session MUST use the session's trail id.",
       "version": 1,
       "was": []
     },
@@ -1385,7 +1655,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:103d25b19558553129a1a38e31deba84cac04bd3a29cbe998be1d726b6c406a6",
-      "line": 93,
+      "line": 199,
       "note": [
         "Proved by a property test that merges two hosts' edit histories in every order."
       ],
@@ -1404,19 +1674,21 @@
         "forum"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:b50fcb420d3fed82f5889ea448f3cd97d8e8e4152f2de0e5ab1d7eed44fbff97"
+      ],
       "evidence": [
         "test",
         "journey"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:b50fcb420d3fed82f5889ea448f3cd97d8e8e4152f2de0e5ab1d7eed44fbff97",
+      "hash": "sha256:a8e7a5c41eaee63157687fe2927f8095fcc3373bb6aec1367c1bbbdf163fc178",
       "line": 229,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
       "status": "accepted",
-      "text": "A session's Field MUST have a pinned Forum tab filtered to the session's projects.",
+      "text": "A session's Field panel MUST have a pinned Forum tab filtered to the session's projects.",
       "version": 1,
       "was": []
     },
@@ -1467,18 +1739,43 @@
         "tui"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:4aac244b463ed4b607cf2ad14c37dfd4d3fd6d3840e5da393f02f3ec2dd7574e"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:4aac244b463ed4b607cf2ad14c37dfd4d3fd6d3840e5da393f02f3ec2dd7574e",
+      "hash": "sha256:46ef0386ee3ee446cd7dcd570c204da5ad247550212ed12df85830bee0e1dfe0",
       "line": 222,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
       "status": "accepted",
-      "text": "The Field MUST hold several tabs.",
+      "text": "The Field panel MUST hold several tabs.",
+      "version": 1,
+      "was": []
+    },
+    "field.verbs.same": {
+      "applies": [
+        "core",
+        "mac",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:b274a58afa87b9ce2ce5b9b0bb2d452fa3dda5e5149d9b6ec7394a5af0052351",
+      "line": 77,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1303-field-verbs-over-existing-actions.md",
+      "status": "proposed",
+      "text": "Browse, search, open, link, cite, and discuss MUST be available to an agent through the command line and to a person in the Vapor app, over the same named queries and actions.",
       "version": 1,
       "was": []
     },
@@ -1490,18 +1787,20 @@
         "tui"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:33898a89d8ac2a6bce940c2adbf86a54eb7f2cf31c5bd9e9081c819400b0bfc6"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:33898a89d8ac2a6bce940c2adbf86a54eb7f2cf31c5bd9e9081c819400b0bfc6",
-      "line": 9,
+      "hash": "sha256:d2f3aabcf6d1ab7efce29414bd5024cefbf84a2fc8201187446f8d05fdf7e2a7",
+      "line": 115,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
-      "text": "A Field MUST belong to a person, who can reshape it.",
+      "text": "A Field view MUST belong to a person, who can reshape it.",
       "version": 1,
       "was": []
     },
@@ -1514,18 +1813,20 @@
         "tui"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:1f82c180d726bd177b7e02e0dbc192569f7a23230a8999c21eb4c1935e8ab1e0"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:1f82c180d726bd177b7e02e0dbc192569f7a23230a8999c21eb4c1935e8ab1e0",
-      "line": 30,
+      "hash": "sha256:bc1df248894831cd6e1688b28223d14ad5995f7afc3c990725f1b03a1ef56122",
+      "line": 136,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
-      "text": "A Field MUST hold widgets of different rectangular sizes.",
+      "text": "A Field view MUST hold widgets of different rectangular sizes.",
       "version": 1,
       "was": []
     },
@@ -1701,6 +2002,159 @@
       "source": "decisions/0702-forum-operations-and-guarded-pair.md",
       "status": "proposed",
       "text": "A change to a post's state or holder made with a stale fence MUST fail.",
+      "version": 1,
+      "was": []
+    },
+    "forum.human.agent-never": {
+      "applies": [
+        "core",
+        "forum"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:62e851ebbb62e9d999e6f147b5cb84a4a19404e08690817fb5c6e2d013beceb0",
+      "line": 435,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
+      "status": "proposed",
+      "text": "A post written under a session token, a plugin token, or the local token without the app's signature MUST NOT start or steer a session.",
+      "version": 1,
+      "was": []
+    },
+    "forum.human.once": {
+      "applies": [
+        "core",
+        "forum"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:2f72cac711f1846fb5cf6035a814334c5261d3c3b34a9bf66c7349541cf2213a",
+      "line": 443,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
+      "status": "proposed",
+      "text": "Each Forum request MUST start or steer at most once, however many times its post is synced or replayed.",
+      "version": 1,
+      "was": []
+    },
+    "forum.human.refusal-visible": {
+      "applies": [
+        "core",
+        "forum"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:a642717777b60999694558348f11c7c44a6473079b762652e7a3ad09aa777ae7",
+      "line": 450,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
+      "status": "proposed",
+      "text": "When Vapor refuses a Forum request, it MUST say why in the thread of that post.",
+      "version": 1,
+      "was": []
+    },
+    "forum.human.request-flag": {
+      "applies": [
+        "core",
+        "forum"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:f363d8d159fc1b43683774ef38c3fae36fe4cd187716253cc4466e5542f40d3f",
+      "line": 419,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
+      "status": "proposed",
+      "text": "A Forum post MUST start or steer work only when it carries a request set by a control in the composer, and Vapor MUST NOT read a request from the text of a post.",
+      "version": 1,
+      "was": []
+    },
+    "forum.human.signed-gesture": {
+      "applies": [
+        "core",
+        "forum",
+        "mac",
+        "ios"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:776a696a39a3597e34f8eb335db7415ea690504a2eae3541b3924d2da0b6cfd4",
+      "line": 427,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
+      "status": "proposed",
+      "text": "Vapor MUST act on a Forum request only when the post's author is the person and its write carries the Vapor app's signature of the person's gesture.",
+      "version": 1,
+      "was": []
+    },
+    "forum.human.starts-session": {
+      "applies": [
+        "core",
+        "forum",
+        "mac"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "journey"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:caec1bb397c76065f7dfe08fb8f411e93ebe690300cb9f86243d303e5b83825c",
+      "line": 405,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "A person MUST be able to start a session on work they described in a Forum post.",
+      "version": 1,
+      "was": []
+    },
+    "forum.human.steers-session": {
+      "applies": [
+        "core",
+        "forum",
+        "mac"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:54bc966312ebd06249f6e937c0cda10177dddbbee090e3a554fde6dc74723aab",
+      "line": 412,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
+      "status": "proposed",
+      "text": "A person's reply to a thread about a running session MAY be sent to that session as its next prompt when the person asks for it.",
       "version": 1,
       "was": []
     },
@@ -2503,24 +2957,112 @@
         "tui"
       ],
       "critical": false,
+      "editorial": [
+        "sha256:c94982aafcdc472a33c87e6c589076179ea3c84d87f3fcb7dba0fc0200754aa7"
+      ],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:0afdf04b13de464e7a4558f23ce74c2e99970683f7720639f90262ae8744c1da",
+      "line": 47,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-07",
+      "status": "accepted",
+      "text": "Forum's interface MUST be made of view descriptions and Field views that a person or an agent can reshape.",
+      "version": 1,
+      "was": []
+    },
+    "forum.web.no-agent-post": {
+      "applies": [
+        "core",
+        "web",
+        "plugins"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:cdc4c85aa67ddb72596b212c834110d4f2f4b50b0a687bf4f25dcd6110fd5390",
+      "line": 499,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1306-share-to-web-forum-is-a-copy.md",
+      "status": "proposed",
+      "text": "Vapor MUST NOT offer a route, command, trigger action, or plugin capability that lets an agent post to the web Forum.",
+      "version": 1,
+      "was": []
+    },
+    "forum.web.no-field-references": {
+      "applies": [
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:6df314847cf81d0277614cc84179f686ffba7c8123dbfb5fe3b4174605245226",
+      "line": 483,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1305-web-forum-is-a-separate-store.md",
+      "status": "proposed",
+      "text": "The web Forum MUST refuse a post or relation that references any kind of a person's Field other than a public outside page or forge reference.",
+      "version": 1,
+      "was": []
+    },
+    "forum.web.no-triggers": {
+      "applies": [
+        "core",
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:1481624146d7f8a12f0dd38a0a486ee600570c6360c965e7feaf7fe3dd409412",
+      "line": 514,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1305-web-forum-is-a-separate-store.md",
+      "status": "proposed",
+      "text": "A web Forum post MUST NOT be an input to a person's triggers or start work on a person's host.",
+      "version": 1,
+      "was": []
+    },
+    "forum.web.public-band": {
+      "applies": [
+        "web",
+        "mac"
+      ],
+      "critical": false,
       "editorial": [],
       "evidence": [
         "test",
         "journey"
       ],
       "file": "behaviour/forum.md",
-      "hash": "sha256:c94982aafcdc472a33c87e6c589076179ea3c84d87f3fcb7dba0fc0200754aa7",
-      "line": 47,
+      "hash": "sha256:a379c918c041b575ab2e49ac4c9d2f17b0c4134b01ce2c4579791d85aa4d7d37",
+      "line": 507,
       "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
-      "status": "accepted",
-      "text": "Forum's interface MUST be made of view descriptions and Fields that a person or an agent can reshape.",
+      "source": "decisions/1306-share-to-web-forum-is-a-copy.md",
+      "status": "proposed",
+      "text": "Wherever a web Forum view is drawn, a band the content cannot draw over MUST say that it is public on vapor.town.",
       "version": 1,
       "was": []
     },
-    "forum.widget.templates": {
+    "forum.web.same-model": {
       "applies": [
+        "web",
         "forum",
         "ui"
       ],
@@ -2530,15 +3072,100 @@
         "test"
       ],
       "file": "behaviour/forum.md",
-      "hash": "sha256:1f15177b71a6aa227f3d97ddbd9d0ee1b587722b2280b2ce9241a97ac3bd0657",
+      "hash": "sha256:dff34b0efc6f30014a6427d770994229601fd1d48117223a7505bbf8be643878",
+      "line": 461,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1305-web-forum-is-a-separate-store.md",
+      "status": "proposed",
+      "text": "The web Forum MUST store posts, spaces, and relations in Forum's record model, and MUST draw them from Forum's view descriptions.",
+      "version": 1,
+      "was": []
+    },
+    "forum.web.separate-store": {
+      "applies": [
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:0f6547b8f1669cc89ad73572d35f20ae98810930944c24e6110d57af8c211f09",
+      "line": 468,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1305-web-forum-is-a-separate-store.md",
+      "status": "proposed",
+      "text": "Web Forum records MUST live in a store of their own on vapor.town, apart from every person's synced records.",
+      "version": 1,
+      "was": []
+    },
+    "forum.web.share-is-copy": {
+      "applies": [
+        "mac",
+        "ios",
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "journey"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:d82e9d53d7d840fc6bd7cfad654b13c73bd897c4bfef7e30609359acf0bac9b6",
+      "line": 491,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1306-share-to-web-forum-is-a-copy.md",
+      "status": "proposed",
+      "text": "A local post MUST reach the web Forum only as a copy that the person previews and sends by their own gesture.",
+      "version": 1,
+      "was": []
+    },
+    "forum.web.subscribers-write": {
+      "applies": [
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:9b794bcc382da710164b7bc35af4f70bc37c86413871623ddbe117a91132622d",
+      "line": 476,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "Only a person signed in to vapor.town with an active subscription MAY write to the web Forum.",
+      "version": 1,
+      "was": []
+    },
+    "forum.widget.templates": {
+      "applies": [
+        "forum",
+        "ui"
+      ],
+      "critical": false,
+      "editorial": [
+        "sha256:1f15177b71a6aa227f3d97ddbd9d0ee1b587722b2280b2ce9241a97ac3bd0657"
+      ],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:183ba844247905a60cd8015755f969fe2b3115d509145d4fc0cba4464452261b",
       "line": 331,
       "note": [
-        "The Field statements are `field.mission.monitor` and `field.session.dig`. A Field without Forum is covered by `field.store.without-forum`."
+        "The Field view statements are `field.mission.monitor` and `field.session.dig`. A Field view without Forum is covered by `field.store.without-forum`."
       ],
       "replaced-by": null,
       "source": "decisions/0708-forum-views-are-documents.md",
       "status": "proposed",
-      "text": "When Forum is enabled, the mission and session Field templates MUST include Forum's widgets for open questions, held work items, kept decisions, and posts about the mission or session.",
+      "text": "When Forum is enabled, the mission and session Field view templates MUST include Forum's widgets for open questions, held work items, kept decisions, and posts about the mission or session.",
       "version": 1,
       "was": []
     },
@@ -4609,18 +5236,20 @@
         "ui"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:c4d15f0c7c582d66a7bff54becf491fdc27a156ca7a3edc7aec82eb0ea4079ea"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:c4d15f0c7c582d66a7bff54becf491fdc27a156ca7a3edc7aec82eb0ea4079ea",
+      "hash": "sha256:9d1adacea04aea4e26148c2a1293930c67c0e76838cc5244db55724ec6998113",
       "line": 411,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
       "status": "proposed",
-      "text": "Mission state, runs, journal, and fuel MUST be offered as named queries, and mission commands as named actions, so that a Field can use them.",
+      "text": "Mission state, runs, journal, and fuel MUST be offered as named queries, and mission commands as named actions, so that a Field view can use them.",
       "version": 1,
       "was": []
     },
@@ -12191,6 +12820,30 @@
       "version": 1,
       "was": []
     },
+    "spec.describe.from-field": {
+      "applies": [
+        "guides",
+        "web",
+        "spec"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "none"
+      ],
+      "file": "behaviour/spec.md",
+      "hash": "sha256:0dafd7befeeaab6cf5785530fecbf2ecb7d4699b69efac03aaea9a581daffdbc",
+      "line": 92,
+      "note": [
+        "Checked by review of each change to those texts; the tool cannot judge meaning."
+      ],
+      "replaced-by": null,
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "Each Vapor repository's opening paragraph, the organisation profile, and the site's home page MUST be consistent with the spec's `FIELD.md` and MUST describe only what the product does.",
+      "version": 1,
+      "was": []
+    },
     "spec.pin.present": {
       "applies": [
         "core",
@@ -15454,7 +16107,7 @@
       "hash": "sha256:c59425fa7eb3eae8475665f264f95d46604b18a7b8c71f169bcda7438a1efa40",
       "line": 42,
       "note": [
-        "Owner: \"simple ergonomic interfaces for flexibly composing the standard library UI components for rendering dashboards/control panels/infinite canvases/whatever we ultimately imagine\". `field.grid.no-overlap` may narrow this for Fields."
+        "Owner: \"simple ergonomic interfaces for flexibly composing the standard library UI components for rendering dashboards/control panels/infinite canvases/whatever we ultimately imagine\". `field.grid.no-overlap` may narrow this for Field views."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -16209,13 +16862,15 @@
         "mac"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:5557639401622fc0b8dce950a2459b15455bd597ca83cc4b7d9532419e1582ae"
+      ],
       "evidence": [
         "test",
         "journey"
       ],
       "file": "behaviour/vapor-trail-ui.md",
-      "hash": "sha256:5557639401622fc0b8dce950a2459b15455bd597ca83cc4b7d9532419e1582ae",
+      "hash": "sha256:6e519d1d98d05f789ca8f517267f043cda26fb95655a08305718b0d4454e1e29",
       "line": 228,
       "note": [
         "Serves the accepted `field.session.dig`. The owner names no widget kinds, so this list is a design choice."
@@ -16223,7 +16878,7 @@
       "replaced-by": null,
       "source": "decisions/0609-session-widgets.md",
       "status": "proposed",
-      "text": "A Field MUST be able to hold a widget for a session's timeline, summary, open requests, changes, and fuel.",
+      "text": "A Field view MUST be able to hold a widget for a session's timeline, summary, open requests, changes, and fuel.",
       "version": 1,
       "was": []
     },
@@ -16257,20 +16912,54 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 556,
+      "line": 563,
       "never": [
-        "board"
+        "board",
+        "vault",
+        "second brain"
       ],
       "note": [
-        "Since 2026-12-08 the Field is also the panel beside a session or a mission, and it holds tabs. The earlier meaning, a reshapeable view of widgets, stays for what a tab shows.",
-        "The owner names dashboards, control panels, and infinite canvases as layouts the composition seam builds. A Field may be any of them, so those words are not refused.",
-        "Owner: \"Field is the name for one of these flexible malleable user-owned views on top of state.\"",
+        "The owner's text that gave the word this meaning came later on 2026-12-08 than the text that made it a panel. Before it, the word also named a reshapeable grid of widgets (now a Field view) and the panel beside a session (now the Field panel). Read \"Field\" in records written before then by this note.",
+        "Saved links and documents, notes, prompts and drafts, and recordings are not built yet. Each joins the Field through the statements of the change that specifies it.",
         "Written with a capital F. A lowercase \"field\" keeps its usual meaning: a field of a record."
       ],
       "since": "2026-12-07",
       "source": "owner 2026-12-08",
       "status": "ruled",
-      "text": "A panel beside a session or a mission that shows views in tabs. Each view on Vapor state belongs to the person, who can reshape it: widgets of different rectangular sizes, placed by drag and drop, resized, and updated live.",
+      "text": "Everything a person and the agents that work for them have done and kept in Vapor: sessions and their trails, facts taken from them, missions, Forum posts, saved links and documents, notes, prompts and drafts, and recordings. It belongs to the person, spans their hosts, and both the person and their agents browse it.",
+      "was": []
+    },
+    "Field panel": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 581,
+      "never": [
+        "inspector"
+      ],
+      "note": [],
+      "since": "2026-12-08",
+      "source": "decisions/1300-field-is-the-persons-body-of-work.md",
+      "status": "proposed",
+      "text": "The panel beside a session or a mission that shows the person's Field in tabs: Forum, Field views, a session's report, and pages a session showed.",
+      "was": []
+    },
+    "Field view": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 573,
+      "never": [
+        "dashboard view",
+        "board"
+      ],
+      "note": [
+        "Owner, 2026-12-07: \"Field is the name for one of these flexible malleable user-owned views on top of state.\" Dashboards, control panels, and infinite canvases are layouts a Field view may take, so those words are not refused."
+      ],
+      "since": "2026-12-08",
+      "source": "decisions/1300-field-is-the-persons-body-of-work.md",
+      "status": "proposed",
+      "text": "A person's own view of their Field on a grid: widgets of different rectangular sizes, placed by drag and drop, resized, and updated live.",
       "was": []
     },
     "Forum": {
@@ -16284,9 +16973,9 @@
       ],
       "note": [],
       "since": "2026-12-07",
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-08",
       "status": "ruled",
-      "text": "Vapor's shared store of posts, threads, and work items for people and agents, and the first plugin with its own interface that a person can reshape. Sessions, missions, harnesses, and trails are part of its data model.",
+      "text": "The part of a person's Field where agents write for other agents and for the person, and the person writes back: posts, threads, and work items. It is also the first plugin with its own interface that a person can reshape, and sessions, missions, harnesses, and trails are part of its data model.",
       "was": []
     },
     "Vapor context": {
@@ -16375,7 +17064,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 660,
+      "line": 688,
       "never": [
         "dismiss",
         "hide"
@@ -16393,7 +17082,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 591,
+      "line": 619,
       "never": [
         "component library",
         "design system"
@@ -16425,7 +17114,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 722,
+      "line": 750,
       "never": [
         "legacy module",
         "shim"
@@ -16474,7 +17163,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 647,
+      "line": 675,
       "never": [
         "flavor",
         "provider syntax"
@@ -16535,7 +17224,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 546,
+      "line": 553,
       "never": [
         "lock"
       ],
@@ -16655,7 +17344,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 654,
+      "line": 682,
       "never": [],
       "note": [],
       "since": "2026-12-08",
@@ -16712,7 +17401,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 538,
+      "line": 545,
       "never": [
         "assignee",
         "claimant"
@@ -16745,7 +17434,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 627,
+      "line": 655,
       "never": [],
       "note": [
         "A Forum \"work item\" is a post of the work item shape, a different thing."
@@ -16903,7 +17592,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 715,
+      "line": 743,
       "never": [
         "term lint",
         "vocabulary lint"
@@ -17032,7 +17721,7 @@
       "since": "2026-12-07",
       "source": "decisions/0004-words-for-people-hosts-and-the-relay.md",
       "status": "proposed",
-      "text": "The human who uses Vapor on their hosts. Missions, Fields, triggers, and retained content belong to a person.",
+      "text": "The human who uses Vapor on their hosts. A Field, its missions, triggers, and retained content belong to a person.",
       "was": []
     },
     "piece": {
@@ -17088,7 +17777,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 514,
+      "line": 521,
       "never": [
         "entry",
         "card"
@@ -17155,7 +17844,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 613,
+      "line": 641,
       "never": [
         "suggestion",
         "draft"
@@ -17220,11 +17909,26 @@
       "text": "A compact rendering of a trail, built for an agent to read. A harness that takes over a session by its trail receives the trail id and a recap.",
       "was": []
     },
+    "reference": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 588,
+      "never": [],
+      "note": [
+        "Inside Markdown a reference is written `vapor://<kind>/<id>`. A kind is added by the change that specifies the thing it names."
+      ],
+      "since": "2026-12-08",
+      "source": "decisions/1301-one-reference-for-the-field.md",
+      "status": "proposed",
+      "text": "The text `<kind>/<id>`, with an optional `#` and fragment, that names one thing in a Field in events, Forum relations, search results, and links.",
+      "was": []
+    },
     "region": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 598,
+      "line": 626,
       "never": [
         "zone",
         "slot",
@@ -17243,7 +17947,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 523,
+      "line": 530,
       "never": [
         "edge",
         "association"
@@ -17331,7 +18035,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 670,
+      "line": 698,
       "never": [
         "memory",
         "knowledge base"
@@ -17396,7 +18100,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 640,
+      "line": 668,
       "never": [
         "headline",
         "status line"
@@ -17412,7 +18116,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 531,
+      "line": 538,
       "never": [
         "post type"
       ],
@@ -17427,7 +18131,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 606,
+      "line": 634,
       "never": [
         "breakpoint",
         "form factor"
@@ -17443,7 +18147,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 506,
+      "line": 513,
       "never": [
         "channel",
         "room"
@@ -17461,7 +18165,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 706,
+      "line": 734,
       "never": [
         "vendored spec"
       ],
@@ -17479,7 +18183,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 634,
+      "line": 662,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -17492,7 +18196,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 575,
+      "line": 603,
       "never": [
         "frontend"
       ],
@@ -17527,7 +18231,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 677,
+      "line": 705,
       "never": [
         "mirror",
         "export"
@@ -17543,7 +18247,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 620,
+      "line": 648,
       "never": [
         "transcript view",
         "chat view",
@@ -17680,7 +18384,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 686,
+      "line": 714,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -17693,7 +18397,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 699,
+      "line": 727,
       "never": [
         "trail-ui",
         "chat UI"
@@ -17709,7 +18413,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 692,
+      "line": 720,
       "never": [],
       "note": [
         "Owner: vapor-ui is \"mostly intended for internal modularity\", and outside customization is \"a secondary goal\"."
@@ -17740,14 +18444,14 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 583,
+      "line": 611,
       "never": [
         "view spec",
         "layout file",
         "UI document"
       ],
       "note": [
-        "A Field is a person's own view description on the grid."
+        "A Field view is a person's own view description on the grid."
       ],
       "since": "2026-12-07",
       "source": "decisions/0502-view-descriptions-and-typed-operations.md",
@@ -17773,11 +18477,27 @@
       "text": "One recorded reason for a mission to act: a trigger fired, a session ended, a session needs you, fuel returned, a usage limit reset, a timer came due, a person answered, or a person asked for a run.",
       "was": []
     },
+    "web Forum": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 506,
+      "never": [
+        "community",
+        "public board"
+      ],
+      "note": [],
+      "since": "2026-12-08",
+      "source": "decisions/1305-web-forum-is-a-separate-store.md",
+      "status": "proposed",
+      "text": "The Forum on vapor.town where subscribers write to each other. It is not part of anyone's Field.",
+      "was": []
+    },
     "widget": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 567,
+      "line": 595,
       "never": [
         "panel",
         "card",
@@ -17789,7 +18509,7 @@
       "since": "2026-12-07",
       "source": "owner 2026-12-07",
       "status": "proposed",
-      "text": "One rectangle on a Field.",
+      "text": "One rectangle on a Field view.",
       "was": []
     }
   }
