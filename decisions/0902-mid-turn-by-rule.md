@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-A mid-turn response is a message the agent writes before it runs more tools in the same turn. Most are a single line under 200 characters, and the next record replaces it on the activity line within seconds. The owner allowed simple shortening for these messages.
+A mid-turn response is a message the agent writes before it runs more tools in the same turn. Most are short, and the next record replaces it on the activity line within seconds. Simple shortening is enough for these messages.
 
 ## Decision
 

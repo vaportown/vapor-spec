@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner asked that a session's agent show short, high-signal summaries of its work in the Field. Those summaries need a home, a format for prose, and a way to open in a tab.
+A session's agent shows short, high-signal summaries of its work in the Field. Those summaries need a home, a format for prose, and a way to open in a tab.
 
 ## Decision
 

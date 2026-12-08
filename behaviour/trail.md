@@ -126,6 +126,7 @@ Vapor MUST measure fuel for every session, whether or not the session belongs to
 - applies: trail, core
 - evidence: test, journey
 - note: Every launch Vapor builds is metered because it comes from one launch plan: `routing.launch.plan`.
+- note: A session's fuel excludes helper overhead (`helper.overhead`).
 
 spec[fuel.cli.shown]
 The CLI MUST print the fuel of a session.
@@ -238,12 +239,12 @@ When a client reports the model and effort that served a routed session, the tra
 
 ## Session content and privacy
 
-By default Vapor keeps no copy of what a person or an agent wrote in a session. It reads that content from the client's own files when someone opens the session, and keeps a copy only when the person turns retention on. The rule for content that leaves the host through the relay is `session.content.relay-opt-in`.
+By default Vapor keeps no copy of what a person or an agent wrote in a session. It does keep derived text by default: summaries, titles, extracted items, and error signatures that it makes from a session (decision 0911). It reads that content from the client's own files when someone opens the session, and keeps a copy only when the person turns retention on. The rule for content that leaves the host through the relay is `session.content.relay-opt-in`.
 
 The owner calls the trail "the portable harness agnostic session data". Keeping content by reference means a trail loses its content when the client's files are gone and nothing was retained. That narrows portability, and the default waits on the owner.
 
 spec[trail.content.default+2]
-By default Vapor MUST NOT copy the text of prompts, answers, reasoning, tool inputs, or tool outputs into its own store, apart from the summaries, titles, and extracted items of `digest.stored-apart`.
+By default Vapor MUST NOT copy the text of prompts, answers, reasoning, tool inputs, or tool outputs into its own store, apart from the derived text of `digest.stored-apart` and the addresses and project-relative paths of `trail.link.addresses-setting`.
 - status: proposed
 - source: decisions/0911-digests-stored-by-default.md
 - applies: trail, core

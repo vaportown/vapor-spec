@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The Mac app's main window splits into the grid, the session panel, and the Field panel, and every divider drags. The owner wants panel sizes remembered for each session view.
+The Mac app's main window splits into the grid, the session panel, and the Field panel, and every divider drags. Panel sizes are remembered for each session view.
 
 ## Decision
 
@@ -15,7 +15,7 @@ The app stores divider positions as fractions, per layout mode, per session or m
 ## Alternatives
 
 - Sync sizes to the person's other devices. A split chosen on a large display misfits a laptop.
-- One global size. It loses the memory per session that the owner asked for.
+- One global size. It loses the memory per session view.
 
 ## Consequences
 

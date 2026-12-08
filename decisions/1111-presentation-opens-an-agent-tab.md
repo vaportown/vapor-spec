@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-An agent shows the person a web page with `vapor present <url>`, the only way an agent shows a URL. The owner wants an agent to present things as part of its response, without the person clicking each time. The Field panel already has rules for tabs an agent opens (decisions 1105 and 1106).
+An agent shows the person a web page with `vapor present <url>`, the only way an agent shows a URL. An agent presents things as part of its response, without the person clicking each time. The Field panel already has rules for tabs an agent opens (decisions 1105 and 1106).
 
 ## Decision
 

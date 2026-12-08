@@ -321,6 +321,13 @@ Each project MUST have a colour chip from a palette of visually distinct colours
 - applies: ui, mac, ios, tui
 - evidence: test
 
+spec[ui.chip.first-seen-order]
+Vapor MUST assign palette colours to projects in the order each project was first seen on any host.
+- status: proposed
+- source: decisions/1108-project-colour-is-stored.md
+- applies: core, ui
+- evidence: test
+
 spec[ui.chip.colour-stable]
 A project's chip colour MUST stay the same across restarts and devices until the person changes it.
 - status: proposed
@@ -333,6 +340,13 @@ A project chip MUST show the project's name, so colour never identifies a projec
 - status: proposed
 - source: decisions/1108-project-colour-is-stored.md
 - applies: ui, mac, ios, tui
+- evidence: test
+
+spec[ui.panel.on-device]
+Panel sizes, grid density, and answer drafts MUST stay on the device and MUST NOT sync.
+- status: proposed
+- source: decisions/1112-panel-sizes-on-the-device.md
+- applies: mac, ios
 - evidence: test
 
 ## The menu bar

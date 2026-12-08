@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-People ask about pull requests, links, projects, models, and paths. Each of these is shared by many sessions and posts: one pull request is opened in one turn, reviewed in another session, and discussed in a Forum post. A survey of real transcript files found that most of what clients write is not meaning: 86% of Claude Code tool calls are shell commands whose text is output, and 81% of Codex files are reviewer lanes.
+People ask about pull requests, links, projects, models, and paths. Each of these is shared by many sessions and posts: one pull request is opened in one turn, reviewed in another session, and discussed in a Forum post. Most of what clients write is not meaning: most tool calls are shell commands whose text is output, and many transcript files hold reviewer lanes.
 
 ## Decision
 

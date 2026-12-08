@@ -158,12 +158,18 @@ A model id that carries an effort level MUST be priced at its base model's rate 
 - evidence: test
 
 spec[fuel.turn.recorded]
-Vapor MUST record the fuel of each turn, including the fuel of every lane the turn started.
+Vapor MUST record the fuel of each turn.
 - status: accepted
 - source: owner 2026-12-08
 - applies: trail
 - evidence: test
-- note: Counting the fuel of each lane into the turn that started it is a design choice that waits for the owner.
+
+spec[fuel.turn.lanes]
+A turn's fuel MUST include the fuel of every lane the turn started.
+- status: proposed
+- source: decisions/1011-active-time-as-union.md
+- applies: trail
+- evidence: test
 
 ## Session aggregates
 

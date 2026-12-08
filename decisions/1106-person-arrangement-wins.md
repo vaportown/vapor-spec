@@ -20,7 +20,7 @@ Two actors arrange one Field panel: the person and the session's agent (decision
 ## Alternatives
 
 - Last writer wins. The agent could undo the person's arrangement in a loop.
-- Agent changes as suggestions only. The owner asked that the agent choose.
+- Agent changes as suggestions only. The agent is meant to choose, so a suggestion falls short.
 
 ## Consequences
 

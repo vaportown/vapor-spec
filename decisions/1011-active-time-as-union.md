@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner wants each session to show how long it worked, without the pauses between turns. A session can run several lanes at once, such as subagents or ultra mode, and a turn can stop inside itself to wait for the person.
+Each session shows how long it worked, without the pauses between turns. A session can run several lanes at once, such as subagents or ultra mode, and a turn can stop inside itself to wait for the person.
 
 ## Decision
 

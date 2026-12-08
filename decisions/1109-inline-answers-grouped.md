@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-Vapor can find several questions for the person in one final response of a session, and each becomes a needs-you item (decision 0904). The owner asked to answer them from the menu bar as well as the session panel. A session waits for one next prompt: if each answer went alone, the first would start a turn before the rest arrived.
+Vapor can find several questions for the person in one final response of a session, and each becomes a needs-you item (decision 0904). The person answers them from the menu bar as well as the session panel. A session waits for one next prompt: if each answer went alone, the first would start a turn before the rest arrived.
 
 ## Decision
 
@@ -19,7 +19,7 @@ The person's typed text and choices stay on the device as a draft until the daem
 ## Alternatives
 
 - Send each answer at once. The agent gets several prompts, and the first starts a turn before the rest arrive.
-- Answer only in the session panel. The owner asked for answers in the menu bar.
+- Answer only in the session panel. The menu bar is where a person away from the main window answers.
 
 ## Consequences
 

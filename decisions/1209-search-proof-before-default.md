@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner asked for strong proof that Vapor's search does better than grep. Published results lean toward grep for conversational memory: a filesystem agent with grep beat a dedicated memory system on LoCoMo, and grep often beat vector retrieval inside coding clients. Labelling real sessions by hand would mean reading private transcripts.
+Vapor's search needs strong proof that it does better than grep. Published results lean toward grep for conversational memory: a filesystem agent with grep beat a dedicated memory system on LoCoMo, and grep often beat vector retrieval inside coding clients. Labelling real sessions by hand would mean reading private transcripts.
 
 ## Decision
 

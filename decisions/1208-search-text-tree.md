@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner asked that grep stay easy against Vapor Trail and Vapor Forum. The clients' own transcript files are not a good target: they can grow to tens of gigabytes, mostly diagnostics and reviewer lanes, and little of it is text a person typed. An agent's own file tools should work on past sessions even when Vapor is not running.
+Grep must stay easy to use against Vapor Trail and Vapor Forum. The clients' own transcript files are not a good target: they grow large, mostly with diagnostics and reviewer lanes, and little of them is text a person typed. An agent's own file tools should work on past sessions even when Vapor is not running.
 
 ## Decision
 

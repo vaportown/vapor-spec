@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-Search by meaning finds a turn when the query shares no word with it, and it needs a vector for each document. The owner asked for good on-device embedding, and ruled out local language models for writing summaries. None of the person's provider logins includes an embedding endpoint. Vapor.app already runs a machine-learning helper process with a socket, and decision 0912 keeps that process while removing local model settings from the interface.
+Search by meaning finds a turn when the query shares no word with it, and it needs a vector for each document. Embedding should run on the person's own devices, while summaries come from a harness model, not a local language model (decision 0912). None of the person's provider logins includes an embedding endpoint. Vapor.app already runs a machine-learning helper process with a socket, and decision 0912 keeps that process while removing local model settings from the interface.
 
 ## Decision
 

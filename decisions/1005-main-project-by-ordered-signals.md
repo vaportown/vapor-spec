@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-A session can work in several repositories, and a surface shows one project for it. The owner asked that the main project be identified by how often the session works on pull requests in it. That rule needs a fallback for sessions with no pull request, and tie-breaks.
+A session can work in several repositories, and a surface shows one project for it. The main project is the one in which the session works on the most pull requests. That rule needs a fallback for sessions with no pull request, and tie-breaks.
 
 ## Decision
 
@@ -28,5 +28,5 @@ A turn with no signal keeps the previous turn's main project. Every project the 
 
 ## Consequences
 
-- One pull request in one repository outranks forty edited files in another, as the owner asked.
+- One pull request in one repository outranks forty edited files in another.
 - A session's main project can change as its work goes on, and surfaces show the current value.

@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner wants to edit missions by chatting with a medium-tier model, so a person can change a schedule or a budget in one sentence instead of a form. Mission edits already have commands that are idempotent and carry the revision they expect, so a stale edit fails instead of overwriting.
+A person edits missions by chatting with a medium-tier model, so a person can change a schedule or a budget in one sentence instead of a form. Mission edits already have commands that are idempotent and carry the revision they expect, so a stale edit fails instead of overwriting.
 
 ## Decision
 
@@ -17,7 +17,7 @@ Each call is capped at 3 fuel and 60 seconds. Its fuel is recorded as overhead a
 ## Alternatives
 
 - Give the model the CLI and let it run `vapor mission edit`. The edit would apply without the person, and a client running unattended with a shell is a wider risk.
-- A form only. The owner asked for chat.
+- A form only. It loses the one-sentence edit that chat gives.
 
 ## Consequences
 

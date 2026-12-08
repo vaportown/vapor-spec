@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner asked that the needs-you list include side notes an agent leaves that the person could follow up, such as a docs page that also looks out of date. The glossary defines needs you as something that cannot continue until a person acts, and nothing waits on a side note.
+The needs-you list should also show side notes an agent leaves that the person could follow up, such as a docs page that also looks out of date. The glossary defines needs you as something that cannot continue until a person acts, and nothing waits on a side note.
 
 ## Decision
 
@@ -16,7 +16,7 @@ A side note stays open across turns until the person dismisses it, sends it to t
 
 ## Alternatives
 
-- File side notes as `report` notifications. They would leave the needs-you list the owner asked them to join.
+- File side notes as `report` notifications. They would leave the needs-you list they belong in.
 - Count them like questions. The badge would grow for things that nothing waits on.
 
 ## Consequences

@@ -334,7 +334,7 @@ The evaluation run over a person's own history MUST report only scores and count
 - critical: yes
 
 spec[search.eval.person-run]
-An evaluation that calls a real model or runs over a person's own history MUST be started by a person and MUST stop at a fuel cap given when it starts, and MUST NOT run in automated checks.
+An evaluation that calls a real model or runs over a person's own history MUST be started by a person under a fuel cap the owner approved, and MUST NOT run in automated checks.
 - status: proposed
 - source: decisions/1209-search-proof-before-default.md
 - applies: core

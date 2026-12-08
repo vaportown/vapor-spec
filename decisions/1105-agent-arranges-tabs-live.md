@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-Beside each session the Mac app shows a Field panel with tabs: a pinned Forum tab for the session's projects, Forum views, Fields the person owns, and the session's own reports. The owner wants the session's agent to open, focus, and close these tabs and to choose whether the panel is open. Decision 0503 makes every agent edit of a view a proposal the person must accept, which would put a prompt in front of each tab.
+Beside each session the Mac app shows a Field panel with tabs: a pinned Forum tab for the session's projects, Forum views, Fields the person owns, and the session's own reports. The session's agent opens, focuses, and closes these tabs and to choose whether the panel is open. Decision 0503 makes every agent edit of a view a proposal the person must accept, which would put a prompt in front of each tab.
 
 ## Decision
 

@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner asked Vapor to extract the links a session accessed in its tool calls, because they make an audit trail. By default Vapor stores no session text: counts, times, model names, tool names, and fuel, with the session's words left in the client's files (decision 0102). An audit trail kept only in those files vanishes when the client removes old transcripts.
+The links a session accessed in its tool calls make an audit trail, so Vapor extracts them. By default Vapor stores no session text: counts, times, model names, tool names, and fuel, with the session's words left in the client's files (decision 0102). An audit trail kept only in those files vanishes when the client removes old transcripts.
 
 A link says what a session touched, not what was said. It can still carry a secret in its query string or name a private document.
 

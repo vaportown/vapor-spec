@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-When a turn finishes, the owner asked for three things from the final response: a summary, a classification of how the turn ended, and the questions or open work it leaves for the person. Each must be accurate, because a false needs-you item costs the person attention on every device.
+When a turn finishes, Vapor needs three things from the final response: a summary, a classification of how the turn ended, and the questions or open work it leaves for the person. Each must be accurate, because a false needs-you item costs the person attention on every device.
 
 ## Decision
 

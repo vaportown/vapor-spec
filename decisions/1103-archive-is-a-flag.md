@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-Today the app's Dismiss removes a session from the daemon's list of sessions, and nothing brings it back. The owner asked for a place to list archived sessions and restore them.
+Today the app's Dismiss removes a session from the daemon's list of sessions, and nothing brings it back. A person needs a place to list archived sessions and restore them.
 
 ## Decision
 

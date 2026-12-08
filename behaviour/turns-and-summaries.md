@@ -144,6 +144,13 @@ The activity line MUST hold at most one headline and three tool groups, and MUST
 - applies: trail-ui
 - evidence: test
 
+spec[session.activity.signal]
+The activity line MUST carry the signal level of the session state it accompanies.
+- status: proposed
+- source: decisions/0901-activity-line-by-rule.md
+- applies: trail-ui, core
+- evidence: test
+
 ## Response summaries
 
 spec[summary.mid-turn.shortened]
@@ -241,7 +248,7 @@ The digest tests that run in continuous integration MUST use synthetic cases and
 - critical: yes
 
 spec[summary.eval.person-capped]
-An evaluation against a live model MUST be started by a person and MUST stop at a fuel cap given when it starts.
+An evaluation against a live model MUST be started by a person under a fuel cap the owner approved, and MUST NOT run in automated checks.
 - status: proposed
 - source: decisions/0903-final-digest-one-call.md
 - applies: core
@@ -289,7 +296,7 @@ spec[needs-you.detected.answer-as-prompt]
 When a person answers extracted items, Vapor MUST deliver the answers to the session as one prompt.
 - status: proposed
 - source: decisions/0906-answers-go-as-prompts.md
-- applies: core, mac
+- applies: core, mac, ios, tui
 - evidence: test, journey
 
 spec[needs-you.detected.answer-inline]
@@ -314,7 +321,7 @@ When an extracted item asks what an open declared request already asks, Vapor MU
 - evidence: test
 
 spec[needs-you.detected.no-remote-interrupt]
-By default, an extracted item MUST NOT interrupt the person on another device or wake a mission's manager.
+An extracted item MUST NOT, on its own, interrupt the person on any device or wake a mission's manager.
 - status: proposed
 - source: decisions/0904-detected-items-are-notifications.md
 - applies: core, ios
@@ -335,7 +342,7 @@ Vapor MUST keep an extracted option only when it occurs in the response.
 - evidence: test
 
 spec[needs-you.item.group]
-The items extracted from one turn MUST share a group, and Vapor MUST deliver the answers to one group as one prompt.
+The items extracted from one turn MUST share a group.
 - status: proposed
 - source: decisions/0906-answers-go-as-prompts.md
 - applies: core
@@ -440,9 +447,9 @@ Vapor MUST measure the fuel of every helper call and MUST report it apart from t
 - evidence: test
 
 spec[helper.overhead]
-Vapor MUST record a helper call's fuel as overhead of the session or mission it served, and MUST NOT count it as a turn or include it in comparisons between sessions.
+Vapor MUST record a helper call's fuel as overhead of the session or mission it served, and MUST NOT count it in that session's fuel, in any turn's fuel, in any bar, or in any comparison between sessions.
 - status: proposed
-- source: decisions/0910-helper-is-not-a-session.md
+- source: decisions/1013-overhead-outside-session-fuel.md
 - applies: core, trail
 - evidence: test
 
@@ -528,7 +535,7 @@ The person MUST be able to keep session text from reaching any vendor other than
 ## Digest storage
 
 spec[digest.stored-apart]
-Vapor MUST store summaries, ask lines, extracted items, and generated titles apart from the trail index.
+Vapor MUST store turn summaries, ask lines, extracted items, generated titles, session summaries, and error signatures in one store of its own, apart from the trail index and from facts.
 - status: proposed
 - source: decisions/0911-digests-stored-by-default.md
 - applies: trail, core
@@ -543,6 +550,14 @@ Vapor MUST store an extracted item's quote as a reference into the session's con
 
 spec[digest.off]
 When the person turns derived text off, Vapor MUST make no helper call for summaries or titles, MUST delete the stored summaries, ask lines, items, generated titles, and error signatures, and MUST store no new ones.
+- status: proposed
+- source: decisions/0911-digests-stored-by-default.md
+- applies: core, trail
+- evidence: test
+- critical: yes
+
+spec[digest.off.everywhere]
+Turning derived text off MUST apply to every device of the person and to the relay, which MUST delete their derived text, and a device that was offline MUST apply it before it shows any derived text.
 - status: proposed
 - source: decisions/0911-digests-stored-by-default.md
 - applies: core, trail

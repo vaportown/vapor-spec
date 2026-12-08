@@ -105,7 +105,7 @@ The router MUST receive each grade as a value that its rules read, not as prose.
 spec[routing.grade.where]
 The grader MUST run on the device or on a harness in the pool, and prompt text MUST NOT be sent anywhere else for grading.
 - status: proposed
-- source: decisions/0401-grader-on-device-first.md
+- source: decisions/0912-local-models-internal.md
 - applies: core
 - evidence: test
 - critical: yes
@@ -113,7 +113,7 @@ The grader MUST run on the device or on a harness in the pool, and prompt text M
 spec[routing.grade.deadline]
 If grading fails or passes its deadline, the router MUST still start the session, using the default rule, and MUST record that grading did not finish.
 - status: proposed
-- source: decisions/0401-grader-on-device-first.md
+- source: decisions/0912-local-models-internal.md
 - applies: core
 - evidence: test
 - note: The default rule is `routing.rule.default`.
@@ -121,7 +121,7 @@ If grading fails or passes its deadline, the router MUST still start the session
 spec[routing.grade.fuel-counted]
 When the router grades work for a mission, the fuel the grader used MUST count toward that mission's fuel.
 - status: proposed
-- source: decisions/0401-grader-on-device-first.md
+- source: decisions/0912-local-models-internal.md
 - applies: core, trail
 - evidence: test
 

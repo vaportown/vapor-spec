@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-By default Vapor keeps no text derived from a prompt (decision 0102). The owner's features need summaries, titles, and needs-you items on every view and every device, and computing them each time they are read would cost a model call per view. Session data falls into three classes: facts (links, projects, models, prices, fuel, and counts, never sentence text), derived text (summaries, ask lines, titles, needs-you items, and error signatures), and content (the session's own words).
+By default Vapor keeps no text derived from a prompt (decision 0102). Sessions need summaries, titles, and needs-you items on every view and every device, and computing them each time they are read would cost a model call per view. Session data falls into three classes: facts (links, projects, models, prices, fuel, and counts, never sentence text), derived text (summaries, ask lines, titles, needs-you items, and error signatures), and content (the session's own words).
 
 ## Decision
 

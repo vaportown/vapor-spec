@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner asked for compact statistics, readable at a glance, that compare a session with all sessions, with transitions that are pleasant to watch. Bars are welcome, and other forms are allowed. The session panel has room for a small floating widget of about 196 by 96 points.
+The session panel needs compact statistics, readable at a glance, that compare a session with all sessions, with transitions that are pleasant to watch. Bars fit, and other forms would too. The session panel has room for a small floating widget of about 196 by 96 points.
 
 ## Decision
 

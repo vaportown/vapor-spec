@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-Beside a session's project, surfaces show the part of the repository the session worked in, as in `vapor/src/lib`. The owner proposed the parent folder of most of the changed files. The rule must work on every client and in repositories of any layout.
+Beside a session's project, surfaces show the part of the repository the session worked in, such as `crates/store`. The rule must work on every client and in repositories of any layout.
 
 ## Decision
 

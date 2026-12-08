@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner wants many running sessions visible at once in the Mac app's main window. Decision 0608 gives one session row with three detail levels, and those levels are built for lists: a row is one line wide and grows to fit its text. A grid of hundreds of sessions needs a different shape, and Vapor's interface rules forbid a data update from causing a layout pass.
+The Mac app's main window shows many running sessions at once. Decision 0608 gives one session row with three detail levels, and those levels are built for lists: a row is one line wide and grows to fit its text. A grid of hundreds of sessions needs a different shape, and Vapor's interface rules forbid a data update from causing a layout pass.
 
 ## Decision
 

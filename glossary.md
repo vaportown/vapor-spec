@@ -235,14 +235,13 @@ The one line that says what a working session is doing now: its newest thinking 
 - status: proposed
 - since: 2026-12-08
 - source: decisions/0901-activity-line-by-rule.md
-- never: status line, headline
+- never: status line
 
 term[digest]
 What Vapor derives from a finished turn with a model: a short summary, an outcome, a needs-you level, and the items that need the person.
 - status: proposed
 - since: 2026-12-08
 - source: decisions/0903-final-digest-one-call.md
-- never: recap
 - note: A recap is a deterministic rendering of a trail for another harness. A digest is model output for a person.
 
 term[helper call]
@@ -400,7 +399,7 @@ The state of a session, mission, or request that cannot continue until a person 
 - source: owner 2026-12-07
 - never: blocked, waiting, attention
 - note: Shown as "Needs you" in interfaces.
-- note: Since 2026-12-08 it also covers side notes in a response that could be followed up. Vapor lists them as passive needs-you notifications that do not count toward the needs-you count.
+- note: Since 2026-12-08 it also covers side notes in a response that could be followed up. Vapor lists them as passive needs-you notifications that do not count toward the needs-you count (proposed, decision 0905).
 
 term[approval request]
 A client's question to the person before it runs a command, edits a file, or uses a tool.
@@ -656,13 +655,13 @@ term[grid]
 The main window's arrangement of session and mission cells.
 - status: proposed
 - since: 2026-12-08
-- source: owner 2026-12-08
+- source: decisions/1100-session-cell.md
 
 term[archive]
 A person's choice to hide a session or a mission from the live grid without ending or deleting it. Unarchive returns it.
 - status: proposed
 - since: 2026-12-08
-- source: owner 2026-12-08
+- source: decisions/1103-archive-is-a-flag.md
 - never: dismiss, hide
 - note: "Dismiss" stays the name of the CLI verb that removes a record from the daemon's list.
 
