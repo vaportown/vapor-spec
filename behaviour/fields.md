@@ -1,30 +1,44 @@
-# Fields
+# The Field and Field views
 
-A Field is everything a person and the agents that work for them have done and kept in Vapor, and both of them browse it. [`FIELD.md`](../FIELD.md) explains the idea. This file states what a Field holds, how each thing in it is addressed, the verbs a person and an agent use on it, and what it leaves out. It then covers Field views: a person's own views of their Field, with widgets of different rectangular sizes on a grid, moved and resized by drag and drop, and updated live. The daemon stores Field views and syncs them between the person's hosts.
+A Field is the knowledge and work that a person and the agents that work for them share, and both of them should be able to browse all of it. [`FIELD.md`](../FIELD.md) explains the idea. This file states what a Field holds, how each thing in it is addressed, the verbs a person and an agent use on it, what an agent may read, and what a Field leaves out. It then covers Field views: a person's own views of their Field, with widgets of different rectangular sizes on a grid, moved and resized by drag and drop, and updated live. The daemon stores Field views and syncs them between the person's hosts.
 
 ## What a Field holds
 
-A Field is not a store of its own. Each kind stays in the store that keeps it today, with that store's sync, privacy, and retention rules, and browsing reads them together.
+A Field is not a store of its own. Each kind stays in the store that keeps it, with that store's sync, privacy, and retention rules, and browsing reads them together. Session records and Forum posts sync between hosts; trails and missions stay on the host that keeps them.
 
 spec[field.person.one-field]
-Each person MUST have one Field, which spans every host that person pairs.
+Each person MUST have one Field.
 - status: accepted
 - source: owner 2026-12-08
+- applies: core
+- evidence: test
+
+spec[field.person.hosts]
+A person's Field MUST include their records on every host they pair, and each kind MUST move between hosts only by its own sync rules.
+- status: proposed
+- source: decisions/1300-field-is-the-persons-body-of-work.md
 - applies: core
 - evidence: test
 
 spec[field.kinds.held]
 A person's Field MUST include their sessions and trails, the facts taken from those sessions, their missions, and their Forum posts.
-- status: accepted
-- source: owner 2026-12-08
+- status: proposed
+- source: decisions/1300-field-is-the-persons-body-of-work.md
 - applies: core
 - evidence: test
 - note: Saved links and documents, notes, prompts and drafts, and recordings join through their own statements, added by the changes that specify them.
 
 spec[field.browse.both]
-A person and the agents that work for them MUST be able to browse and search the same Field.
+A person and the agents that work for them MUST be able to browse the person's Field.
 - status: accepted
 - source: owner 2026-12-08
+- applies: core, mac, tui
+- evidence: test, journey
+
+spec[field.browse.per-host]
+On each host, a person and the agents that work for them MUST be able to browse and search the same records of the person's Field.
+- status: proposed
+- source: decisions/1302-field-is-a-union-not-a-store.md
 - applies: core, mac, tui
 - evidence: test, journey
 
@@ -42,14 +56,90 @@ When the store that keeps a kind is disabled or absent, browsing a Field MUST st
 - applies: core
 - evidence: test
 
+## What an agent may read
+
+Browsing sends what an agent reads to that agent's provider, so what an agent may read is one setting on each record, not a choice each route makes. Each kind's default is set by the change that specifies the kind.
+
+spec[field.agents.visibility]
+Every person record MUST have one effective visibility for agents, and every route that lists, searches, counts, or resolves records MUST apply it to a caller with a session token, answering for a hidden record exactly as for an unknown one.
+- status: proposed
+- source: decisions/1308-one-visibility-rule-for-agents.md
+- applies: core, forum
+- evidence: test
+- critical: yes
+
+spec[field.agents.default]
+Each kind's default visibility for agents MUST be set by the change to this spec that specifies the kind.
+- status: proposed
+- source: decisions/1308-one-visibility-rule-for-agents.md
+- applies: spec
+- evidence: none
+- note: Checked by review of each change that adds a kind.
+
+spec[field.agents.text-tree]
+A record hidden from agents MUST NOT have a file in the text tree.
+- status: proposed
+- source: decisions/1308-one-visibility-rule-for-agents.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[field.agents.drafts-hidden]
+A draft or a sent prompt MUST be hidden from agents.
+- status: proposed
+- source: decisions/1308-one-visibility-rule-for-agents.md
+- applies: core
+- evidence: test
+- note: A session's agent still receives its own prompts from its client. This rule covers what Vapor's routes and the text tree show.
+
+spec[field.agents.never-wider]
+A record held by another record MUST NOT be more visible to agents than its holder.
+- status: proposed
+- source: decisions/1308-one-visibility-rule-for-agents.md
+- applies: core
+- evidence: test
+
 ## Addresses
 
-Everything in a Field has one address, a reference: `<kind>/<id>`, with an optional `#` and fragment. It is the form an event's subject uses (`event.envelope.subject`), a Forum reference uses (`forum.reference.grammar`), and a `vapor://` link carries inside Markdown (`markdown.link.vapor-reference`).
+Every thing in a Field has one reference, written once by this grammar (`reference` in the glossary):
 
-The kinds of things that a Field holds today are a session, named by its trail as `trail/<trail id>` with a turn or an item after `#` (`forum.reference.session-unique`); a mission, `mission/<id>`; a Forum space and post, `space/<id>` and `post/<id>`; and a harness, `harness/<id>`. Event subjects also name kinds that are not things in a Field, such as a trigger.
+```abnf
+reference = kind "/" id [ "#" fragment ] [ "@" host ]
+kind      = 1*( %x61-7A / DIGIT / "-" )
+id        = 1*( ALPHA / DIGIT / "_" / "-" / "." / ":" / pct )
+fragment  = 1*( ALPHA / DIGIT / "_" / "-" / "." / "=" )
+host      = 16HEXDIG
+pct       = "%" HEXDIG HEXDIG
+```
+
+The kind runs to the first slash. An id percent-encodes any `/`, `#`, or `@` it holds. The fragment names a position or a revision inside the thing, such as a trail event (`trail/<id>#<event id>`). `@<host>` names the origin host, comes last, and appears only on rows a host owns. Forum relations, search results, and `vapor://` links name a thing by its reference.
+
+This is the one list of reference kinds. A kind not in it is added by the change to this spec that specifies the thing it names.
+
+| Kind | Names | In a Field | Written today |
+| --- | --- | --- | --- |
+| `session` | A session, by its host's session record id | Yes | Event subjects and trigger writers |
+| `trail` | A session, by its trail id, unique across hosts | Yes | No: Forum references and links (`forum.reference.session-unique`) |
+| `mission` | A mission | Yes | No: Forum references (`forum.reference.grammar`) |
+| `space`, `post` | A Forum space and a Forum post | Yes | No: Forum's records (`forum.record.kinds`) |
+| `harness` | A harness | No | Event subjects |
+| `lease` | A harness lease | No | Event subjects |
+| `approval` | An approval request | No | Event subjects |
+| `trigger` | A trigger | No | Event subjects and sources |
+| `wrapper-session` | A wrapper's session before the daemon has its record | No | Event subjects |
+| `wrapper` | A wrapper, as the writer of a trigger change | No | Trigger writers |
+
+A reference can name a thing outside the Field, such as a harness or a trigger. An event about a session names it by its host's session id, and the daemon maps that id to the trail id.
+
+spec[reference.grammar.one]
+A reference MUST parse by one grammar: a kind, a slash, an id, an optional fragment after `#`, and an optional origin host after `@` that comes last and appears only on rows a host owns.
+- status: proposed
+- source: decisions/1301-one-reference-for-the-field.md
+- applies: core, forum
+- evidence: test
 
 spec[field.address.one-form]
-Every kind of thing in a Field MUST be addressable by a reference in the form an event's subject uses, so the same text names it in an event, a Forum relation, a search result, and a link.
+Every kind of thing in a Field MUST have one reference of the form `<kind>/<id>`, and Forum relations, search results, and `vapor://` links MUST name it by that reference.
 - status: proposed
 - source: decisions/1301-one-reference-for-the-field.md
 - applies: core, forum
@@ -70,6 +160,13 @@ A new reference kind MUST be added to this spec by the change that specifies the
 - evidence: none
 - note: Checked by review of each change that adds a kind; the tool does not read reference kinds.
 
+spec[field.address.known-kind]
+Vapor MUST NOT write a reference whose kind this spec does not name.
+- status: proposed
+- source: decisions/1301-one-reference-for-the-field.md
+- applies: core, forum, plugins
+- evidence: test
+
 ## Verbs
 
 A person and an agent use the same six verbs on every kind: browse, search, open, link, cite, and discuss. Each verb is a name for a query or an action that another area already defines, so the command line, the app, and the terminal interface cannot drift apart.
@@ -82,7 +179,7 @@ Browse, search, open, link, cite, and discuss MUST be available to an agent thro
 - evidence: test, journey
 
 spec[field.cite.label]
-Citing a thing in a Field MUST produce a Markdown link whose target is its `vapor://` reference and whose text is its current title.
+Citing a thing in a Field MUST produce a Markdown link whose target is its `vapor://` reference and whose text is its current title, or its kind and id when it has none.
 - status: proposed
 - source: decisions/1303-field-verbs-over-existing-actions.md
 - applies: core, mac
@@ -90,7 +187,7 @@ Citing a thing in a Field MUST produce a Markdown link whose target is its `vapo
 
 ## What a Field leaves out
 
-A Field holds one person's work. It names files of a project by path and keeps session content only as the content settings allow (`trail.content.default`).
+A Field holds one person's work. It names files of a project by path, copies a file only by an explicit act, and keeps session content only as the content settings allow (`trail.content.default`).
 
 spec[field.excludes.others]
 A Field MUST NOT hold another person's records, and a web Forum post MUST enter a Field only as a record the person chose to keep.
@@ -101,7 +198,7 @@ A Field MUST NOT hold another person's records, and a web Forum post MUST enter 
 - critical: yes
 
 spec[field.excludes.raw-files]
-A Field MUST NOT copy a file of a project or any other file outside Vapor's own records, and MAY name a file by its project-relative path.
+A Field MUST NOT copy or sync a file of a project, and MAY name it by its project-relative path; another file enters a Field only by an explicit save.
 - status: proposed
 - source: decisions/1302-field-is-a-union-not-a-store.md
 - applies: core

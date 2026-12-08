@@ -87,12 +87,20 @@ The states implemented and verified MUST be derived by the tool from markers and
 
 ## How Vapor describes itself
 
-[`FIELD.md`](../FIELD.md) states the belief the products are built on. Every place where Vapor describes itself starts from it and claims only what ships.
+[`FIELD.md`](../FIELD.md) states the belief the products are built on. Every place where Vapor describes itself starts from it and claims only what the product does.
 
 spec[spec.describe.from-field]
-Each Vapor repository's opening paragraph, the organisation profile, and the site's home page MUST be consistent with the spec's `FIELD.md` and MUST describe only what the product does.
+Each Vapor repository's opening paragraph, the organisation profile, and the site's home page MUST be consistent with the spec's `FIELD.md`.
 - status: accepted
 - source: owner 2026-12-08
 - applies: guides, web, spec
 - evidence: none
 - note: Checked by review of each change to those texts; the tool cannot judge meaning.
+
+spec[spec.describe.only-shipped]
+Each description of a Vapor product MUST describe only what the product does.
+- status: proposed
+- source: decisions/1307-descriptions-derive-from-field.md
+- applies: guides, web, spec
+- evidence: none
+- note: Checked by review of each change to a description, against the product's code.

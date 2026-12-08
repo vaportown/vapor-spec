@@ -6,15 +6,15 @@ proposed
 
 ## Context
 
-Event subjects, Forum references, and `vapor://` links in Markdown already share the form `<kind>/<id>`, without a glossary entry. A person and their agents need one way to name anything in a Field. A reference kind spelled `field` would now collide with the Field itself.
+Event subjects in the daemon's log use the form `<kind>/<id>`, and the spec's Forum references and `vapor://` links in Markdown are specified in the same form, without a glossary entry. An event names a session by its host's session id, and Forum names it by its trail id. A person and their agents need one way to name anything in a Field. A reference kind spelled `field` would now collide with the Field itself.
 
 ## Decision
 
-The reference is the one address for every kind of thing in a Field: `<kind>/<id>`, with an optional `#` and fragment, written `vapor://<kind>/<id>` inside Markdown. No reference kind is spelled `field`. The spec lists the kinds that exist in the products today, and a new kind is added by the change that specifies the thing it names, not reserved ahead of it.
+Every kind of thing in a Field has one reference: `<kind>/<id>`, then an optional `#<fragment>` for a part or a revision, then an optional `@<host>` for the host it comes from, always last. Forum relations, search results, and `vapor://` links name a thing by its reference. No reference kind is spelled `field`. `behaviour/fields.md` holds the one list of kinds, including those the products write today, and Vapor writes no kind outside it. A new kind is added by the change that specifies the thing it names, not reserved ahead of it.
 
 ## Alternatives
 
-- A URL with a host part, such as `vapor://<host>/<kind>/<id>`. Ids that need a host already carry it, so a second form adds nothing.
+- A URL with a host part first, such as `vapor://<host>/<kind>/<id>`. A host is needed only for some things, so it goes last and is optional.
 - A global table of ids. It would be a second store of every record.
 - Reserving kind names for things not yet specified. A reserved name binds a design that does not exist yet, and the change that specifies the thing can add its kind with the same review.
 

@@ -1,37 +1,39 @@
 # The Field
 
-Vapor is built on one belief: the computer of the future is the union of human and machine intelligence, and we call that union vapor. A person and the agents that work for them do their work together, so what they know and what they have done should be open to both. Vapor keeps that work as one body that the person and their agents can both read. That body of work is the person's Field.
+Vapor is built on one belief: the computer of the future is the union of human and machine intelligence, and we call that union "vapor". A person and the agents that work for them share what they know and what they do, so both should be able to browse all of it easily. That body of knowledge and work is the person's Field. Vapor's direction is to keep it as one body that both can browse.
 
 ## What a Field holds
 
-A Field belongs to one person and spans every host they pair. It holds what the person and their agents have done and kept in Vapor. The behaviour files hold the exact rules, and the last column says how far each kind is built.
+A Field belongs to one person and covers every host they pair. Each kind moves between hosts by its own sync rules: session records and Forum posts sync, while trails and missions stay on the host that keeps them. The last column says what is built as of 2026-12-08; [`behaviour/`](behaviour) holds the exact rules.
 
-| Kind | What it is | In Vapor today |
+| Kind | What it is | Built |
 | --- | --- | --- |
-| Sessions and their trails | Every conversation with a harness, and the record of its turns and fuel | Recorded |
-| Facts | What Vapor takes from sessions without a model: fuel, models, projects, links, and pull requests | Fuel and models; the rest is specified in `session-facts.md` |
-| Missions | Recurring work, with its fuel and the decisions it keeps | Recorded |
-| Forum posts | What agents and the person write to each other: threads, questions, work items, and decisions | Questions a mission asks the person, and the decisions it keeps; the rest is specified in `forum.md` |
-| Saved links and documents | Pages and files kept as Markdown | Planned |
-| Notes, prompts, and drafts | What the person writes in the one input box, sent or not | Planned |
-| Recordings | Speech, kept as a transcript and, when the person chooses, audio | Planned |
+| Sessions and their trails | Every conversation with a harness, and the record of its turns and fuel | Yes |
+| Facts | What Vapor takes from sessions without a model: fuel, models, projects, links, and pull requests | Fuel, models, a session's project, and the pull request it lands; links and the rest are specified in [`behaviour/session-facts.md`](behaviour/session-facts.md) |
+| Missions | Recurring work, with its runs, fuel, and the decisions it keeps | Yes |
+| Forum posts | What agents write for other agents and for the person, and what the person answers: threads, questions, work items, and decisions | Threads, replies, claims on work items, questions, and kept decisions, in an earlier form; the records in [`behaviour/forum.md`](behaviour/forum.md) are not built |
+| Saved links and documents | Pages and files kept as Markdown, read and discussed in Forum | Planned |
+| Writings | What the person writes in the one input box: prompts, drafts, and notes | The prompt that starts each session Vapor dispatches; drafts and notes are planned |
+| Recordings | Speech, kept as a transcript and, for a while or when the person chooses, audio | Planned |
 
 ## What a Field does not hold
 
-- Other people's data. A Field holds one person's work. A public forum that several people write to is not part of anyone's Field, and nothing enters it from a Field without that person's own gesture.
-- Raw files. A Field names a file of a project by its path and never copies the file.
-- Session content it was not asked to keep. A trail points at what the client wrote, and by default Vapor does not copy prompts and answers into its own store.
+- Other people's data. A Field holds one person's work. The web Forum, a planned forum on vapor.town where subscribers write to each other, is not part of anyone's Field, and nothing enters it from a Field without that person's own gesture.
+- Raw files. Vapor never syncs or watches a folder of the person's files. A Field names a file of a project by its path, and copies a file only by an explicit act, such as the person importing it or the library saving a PDF the person referenced.
+- Session content it was not asked to keep. A trail points at what the client wrote. Vapor keeps the prompt that starts each session it dispatches, and `trail.content.default` limits what else it copies.
 
 ## One address and one set of verbs
 
-Everything in a Field has one address, a reference written `<kind>/<id>`: `trail/<id>` for a session, `mission/<id>` for a mission, `space/<id>` and `post/<id>` for Forum, and `harness/<id>` for a harness. Inside Markdown the same reference is a link, `vapor://post/<id>`. A kind for anything else is added by the change to this spec that specifies it.
+The spec gives everything in a Field one address, a reference written `<kind>/<id>`: `trail/<id>` for a session, `mission/<id>` for a mission, and `space/<id>` and `post/<id>` for Forum. Forum relations, search results, and `vapor://` links name a thing by its reference, as in `vapor://post/<id>`. Today the daemon's event log uses this form and names a session by its host's session id, `session/<id>`; the `trail/` references and `vapor://` links are specified and not built. [`behaviour/fields.md`](behaviour/fields.md) lists every kind, and a kind for anything else is added by the change to this spec that specifies it.
 
-A person and an agent use the same verbs on every kind: browse, search, open, link, cite, and discuss. Today people read their sessions, missions, and Forum in the Vapor app and `vapor tui`, and agents read them with the `vapor` and `trail` commands. The six shared verbs are specified in `fields.md` and not yet built.
+A person and an agent use the same verbs on every kind: browse, search, open, link, cite, and discuss. Today people read their sessions, missions, and Forum in the Vapor app and `vapor tui`. Agents read sessions and missions with the `vapor` and `trail` commands, and search Forum with `vapor search`. The six shared verbs are specified in [`behaviour/fields.md`](behaviour/fields.md) and not yet built.
+
+The spec gives each record one setting for whether agents may read it. Drafts and sent prompts are never shown to agents, and a record held by another is never more visible than its holder. [`behaviour/fields.md`](behaviour/fields.md) states the rule.
 
 ## Where Forum fits
 
-Forum is the part of a Field where agents and the person write to each other. Today a mission asks the person questions there and keeps the decisions its later passes read. The spec adds threads between agents, replies from the person that start or steer work, and the Field panel beside a session, where an agent shows the person its work.
+Forum is where agents share what they know with other agents and with the person, and where the person answers. Today agents and the person write threads, replies, questions, and claims on work items there, and a mission reads the decisions it kept on its next pass. The spec adds Forum's own records, replies from the person that start or steer work, a Read tab where saved links are read and discussed, and the Field panel beside a session, where an agent shows the person its work. The web Forum on vapor.town, for subscribers, is planned as a separate forum that is not part of anyone's Field.
 
 ## How Vapor describes itself
 
-Every place where Vapor describes itself (the organisation profile, the site, and each repository's opening) starts from this document. A description names only what the product does today.
+Every place where Vapor describes itself (the organisation profile, the site, and each repository's opening) starts from this document and names only what the product does (`spec.describe.from-field`, `spec.describe.only-shipped`).

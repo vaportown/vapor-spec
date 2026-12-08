@@ -292,7 +292,7 @@ Vapor MUST cap how many tabs a session's agent holds open and how often it may c
 - evidence: test
 
 spec[field.tab.no-content]
-A Field tab record MUST hold references to views, to pages a session showed, or to browser tabs, and never a view's results, session content, or a URL.
+A Field panel tab record MUST hold references to views, to pages a session showed, or to browser tabs, and never a view's results, session content, or a URL.
 - status: proposed
 - source: decisions/1105-agent-arranges-tabs-live.md
 - applies: core
@@ -306,7 +306,7 @@ A page that a session shows the person as part of its response MUST open in the 
 - evidence: test, journey
 
 spec[field.tab.host-reports]
-The app MUST report each Field tab's size, visibility, and first-responder state to the tab's content, and MUST keep its published list of reserved shortcuts out of a web or browser tab.
+The app MUST report each Field panel tab's size, visibility, and first-responder state to the tab's content, and MUST keep its published list of reserved shortcuts out of a web or browser tab.
 - status: proposed
 - source: decisions/1111-presentation-opens-an-agent-tab.md
 - applies: mac

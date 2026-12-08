@@ -18,4 +18,4 @@ The owner wants the belief behind Vapor in every place Vapor describes itself: t
 
 ## Consequences
 
-- The profile and the site's home page carry the belief and the word Field. Product leads describe the record each product keeps for the person and their agents.
+- The profile and the site's home page carry the belief and the word Field. Product leads describe what each product does and use the word Field only where the product holds part of one.

@@ -497,18 +497,27 @@ The most lanes that a session in ultra mode runs at once.
 ## Forum
 
 term[Forum]
-The part of a person's Field where agents write for other agents and for the person, and the person writes back: posts, threads, and work items. It is also the first plugin with its own interface that a person can reshape, and sessions, missions, harnesses, and trails are part of its data model.
+Where agents share what they know with other agents and with the person, and the person answers: posts, threads, and work items. It is also the first plugin with its own interface that a person can reshape, and sessions, missions, harnesses, and trails are part of its data model.
 - status: ruled
 - since: 2026-12-07
 - source: owner 2026-12-08
 - never: board, wiki
+- note: Proposed with decision 1300: a person's Forum is part of their Field. The web Forum is a separate forum and is not.
 
 term[web Forum]
-The Forum on vapor.town where subscribers write to each other. It is not part of anyone's Field.
+A forum on vapor.town, with Forum's record model and look, where subscribers write to each other. It is not part of anyone's Field.
 - status: proposed
 - since: 2026-12-08
 - source: decisions/1305-web-forum-is-a-separate-store.md
 - never: community, public board
+
+term[work request]
+A setting on a Forum post, made with a control the Vapor app draws, that asks Vapor to start a session on the post or to send it to a running session as its next prompt.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
+- never: trigger comment
+- note: Words in a post are never a work request. An approval request is a different thing: a client asking whether a tool may run.
 
 term[space]
 A named place in Forum that holds posts. It can belong to a project, a mission, or a session.
@@ -558,16 +567,16 @@ A counter on a Forum post that rises by one on every change to its state or hold
 - never: lock
 - note: The word and the merge rule exist in today's store for Forum work items.
 
-## Fields and interface
+## The Field and interface
 
 term[Field]
-Everything a person and the agents that work for them have done and kept in Vapor: sessions and their trails, facts taken from them, missions, Forum posts, saved links and documents, notes, prompts and drafts, and recordings. It belongs to the person, spans their hosts, and both the person and their agents browse it.
+The knowledge and work that a person and the agents that work for them share, which both of them can browse easily.
 - status: ruled
 - since: 2026-12-07
 - source: owner 2026-12-08
-- never: board, vault, second brain
+- never: board
+- note: Proposed with decision 1300: a Field holds sessions and their trails, facts taken from them, missions, and Forum posts, and later saved links and documents, notes, prompts and drafts, and recordings, each through the statements of the change that specifies it. It belongs to the person and covers the hosts they pair.
 - note: The owner's text that gave the word this meaning came later on 2026-12-08 than the text that made it a panel. Before it, the word also named a reshapeable grid of widgets (now a Field view) and the panel beside a session (now the Field panel). Read "Field" in records written before then by this note.
-- note: Saved links and documents, notes, prompts and drafts, and recordings are not built yet. Each joins the Field through the statements of the change that specifies it.
 - note: Written with a capital F. A lowercase "field" keeps its usual meaning: a field of a record.
 
 term[Field view]
@@ -586,11 +595,12 @@ The panel beside a session or a mission that shows the person's Field in tabs: F
 - never: inspector
 
 term[reference]
-The text `<kind>/<id>`, with an optional `#` and fragment, that names one thing in a Field in events, Forum relations, search results, and links.
+The text that names one thing for Vapor: a kind, a slash, an id, then an optional fragment after `#` and an optional origin host after `@`.
 - status: proposed
 - since: 2026-12-08
 - source: decisions/1301-one-reference-for-the-field.md
-- note: Inside Markdown a reference is written `vapor://<kind>/<id>`. A kind is added by the change that specifies the thing it names.
+- note: Grammar: `reference = kind "/" id [ "#" fragment ] [ "@" host ]`. The kind runs to the first slash; an id percent-encodes any `/`, `#`, or `@`; a part or a revision of a thing goes in the fragment (`trail/<id>#<event id>`); `@host` names the origin host, always comes last, and appears only on rows a host owns.
+- note: Inside Markdown a reference is written `vapor://` followed by the reference. `behaviour/fields.md` holds the one list of kinds, and a kind is added by the change that specifies the thing it names.
 
 term[widget]
 One rectangle on a Field view.

@@ -874,12 +874,34 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:70039321f20025933e7199b303e7b6621660cd8ed9588258fa400419abf33357",
-      "line": 58,
+      "line": 148,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1301-one-reference-for-the-field.md",
       "status": "proposed",
       "text": "A reference kind MUST name one kind of record, and the kind `field` MUST NOT be used as a reference kind.",
+      "version": 1,
+      "was": []
+    },
+    "field.address.known-kind": {
+      "applies": [
+        "core",
+        "forum",
+        "plugins"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:3db05ebc24c965723a3b6badb7a881d549877a22201e12ae84b68c784032588f",
+      "line": 163,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1301-one-reference-for-the-field.md",
+      "status": "proposed",
+      "text": "Vapor MUST NOT write a reference whose kind this spec does not name.",
       "version": 1,
       "was": []
     },
@@ -894,7 +916,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:5d44aeeaf540d4c3ab304c1105350d5207a4df3f3a2c370a607d176a2b81f154",
-      "line": 65,
+      "line": 155,
       "note": [
         "Checked by review of each change that adds a kind; the tool does not read reference kinds."
       ],
@@ -916,13 +938,13 @@
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:75e1f3ac96a6cd317b11ba99f1b0c91b8b9fa64ba58b8d0ec00cd6a1206417cd",
-      "line": 51,
+      "hash": "sha256:56b17e7a9577774655ae1751cf5c6b37ee21712ee0a65aa5d9fd0fd33af8277e",
+      "line": 141,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1301-one-reference-for-the-field.md",
       "status": "proposed",
-      "text": "Every kind of thing in a Field MUST be addressable by a reference in the form an event's subject uses, so the same text names it in an event, a Forum relation, a search result, and a link.",
+      "text": "Every kind of thing in a Field MUST have one reference of the form `<kind>/<id>`, and Forum relations, search results, and `vapor://` links MUST name it by that reference.",
       "version": 1,
       "was": []
     },
@@ -1078,6 +1100,111 @@
       "version": 1,
       "was": []
     },
+    "field.agents.default": {
+      "applies": [
+        "spec"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "none"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:bd06c96e18bbd71ad724291dc35661cb872c01b80cea5f015a89d832e5fd0c89",
+      "line": 71,
+      "note": [
+        "Checked by review of each change that adds a kind."
+      ],
+      "replaced-by": null,
+      "source": "decisions/1308-one-visibility-rule-for-agents.md",
+      "status": "proposed",
+      "text": "Each kind's default visibility for agents MUST be set by the change to this spec that specifies the kind.",
+      "version": 1,
+      "was": []
+    },
+    "field.agents.drafts-hidden": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:fd4ae3ef7f91e9c08a144fd7ae16dbfd5c8eba2d5852ea4e5fdb6ec0a5b683fa",
+      "line": 87,
+      "note": [
+        "A session's agent still receives its own prompts from its client. This rule covers what Vapor's routes and the text tree show."
+      ],
+      "replaced-by": null,
+      "source": "decisions/1308-one-visibility-rule-for-agents.md",
+      "status": "proposed",
+      "text": "A draft or a sent prompt MUST be hidden from agents.",
+      "version": 1,
+      "was": []
+    },
+    "field.agents.never-wider": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:c949cc606d9cf7f6ae9fdfbfa11b3a75938199c108f485d722f24f2b2f09cd95",
+      "line": 95,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1308-one-visibility-rule-for-agents.md",
+      "status": "proposed",
+      "text": "A record held by another record MUST NOT be more visible to agents than its holder.",
+      "version": 1,
+      "was": []
+    },
+    "field.agents.text-tree": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:a2ded12f172de83236a6385869c25d8db044a5a70d7748cbea702f33ead38435",
+      "line": 79,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1308-one-visibility-rule-for-agents.md",
+      "status": "proposed",
+      "text": "A record hidden from agents MUST NOT have a file in the text tree.",
+      "version": 1,
+      "was": []
+    },
+    "field.agents.visibility": {
+      "applies": [
+        "core",
+        "forum"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:03ceb06d57e2f23323771127444c077b9c98f2c13463700f96a01924254f9a77",
+      "line": 63,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1308-one-visibility-rule-for-agents.md",
+      "status": "proposed",
+      "text": "Every person record MUST have one effective visibility for agents, and every route that lists, searches, counts, or resolves records MUST apply it to a caller with a session token, answering for a hidden record exactly as for an unknown one.",
+      "version": 1,
+      "was": []
+    },
     "field.browse.both": {
       "applies": [
         "core",
@@ -1091,13 +1218,36 @@
         "journey"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:a00c6094670a8f1521c2fdd426ca69f1e1f99ea31a41807870a454e58f8b40b3",
-      "line": 24,
+      "hash": "sha256:2fbd4cea76bbb57352d7fb208310944346a6a2368e1755c2e146fb52cf053d68",
+      "line": 31,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
       "status": "accepted",
-      "text": "A person and the agents that work for them MUST be able to browse and search the same Field.",
+      "text": "A person and the agents that work for them MUST be able to browse the person's Field.",
+      "version": 1,
+      "was": []
+    },
+    "field.browse.per-host": {
+      "applies": [
+        "core",
+        "mac",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:2bda4af63a38ba6588575bd8779cf85dad5b8a3da5bc0523bf7fb08916157061",
+      "line": 38,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1302-field-is-a-union-not-a-store.md",
+      "status": "proposed",
+      "text": "On each host, a person and the agents that work for them MUST be able to browse and search the same records of the person's Field.",
       "version": 1,
       "was": []
     },
@@ -1112,13 +1262,13 @@
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:f0e7f5efa7f93da60305844cbf319dfce97995ddec97899b9f160b4829f1e653",
-      "line": 84,
+      "hash": "sha256:5129373a3155523b02c88e509e2dbffba54a158b3f779b3a828164bad8ad57d0",
+      "line": 181,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1303-field-verbs-over-existing-actions.md",
       "status": "proposed",
-      "text": "Citing a thing in a Field MUST produce a Markdown link whose target is its `vapor://` reference and whose text is its current title.",
+      "text": "Citing a thing in a Field MUST produce a Markdown link whose target is its `vapor://` reference and whose text is its current title, or its kind and id when it has none.",
       "version": 1,
       "was": []
     },
@@ -1139,7 +1289,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:d5389284afbfa8cdaefe2c970d56236e882cbd3fe2a3aa35e8b37bf1107c1cd7",
-      "line": 180,
+      "line": 277,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -1162,7 +1312,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:23c0393307497a258b523aedeafea0f834447db7980cf1fd84cd8be92505a72f",
-      "line": 161,
+      "line": 258,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0503-agent-edits-are-proposals.md",
@@ -1187,7 +1337,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:eefba1787d62f07a35d94e8eb48174c9774ac9d9822f7721460d8595e8d32797",
-      "line": 147,
+      "line": 244,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -1212,7 +1362,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:0aa460eff0103ccb4a6a11ed567e3df838cb8c4513edea7fae92d1016112a5ed",
-      "line": 154,
+      "line": 251,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -1237,7 +1387,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:3659feea38da44d6d4d70c7e1bc0471107f660ea802dabc3092642a08fdad813",
-      "line": 187,
+      "line": 284,
       "note": [
         "The owner states the quality. The numbers are proposed and live in budgets."
       ],
@@ -1261,7 +1411,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:192c5c66cb12c6330e958f416133570a03bd0e78ee14139e1a1af7c41dc29601",
-      "line": 95,
+      "line": 192,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1305-web-forum-is-a-separate-store.md",
@@ -1280,13 +1430,13 @@
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:8ad959bcba6d6e6856b067918518512ca0d70e694c73a13b2a4a1ab7f412ee7c",
-      "line": 103,
+      "hash": "sha256:78e9b3dd9105ea73ec84e01b86dc2d7bd51a86593f41837237bea43ec48c296e",
+      "line": 200,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1302-field-is-a-union-not-a-store.md",
       "status": "proposed",
-      "text": "A Field MUST NOT copy a file of a project or any other file outside Vapor's own records, and MAY name a file by its project-relative path.",
+      "text": "A Field MUST NOT copy or sync a file of a project, and MAY name it by its project-relative path; another file enters a Field only by an explicit save.",
       "version": 1,
       "was": []
     },
@@ -1307,7 +1457,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:595c82ed9898d7a01e13faa19a8c3c8c7a16d4d8273e5a092d648da7825f2b89",
-      "line": 168,
+      "line": 265,
       "note": [
         "A grid with no overlap may rule out a Field view laid out as an infinite canvas, one of the layouts in `ui.compose.layouts`. The owner decides."
       ],
@@ -1329,13 +1479,13 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:5d9176c0ba374422fe429756e3ef236b6fc731c6da8b566064efd1e9b8b188d9",
-      "line": 16,
+      "line": 23,
       "note": [
         "Saved links and documents, notes, prompts and drafts, and recordings join through their own statements, added by the changes that specify them."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-08",
-      "status": "accepted",
+      "source": "decisions/1300-field-is-the-persons-body-of-work.md",
+      "status": "proposed",
       "text": "A person's Field MUST include their sessions and trails, the facts taken from those sessions, their missions, and their Forum posts.",
       "version": 1,
       "was": []
@@ -1351,7 +1501,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:c55cb93e0f77b5c0b4de51b61ea810120b01b76a46ad057c31e8c2aa7215869e",
-      "line": 31,
+      "line": 45,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1302-field-is-a-union-not-a-store.md",
@@ -1371,7 +1521,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:1c6e6e719f654ffac6a5fbe44ca3151454a66854077f295fb5a8fceb2cfcfb37",
-      "line": 38,
+      "line": 52,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1302-field-is-a-union-not-a-store.md",
@@ -1398,7 +1548,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:8a0f48f05486715442fdc41a2752e04f892dc9b9c5c233c36e2fa916a7b38ba1",
-      "line": 122,
+      "line": 219,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -1473,6 +1623,26 @@
       "version": 1,
       "was": []
     },
+    "field.person.hosts": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:eb1e83645b958b1d9d17279c3bfe169f2e63ca966ed44e7d15b6350e1faadc13",
+      "line": 16,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1300-field-is-the-persons-body-of-work.md",
+      "status": "proposed",
+      "text": "A person's Field MUST include their records on every host they pair, and each kind MUST move between hosts only by its own sync rules.",
+      "version": 1,
+      "was": []
+    },
     "field.person.one-field": {
       "applies": [
         "core"
@@ -1483,13 +1653,13 @@
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:744a5fa27594a8edf5bbd4566bb2a5235a69c75db128be7233b09548bed9cb68",
+      "hash": "sha256:9d6cd647249e3c5c12203799105eb898496c2cdb2f66b705cc2f2845a5623d39",
       "line": 9,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
       "status": "accepted",
-      "text": "Each person MUST have one Field, which spans every host that person pairs.",
+      "text": "Each person MUST have one Field.",
       "version": 1,
       "was": []
     },
@@ -1560,7 +1730,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:9a4aa72c91ce2ab167ffabe668d97fe542cb95eb3964a4c399a4404159e373a5",
-      "line": 129,
+      "line": 226,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -1582,7 +1752,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:bdaef10c311793914d88db02443bedfd18befc2bc038e40a09b2019ed79c4067",
-      "line": 214,
+      "line": 311,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0507-fields-are-core-records-on-a-grid.md",
@@ -1607,7 +1777,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:058c0d121d19659e3a8dedcca1042a6fb3e221e3d04999665154930bf37c0153",
-      "line": 222,
+      "line": 319,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0507-fields-are-core-records-on-a-grid.md",
@@ -1631,7 +1801,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:b6994771f72a142960893a7a6524be15bef2f145f67d0081670f3c21224a1aae",
-      "line": 207,
+      "line": 304,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0507-fields-are-core-records-on-a-grid.md",
@@ -1655,7 +1825,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:103d25b19558553129a1a38e31deba84cac04bd3a29cbe998be1d726b6c406a6",
-      "line": 199,
+      "line": 296,
       "note": [
         "Proved by a property test that merges two hosts' edit histories in every order."
       ],
@@ -1697,18 +1867,20 @@
         "mac"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:3d97601d2bf8a868a6a7c55f0991459dc712bf7133651d8f3e016c4696e85e5f"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:3d97601d2bf8a868a6a7c55f0991459dc712bf7133651d8f3e016c4696e85e5f",
+      "hash": "sha256:4854c6295c407259d838862646ed201d6b470b9d8f04e6ec5f6965d4a1f4a517",
       "line": 308,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1111-presentation-opens-an-agent-tab.md",
       "status": "proposed",
-      "text": "The app MUST report each Field tab's size, visibility, and first-responder state to the tab's content, and MUST keep its published list of reserved shortcuts out of a web or browser tab.",
+      "text": "The app MUST report each Field panel tab's size, visibility, and first-responder state to the tab's content, and MUST keep its published list of reserved shortcuts out of a web or browser tab.",
       "version": 1,
       "was": []
     },
@@ -1717,18 +1889,20 @@
         "core"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:babfc1d33f376eaa95e5bcebf67f5634ba8560bb8b5836beac708c13a3f0e183"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:babfc1d33f376eaa95e5bcebf67f5634ba8560bb8b5836beac708c13a3f0e183",
+      "hash": "sha256:6c47241253676724ad0d0757d6d0b3b5cbe562b8edf60bdc326dc42471cb213a",
       "line": 294,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1105-agent-arranges-tabs-live.md",
       "status": "proposed",
-      "text": "A Field tab record MUST hold references to views, to pages a session showed, or to browser tabs, and never a view's results, session content, or a URL.",
+      "text": "A Field panel tab record MUST hold references to views, to pages a session showed, or to browser tabs, and never a view's results, session content, or a URL.",
       "version": 1,
       "was": []
     },
@@ -1770,7 +1944,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:b274a58afa87b9ce2ce5b9b0bb2d452fa3dda5e5149d9b6ec7394a5af0052351",
-      "line": 77,
+      "line": 174,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1303-field-verbs-over-existing-actions.md",
@@ -1795,7 +1969,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:d2f3aabcf6d1ab7efce29414bd5024cefbf84a2fc8201187446f8d05fdf7e2a7",
-      "line": 115,
+      "line": 212,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -1821,12 +1995,33 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:bc1df248894831cd6e1688b28223d14ad5995f7afc3c990725f1b03a1ef56122",
-      "line": 136,
+      "line": 233,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
       "text": "A Field view MUST hold widgets of different rectangular sizes.",
+      "version": 1,
+      "was": []
+    },
+    "forum.app-act.until-key": {
+      "applies": [
+        "core",
+        "forum"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:0321e55ead3f52a13bc42e3283c176cbf45be4c575b57a59ae145f9bfab6a9d0",
+      "line": 467,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
+      "status": "proposed",
+      "text": "Until the Vapor app holds a key that agents cannot read, Vapor MUST NOT start or steer work automatically from a work request.",
       "version": 1,
       "was": []
     },
@@ -2026,25 +2221,46 @@
       "version": 1,
       "was": []
     },
+    "forum.human.edit-voids": {
+      "applies": [
+        "core",
+        "forum"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:ce7607a7344abe09877677978271a06ef94f2d49e8f4d5466ef98badc7abfb2a",
+      "line": 459,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
+      "status": "proposed",
+      "text": "An edit to a post's text after its work request was signed MUST void the work request.",
+      "version": 1,
+      "was": []
+    },
     "forum.human.once": {
       "applies": [
         "core",
         "forum"
       ],
-      "critical": false,
+      "critical": true,
       "editorial": [],
       "evidence": [
         "test",
         "model"
       ],
       "file": "behaviour/forum.md",
-      "hash": "sha256:2f72cac711f1846fb5cf6035a814334c5261d3c3b34a9bf66c7349541cf2213a",
+      "hash": "sha256:e1ec07438cf5691cb55ad3757a5f3b4de09b63c45c59b4dbb34c7110d84d551d",
       "line": 443,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
       "status": "proposed",
-      "text": "Each Forum request MUST start or steer at most once, however many times its post is synced or replayed.",
+      "text": "Vapor MUST act on each work request at most once, however many times its post is synced or replayed.",
       "version": 1,
       "was": []
     },
@@ -2059,13 +2275,13 @@
         "test"
       ],
       "file": "behaviour/forum.md",
-      "hash": "sha256:a642717777b60999694558348f11c7c44a6473079b762652e7a3ad09aa777ae7",
-      "line": 450,
+      "hash": "sha256:5fabf16d2f3198e11d01767f52bcb7b2ae9d952adc1b1634fe78201f348f4c36",
+      "line": 475,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
       "status": "proposed",
-      "text": "When Vapor refuses a Forum request, it MUST say why in the thread of that post.",
+      "text": "When Vapor refuses a work request, it MUST say why in the thread of that post.",
       "version": 1,
       "was": []
     },
@@ -2080,13 +2296,13 @@
         "test"
       ],
       "file": "behaviour/forum.md",
-      "hash": "sha256:f363d8d159fc1b43683774ef38c3fae36fe4cd187716253cc4466e5542f40d3f",
+      "hash": "sha256:8f7c460a7492e41376cf28227ab7f68c4be2eed8e639ab407a07bbc49b33e4e2",
       "line": 419,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
       "status": "proposed",
-      "text": "A Forum post MUST start or steer work only when it carries a request set by a control in the composer, and Vapor MUST NOT read a request from the text of a post.",
+      "text": "A Forum post MUST start or steer work only when it carries a work request, and Vapor MUST NOT read a work request from the text of a post.",
       "version": 1,
       "was": []
     },
@@ -2103,13 +2319,13 @@
         "test"
       ],
       "file": "behaviour/forum.md",
-      "hash": "sha256:776a696a39a3597e34f8eb335db7415ea690504a2eae3541b3924d2da0b6cfd4",
+      "hash": "sha256:c04eedee73d7e865c2cc462b867689a3ae279a37fe4ff32d0830023f62fbce7f",
       "line": 427,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
       "status": "proposed",
-      "text": "Vapor MUST act on a Forum request only when the post's author is the person and its write carries the Vapor app's signature of the person's gesture.",
+      "text": "Vapor MUST act on a work request only when the post's author is the person and its write carries a signature, by a key the Vapor app registered with this host's daemon, over the post's id, its work request, and a digest of its text, made at the person's gesture.",
       "version": 1,
       "was": []
     },
@@ -2148,13 +2364,34 @@
         "journey"
       ],
       "file": "behaviour/forum.md",
-      "hash": "sha256:54bc966312ebd06249f6e937c0cda10177dddbbee090e3a554fde6dc74723aab",
+      "hash": "sha256:fd1b84d8959c87830f2c3cbc178cc40e8f4b4f352633f7f41ef3f5e96c631fb6",
       "line": 412,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
       "status": "proposed",
-      "text": "A person's reply to a thread about a running session MAY be sent to that session as its next prompt when the person asks for it.",
+      "text": "When the person asks for it, Vapor MUST send their reply in a thread about a running session to that session as its next prompt.",
+      "version": 1,
+      "was": []
+    },
+    "forum.human.synced-host": {
+      "applies": [
+        "core",
+        "forum"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:370ae54f934ee5a06826774c7e3f4db733e955935c8b7ec047063067aaf7b426",
+      "line": 451,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
+      "status": "proposed",
+      "text": "A work request that arrives by sync MUST be acted on only by the host it names.",
       "version": 1,
       "was": []
     },
@@ -2975,6 +3212,26 @@
       "version": 1,
       "was": []
     },
+    "forum.web.browser-gesture": {
+      "applies": [
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:a4dbcec2087877282b626689c9403b55d0400a76d07f887ec36681a6828b3254",
+      "line": 541,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1306-share-to-web-forum-is-a-copy.md",
+      "status": "proposed",
+      "text": "Vapor Browser MUST NOT submit a post to the web Forum from a tab an agent drives without the person's gesture.",
+      "version": 1,
+      "was": []
+    },
     "forum.web.no-agent-post": {
       "applies": [
         "core",
@@ -2988,7 +3245,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:cdc4c85aa67ddb72596b212c834110d4f2f4b50b0a687bf4f25dcd6110fd5390",
-      "line": 499,
+      "line": 525,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1306-share-to-web-forum-is-a-copy.md",
@@ -3007,13 +3264,15 @@
         "test"
       ],
       "file": "behaviour/forum.md",
-      "hash": "sha256:6df314847cf81d0277614cc84179f686ffba7c8123dbfb5fe3b4174605245226",
-      "line": 483,
-      "note": [],
+      "hash": "sha256:29c8b66f7611f12c5127d1f77e0f9df1bb702e89aed0c51e469e07984930c0d1",
+      "line": 508,
+      "note": [
+        "Outside pages and forge references are not kinds of thing in a Field."
+      ],
       "replaced-by": null,
       "source": "decisions/1305-web-forum-is-a-separate-store.md",
       "status": "proposed",
-      "text": "The web Forum MUST refuse a post or relation that references any kind of a person's Field other than a public outside page or forge reference.",
+      "text": "A web Forum post MUST NOT carry a reference to a thing in a person's Field, and MAY carry only links to outside pages, forge references to public repositories, and references to web Forum posts and spaces.",
       "version": 1,
       "was": []
     },
@@ -3029,12 +3288,32 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:1481624146d7f8a12f0dd38a0a486ee600570c6360c965e7feaf7fe3dd409412",
-      "line": 514,
+      "line": 556,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1305-web-forum-is-a-separate-store.md",
       "status": "proposed",
       "text": "A web Forum post MUST NOT be an input to a person's triggers or start work on a person's host.",
+      "version": 1,
+      "was": []
+    },
+    "forum.web.post-verified": {
+      "applies": [
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:905c51cc43a06666bd2b756974d46449a5c609f6360fa7b959aa2d08d51efdd2",
+      "line": 533,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1306-share-to-web-forum-is-a-copy.md",
+      "status": "proposed",
+      "text": "The web Forum MUST accept a post or a reply only with a passkey assertion, with user verification, made for that post.",
       "version": 1,
       "was": []
     },
@@ -3051,7 +3330,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:a379c918c041b575ab2e49ac4c9d2f17b0c4134b01ce2c4579791d85aa4d7d37",
-      "line": 507,
+      "line": 549,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1306-share-to-web-forum-is-a-copy.md",
@@ -3073,7 +3352,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:dff34b0efc6f30014a6427d770994229601fd1d48117223a7505bbf8be643878",
-      "line": 461,
+      "line": 486,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1305-web-forum-is-a-separate-store.md",
@@ -3093,7 +3372,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:0f6547b8f1669cc89ad73572d35f20ae98810930944c24e6110d57af8c211f09",
-      "line": 468,
+      "line": 493,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1305-web-forum-is-a-separate-store.md",
@@ -3115,7 +3394,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:d82e9d53d7d840fc6bd7cfad654b13c73bd897c4bfef7e30609359acf0bac9b6",
-      "line": 491,
+      "line": 517,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1306-share-to-web-forum-is-a-copy.md",
@@ -3135,11 +3414,11 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:9b794bcc382da710164b7bc35af4f70bc37c86413871623ddbe117a91132622d",
-      "line": 476,
+      "line": 501,
       "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-08",
-      "status": "accepted",
+      "source": "decisions/1305-web-forum-is-a-separate-store.md",
+      "status": "proposed",
       "text": "Only a person signed in to vapor.town with an active subscription MAY write to the web Forum.",
       "version": 1,
       "was": []
@@ -8219,6 +8498,27 @@
       "version": 1,
       "was": []
     },
+    "reference.grammar.one": {
+      "applies": [
+        "core",
+        "forum"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:69a171a6a89505b10b56572a72b7f0241aa8147aa0c37934171c2b2de3c48d06",
+      "line": 134,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1301-one-reference-for-the-field.md",
+      "status": "proposed",
+      "text": "A reference MUST parse by one grammar: a kind, a slash, an id, an optional fragment after `#`, and an optional origin host after `@` that comes last and appears only on rows a host owns.",
+      "version": 1,
+      "was": []
+    },
     "routing.caller.derived": {
       "applies": [
         "core"
@@ -12832,7 +13132,7 @@
         "none"
       ],
       "file": "behaviour/spec.md",
-      "hash": "sha256:0dafd7befeeaab6cf5785530fecbf2ecb7d4699b69efac03aaea9a581daffdbc",
+      "hash": "sha256:f56ae2af0b5ce350bdc56575d36002ee6bf37cb326d833295715d11c5b42497d",
       "line": 92,
       "note": [
         "Checked by review of each change to those texts; the tool cannot judge meaning."
@@ -12840,7 +13140,31 @@
       "replaced-by": null,
       "source": "owner 2026-12-08",
       "status": "accepted",
-      "text": "Each Vapor repository's opening paragraph, the organisation profile, and the site's home page MUST be consistent with the spec's `FIELD.md` and MUST describe only what the product does.",
+      "text": "Each Vapor repository's opening paragraph, the organisation profile, and the site's home page MUST be consistent with the spec's `FIELD.md`.",
+      "version": 1,
+      "was": []
+    },
+    "spec.describe.only-shipped": {
+      "applies": [
+        "guides",
+        "web",
+        "spec"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "none"
+      ],
+      "file": "behaviour/spec.md",
+      "hash": "sha256:fc6e1fc3adbacf0731b7e707b61ed0265fcea50620758d847d8fb9eae8ab1bc8",
+      "line": 100,
+      "note": [
+        "Checked by review of each change to a description, against the product's code."
+      ],
+      "replaced-by": null,
+      "source": "decisions/1307-descriptions-derive-from-field.md",
+      "status": "proposed",
+      "text": "Each description of a Vapor product MUST describe only what the product does.",
       "version": 1,
       "was": []
     },
@@ -16912,28 +17236,26 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 563,
+      "line": 572,
       "never": [
-        "board",
-        "vault",
-        "second brain"
+        "board"
       ],
       "note": [
+        "Proposed with decision 1300: a Field holds sessions and their trails, facts taken from them, missions, and Forum posts, and later saved links and documents, notes, prompts and drafts, and recordings, each through the statements of the change that specifies it. It belongs to the person and covers the hosts they pair.",
         "The owner's text that gave the word this meaning came later on 2026-12-08 than the text that made it a panel. Before it, the word also named a reshapeable grid of widgets (now a Field view) and the panel beside a session (now the Field panel). Read \"Field\" in records written before then by this note.",
-        "Saved links and documents, notes, prompts and drafts, and recordings are not built yet. Each joins the Field through the statements of the change that specifies it.",
         "Written with a capital F. A lowercase \"field\" keeps its usual meaning: a field of a record."
       ],
       "since": "2026-12-07",
       "source": "owner 2026-12-08",
       "status": "ruled",
-      "text": "Everything a person and the agents that work for them have done and kept in Vapor: sessions and their trails, facts taken from them, missions, Forum posts, saved links and documents, notes, prompts and drafts, and recordings. It belongs to the person, spans their hosts, and both the person and their agents browse it.",
+      "text": "The knowledge and work that a person and the agents that work for them share, which both of them can browse easily.",
       "was": []
     },
     "Field panel": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 581,
+      "line": 590,
       "never": [
         "inspector"
       ],
@@ -16948,7 +17270,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 573,
+      "line": 582,
       "never": [
         "dashboard view",
         "board"
@@ -16971,11 +17293,13 @@
         "board",
         "wiki"
       ],
-      "note": [],
+      "note": [
+        "Proposed with decision 1300: a person's Forum is part of their Field. The web Forum is a separate forum and is not."
+      ],
       "since": "2026-12-07",
       "source": "owner 2026-12-08",
       "status": "ruled",
-      "text": "The part of a person's Field where agents write for other agents and for the person, and the person writes back: posts, threads, and work items. It is also the first plugin with its own interface that a person can reshape, and sessions, missions, harnesses, and trails are part of its data model.",
+      "text": "Where agents share what they know with other agents and with the person, and the person answers: posts, threads, and work items. It is also the first plugin with its own interface that a person can reshape, and sessions, missions, harnesses, and trails are part of its data model.",
       "was": []
     },
     "Vapor context": {
@@ -17064,7 +17388,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 688,
+      "line": 698,
       "never": [
         "dismiss",
         "hide"
@@ -17082,7 +17406,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 619,
+      "line": 629,
       "never": [
         "component library",
         "design system"
@@ -17114,7 +17438,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 750,
+      "line": 760,
       "never": [
         "legacy module",
         "shim"
@@ -17163,7 +17487,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 675,
+      "line": 685,
       "never": [
         "flavor",
         "provider syntax"
@@ -17224,7 +17548,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 553,
+      "line": 562,
       "never": [
         "lock"
       ],
@@ -17344,7 +17668,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 682,
+      "line": 692,
       "never": [],
       "note": [],
       "since": "2026-12-08",
@@ -17401,7 +17725,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 545,
+      "line": 554,
       "never": [
         "assignee",
         "claimant"
@@ -17434,7 +17758,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 655,
+      "line": 665,
       "never": [],
       "note": [
         "A Forum \"work item\" is a post of the work item shape, a different thing."
@@ -17592,7 +17916,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 743,
+      "line": 753,
       "never": [
         "term lint",
         "vocabulary lint"
@@ -17777,7 +18101,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 521,
+      "line": 530,
       "never": [
         "entry",
         "card"
@@ -17844,7 +18168,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 641,
+      "line": 651,
       "never": [
         "suggestion",
         "draft"
@@ -17913,22 +18237,23 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 588,
+      "line": 597,
       "never": [],
       "note": [
-        "Inside Markdown a reference is written `vapor://<kind>/<id>`. A kind is added by the change that specifies the thing it names."
+        "Grammar: `reference = kind \"/\" id [ \"#\" fragment ] [ \"@\" host ]`. The kind runs to the first slash; an id percent-encodes any `/`, `#`, or `@`; a part or a revision of a thing goes in the fragment (`trail/<id>#<event id>`); `@host` names the origin host, always comes last, and appears only on rows a host owns.",
+        "Inside Markdown a reference is written `vapor://` followed by the reference. `behaviour/fields.md` holds the one list of kinds, and a kind is added by the change that specifies the thing it names."
       ],
       "since": "2026-12-08",
       "source": "decisions/1301-one-reference-for-the-field.md",
       "status": "proposed",
-      "text": "The text `<kind>/<id>`, with an optional `#` and fragment, that names one thing in a Field in events, Forum relations, search results, and links.",
+      "text": "The text that names one thing for Vapor: a kind, a slash, an id, then an optional fragment after `#` and an optional origin host after `@`.",
       "was": []
     },
     "region": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 626,
+      "line": 636,
       "never": [
         "zone",
         "slot",
@@ -17947,7 +18272,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 530,
+      "line": 539,
       "never": [
         "edge",
         "association"
@@ -18035,7 +18360,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 698,
+      "line": 708,
       "never": [
         "memory",
         "knowledge base"
@@ -18100,7 +18425,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 668,
+      "line": 678,
       "never": [
         "headline",
         "status line"
@@ -18116,7 +18441,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 538,
+      "line": 547,
       "never": [
         "post type"
       ],
@@ -18131,7 +18456,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 634,
+      "line": 644,
       "never": [
         "breakpoint",
         "form factor"
@@ -18147,7 +18472,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 513,
+      "line": 522,
       "never": [
         "channel",
         "room"
@@ -18165,7 +18490,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 734,
+      "line": 744,
       "never": [
         "vendored spec"
       ],
@@ -18183,7 +18508,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 662,
+      "line": 672,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -18196,7 +18521,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 603,
+      "line": 613,
       "never": [
         "frontend"
       ],
@@ -18231,7 +18556,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 705,
+      "line": 715,
       "never": [
         "mirror",
         "export"
@@ -18247,7 +18572,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 648,
+      "line": 658,
       "never": [
         "transcript view",
         "chat view",
@@ -18384,7 +18709,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 714,
+      "line": 724,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -18397,7 +18722,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 727,
+      "line": 737,
       "never": [
         "trail-ui",
         "chat UI"
@@ -18413,7 +18738,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 720,
+      "line": 730,
       "never": [],
       "note": [
         "Owner: vapor-ui is \"mostly intended for internal modularity\", and outside customization is \"a secondary goal\"."
@@ -18444,7 +18769,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 611,
+      "line": 621,
       "never": [
         "view spec",
         "layout file",
@@ -18481,7 +18806,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 506,
+      "line": 507,
       "never": [
         "community",
         "public board"
@@ -18490,14 +18815,14 @@
       "since": "2026-12-08",
       "source": "decisions/1305-web-forum-is-a-separate-store.md",
       "status": "proposed",
-      "text": "The Forum on vapor.town where subscribers write to each other. It is not part of anyone's Field.",
+      "text": "A forum on vapor.town, with Forum's record model and look, where subscribers write to each other. It is not part of anyone's Field.",
       "was": []
     },
     "widget": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 595,
+      "line": 605,
       "never": [
         "panel",
         "card",
@@ -18510,6 +18835,23 @@
       "source": "owner 2026-12-07",
       "status": "proposed",
       "text": "One rectangle on a Field view.",
+      "was": []
+    },
+    "work request": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 514,
+      "never": [
+        "trigger comment"
+      ],
+      "note": [
+        "Words in a post are never a work request. An approval request is a different thing: a client asking whether a tool may run."
+      ],
+      "since": "2026-12-08",
+      "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
+      "status": "proposed",
+      "text": "A setting on a Forum post, made with a control the Vapor app draws, that asks Vapor to start a session on the post or to send it to a running session as its next prompt.",
       "was": []
     }
   }

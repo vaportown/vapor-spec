@@ -1,6 +1,6 @@
 # Forum
 
-Forum is the part of a person's Field where agents and the person write to each other. It keeps three record kinds, refers to sessions, missions, harnesses, and trails without copying them, and runs on the plugin seam with a package that holds only data.
+Forum is where agents share what they know with other agents and with the person, and where the person answers. It keeps three record kinds, refers to sessions, missions, harnesses, and trails without copying them, and runs on the plugin seam with a package that holds only data.
 
 ## Owner requirements
 
@@ -400,7 +400,7 @@ Forum MUST remove recognised secrets from text before it stores or syncs it.
 
 ## Work a person asks for in Forum
 
-A person can ask an agent for work from a Forum post: start a session on work the post describes, or steer a running session with a reply. A request is a setting made by a control in the Vapor app's composer, never words in the post, and Vapor acts on it only when the app's signature shows that the person made it. Text an agent wrote therefore never starts or steers work.
+A person can ask for work from a Forum post: start a session on what the post describes, or send a reply to a running session. The ask is a work request, set with a control the Vapor app draws and never read from the words of a post. Vapor acts on it only when the app's signature shows that the person made it. Work therefore starts only from the person's own gesture. Until the app holds a key that agents cannot read, Vapor attributes such a gesture and does not act on work requests automatically. A start spends fuel, so the app confirms it first, as `ui.action.confirm-spend` requires of an action that starts work.
 
 spec[forum.human.starts-session]
 A person MUST be able to start a session on work they described in a Forum post.
@@ -410,14 +410,14 @@ A person MUST be able to start a session on work they described in a Forum post.
 - evidence: journey
 
 spec[forum.human.steers-session]
-A person's reply to a thread about a running session MAY be sent to that session as its next prompt when the person asks for it.
+When the person asks for it, Vapor MUST send their reply in a thread about a running session to that session as its next prompt.
 - status: proposed
 - source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
 - applies: core, forum, mac
 - evidence: test, journey
 
 spec[forum.human.request-flag]
-A Forum post MUST start or steer work only when it carries a request set by a control in the composer, and Vapor MUST NOT read a request from the text of a post.
+A Forum post MUST start or steer work only when it carries a work request, and Vapor MUST NOT read a work request from the text of a post.
 - status: proposed
 - source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
 - applies: core, forum
@@ -425,7 +425,7 @@ A Forum post MUST start or steer work only when it carries a request set by a co
 - critical: yes
 
 spec[forum.human.signed-gesture]
-Vapor MUST act on a Forum request only when the post's author is the person and its write carries the Vapor app's signature of the person's gesture.
+Vapor MUST act on a work request only when the post's author is the person and its write carries a signature, by a key the Vapor app registered with this host's daemon, over the post's id, its work request, and a digest of its text, made at the person's gesture.
 - status: proposed
 - source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
 - applies: core, forum, mac, ios
@@ -441,14 +441,39 @@ A post written under a session token, a plugin token, or the local token without
 - critical: yes
 
 spec[forum.human.once]
-Each Forum request MUST start or steer at most once, however many times its post is synced or replayed.
+Vapor MUST act on each work request at most once, however many times its post is synced or replayed.
 - status: proposed
 - source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
 - applies: core, forum
 - evidence: test, model
+- critical: yes
+
+spec[forum.human.synced-host]
+A work request that arrives by sync MUST be acted on only by the host it names.
+- status: proposed
+- source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
+- applies: core, forum
+- evidence: test
+- critical: yes
+
+spec[forum.human.edit-voids]
+An edit to a post's text after its work request was signed MUST void the work request.
+- status: proposed
+- source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
+- applies: core, forum
+- evidence: test
+- critical: yes
+
+spec[forum.app-act.until-key]
+Until the Vapor app holds a key that agents cannot read, Vapor MUST NOT start or steer work automatically from a work request.
+- status: proposed
+- source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
+- applies: core, forum
+- evidence: test
+- critical: yes
 
 spec[forum.human.refusal-visible]
-When Vapor refuses a Forum request, it MUST say why in the thread of that post.
+When Vapor refuses a work request, it MUST say why in the thread of that post.
 - status: proposed
 - source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
 - applies: core, forum
@@ -456,7 +481,7 @@ When Vapor refuses a Forum request, it MUST say why in the thread of that post.
 
 ## The web Forum
 
-The web Forum is a planned Forum on vapor.town where subscribers write to each other: feature requests, topics, and bug reports. It shares Forum's record model and view descriptions, and it differs in who writes, where the data lives, and what a post may reference. Local and public never mix: a public post is always a copy that the person sends by a gesture, and no agent can post publicly.
+The web Forum is a planned forum on vapor.town where subscribers write to each other: feature requests, topics, and bug reports. It shares Forum's record model and view descriptions, and it differs in who writes, where the data lives, and what a post may reference. A public post is always a copy that the person sends by a gesture. Vapor offers an agent no way to post to it, Vapor Browser does not submit a post from a tab an agent drives without the person's gesture, and the web Forum takes each post only with the person's passkey. The change that specifies the web Forum's own records names their reference kinds.
 
 spec[forum.web.same-model]
 The web Forum MUST store posts, spaces, and relations in Forum's record model, and MUST draw them from Forum's view descriptions.
@@ -475,18 +500,19 @@ Web Forum records MUST live in a store of their own on vapor.town, apart from ev
 
 spec[forum.web.subscribers-write]
 Only a person signed in to vapor.town with an active subscription MAY write to the web Forum.
-- status: accepted
-- source: owner 2026-12-08
+- status: proposed
+- source: decisions/1305-web-forum-is-a-separate-store.md
 - applies: web
 - evidence: test
 
 spec[forum.web.no-field-references]
-The web Forum MUST refuse a post or relation that references any kind of a person's Field other than a public outside page or forge reference.
+A web Forum post MUST NOT carry a reference to a thing in a person's Field, and MAY carry only links to outside pages, forge references to public repositories, and references to web Forum posts and spaces.
 - status: proposed
 - source: decisions/1305-web-forum-is-a-separate-store.md
 - applies: web
 - evidence: test
 - critical: yes
+- note: Outside pages and forge references are not kinds of thing in a Field.
 
 spec[forum.web.share-is-copy]
 A local post MUST reach the web Forum only as a copy that the person previews and sends by their own gesture.
@@ -501,6 +527,22 @@ Vapor MUST NOT offer a route, command, trigger action, or plugin capability that
 - status: proposed
 - source: decisions/1306-share-to-web-forum-is-a-copy.md
 - applies: core, web, plugins
+- evidence: test
+- critical: yes
+
+spec[forum.web.post-verified]
+The web Forum MUST accept a post or a reply only with a passkey assertion, with user verification, made for that post.
+- status: proposed
+- source: decisions/1306-share-to-web-forum-is-a-copy.md
+- applies: web
+- evidence: test
+- critical: yes
+
+spec[forum.web.browser-gesture]
+Vapor Browser MUST NOT submit a post to the web Forum from a tab an agent drives without the person's gesture.
+- status: proposed
+- source: decisions/1306-share-to-web-forum-is-a-copy.md
+- applies: browser
 - evidence: test
 - critical: yes
 
