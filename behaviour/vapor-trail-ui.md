@@ -81,6 +81,20 @@ A native record that an adapter could not decode MUST appear as an unknown item 
 - applies: trail-ui, core
 - evidence: test
 
+spec[session.summary.one]
+Every surface MUST draw a session's row, cell, and status from the one session summary.
+- status: proposed
+- source: decisions/0608-one-session-summary-and-row.md
+- applies: trail-ui, core, tui, mac, ios
+- evidence: test
+
+spec[session.detail.timeline]
+The Mac app's session panel MUST show the session's timeline, live while it is visible.
+- status: proposed
+- source: decisions/1100-session-cell.md
+- applies: mac, trail-ui
+- evidence: journey
+
 spec[session.summary.older-daemon]
 When a daemon does not serve session summaries, a surface MUST still draw each session row from the session record it has.
 - status: proposed

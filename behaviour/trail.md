@@ -126,6 +126,7 @@ Vapor MUST measure fuel for every session, whether or not the session belongs to
 - applies: trail, core
 - evidence: test, journey
 - note: Every launch Vapor builds is metered because it comes from one launch plan: `routing.launch.plan`.
+- note: A session's fuel excludes helper overhead (`helper.overhead`).
 
 spec[fuel.cli.shown]
 The CLI MUST print the fuel of a session.
@@ -238,14 +239,14 @@ When a client reports the model and effort that served a routed session, the tra
 
 ## Session content and privacy
 
-By default Vapor keeps no copy of what a person or an agent wrote in a session. It reads that content from the client's own files when someone opens the session, and keeps a copy only when the person turns retention on. The rule for content that leaves the host through the relay is `session.content.relay-opt-in`.
+By default Vapor keeps no copy of what a person or an agent wrote in a session. It does keep derived text by default: summaries, titles, extracted items, and error signatures that it makes from a session (decision 0911). It reads that content from the client's own files when someone opens the session, and keeps a copy only when the person turns retention on. The rule for content that leaves the host through the relay is `session.content.relay-opt-in`.
 
 The owner calls the trail "the portable harness agnostic session data". Keeping content by reference means a trail loses its content when the client's files are gone and nothing was retained. That narrows portability, and the default waits on the owner.
 
-spec[trail.content.default]
-By default Vapor MUST NOT copy the text of prompts, answers, reasoning, tool inputs, or tool outputs into its own store.
+spec[trail.content.default+2]
+By default Vapor MUST NOT copy the text of prompts, answers, reasoning, tool inputs, or tool outputs into its own store, apart from the derived text of `digest.stored-apart` and the addresses and project-relative paths of `trail.link.addresses-setting`.
 - status: proposed
-- source: decisions/0102-session-content-stays-by-reference.md
+- source: decisions/0911-digests-stored-by-default.md
 - applies: trail, core
 - evidence: test
 - critical: yes
@@ -395,3 +396,195 @@ A trail lifecycle event MUST carry ids and numbers only, and MUST NOT carry sess
 - applies: trail, core
 - evidence: test
 - critical: yes
+
+## Session facts
+
+Facts are what Vapor takes from a trail without a model: links, forge references, projects, models, effort, fuel, and aggregates. They hold no sentence of the session, and they can always be computed again from the trail. Projects, models, prices, and aggregates are in `session-facts.md`.
+
+spec[trail.facts.no-model]
+Vapor MUST compute links, forge references, projects, model identity, effort, fuel, and session aggregates without asking a model.
+- status: accepted
+- source: owner 2026-12-08
+- applies: trail
+- evidence: test
+
+spec[trail.facts.from-trail]
+Every session fact MUST be computable again from the session's trail alone, including the trail events Vapor wrote.
+- status: proposed
+- source: decisions/1000-facts-are-a-trail-projection.md
+- applies: trail
+- evidence: test
+- critical: yes
+
+spec[trail.facts.recompute]
+When an adapter or the fact extractor changes how a session's facts are derived, Vapor MUST compute those facts again for every trail whose source can still be read, and MUST mark the facts of the others as computed by the earlier revision.
+- status: proposed
+- source: decisions/1000-facts-are-a-trail-projection.md
+- applies: trail
+- evidence: test
+
+spec[trail.facts.no-context-text]
+Vapor's stored facts MUST NOT hold text from a session's prompts, answers, reasoning, tool inputs, or tool outputs, other than addresses.
+- status: proposed
+- source: decisions/1001-addresses-are-metadata.md
+- applies: trail
+- evidence: test
+- critical: yes
+
+spec[trail.facts.relative-paths]
+Facts MUST name a file by its path relative to its project's root, and MUST NOT carry an absolute path.
+- status: proposed
+- source: decisions/1000-facts-are-a-trail-projection.md
+- applies: trail
+- evidence: test
+- critical: yes
+
+spec[trail.facts.error-signature-derived]
+An error signature MUST be stored as derived text, apart from facts, and MUST be deleted and no longer computed while derived text is turned off.
+- status: proposed
+- source: decisions/1014-error-signature-is-derived-text.md
+- applies: trail, core
+- evidence: test
+- critical: yes
+
+spec[trail.facts.changed-event]
+When a session's stored facts change, Vapor MUST emit one event that names the session and the changed turns, with ids and counts only.
+- status: proposed
+- source: decisions/1000-facts-are-a-trail-projection.md
+- applies: core
+- evidence: test
+
+spec[trail.facts.same-on-every-host]
+The same trail MUST yield the same facts on every host that holds the same trail events and the same catalog data.
+- status: proposed
+- source: decisions/1000-facts-are-a-trail-projection.md
+- applies: trail
+- evidence: test
+
+## Links
+
+spec[trail.link.per-turn]
+For each turn, Vapor MUST collect the links that appear in its tool calls, its reasoning, and its responses.
+- status: accepted
+- source: owner 2026-12-08
+- applies: trail
+- evidence: test
+
+spec[trail.link.audit]
+Vapor MUST record whether a tool call read, wrote, or created the object a link names.
+- status: accepted
+- source: owner 2026-12-08
+- applies: trail
+- evidence: test
+
+spec[trail.link.context]
+Each link MUST be recorded with where it was seen (turn, trail event, and role) and with typed context about its use.
+- status: accepted
+- source: owner 2026-12-08
+- applies: trail
+- evidence: test
+
+spec[trail.link.context-by-pointer]
+The text around a link MUST be kept only as a position and a hash, and read from the session's content when asked for.
+- status: proposed
+- source: decisions/1001-addresses-are-metadata.md
+- applies: trail
+- evidence: test
+- critical: yes
+
+spec[trail.link.id-stable]
+A link MUST have the same id on every host and in every session, computed from its normalized address or recognized key alone.
+- status: proposed
+- source: decisions/1002-recognizers-as-data.md
+- applies: trail
+- evidence: test
+
+spec[trail.link.normalized]
+Vapor MUST store one normalized address per link and session, without user information, and without a query or fragment unless a recognizer names it as identifying.
+- status: proposed
+- source: decisions/1001-addresses-are-metadata.md
+- applies: trail
+- evidence: test
+
+spec[trail.link.secrets-dropped]
+Vapor MUST NOT store an address whose query or shape is known to carry a secret.
+- status: proposed
+- source: decisions/1001-addresses-are-metadata.md
+- applies: trail
+- evidence: test
+- critical: yes
+
+spec[trail.link.bounded]
+Vapor MUST bound the links and sightings it stores per session, and MUST keep exact counts beyond the bound.
+- status: proposed
+- source: decisions/1000-facts-are-a-trail-projection.md
+- applies: trail
+- evidence: test, budget
+
+spec[trail.link.addresses-setting]
+The person MUST be able to choose whether Vapor stores link addresses, only forge references and project paths, or counts alone.
+- status: proposed
+- source: decisions/1001-addresses-are-metadata.md
+- applies: trail, core
+- evidence: test
+
+spec[trail.link.recognizers-data]
+Recognizers that turn an address into a typed reference MUST be data, so that a new forge, host, or kind needs no code change.
+- status: proposed
+- source: decisions/1002-recognizers-as-data.md
+- applies: trail
+- evidence: test
+
+spec[trail.link.person-recognizers]
+The person MUST be able to add recognizers, and a plugin MUST be able to declare recognizers in its own namespace.
+- status: proposed
+- source: decisions/1002-recognizers-as-data.md
+- applies: trail, plugins
+- evidence: test
+
+## Forge references
+
+spec[trail.forge.alternatives]
+Vapor MUST recognize pull requests, issues, commits, branches, repositories, reviews, and CI runs on GitHub and on the popular forges that serve as alternatives to it.
+- status: accepted
+- source: owner 2026-12-08
+- applies: trail
+- evidence: test
+- note: The forges are listed in decision 1002.
+
+spec[trail.forge.canonical]
+Every address and text form that names the same forge object MUST map to one canonical reference string.
+- status: proposed
+- source: decisions/1002-recognizers-as-data.md
+- applies: trail, forum
+- evidence: test
+
+spec[trail.forge.self-hosted-offline]
+Vapor MUST recognize a self-hosted forge from local configuration and the address itself, without a network call.
+- status: proposed
+- source: decisions/1002-recognizers-as-data.md
+- applies: trail
+- evidence: test
+
+spec[trail.forge.ask-only-when-enabled]
+Vapor MUST NOT send a request to a forge unless the person turned forge requests on for that host.
+- status: proposed
+- source: decisions/1003-forge-requests-opt-in.md
+- applies: trail, core
+- evidence: test
+- critical: yes
+
+spec[trail.forge.person-signin]
+A forge request MUST use the forge's own command-line sign-in, and Vapor MUST NOT read, copy, or store a forge credential.
+- status: proposed
+- source: decisions/1003-forge-requests-opt-in.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[trail.forge.degrade]
+With no network or no forge sign-in, Vapor MUST derive facts from local signals and MUST say which forge facts are pending or unavailable.
+- status: proposed
+- source: decisions/1003-forge-requests-opt-in.md
+- applies: trail, core
+- evidence: test

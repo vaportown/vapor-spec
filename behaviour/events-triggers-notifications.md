@@ -583,10 +583,10 @@ An agent or a manager MUST be able to open a report or a problem notification th
 - applies: core
 - evidence: test
 
-spec[notification.count.same-everywhere]
-Every surface MUST derive its needs-you count from the open notifications, so that all surfaces show the same count.
+spec[notification.count.same-everywhere+2]
+Every surface MUST derive its needs-you count from the open needs-you notifications that are not passive, so that all surfaces show the same count.
 - status: proposed
-- source: decisions/0206-notification-is-the-record.md
+- source: decisions/0905-followups-are-passive.md
 - applies: core, tui, mac, ios
 - evidence: test, journey
 
@@ -644,10 +644,10 @@ While a needs-you notification is open, every surface MUST list it, whatever the
 - evidence: test, journey
 - critical: yes
 
-spec[notification.mission.wakes-manager]
-When a session in a mission needs you, Vapor MUST tell the mission's manager.
+spec[notification.mission.wakes-manager+2]
+When a session in a mission needs you through a request its client declared, Vapor MUST tell the mission's manager.
 - status: proposed
-- source: decisions/0206-notification-is-the-record.md
+- source: decisions/0904-detected-items-are-notifications.md
 - applies: core
 - evidence: test
 - note: A mission converted from the earlier version meets this only after a person gives it a manager.

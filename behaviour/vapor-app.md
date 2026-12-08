@@ -1,0 +1,451 @@
+# The Vapor app
+
+The Vapor app's main window shows sessions and missions as a grid of cells. Clicking a cell opens a session or mission panel on the right, and a Field panel can open beside it. The menu bar lists sessions with their summaries and lets the person answer what needs them without leaving it. This file covers the grid, the session panel, the Field panel and how an agent arranges it, project chips, the menu bar, editing a mission by chat, and accessibility.
+
+## The grid
+
+spec[session.grid.layout]
+The Vapor app's main window MUST show sessions as a grid of cells.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac, ios
+- evidence: test, journey
+
+spec[session.grid.cell-content]
+A session cell MUST show the session's title, project, state, model, fuel, and either its live activity or the summary of its newest response.
+- status: proposed
+- source: decisions/1100-session-cell.md
+- applies: mac, ios, tui, ui
+- evidence: test
+
+spec[session.grid.stable-order]
+A change of a session's state MUST NOT move its cell, except that a session whose native session ended moves to the finished sessions.
+- status: proposed
+- source: decisions/1101-grid-stable-order.md
+- applies: mac, ios
+- evidence: test
+
+spec[session.grid.reorder]
+A person MUST be able to reorder session cells by drag and drop.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac, ios
+- evidence: test, journey
+
+spec[session.grid.reorder-keyboard]
+Every reorder a person can make by dragging MUST also be possible from the keyboard and from a menu.
+- status: proposed
+- source: decisions/1101-grid-stable-order.md
+- applies: mac, ios, tui
+- evidence: test
+
+spec[session.grid.pin]
+A person MUST be able to pin a session, and pinned sessions MUST come before other sessions.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac, ios, tui
+- evidence: test
+
+spec[session.grid.context-menu]
+A session cell's context menu MUST offer rename, open in Rex, and archive.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac
+- evidence: test, journey
+
+spec[session.archive.reversible]
+Archiving a session MUST hide it from the live grid without ending the session or deleting its record, and unarchiving MUST restore it to its place.
+- status: proposed
+- source: decisions/1103-archive-is-a-flag.md
+- applies: core, mac, ios, tui
+- evidence: test
+- critical: yes
+
+spec[session.archive.list]
+The app MUST show archived sessions in the same grid when the person switches to the archive, with unarchive in each cell's context menu.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac, ios
+- evidence: test, journey
+
+spec[session.archive.still-notifies]
+An archived session's needs-you records MUST still reach the person.
+- status: proposed
+- source: decisions/1103-archive-is-a-flag.md
+- applies: core, mac
+- evidence: test
+
+spec[session.marks.synced]
+A session's pin, order, archive state, and the person's title MUST survive a restart and be the same on every device the person syncs.
+- status: proposed
+- source: decisions/1102-rank-by-fractional-keys.md
+- applies: core, mac, ios, tui
+- evidence: test
+
+spec[session.marks.order-converges]
+Two devices that hold the same marks records MUST draw the same order.
+- status: proposed
+- source: decisions/1102-rank-by-fractional-keys.md
+- applies: core, mac, ios, tui
+- evidence: test
+
+spec[session.archive.person-turn-returns]
+An archived session MUST return to the live grid when the person starts a turn in it after archiving it, and MUST NOT return because of agent activity alone.
+- status: proposed
+- source: decisions/1103-archive-is-a-flag.md
+- applies: core, mac, ios, tui
+- evidence: test
+
+spec[session.state.certainty]
+A surface MUST draw a session state inferred from timing differently from a declared one, by glyph shape and words, not by colour alone.
+- status: proposed
+- source: decisions/1100-session-cell.md
+- applies: mac, ios, tui
+- evidence: test
+
+spec[session.grid.scale]
+The grid MUST stay within its frame budget while it lists 2,000 sessions.
+- status: proposed
+- source: decisions/1100-session-cell.md
+- applies: mac
+- evidence: budget
+
+spec[mission.grid.section]
+Missions MUST appear in a section above the sessions in the grid, and clicking one MUST open it in the right panel.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac, ios
+- evidence: test, journey
+
+## The session panel
+
+spec[session.panel.open]
+Clicking a session cell MUST open the session's timeline in a panel on the right.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac, ios
+- evidence: journey
+
+spec[session.panel.terminal-button]
+The session panel's header MUST hold a button beside the title that opens the session in Rex, with the tooltip "Open in Rex".
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac
+- evidence: test, journey
+
+spec[session.turn.model-mark]
+Each turn MUST show its model by family name without a version, with a bar of fixed width beneath the name that shows the turn's effort.
+- status: accepted
+- source: owner 2026-12-08
+- applies: trail-ui, mac, ios, tui
+- evidence: test
+
+spec[fuel.turn.bar]
+Each turn MUST show its fuel as a bar scaled to the largest turn of the session, with the count to its right.
+- status: accepted
+- source: owner 2026-12-08
+- applies: trail-ui, mac, ios, tui
+- evidence: test
+
+spec[session.stats.widget]
+The session panel MUST show the session's turns, fuel, top three models with their shares, and active time in a floating widget at its top right.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac, ios
+- evidence: test, journey
+
+spec[session.stats.relative]
+The stats widget's bars MUST compare the session with all of the person's sessions and say which sessions the comparison covers.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac, ios, tui
+- evidence: test
+
+spec[session.stats.text-equivalent]
+Every statistic drawn as a bar MUST also be available as text to assistive technology.
+- status: proposed
+- source: decisions/1104-stats-bullet-bars.md
+- applies: mac, ios, tui
+- evidence: test
+
+spec[ui.motion.values-animate]
+Changes to numbers and bar lengths MUST animate unless the person has asked the system to reduce motion.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac, ios
+- evidence: test
+
+spec[ui.motion.reduced]
+When the person has asked the system to reduce motion, the app MUST replace movement with a crossfade or an instant change, and MUST apply a change of that setting without a restart.
+- status: proposed
+- source: decisions/1104-stats-bullet-bars.md
+- applies: mac, ios
+- evidence: test
+
+spec[ui.motion.no-layout]
+A data update that animates a number or a bar MUST NOT cause a layout pass of the grid or the timeline.
+- status: proposed
+- source: decisions/1104-stats-bullet-bars.md
+- applies: mac, ios
+- evidence: budget
+
+## The Field panel
+
+spec[field.panel.beside-session]
+The app MUST be able to show a Field panel to the right of the session or mission panel.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac, ios
+- evidence: journey
+
+spec[field.panel.three-columns]
+When the window is wide enough and the Field is open, the grid, the session or mission, and the Field MUST open as three columns of equal width.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac
+- evidence: test
+
+spec[field.panel.bottom-when-narrow]
+When the window is too narrow for three columns, or on a phone, the Field MUST show as a bottom panel.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac, ios
+- evidence: test
+
+spec[ui.panel.resizable]
+Every panel of the main window MUST be resizable, and the sizes MUST be remembered for each session view.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac
+- evidence: test
+
+spec[field.tab.several]
+The Field MUST hold several tabs.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac, ios, tui
+- evidence: test
+
+spec[field.tab.forum-pinned]
+A session's Field MUST have a pinned Forum tab filtered to the session's projects.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac, ios, tui, forum
+- evidence: test, journey
+
+spec[field.agent.tabs]
+A session's agent MUST be able to open, focus, and close tabs in its own session's Field.
+- status: accepted
+- source: owner 2026-12-08
+- applies: core
+- evidence: test
+
+spec[field.agent.visibility]
+A session's agent MUST be able to choose whether its Field is open when the person views the session.
+- status: accepted
+- source: owner 2026-12-08
+- applies: core, mac
+- evidence: test
+
+spec[field.agent.own-session-only]
+Under a session token, Vapor MUST refuse a Field command for any session other than the token's own.
+- status: proposed
+- source: decisions/1105-agent-arranges-tabs-live.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[field.agent.instructed]
+Vapor MUST tell a session's agent how to operate the Field and to show summaries of its work there.
+- status: accepted
+- source: owner 2026-12-08
+- applies: core
+- evidence: test
+
+spec[field.person.wins]
+When the person and the session's agent disagree about the Field's visibility or tabs, the person's choice MUST apply.
+- status: proposed
+- source: decisions/1106-person-arrangement-wins.md
+- applies: core, mac, ios
+- evidence: test
+- critical: yes
+
+spec[field.agent.no-reopen]
+Vapor MUST refuse an agent's request to reopen a tab the person closed.
+- status: proposed
+- source: decisions/1106-person-arrangement-wins.md
+- applies: core
+- evidence: test
+
+spec[field.agent.yields-focus]
+An agent's focus change MUST NOT apply while the person is working in that Field or typing in that session.
+- status: proposed
+- source: decisions/1106-person-arrangement-wins.md
+- applies: core, mac
+- evidence: test
+
+spec[field.agent.limits]
+Vapor MUST cap how many tabs a session's agent holds open and how often it may change them.
+- status: proposed
+- source: decisions/1105-agent-arranges-tabs-live.md
+- applies: core
+- evidence: test
+
+spec[field.tab.no-content]
+A Field tab record MUST hold references to views, to pages a session showed, or to browser tabs, and never a view's results, session content, or a URL.
+- status: proposed
+- source: decisions/1105-agent-arranges-tabs-live.md
+- applies: core
+- evidence: test
+
+spec[field.present.agent-tab]
+A page that a session shows the person as part of its response MUST open in the Field only as an agent-opened tab, under the agent's tab limits and the person's arrangement.
+- status: proposed
+- source: decisions/1111-presentation-opens-an-agent-tab.md
+- applies: core, mac
+- evidence: test, journey
+
+spec[field.tab.host-reports]
+The app MUST report each Field tab's size, visibility, and first-responder state to the tab's content, and MUST keep its published list of reserved shortcuts out of a web or browser tab.
+- status: proposed
+- source: decisions/1111-presentation-opens-an-agent-tab.md
+- applies: mac
+- evidence: test
+
+## Project chips
+
+spec[ui.chip.project-colour]
+Each project MUST have a colour chip from a palette of visually distinct colours, assigned so that the most distinct colours are used first.
+- status: accepted
+- source: owner 2026-12-08
+- applies: ui, mac, ios, tui
+- evidence: test
+
+spec[ui.chip.first-seen-order]
+Vapor MUST assign palette colours to projects in the order each project was first seen on any host.
+- status: proposed
+- source: decisions/1108-project-colour-is-stored.md
+- applies: core, ui
+- evidence: test
+
+spec[ui.chip.colour-stable]
+A project's chip colour MUST stay the same across restarts and devices until the person changes it.
+- status: proposed
+- source: decisions/1108-project-colour-is-stored.md
+- applies: core, mac, ios, tui
+- evidence: test
+
+spec[ui.chip.not-colour-alone]
+A project chip MUST show the project's name, so colour never identifies a project alone.
+- status: proposed
+- source: decisions/1108-project-colour-is-stored.md
+- applies: ui, mac, ios, tui
+- evidence: test
+
+spec[ui.panel.on-device]
+Panel sizes, grid density, and answer drafts MUST stay on the device and MUST NOT sync.
+- status: proposed
+- source: decisions/1112-panel-sizes-on-the-device.md
+- applies: mac, ios
+- evidence: test
+
+## The menu bar
+
+spec[session.menu-bar.summaries]
+Each menu bar row MUST show the summary of the session's newest response and, while the session works, the summary of its thinking and tool calls.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac
+- evidence: test, journey
+
+spec[session.menu-bar.last-turn]
+When a session's turn has ended, its menu bar row MUST show the summary of that turn and a way to answer what needs the person without leaving the menu bar.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac
+- evidence: test, journey
+
+spec[session.menu-bar.opens-app]
+Clicking a menu bar row MUST open the Vapor app at that session.
+- status: accepted
+- source: owner 2026-12-08
+- applies: mac
+- evidence: journey
+
+spec[needs-you.answer.draft-kept]
+An answer that has not been delivered MUST stay on the device until delivery is confirmed or the person discards it.
+- status: proposed
+- source: decisions/1109-inline-answers-grouped.md
+- applies: mac, ios, tui
+- evidence: test
+- critical: yes
+
+spec[needs-you.answer.once]
+A surface MUST resend an uncertain answer only with its original request id and only after reading that the record is still open.
+- status: proposed
+- source: decisions/1109-inline-answers-grouped.md
+- applies: mac, ios, tui
+- evidence: test
+- critical: yes
+
+spec[needs-you.answer.failure-said]
+When an answer cannot be delivered, the surface MUST say why and offer another way to give it.
+- status: proposed
+- source: decisions/1109-inline-answers-grouped.md
+- applies: mac, ios, tui
+- evidence: test, journey
+
+## Mission editing
+
+spec[mission.edit.chat]
+A person MUST be able to edit a mission by chatting with a medium-tier model run through Vapor's helper facility.
+- status: accepted
+- source: owner 2026-12-08
+- applies: core, mac, ios, tui
+- evidence: test, journey
+
+spec[mission.edit.proposal]
+A chat edit MUST change a mission only when the person accepts the proposed change.
+- status: proposed
+- source: decisions/1110-mission-edit-returns-a-proposal.md
+- applies: core, mac, ios, tui
+- evidence: test
+- critical: yes
+
+spec[mission.edit.guarded]
+An accepted chat edit MUST change only the fields its proposal named, and MUST be refused if any of those fields changed since the proposal.
+- status: proposed
+- source: decisions/1110-mission-edit-returns-a-proposal.md
+- applies: core
+- evidence: test
+
+spec[mission.edit.metered]
+The fuel of each chat edit call MUST be metered, capped per call, shown in the conversation, and counted as overhead against the mission, never as a session.
+- status: proposed
+- source: decisions/1110-mission-edit-returns-a-proposal.md
+- applies: core, mac
+- evidence: test
+
+## Accessibility and surfaces
+
+spec[ui.search.screen]
+The Vapor app MUST offer a search screen over sessions, turns, and Forum posts that opens a hit beside the grid and shows how much of the index its results cover.
+- status: proposed
+- source: decisions/1206-search-agent-output.md
+- applies: mac, ios, tui
+- evidence: test, journey
+- note: The search index, its ranking, and its named queries are in `search.md`.
+
+spec[ui.grid.assistive]
+Every action on a grid cell MUST be available to assistive technology as a named action.
+- status: proposed
+- source: decisions/1100-session-cell.md
+- applies: mac, ios
+- evidence: test
+
+spec[ui.app.shared-contracts]
+The iOS app and the terminal UI MUST draw cells, marks, chips, stats, and answers from the same component contracts and fixtures as the Mac app.
+- status: proposed
+- source: decisions/1100-session-cell.md
+- applies: ui, ios, tui
+- evidence: test

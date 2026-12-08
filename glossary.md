@@ -223,6 +223,68 @@ The named, pinned table of list prices that a fuel figure was computed with.
 - source: decisions/0103-fuel-derived-with-a-price-basis.md
 - never: rate card, price version
 
+term[pause]
+The state of a turn that is open and stopped, or ended early, until something happens: a person answers, a limit resets, or agents it started finish.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/0900-turn-states-from-ranked-signals.md
+- never: blocked, stall
+
+term[activity line]
+The one line that says what a working session is doing now: its newest thinking or response, and a summary of its tool calls.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/0901-activity-line-by-rule.md
+- never: status line
+
+term[digest]
+What Vapor derives from a finished turn with a model: a short summary, an outcome, a needs-you level, and the items that need the person.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/0903-final-digest-one-call.md
+- note: A recap is a deterministic rendering of a trail for another harness. A digest is model output for a person.
+
+term[helper call]
+A short, tool-free model call that Vapor makes for its own purposes on a harness in the pool. It is not a session.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/0910-helper-is-not-a-session.md
+- never: background session, side session
+
+term[project]
+A body of work that sessions do, identified by its repository across every clone, fork, and host, or by its folder when it has no repository.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1004-project-id-from-remote-joined-by-history.md
+- never: workspace, repo group
+
+term[model family]
+Every version of one named model line, such as each release of one vendor's mid-tier model. Vapor names a model by its family.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1007-families-from-vapor-catalog.md
+- never: model line, model name
+
+term[forge]
+A service that hosts repositories with pull requests, issues, and CI, such as GitHub or a self-hosted GitLab.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1002-recognizers-as-data.md
+- never: code host, git host
+
+term[active time]
+The time a session spent working: the union of its turns' working intervals, without waits for the person and without the pauses between turns.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1011-active-time-as-union.md
+- never: busy time, wall time
+
+term[error signature]
+One normalized line that identifies an error a tool or a client reported in a turn, with paths, numbers, and secrets removed.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1207-search-content-classes.md
+
 ## Missions
 
 term[mission]
@@ -337,6 +399,7 @@ The state of a session, mission, or request that cannot continue until a person 
 - source: owner 2026-12-07
 - never: blocked, waiting, attention
 - note: Shown as "Needs you" in interfaces.
+- note: Since 2026-12-08 it also covers side notes in a response that could be followed up. Vapor lists them as passive needs-you notifications that do not count toward the needs-you count (proposed, decision 0905).
 
 term[approval request]
 A client's question to the person before it runs a command, edits a file, or uses a tool.
@@ -491,11 +554,12 @@ A counter on a Forum post that rises by one on every change to its state or hold
 ## Fields and interface
 
 term[Field]
-A view on Vapor state that the person it belongs to can reshape: widgets of different rectangular sizes, placed by drag and drop, resized, and updated live.
+A panel beside a session or a mission that shows views in tabs. Each view on Vapor state belongs to the person, who can reshape it: widgets of different rectangular sizes, placed by drag and drop, resized, and updated live.
 - status: ruled
 - since: 2026-12-07
-- source: owner 2026-12-07
+- source: owner 2026-12-08
 - never: board
+- note: Since 2026-12-08 the Field is also the panel beside a session or a mission, and it holds tabs. The earlier meaning, a reshapeable view of widgets, stays for what a tab shows.
 - note: The owner names dashboards, control panels, and infinite canvases as layouts the composition seam builds. A Field may be any of them, so those words are not refused.
 - note: Owner: "Field is the name for one of these flexible malleable user-owned views on top of state."
 - note: Written with a capital F. A lowercase "field" keeps its usual meaning: a field of a record.
@@ -586,6 +650,36 @@ The text conventions a client uses in its messages: its math delimiters, its lin
 - since: 2026-12-07
 - source: decisions/0602-dialect-is-data.md
 - never: flavor, provider syntax
+
+term[grid]
+The main window's arrangement of session and mission cells.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1100-session-cell.md
+
+term[archive]
+A person's choice to hide a session or a mission from the live grid without ending or deleting it. Unarchive returns it.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1103-archive-is-a-flag.md
+- never: dismiss, hide
+- note: "Dismiss" stays the name of the CLI verb that removes a record from the daemon's list.
+
+## Search
+
+term[search index]
+The local, derived index Vapor keeps over sessions, turns, and Forum posts so they can be found by words, facts, and meaning. It can be deleted and rebuilt.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1200-search-derived-index.md
+- never: memory, knowledge base
+
+term[text tree]
+The folder of plain-text files, one per session and one per Forum thread, that Vapor keeps so grep and other file tools can search trails and Forum without Vapor.
+- status: proposed
+- since: 2026-12-08
+- source: decisions/1208-search-text-tree.md
+- never: mirror, export
 
 ## Projects
 
