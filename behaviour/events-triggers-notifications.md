@@ -28,12 +28,41 @@ When a component of Vapor changes state that it keeps outside the daemon's own s
 - applies: core, trail, browser
 - evidence: test
 
+spec[event.log.reconcile]
+When Vapor starts, it MUST record a correcting event for each harness and each session whose loaded state differs from the last event recorded for it.
+- status: proposed
+- source: decisions/0201-append-guarantee-by-family.md
+- applies: core
+- evidence: test
+
+spec[event.log.order]
+Vapor MUST give each event a position in the log, and a reader MUST receive events in position order.
+- status: proposed
+- source: decisions/0200-one-event-log-in-the-daemon-store.md
+- applies: core
+- evidence: test
+
+spec[event.cursor.resume]
+When a reader presents a position, Vapor MUST deliver every retained event after that position, in order, and then continue with new events.
+- status: proposed
+- source: decisions/0200-one-event-log-in-the-daemon-store.md
+- applies: core, tui, mac
+- evidence: test
+
 spec[event.envelope.identity]
 When an event arrives with the source and id of an event already recorded, Vapor MUST NOT record it again.
 - status: proposed
 - source: decisions/0200-one-event-log-in-the-daemon-store.md
 - applies: core
 - evidence: test, model
+
+spec[event.trust.legacy]
+Vapor MUST mark an event that arrives through the released event route of version 1 as legacy.
+- status: proposed
+- source: decisions/0205-local-requests-need-a-token-and-no-page.md
+- applies: core
+- evidence: test
+- critical: yes
 
 spec[event.envelope.subject]
 An event MUST name what it is about in the reference form `<kind>/<id>`.
@@ -43,6 +72,21 @@ An event MUST name what it is about in the reference form `<kind>/<id>`.
 - evidence: test
 - note: Forum references and internal links in rendered sessions use the same form.
 
+spec[event.type.registered]
+Vapor MUST refuse an event whose type is not built in or declared by an installed plugin.
+- status: proposed
+- source: decisions/0200-one-event-log-in-the-daemon-store.md
+- applies: core, plugins
+- evidence: test
+
+spec[event.type.reserved]
+Outside a family granted to it, a plugin or a local program MUST NOT be able to record an event of a built-in type with any trust mark other than legacy.
+- status: proposed
+- source: decisions/0205-local-requests-need-a-token-and-no-page.md
+- applies: core, plugins
+- evidence: test
+- critical: yes
+
 spec[event.content.no-prompt-text]
 An event of a built-in type MUST NOT contain prompt text or model output.
 - status: proposed
@@ -50,6 +94,13 @@ An event of a built-in type MUST NOT contain prompt text or model output.
 - applies: core, trail
 - evidence: test
 - critical: yes
+
+spec[event.retention.keeps-open-work]
+Vapor MUST NOT remove an event that an unfinished firing or an open notification refers to.
+- status: proposed
+- source: decisions/0200-one-event-log-in-the-daemon-store.md
+- applies: core
+- evidence: test
 
 spec[event.compat.released-readers]
 Programs and plugins built for a released version MUST keep receiving events in the formats that version defined.

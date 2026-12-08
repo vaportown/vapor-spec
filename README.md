@@ -7,7 +7,7 @@ vapor-spec gives each concept in the Vapor projects one name, states the behavio
 The Vapor products share words such as harness, session, trail, and fuel. They have to agree on what each word means and on how each feature behaves, and this repository is where both are written down.
 
 - **One name per concept.** [`glossary.md`](glossary.md) defines 75 terms. When a concept is renamed, its entry records the old name, and the tool counts every use that is left in each repository until the count is zero.
-- **Behaviour as short statements.** [`behaviour/`](behaviour) holds 431 statements in 15 files. Each has a stable id such as `mission.fuel.stop`, one or two sentences that say what MUST, MUST NOT, or MAY happen, and the components it applies to.
+- **Behaviour as short statements.** [`behaviour/`](behaviour) holds 438 statements in 15 files. Each has a stable id such as `mission.fuel.stop`, one or two sentences that say what MUST, MUST NOT, or MAY happen, and the components it applies to.
 - **Reasons beside the rules.** [`decisions/`](decisions) holds 82 decision records. Each explains why a term or a statement reads as it does and which alternatives were set aside.
 - **A check that uses no model.** The `vapor-spec` tool builds `index.json` from these files. A product repository pins a copy, cites statements from its code and tests, and runs `vapor-spec check` in CI. The tool uses no network and no model.
 
@@ -48,12 +48,12 @@ Every entry says who decided it. A status tells you how far to rely on an entry.
 | Term | `ruled` | The owner chose the name. A name it replaced is counted in every repository until none is left. | 18 |
 | Term | `proposed` | An agent chose the name, and the owner has not ruled on it. | 57 |
 | Statement | `accepted` | The owner's own text states the behaviour. The source reads `owner` and a date. | 96 |
-| Statement | `proposed` | A design choice that waits for the owner. The source is the decision record that explains it. | 333 |
+| Statement | `proposed` | A design choice that waits for the owner. The source is the decision record that explains it. | 340 |
 | Statement | `retired` | The behaviour is not required. The entry stays in its file, so its id is never used again. | 2 |
 
 Build against an accepted statement as a requirement. Treat a proposed statement as the current design: it says what an implementation should do, and the owner may change it.
 
-114 statements also carry `critical: yes`. Their authors marked them as the ones whose failure costs the most, such as session content that leaves the host or a released app that stops working.
+116 statements also carry `critical: yes`. Their authors marked them as the ones whose failure costs the most, such as session content that leaves the host or a released app that stops working.
 
 Two more states exist, and nobody writes them by hand. A statement is *implemented* in a component when that component's repository cites it with an `impl` marker, and *verified* when a `verify` marker cites it and its evidence resolves.
 
@@ -64,7 +64,7 @@ Two statements are retired, one in `missions.md` and one in `vapor-ui.md`; the t
 | File | Covers | Accepted | Proposed |
 | --- | --- | --- | --- |
 | [`trail.md`](behaviour/trail.md) | Trail ids, trail events, fuel figures, session content and privacy, the recap passed at a switch, and lifecycle events | 9 | 40 |
-| [`events-triggers-notifications.md`](behaviour/events-triggers-notifications.md) | The event log, schedules, webhooks, firings, notifications, needs you, and answers | 12 | 34 |
+| [`events-triggers-notifications.md`](behaviour/events-triggers-notifications.md) | The event log, schedules, webhooks, firings, notifications, needs you, and answers | 12 | 41 |
 | [`plugins.md`](behaviour/plugins.md) | Where plugin code runs, declared records, capabilities, triggers, and permissions | 1 | 11 |
 | [`missions.md`](behaviour/missions.md) | The manager and its decisions, wakes and runs, sessions that pause and continue, fuel budgets, and the journal | 14 | 39 |
 | [`harnesses.md`](behaviour/harnesses.md) | Harnesses and provider logins, switching a session by hand, and rotation at a usage limit | 5 | 16 |
@@ -78,7 +78,7 @@ Two statements are retired, one in `missions.md` and one in `vapor-ui.md`; the t
 | [`forum.md`](behaviour/forum.md) | Forum records, references, writes, permissions, events, needs you, and sync | 6 | 41 |
 | [`naming.md`](behaviour/naming.md) | One name per concept, renames, wire formats, and old names that keep working | 6 | 32 |
 | [`spec.md`](behaviour/spec.md) | This repository: the spec pin and the check | 1 | 8 |
-| Total | | 96 | 333 |
+| Total | | 96 | 340 |
 
 A statement lives in one file, and other files cite its id. An id starts with a glossary term or an area, so `fuel.session.shown` sits with session rendering in `vapor-trail-ui.md` while `fuel.session.every` sits in `trail.md`. `show` and `find` locate an id wherever it lives.
 
@@ -189,7 +189,7 @@ python3 -m unittest discover -s tests
 
 The tool checks names and citations. It cannot tell whether a current name is used with the wrong meaning, whether a test would catch a broken behaviour, or whether evidence passes; the CI that runs the tests decides that. It reads text line by line and parses no programming language, so an `ignore` pattern or an exception settles any case the word splitter gets wrong.
 
-Most of the specification is proposed. 333 of 431 statements and 57 of 75 terms wait for the owner, and each of them can change.
+Most of the specification is proposed. 340 of 438 statements and 57 of 75 terms wait for the owner, and each of them can change.
 
 ## License
 
