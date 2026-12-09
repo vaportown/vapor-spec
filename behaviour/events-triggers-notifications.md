@@ -302,30 +302,30 @@ Vapor MUST stop a chain of triggers that grows past a fixed length, and MUST rep
 
 ## Missions and overlap
 
-spec[trigger.mission.default]
-When a mission is created with no trigger, Vapor MUST give it a trigger that fires once a day on a loose schedule.
+spec[trigger.mission.default+2]
+When a mission is created as standing work with no trigger, Vapor MUST give it a trigger that fires once a day on a loose schedule.
 - status: accepted
-- source: owner 2026-12-07
+- source: owner 2026-12-09
 - applies: core
 - evidence: test
-- note: Open question for the owner: with every session in a mission, this could give every quick prompt a daily trigger. The proposed reading applies it only to a mission created as standing work with no rule. Until the owner rules, this statement stands as written (decision 1600).
+- note: `standing work` is defined in the glossary (decision 1608).
 
-spec[trigger.overlap.no-second-session]
-While a session of a mission is running, a firing of that mission's trigger MUST NOT start another session.
+spec[trigger.overlap.no-second-session+2]
+While a session of a mission is running, a firing of that mission's trigger MUST NOT start another session, except that a kept mission or a group mission MAY run several sessions at once, up to its limit.
 - status: accepted
-- source: owner 2026-12-07
+- source: owner 2026-12-09
 - applies: core
 - evidence: test, model
 - critical: yes
-- note: Open question for the owner: a kept or group mission may run several sessions at once up to its limit (`limits.parallel.waits`), so a firing could start a session while another runs. Until the owner rules, this statement stands as written (decision 1806).
+- note: The limits' values and how a start waits for a free slot are proposed (`limits.parallel.waits`) (decision 1608).
+- note: `kept mission` and `group mission` are defined in the glossary; `mission.group.from-list` says how a group mission starts.
 
-spec[trigger.overlap.pending-to-manager]
-When a session of a mission ends, Vapor MUST wake the manager and tell it how many firings arrived while the run was open, and when.
+spec[trigger.overlap.pending-to-manager+2]
+When a session of a mission that has a manager ends, Vapor MUST wake the manager and tell it how many firings arrived while that session ran, and when.
 - status: accepted
-- source: owner 2026-12-07
+- source: owner 2026-12-09
 - applies: core
 - evidence: test, model
-- note: Open question for the owner: with missions as actors, pending firings are mailbox entries, and this statement applies only to a mission that has a manager (`manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600).
 
 spec[trigger.overlap.policy]
 Each trigger MUST have one overlap policy that says what a firing does while the trigger's target is busy, and the policy MUST be to merge into one pending firing unless the person chose another.

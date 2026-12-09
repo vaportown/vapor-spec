@@ -374,17 +374,17 @@
         "journey"
       ],
       "file": "behaviour/approval-requests.md",
-      "hash": "sha256:f10a344e95e2746a0a0c04c46235a4782ce28fb2292d3f1afa45404b29281af7",
+      "hash": "sha256:15181ba8316767019e7f1f3db4cf069dd310de872bfe9914b222ec16d0b88d58",
       "line": 9,
       "note": [
         "Owner: \"i think there's probably a lot we can approve around permission prompts, automatically approving them\".",
-        "Open question for the owner: with approvals as Decisions, a rule of a mission that holds the grant to decide approvals may allow one simple command before the judge is asked (`decision.approval.one-simple-command`). Until the owner rules, this statement stands as written (decision 1505)."
+        "What counts as one simple command is the proposed `decision.approval.one-simple-command` (decision 1608)."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-08",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "When a client shows an approval request, Vapor MAY approve it for the person once a judge approves it.",
-      "version": 1,
+      "text": "When a client shows an approval request, Vapor MAY approve it for the person once a judge approves it, or, before the judge is asked, when the request is one simple command and a rule of a mission that holds the grant to decide approvals allows it.",
+      "version": 2,
       "was": []
     },
     "claim.act-bound-enforced": {
@@ -2212,16 +2212,16 @@
         "test"
       ],
       "file": "behaviour/definitions.md",
-      "hash": "sha256:958cb53f779808d422b3a0a6fbf22fb5045860543357110b6cc58ec3a0657849",
+      "hash": "sha256:3c26b51030f397042d4ad5023cb610a44022c10aeb3f5bacd23a5f1760cf5d4f",
       "line": 95,
       "note": [
-        "Open question for the owner: the proposed self-change limits (`evolve.limits.held`, `evolve.person-items-locked`, `evolve.agent-rules-bounded`, `evolve.flap-hold`, `placement.self.loosening-asks`, `routing.scope.spend-widening`, and `program.self-change.language`) send some changes to the person, which narrows this statement. Until the owner rules, this statement stands as written (decision 1507)."
+        "Which changes go to the person is proposed: `evolve.limits.held`, `evolve.person-items-locked`, `evolve.agent-rules-bounded`, `evolve.flap-hold`, `placement.self.loosening-asks`, `routing.scope.spend-widening`, and `program.self-change.language` (decision 1608)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "A mission's own agents MUST be able to change its definition without asking unless the mission is set to ask.",
-      "version": 1,
+      "text": "A mission's own agents MUST be able to change its definition without asking unless the mission is set to ask, and some changes MUST still go to the person.",
+      "version": 2,
       "was": []
     },
     "field.address.kind-unique": {
@@ -6788,7 +6788,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:43f3db758f926664da4da22ad3b2993e9a6518daaff8acd0be30b3c0dcf6c226",
-      "line": 94,
+      "line": 91,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0303-manager-chooses-daemon-guarantees.md",
@@ -6808,7 +6808,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:997637f45122b0b3be2e72e5ba38b58fa1ccb11da3b1f69a1c558eab6599a93e",
-      "line": 86,
+      "line": 83,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0304-one-token-per-caller.md",
@@ -6828,7 +6828,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6a857b74db036efddc836f92713c28bdb343f2d46c48a3695480cf8bb8d4cd61",
-      "line": 102,
+      "line": 99,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0303-manager-chooses-daemon-guarantees.md",
@@ -6848,7 +6848,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:f31af1ed7fdaa1e290963105c8d2c35a41b337c5a2a9fedbf4ccc068cf22a9fb",
-      "line": 78,
+      "line": 75,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
@@ -6862,25 +6862,22 @@
         "core"
       ],
       "critical": false,
-      "editorial": [
-        "sha256:f093cf46d6ce575c1d190b81106226bf012364ca61d78dbd01036b8917348849"
-      ],
+      "editorial": [],
       "evidence": [
         "test",
         "journey"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:6f92d4333d9a93a11fd9ef27a82686b8200c2ec65a0cc2fbd1e6452a3bde50a7",
-      "line": 58,
+      "hash": "sha256:0382f36158ffd8e0642e1c5ce15e6999b62db0583b0fca4715734d1669a186c3",
+      "line": 56,
       "note": [
-        "The manager sees the firings that `trigger.overlap.pending-to-manager` reports and decides whether to start another session.",
-        "Open question for the owner: with missions as actors, a mission has no run, and this statement applies only to a mission that has a manager (`manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600)."
+        "The manager sees the firings that `trigger.overlap.pending-to-manager` reports and decides whether to start another session."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "When a session of a mission ends, the manager MUST decide whether to run again and whether cleanup or a notification is needed.",
-      "version": 1,
+      "text": "When a session of a mission that has a manager ends, the manager MUST decide whether to start another session and whether cleanup or a notification is needed.",
+      "version": 2,
       "was": []
     },
     "manager.failure.default": {
@@ -6895,7 +6892,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:fef25049a9a6b7c994ab1489609860d4d549d66b3e49221d10cc1155e44969fb",
-      "line": 109,
+      "line": 106,
       "note": [
         "With missions as actors, the default is the safe default of the Decision the manager did not answer (`decision.deadline-safe`)."
       ],
@@ -6918,7 +6915,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:79c2e2e060424b0be4f779d236f13ee341ef1ec398bc86f065f086138e31c6a1",
-      "line": 43,
+      "line": 42,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -6961,7 +6958,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:e08d0fb525d1eec407a8c0321640cfe827d583c36d70efd12977840c0a0e284f",
-      "line": 127,
+      "line": 124,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0303-manager-chooses-daemon-guarantees.md",
@@ -6980,16 +6977,16 @@
         "test"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:a0058d502061e9e8e8fe04eeaaa916bf2f984c8aee569555a75d4345f532ff8b",
+      "hash": "sha256:a29139759a03e78b9ff36c966f5a47b77f369e444a572ee6fa74ac91f99f8bc4",
       "line": 11,
       "note": [
-        "With every session in a mission, a manager behind every quick prompt would be a model running where nobody asked for one (decision 1600). Whether any other mission has no manager is the proposed `manager.mission.self-waking`."
+        "What counts as waking on its own is the proposed `manager.mission.self-waking` (decision 1608)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "Every mission MUST have a manager, except an ephemeral mission under the built-in ephemeral definition, with no rules or program of its own, which MUST NOT have one.",
-      "version": 2,
+      "text": "A mission that wakes on its own MUST have a manager, and a mission that does not, such as a kept mission that never wakes on its own, MUST NOT have one.",
+      "version": 3,
       "was": []
     },
     "manager.mission.self-waking": {
@@ -7002,16 +6999,14 @@
         "test"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:e5f914e8eb479f18173baaa7281c70fce37fd3d90c8eaefdc68b5a7cca01bce5",
+      "hash": "sha256:69f5f75b481c44bf2d51f47dbf9fd470e02c662c869ad02e3496a54d1c1c2553",
       "line": 19,
-      "note": [
-        "This narrows `manager.mission.every` further and is proposed; until the owner rules, a kept mission has a manager (decision 1600)."
-      ],
+      "note": [],
       "replaced-by": null,
       "source": "decisions/1600-every-session-in-a-mission.md",
       "status": "proposed",
-      "text": "A mission MUST have a manager only when a rule or a schedule wakes it on its own; a kept mission that only the person prompts MUST NOT have one.",
-      "version": 1,
+      "text": "Vapor MUST count a mission as waking on its own when a rule or a schedule of its own can wake it without the person.",
+      "version": 2,
       "was": []
     },
     "manager.model.mid-tier": {
@@ -7025,7 +7020,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:8b3a49b76f53e03ef8eb5a3c57bc3ce328a434e8a91a1c24321d72eda56f5cb1",
-      "line": 27,
+      "line": 26,
       "note": [
         "Owner: \"a session using a midtier model, neon/sol/opus (we should have a specific routing rule around this)\". `routing.rule.manager` is that rule."
       ],
@@ -7048,7 +7043,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:2346a79af28da5da0316f42be794f6f5dc0e0273e1f3153f202bb19a287d0ca6",
-      "line": 135,
+      "line": 132,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0303-manager-chooses-daemon-guarantees.md",
@@ -7068,7 +7063,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:267ffc0bade36f109622cec3e8c34871b3d290d6cc081cf04559c0567c089af5",
-      "line": 67,
+      "line": 64,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0302-manager-fresh-print-turns.md",
@@ -7089,7 +7084,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:b7b76b920f56ac38d236f9bcae8aed4b28d93aea14f2cf800144c4975321fb16",
-      "line": 35,
+      "line": 34,
       "note": [
         "Owner: \"it should only take short turns.\""
       ],
@@ -7111,16 +7106,14 @@
         "journey"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:f1c99f0309ddbc5bb8bf32b755b00ef07603333ea8628670f4519808630bceba",
-      "line": 50,
-      "note": [
-        "Open question for the owner: with missions as actors, a mission has no run, and this statement applies only to a mission that has a manager (`manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600)."
-      ],
+      "hash": "sha256:1a50adc7bf88598709b4a7bab42f1d87a9ff81a5b8696ae562f35cd8bad74e51",
+      "line": 49,
+      "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "When a trigger wakes a mission, its manager MUST decide whether to run.",
-      "version": 1,
+      "text": "When a trigger wakes a mission that has a manager, the manager MUST decide whether to start a session.",
+      "version": 2,
       "was": []
     },
     "markdown.budget.degrade": {
@@ -7736,21 +7729,19 @@
         "ui"
       ],
       "critical": false,
-      "editorial": [
-        "sha256:c4d15f0c7c582d66a7bff54becf491fdc27a156ca7a3edc7aec82eb0ea4079ea"
-      ],
+      "editorial": [],
       "evidence": [
         "test"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:9d1adacea04aea4e26148c2a1293930c67c0e76838cc5244db55724ec6998113",
+      "hash": "sha256:340f3fcf3a94d38b146dc245531055024056e191caa75aaae5723b7e3a28eea8",
       "line": 434,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
       "status": "proposed",
-      "text": "Mission state, runs, journal, and fuel MUST be offered as named queries, and mission commands as named actions, so that a Field view can use them.",
-      "version": 1,
+      "text": "Mission state, journal, and fuel MUST be offered as named queries, and mission commands as named actions, so that a Field view can use them.",
+      "version": 2,
       "was": []
     },
     "mission.domain.prompt-into": {
@@ -8044,7 +8035,7 @@
       "hash": "sha256:54e26ac3b69392dd0861b5ccaf3996aa0c3648319d9ea3ad5f8f7239ac7d2818",
       "line": 44,
       "note": [
-        "This is the exception in `manager.mission.every`, which is what a plain session gets. Whether any other mission has no manager is `manager.mission.self-waking` (decision 1600)."
+        "A plain session does not wake on its own, so `manager.mission.every` also gives it no manager (decision 1608)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -8103,14 +8094,14 @@
         "test"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:51419fa1cb6fd402e4594a0fc772bbf77bea0b3dc6c5d350465507c1640e6bc3",
+      "hash": "sha256:1a196c2be6ab1290f4c7895216cee0ecba93ba815c6b0740b4d3d0da734751cd",
       "line": 387,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
       "status": "proposed",
-      "text": "When a run opens, pauses, continues, or closes, Vapor MUST emit an event in the same transaction.",
-      "version": 1,
+      "text": "When a mission starts, pauses, continues, or ends, Vapor MUST emit an event in the same transaction.",
+      "version": 2,
       "was": []
     },
     "mission.event.no-text": {
@@ -8166,7 +8157,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:8681fbc78a4b0b36506ae4a07c5023203c902d96d03e9f8001b687c58e1fd5ac",
-      "line": 281,
+      "line": 280,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8190,10 +8181,11 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:3b05a89c38b5b036ea9f4d83950774aa98ac091efbceb744b2fb1f660615d78a",
-      "line": 302,
+      "line": 301,
       "note": [
         "Owner: the default kind of trigger \"runs daily, and has reasonably daily + weekly fuel budgets that cap it.\" The owner also says \"setting a fuel budget should be optional\", so a person can remove them (`mission.fuel.optional`, `mission.fuel.tune`). Their starting limits wait on the owner.",
-        "Open question for the owner: with every session in a mission, this could give every quick prompt a daily trigger and fuel budgets. The proposed reading applies it only to a mission created as standing work with no rule; ephemeral and kept missions get neither. Until the owner rules, this statement stands as written (decision 1600)."
+        "Only a mission created as standing work gets the default daily trigger (`trigger.mission.default`), and so these budgets; a quick prompt gets neither (decision 1608).",
+        "`standing work` is defined in the glossary."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8238,16 +8230,16 @@
         "test"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:94800143e1fb5b7e7962238e3e5267269899eab3e22dc0945ce50faad85e15fa",
-      "line": 265,
+      "hash": "sha256:1b2b701cb879c17d4bf2d2e622e4a9ba9602886b9bad3a931f5729beb68cc0aa",
+      "line": 264,
       "note": [
-        "Open question for the owner: with every session in a mission, \"outside a mission\" no longer occurs. The proposed reading is that an ephemeral mission has no fuel budget, so a plain session is never stopped for fuel (`mission.ephemeral.no-fuel-stop`). Until the owner rules, this statement stands as written (decision 1600)."
+        "That the built-in ephemeral definition itself carries no fuel budget is the proposed `mission.ephemeral.no-fuel-stop` (decision 1608)."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "Vapor MUST NOT stop, pause, or refuse a session for fuel outside a mission.",
-      "version": 1,
+      "text": "A session in an ephemeral mission under the built-in ephemeral definition, with no rules or program of its own, MUST have no fuel budget, and Vapor MUST NOT stop, pause, or refuse it for fuel.",
+      "version": 2,
       "was": []
     },
     "mission.fuel.optional": {
@@ -8265,7 +8257,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:ef270318f04f7f160f4fe08b6e5eb1413a06ff860a62b5b26152cbbe74010d90",
-      "line": 258,
+      "line": 257,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8285,7 +8277,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:734aab225a2301e2ef55712e3543dd39e72c9e353c93703f90843ff7d3afe6fa",
-      "line": 288,
+      "line": 287,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8306,7 +8298,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:8dfd444f3b677cd31f95b67d21dcdb0728de148e93c3a9c5144e201557ee4f52",
-      "line": 273,
+      "line": 272,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8330,7 +8322,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6b4655c81e16157f26566b024ccfdde67cc633107c12575c3eb923351f99b86e",
-      "line": 295,
+      "line": 294,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -9005,23 +8997,21 @@
         "ui"
       ],
       "critical": false,
-      "editorial": [
-        "sha256:3fd5c68a2d47f609ffa5968a3d4782d3e52dd1dbb3ac6bc3e18a3331450e757b"
-      ],
+      "editorial": [],
       "evidence": [
         "test"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:5cf36e50166d6a07c710e7739f023ef1d2a73bcadb22fb17f3539a038566287b",
-      "line": 206,
+      "hash": "sha256:0b25825339bba05b7434b532ad588fa7ce101304819768b8f3ce4a657601cd73",
+      "line": 205,
       "note": [
-        "A mission id is chosen by a person and is unique only on its host. A run id is unique on its own."
+        "A mission id is chosen by a person and is unique only on its host. Runs are no longer a concept of missions (decision 1608)."
       ],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
       "status": "proposed",
-      "text": "A reference to a mission or a run that leaves the host running the mission MUST name that host.",
-      "version": 1,
+      "text": "A reference to a mission that leaves the host running the mission MUST name that host.",
+      "version": 2,
       "was": []
     },
     "mission.restart.no-step-twice": {
@@ -9098,9 +9088,10 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:b3d26d50f18d37730efca5d3cdbbcd81ff72c01ef61ff3298c505906f053555e",
-      "line": 183,
+      "line": 181,
       "note": [
-        "Retired when missions became actors: a mission has no runs to hold open; a paused session stays the mission's child (decision 1500)."
+        "Retired when missions became actors: a mission has no runs to hold open; a paused session stays the mission's child (decision 1500).",
+        "Runs are no longer a concept of missions, so this stays retired (decision 1608)."
       ],
       "replaced-by": null,
       "source": "decisions/0300-run-above-session-start.md",
@@ -9121,9 +9112,10 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:c13ce4858a52c5c774cdcac1054df8e6a31af9e3700135845f11ea8b8fa2f20a",
-      "line": 173,
+      "line": 170,
       "note": [
-        "Retired when missions became actors: a mission has no single run slot; its sessions are bounded by its limit on sessions running at once (decision 1500)."
+        "Retired when missions became actors: a mission has no single run slot; its sessions are bounded by its limit on sessions running at once (decision 1500).",
+        "Runs are no longer a concept of missions, so this stays retired (decision 1608)."
       ],
       "replaced-by": "limits.parallel.waits",
       "source": "decisions/0300-run-above-session-start.md",
@@ -9146,7 +9138,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:5adf2f3e42eb1ba0f75841c0c902f871833a6f6f00ee92c9f722184a253a0b08",
-      "line": 218,
+      "line": 217,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -9167,7 +9159,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6cf4dc05f684aaba1d5a12267e27d83f957486c9b1d14a8b3c4bd4e4e5d78218",
-      "line": 225,
+      "line": 224,
       "note": [
         "Outside a mission, `session.rotation.none-left` puts such a session in needs you. Inside a mission this statement applies instead, because no person has to act."
       ],
@@ -9189,7 +9181,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:5d46680765439accaa73ab4dc01ba27196f45505b974752a71eed7cf5c875bc8",
-      "line": 233,
+      "line": 232,
       "note": [
         "The fuel figure behind a stop is the daemon's alone: `fuel.session.running`."
       ],
@@ -9272,7 +9264,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:340ea73a7bf471f55a7c67527cdc5221bc5639ae3d4d779e850050aed91f4e76",
-      "line": 191,
+      "line": 190,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0300-run-above-session-start.md",
@@ -9293,7 +9285,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:4fb5f70235cc0548d9da8b91f91f04aa07b409906754ebeb8c8b96fd2c744f65",
-      "line": 199,
+      "line": 198,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0300-run-above-session-start.md",
@@ -9565,16 +9557,16 @@
         "test"
       ],
       "file": "behaviour/missions-and-sessions.md",
-      "hash": "sha256:820d80c9cc356d28d0b07516fc07d4aedba2aa35c65f2f7b7b08d7450480bb87",
+      "hash": "sha256:5e841ca246c76c3e6afdba0a9a1e2115a2571036d06033d80f540e67c074ff2b",
       "line": 275,
       "note": [
-        "Open question for the owner: the proposed `mission.sync.kept-only` syncs only kept missions, so an ephemeral mission's definition and summary would not sync. Until the owner rules, this statement stands as written (decision 1607)."
+        "What the person's devices may read on demand is the proposed `mission.journal.on-demand` (decision 1608)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "A mission's definition and summary MUST sync to the person's other devices, and its journal MUST NOT be synced.",
-      "version": 1,
+      "text": "A kept mission's definition and summary MUST sync to the person's other devices, and a mission's journal MUST NOT be synced.",
+      "version": 2,
       "was": []
     },
     "mission.sync.kept-only": {
@@ -9593,8 +9585,8 @@
       "line": 283,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/1607-mission-summary-and-sync.md",
-      "status": "proposed",
+      "source": "owner 2026-12-09",
+      "status": "accepted",
       "text": "Vapor MUST sync the definition and summary only of kept missions.",
       "version": 1,
       "was": []
@@ -9611,7 +9603,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:999ce4ba56cd821c1b62a33d41e0cf5c7ffb5fa23b7e51844331e39a17624b21",
-      "line": 242,
+      "line": 241,
       "note": [
         "This is the stop protocol that `session.ultra.fuel-guard` cites.",
         "Interrupting on projected spend can stop a turn before it crosses the budget, which goes beyond the owner's `mission.fuel.stop`. The owner decides."
@@ -9681,7 +9673,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:f2dde359b115ed0260464a58535e17e5990d870eae8d0f54f0387c917c391b30",
-      "line": 146,
+      "line": 143,
       "note": [
         "Retired when missions became actors: every reason to act is a mailbox entry, and `mission.mailbox.no-loss` accounts for each one (decision 1500)."
       ],
@@ -9704,7 +9696,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:2541d62ae4830ca37daa45222eec334cd9962f0025d2a32cb155d9d9b8fcafa1",
-      "line": 165,
+      "line": 162,
       "note": [
         "Missions that run today still wake on an answer this way. Once missions run as actors, `forum.needs-you.mission-resumes` replaces it (decision 1500)."
       ],
@@ -9726,7 +9718,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:0dad0ff18029d84a2b1fd1457e58878a1ec4c87ac37d6904fb0dcc390bcbf5a8",
-      "line": 118,
+      "line": 115,
       "note": [
         "Retired when missions became actors: what a mission does when no handler answers is the Decision's safe default (decision 1500)."
       ],
@@ -9749,7 +9741,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:f6a3884b24b7cb6d4c30d7804d449452a335b5a0b364ddd72ad218e066d8cfeb",
-      "line": 156,
+      "line": 153,
       "note": [
         "Retired when missions became actors: entries that coalesce are counted by `mission.mailbox.no-loss` (decision 1500)."
       ],
@@ -9774,14 +9766,14 @@
         "journey"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:89795a0261accf13eb3bd7e2b97660ba727d0a150d1fb1b5281c69f6306ed0d7",
+      "hash": "sha256:49c5482dacaafe1206a295d74c602fbf3306935c0b943cf4b4fcc77916f51474",
       "line": 380,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
       "status": "proposed",
-      "text": "For any mission, Vapor MUST be able to say why its latest run started, did not start, paused, or stopped.",
-      "version": 1,
+      "text": "For any mission, Vapor MUST be able to say why it last started a session, did not start one, paused, or stopped.",
+      "version": 2,
       "was": []
     },
     "naming.compat.alias": {
@@ -14023,17 +14015,17 @@
         "test"
       ],
       "file": "behaviour/ultra-mode.md",
-      "hash": "sha256:d2ef5bae5bdaa68ae6e5d5e0b064575d1cf4bd99d13b6d32067fd3b7d36d0ba1",
+      "hash": "sha256:08aa27d5aef4864da368dcc4fec09986000504868d149f86879f0480fdb5e717",
       "line": 32,
       "note": [
         "`manager.decision.limited` holds a manager to the ultra mode size its mission allows.",
-        "Open question for the owner: with routing as scoped settings, ultra mode for a mission's sessions is the mission's ultra routing setting rather than a mode the manager turns on. Until the owner rules, this statement stands as written (decision 1803)."
+        "Which scopes set it, and how the nearest wins, are the proposed `routing.scope.*` statements (decision 1608)."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "Ultra mode MUST be a built-in mode of missions, and a mission's manager MUST be able to turn it on for a session it starts.",
-      "version": 1,
+      "text": "Ultra mode MUST be a scoped setting rather than a flag of a mission, and a mission's manager MUST be able to turn it on for a session it starts.",
+      "version": 2,
       "was": []
     },
     "routing.ultra.needs-confidence": {
@@ -19223,7 +19215,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:96a4507be1fa0e09b64e2c4931bb981ecb1ed7698403d05452705eea312c2ba7",
-      "line": 143,
+      "line": 142,
       "note": [
         "Owner: \"render it somehow in the session, just as we should render account switches\"."
       ],
@@ -19249,7 +19241,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:4bd0e9372c590a166f4872bd141dcfdd9b5c95b8d5f59eee8d179c144f75a95e",
-      "line": 135,
+      "line": 134,
       "note": [
         "Owner: \"we can use the vapor icon to indicate when vapor like takes over and moves things along automatically\"."
       ],
@@ -19298,17 +19290,16 @@
         "test"
       ],
       "file": "behaviour/approval-requests.md",
-      "hash": "sha256:bfa88fc9272c6c1850ccccbf010945cde13b116cd063e8f03b25ae1e0d63325b",
+      "hash": "sha256:66329d726a9edb8920df13ca04fa59d4f1144a4d15c0719cf0b9bfecf20bf95d",
       "line": 126,
       "note": [
-        "Owner: \"we should keep a log of this though as part of trail\".",
-        "Open question for the owner: when a rule rather than the judge answers an approval request, the record names the rule. Until the owner rules, this statement stands as written (decision 1505)."
+        "Owner: \"we should keep a log of this though as part of trail\"."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-08",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "The trail MUST record every approval request of its session and its outcome, with who answered it, the judge's provider and model, and the judge's reason.",
-      "version": 1,
+      "text": "The trail MUST record every approval request of its session and its outcome, with who answered it, the judge's provider and model, and the judge's reason, and, when a rule answered it, that rule.",
+      "version": 2,
       "was": []
     },
     "trail.cli.staged-forms": {
@@ -21320,16 +21311,16 @@
         "test"
       ],
       "file": "behaviour/events-triggers-notifications.md",
-      "hash": "sha256:ffec5d17a4adf9465f97a93bff1dde0c1d761e9aa18c3a9e1e022438126a5dcc",
+      "hash": "sha256:fb65a79f6742b3513ee161bc5fc1b3bdce596fde73ad04d15ceb39e1a6ae694c",
       "line": 305,
       "note": [
-        "Open question for the owner: with every session in a mission, this could give every quick prompt a daily trigger. The proposed reading applies it only to a mission created as standing work with no rule. Until the owner rules, this statement stands as written (decision 1600)."
+        "`standing work` is defined in the glossary (decision 1608)."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "When a mission is created with no trigger, Vapor MUST give it a trigger that fires once a day on a loose schedule.",
-      "version": 1,
+      "text": "When a mission is created as standing work with no trigger, Vapor MUST give it a trigger that fires once a day on a loose schedule.",
+      "version": 2,
       "was": []
     },
     "trigger.mission.inbox-once": {
@@ -21388,16 +21379,17 @@
         "model"
       ],
       "file": "behaviour/events-triggers-notifications.md",
-      "hash": "sha256:52a0482a836b52ef58ab4c232e8250cec235dd3ece25c24d855da99c22cc1a8f",
+      "hash": "sha256:bdd4487655088aa9ceebaf8d1e62434caef9d883485e7e3a5c9b87bc297b05d8",
       "line": 313,
       "note": [
-        "Open question for the owner: a kept or group mission may run several sessions at once up to its limit (`limits.parallel.waits`), so a firing could start a session while another runs. Until the owner rules, this statement stands as written (decision 1806)."
+        "The limits' values and how a start waits for a free slot are proposed (`limits.parallel.waits`) (decision 1608).",
+        "`kept mission` and `group mission` are defined in the glossary; `mission.group.from-list` says how a group mission starts."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "While a session of a mission is running, a firing of that mission's trigger MUST NOT start another session.",
-      "version": 1,
+      "text": "While a session of a mission is running, a firing of that mission's trigger MUST NOT start another session, except that a kept mission or a group mission MAY run several sessions at once, up to its limit.",
+      "version": 2,
       "was": []
     },
     "trigger.overlap.pending-to-manager": {
@@ -21411,16 +21403,14 @@
         "model"
       ],
       "file": "behaviour/events-triggers-notifications.md",
-      "hash": "sha256:05d1cc0050eebe6c4cc42ba618de60c81e9431357d95f4a7f178cd7dac94bb95",
-      "line": 322,
-      "note": [
-        "Open question for the owner: with missions as actors, pending firings are mailbox entries, and this statement applies only to a mission that has a manager (`manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600)."
-      ],
+      "hash": "sha256:6d2bdce301335cdfd279fd5bd991fb8418c4ca202d3633bac579d4d433466aca",
+      "line": 323,
+      "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "When a session of a mission ends, Vapor MUST wake the manager and tell it how many firings arrived while the run was open, and when.",
-      "version": 1,
+      "text": "When a session of a mission that has a manager ends, Vapor MUST wake the manager and tell it how many firings arrived while that session ran, and when.",
+      "version": 2,
       "was": []
     },
     "trigger.overlap.policy": {
@@ -23831,7 +23821,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 381,
+      "line": 383,
       "never": [],
       "note": [
         "Written with a capital letter in prose, so that it stays apart from a routing decision or a manager's choice."
@@ -23846,7 +23836,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 719,
+      "line": 733,
       "never": [
         "board"
       ],
@@ -23865,7 +23855,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 737,
+      "line": 751,
       "never": [
         "inspector"
       ],
@@ -23880,7 +23870,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 729,
+      "line": 743,
       "never": [
         "dashboard view",
         "board"
@@ -23898,7 +23888,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 645,
+      "line": 659,
       "never": [
         "board",
         "wiki"
@@ -23916,7 +23906,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 872,
+      "line": 886,
       "never": [],
       "note": [
         "The owner and the cross-repository contracts say \"Vapor account\". \"Account\" is a retired name for a harness, so statements use Vapor ID. The harness term's `ignore` pattern lets product repositories keep \"vapor.town account\"."
@@ -23931,7 +23921,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 879,
+      "line": 893,
       "never": [],
       "note": [
         "The owner's name for the plan. It waits for the owner to rule on it as a term.",
@@ -24011,7 +24001,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 542,
+      "line": 556,
       "never": [
         "permission prompt",
         "approval prompt"
@@ -24029,7 +24019,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 846,
+      "line": 860,
       "never": [
         "dismiss",
         "hide"
@@ -24047,7 +24037,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 487,
+      "line": 501,
       "never": [
         "snapshot",
         "export"
@@ -24063,7 +24053,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 776,
+      "line": 790,
       "never": [
         "component library",
         "design system"
@@ -24079,7 +24069,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 467,
+      "line": 481,
       "never": [
         "lock",
         "ownership"
@@ -24095,7 +24085,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 474,
+      "line": 488,
       "never": [],
       "note": [
         "A Forum post's holder is a different thing."
@@ -24126,7 +24116,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 408,
+      "line": 410,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24139,7 +24129,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 962,
+      "line": 976,
       "never": [
         "legacy module",
         "shim"
@@ -24155,7 +24145,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 570,
+      "line": 584,
       "never": [
         "interceptor",
         "gate"
@@ -24173,7 +24163,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 388,
+      "line": 390,
       "never": [
         "config"
       ],
@@ -24188,7 +24178,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 525,
+      "line": 539,
       "never": [
         "banner"
       ],
@@ -24205,7 +24195,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 887,
+      "line": 901,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24218,7 +24208,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 833,
+      "line": 847,
       "never": [
         "flavor",
         "provider syntax"
@@ -24249,7 +24239,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 374,
+      "line": 376,
       "never": [
         "side effect",
         "action"
@@ -24265,7 +24255,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 434,
+      "line": 436,
       "never": [
         "implicit mission",
         "scratch mission"
@@ -24294,7 +24284,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 496,
+      "line": 510,
       "never": [
         "signal"
       ],
@@ -24311,7 +24301,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 421,
+      "line": 423,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24324,7 +24314,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 709,
+      "line": 723,
       "never": [
         "lock"
       ],
@@ -24341,7 +24331,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 511,
+      "line": 525,
       "never": [
         "execution",
         "invocation"
@@ -24393,7 +24383,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 334,
+      "line": 336,
       "never": [
         "allowance",
         "fuel cap"
@@ -24426,7 +24416,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 395,
+      "line": 397,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24439,7 +24429,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 602,
+      "line": 616,
       "never": [
         "score",
         "rating"
@@ -24457,7 +24447,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 414,
+      "line": 416,
       "never": [
         "permission set",
         "role"
@@ -24473,13 +24463,26 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 840,
+      "line": 854,
       "never": [],
       "note": [],
       "since": "2026-12-08",
       "source": "decisions/1100-session-cell.md",
       "status": "proposed",
       "text": "The main window's arrangement of session and mission cells.",
+      "was": []
+    },
+    "group mission": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 455,
+      "never": [],
+      "note": [],
+      "since": "2026-12-09",
+      "source": "decisions/1605-group-missions.md",
+      "status": "proposed",
+      "text": "A mission started from several questions at once, with one session for each question, whose sessions may see and use each other through the mission's grants.",
       "was": []
     },
     "harness": {
@@ -24530,7 +24533,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 700,
+      "line": 714,
       "never": [
         "assignee",
         "claimant"
@@ -24549,7 +24552,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 578,
+      "line": 592,
       "never": [],
       "note": [
         "A decision point asks several plugins in a fixed order; a hook point asks at most one provider for advice. Plugins of the current protocol advise at hook points. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot."
@@ -24579,7 +24582,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 461,
+      "line": 475,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24592,7 +24595,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 900,
+      "line": 914,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24605,7 +24608,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 812,
+      "line": 826,
       "never": [],
       "note": [
         "A Forum \"work item\" is a post of the work item shape, a different thing."
@@ -24620,7 +24623,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 350,
+      "line": 352,
       "never": [
         "audit log"
       ],
@@ -24637,7 +24640,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 550,
+      "line": 564,
       "never": [
         "classifier",
         "approver"
@@ -24653,7 +24656,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 441,
+      "line": 443,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24666,7 +24669,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 918,
+      "line": 932,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24697,7 +24700,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 627,
+      "line": 641,
       "never": [
         "coordinator",
         "orchestrator",
@@ -24717,7 +24720,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 481,
+      "line": 495,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24730,7 +24733,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 367,
+      "line": 369,
       "never": [],
       "note": [
         "The earlier wake inbox of a mission is its mailbox, and a wake is one kind of entry."
@@ -24745,14 +24748,15 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 297,
+      "line": 298,
       "never": [
         "orchestrator",
         "supervisor",
         "coordinator"
       ],
       "note": [
-        "Owner: \"for any mission, there is a manager\", \"a session using a midtier model\"."
+        "Owner: \"for any mission, there is a manager\", \"a session using a midtier model\".",
+        "Since 2026-12-09 the accepted statements govern where this definition differs (decision 1608): only a mission that wakes on its own has a manager (`manager.mission.every`), and a manager decides a mission's next step, such as whether to start a session (`manager.wake.decides-run`, `manager.end.decides-next`), because runs are no longer a concept. A new definition waits on the owner."
       ],
       "since": "2026-12-07",
       "source": "owner 2026-12-07",
@@ -24770,7 +24774,9 @@
         "workflow",
         "automation"
       ],
-      "note": [],
+      "note": [
+        "Since 2026-12-09 the accepted statements narrow this definition (decision 1608): a mission has a manager only when it wakes on its own (`manager.mission.every`), and a plain session is a mission too (`mission.every-session`). A new definition waits on the owner."
+      ],
       "since": "2026-12-07",
       "source": "owner 2026-12-07",
       "status": "ruled",
@@ -24781,7 +24787,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 360,
+      "line": 362,
       "never": [
         "tick",
         "iteration"
@@ -24813,7 +24819,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 610,
+      "line": 624,
       "never": [
         "tier list",
         "model group",
@@ -24833,7 +24839,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 955,
+      "line": 969,
       "never": [
         "term lint",
         "vocabulary lint"
@@ -24865,7 +24871,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 533,
+      "line": 547,
       "never": [
         "blocked",
         "waiting",
@@ -24885,7 +24891,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 518,
+      "line": 532,
       "never": [
         "alert",
         "toast"
@@ -24917,7 +24923,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 325,
+      "line": 327,
       "never": [
         "stage",
         "node"
@@ -24987,7 +24993,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 594,
+      "line": 608,
       "never": [
         "routing memo",
         "brief"
@@ -25018,7 +25024,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 676,
+      "line": 690,
       "never": [
         "entry",
         "card"
@@ -25069,7 +25075,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 427,
+      "line": 429,
       "never": [
         "script"
       ],
@@ -25100,7 +25106,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 798,
+      "line": 812,
       "never": [
         "suggestion",
         "draft"
@@ -25169,7 +25175,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 744,
+      "line": 758,
       "never": [],
       "note": [
         "Grammar: `reference = kind \"/\" id [ \"#\" fragment ]`. The kind runs to the first slash; an id percent-encodes any `/`, `#`, or `@`; a part or a revision of a thing goes in the fragment (`trail/<id>#<event id>`). `@<host>` is not part of a reference: a search document id appends it, always last, to name the host its row came from.",
@@ -25185,7 +25191,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 783,
+      "line": 797,
       "never": [
         "zone",
         "slot",
@@ -25204,7 +25210,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 685,
+      "line": 699,
       "never": [
         "edge",
         "association"
@@ -25222,7 +25228,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 557,
+      "line": 571,
       "never": [
         "Cloud Relay"
       ],
@@ -25237,7 +25243,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 906,
+      "line": 920,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25250,7 +25256,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 912,
+      "line": 926,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25263,7 +25269,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 454,
+      "line": 468,
       "never": [
         "constraint",
         "affinity"
@@ -25279,7 +25285,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 342,
+      "line": 344,
       "never": [
         "allocation",
         "escrow"
@@ -25297,7 +25303,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 587,
+      "line": 601,
       "never": [
         "dispatching",
         "scheduling"
@@ -25313,7 +25319,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 447,
+      "line": 461,
       "never": [
         "status badge"
       ],
@@ -25328,7 +25334,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 401,
+      "line": 403,
       "never": [],
       "note": [
         "A routing rule, which chooses a model set, is a different thing and keeps its qualifier."
@@ -25343,7 +25349,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 305,
+      "line": 307,
       "never": [
         "pass",
         "execution",
@@ -25353,19 +25359,19 @@
         "Earlier interfaces and the CLI say \"pass\" for one session of a mission. A run is wider: it may hold several sessions, and it stays open while one is paused. The CLI keeps `passes` as an alias of `runs`.",
         "\"Pass\" is refused as a synonym and not retired, because it is also a common verb.",
         "A run ends when the manager's decision closes it, not when a session ends.",
-        "Since 2026-12-09 a mission is a supervised actor (decision 1500). It has no single run slot: its sessions are bounded by its limit on sessions running at once, and the word stays for the earlier mission commands."
+        "Since 2026-12-09 runs are no longer a concept of missions (decision 1608). A mission's sessions are bounded by its limit on sessions running at once, and the word stays only for the earlier mission commands."
       ],
       "since": "2026-12-07",
       "source": "decisions/0300-run-above-session-start.md",
       "status": "proposed",
-      "text": "One stretch of a mission's work, from the wake that opens it to the manager's decision that closes it. A run holds the manager's turns and the sessions it started, and a mission has one open run at a time.",
+      "text": "A historical term: in the earlier mission design, one stretch of a mission's work, from the wake that opened it to the manager's decision that closed it. Missions no longer have runs.",
       "was": []
     },
     "search index": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 856,
+      "line": 870,
       "never": [
         "memory",
         "knowledge base"
@@ -25430,7 +25436,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 826,
+      "line": 840,
       "never": [
         "headline",
         "status line"
@@ -25446,7 +25452,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 693,
+      "line": 707,
       "never": [
         "post type"
       ],
@@ -25461,7 +25467,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 791,
+      "line": 805,
       "never": [
         "breakpoint",
         "form factor"
@@ -25477,7 +25483,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 668,
+      "line": 682,
       "never": [
         "channel",
         "room"
@@ -25495,7 +25501,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 946,
+      "line": 960,
       "never": [
         "vendored spec"
       ],
@@ -25509,11 +25515,24 @@
       "text": "The copy of one vapor-spec release that a product repository carries: the built spec, the compact glossary, and the tool, with the release and digests they came from.",
       "was": []
     },
+    "standing work": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 449,
+      "never": [],
+      "note": [],
+      "since": "2026-12-09",
+      "source": "decisions/1608-what-a-mission-gets-by-default.md",
+      "status": "proposed",
+      "text": "Work that Vapor runs without a person starting each session, such as work a schedule or a rule wakes.",
+      "was": []
+    },
     "step": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 819,
+      "line": 833,
       "never": [],
       "note": [
         "A mission step is a different thing: one commit of a mission. Statements about missions say \"step\" only for that."
@@ -25528,7 +25547,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 760,
+      "line": 774,
       "never": [
         "frontend"
       ],
@@ -25563,7 +25582,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 893,
+      "line": 907,
       "never": [
         "analytics",
         "tracking"
@@ -25579,7 +25598,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 863,
+      "line": 877,
       "never": [
         "mirror",
         "export"
@@ -25595,7 +25614,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 805,
+      "line": 819,
       "never": [
         "transcript view",
         "chat view",
@@ -25632,7 +25651,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 564,
+      "line": 578,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -25663,7 +25682,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 504,
+      "line": 518,
       "never": [
         "hook",
         "automation rule"
@@ -25698,7 +25717,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 619,
+      "line": 633,
       "never": [
         "swarm mode",
         "parallel mode"
@@ -25716,7 +25735,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 636,
+      "line": 650,
       "never": [
         "lane limit",
         "lane cap"
@@ -25732,7 +25751,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 926,
+      "line": 940,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -25745,7 +25764,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 939,
+      "line": 953,
       "never": [
         "trail-ui",
         "chat UI"
@@ -25761,7 +25780,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 932,
+      "line": 946,
       "never": [],
       "note": [
         "Owner: vapor-ui is \"mostly intended for internal modularity\", and outside customization is \"a secondary goal\"."
@@ -25792,7 +25811,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 768,
+      "line": 782,
       "never": [
         "view spec",
         "layout file",
@@ -25811,7 +25830,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 316,
+      "line": 318,
       "never": [
         "tick",
         "kick"
@@ -25823,14 +25842,14 @@
       "since": "2026-12-07",
       "source": "decisions/0301-wake-inbox-before-action.md",
       "status": "proposed",
-      "text": "One recorded reason for a mission to act: a trigger fired, a session ended, a session needs you, fuel returned, a usage limit reset, a timer came due, a person answered, or a person asked for a run.",
+      "text": "One recorded reason for a mission to act: a trigger fired, a session ended, a session needs you, fuel returned, a usage limit reset, a timer came due, a person answered, or a person asked the mission to act.",
       "was": []
     },
     "web Forum": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 653,
+      "line": 667,
       "never": [
         "community",
         "public board"
@@ -25846,7 +25865,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 752,
+      "line": 766,
       "never": [
         "panel",
         "card",
@@ -25865,7 +25884,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 660,
+      "line": 674,
       "never": [
         "trigger comment"
       ],

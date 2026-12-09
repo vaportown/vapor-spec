@@ -1,28 +1,27 @@
 # Missions
 
-A mission is standing work that a manager drives and fuel budgets may limit, while the daemon keeps the wake inbox, the run slot, timers, the fuel ledger, and a journal of every change. These statements hold what the owner stated and what other parts of Vapor rely on: the interfaces they read, the compatibility promises, and the safety and privacy properties.
+A mission is any unit of work, from a plain session to standing work. A mission that wakes on its own has a manager that decides its next step, and fuel budgets may limit it, while the daemon keeps the mailbox, timers, the fuel ledger, and a journal of every change. These statements hold what the owner stated and what other parts of Vapor rely on: the interfaces they read, the compatibility promises, and the safety and privacy properties.
 
 The owner asks that missions be "extremely flexible": the most basic one has a recurring trigger, others are a chain of actions in response to a trigger, and richer ones assign fuel to parts of their work. Whether Vapor should also integrate a local workflow runner with resumption is an open design question in decision 0303.
 
 ## The manager
 
-Every mission has a manager: a session on a mid-tier model that takes short turns, decides whether to run when a trigger wakes it, and decides again when a session ends.
+A mission that wakes on its own has a manager: a session on a mid-tier model that takes short turns, decides whether to start a session when a trigger wakes the mission, and decides again when a session ends.
 
-spec[manager.mission.every+2]
-Every mission MUST have a manager, except an ephemeral mission under the built-in ephemeral definition, with no rules or program of its own, which MUST NOT have one.
+spec[manager.mission.every+3]
+A mission that wakes on its own MUST have a manager, and a mission that does not, such as a kept mission that never wakes on its own, MUST NOT have one.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core
 - evidence: test
-- note: With every session in a mission, a manager behind every quick prompt would be a model running where nobody asked for one (decision 1600). Whether any other mission has no manager is the proposed `manager.mission.self-waking`.
+- note: What counts as waking on its own is the proposed `manager.mission.self-waking` (decision 1608).
 
-spec[manager.mission.self-waking]
-A mission MUST have a manager only when a rule or a schedule wakes it on its own; a kept mission that only the person prompts MUST NOT have one.
+spec[manager.mission.self-waking+2]
+Vapor MUST count a mission as waking on its own when a rule or a schedule of its own can wake it without the person.
 - status: proposed
 - source: decisions/1600-every-session-in-a-mission.md
 - applies: core
 - evidence: test
-- note: This narrows `manager.mission.every` further and is proposed; until the owner rules, a kept mission has a manager (decision 1600).
 
 spec[manager.model.mid-tier]
 A manager MUST use a mid-tier model, chosen by a routing rule that applies only to managers.
@@ -47,22 +46,20 @@ The fuel a manager uses MUST be measured and MUST count against its mission's fu
 - applies: core, trail
 - evidence: test
 
-spec[manager.wake.decides-run]
-When a trigger wakes a mission, its manager MUST decide whether to run.
+spec[manager.wake.decides-run+2]
+When a trigger wakes a mission that has a manager, the manager MUST decide whether to start a session.
 - status: accepted
-- source: owner 2026-12-07
+- source: owner 2026-12-09
 - applies: core
 - evidence: test, journey
-- note: Open question for the owner: with missions as actors, a mission has no run, and this statement applies only to a mission that has a manager (`manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600).
 
-spec[manager.end.decides-next]
-When a session of a mission ends, the manager MUST decide whether to run again and whether cleanup or a notification is needed.
+spec[manager.end.decides-next+2]
+When a session of a mission that has a manager ends, the manager MUST decide whether to start another session and whether cleanup or a notification is needed.
 - status: accepted
-- source: owner 2026-12-07
+- source: owner 2026-12-09
 - applies: core
 - evidence: test, journey
 - note: The manager sees the firings that `trigger.overlap.pending-to-manager` reports and decides whether to start another session.
-- note: Open question for the owner: with missions as actors, a mission has no run, and this statement applies only to a mission that has a manager (`manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600).
 
 spec[manager.turn.no-terminal]
 Every manager turn MUST run as a fresh call with no terminal, and MUST NOT carry a conversation over from an earlier turn.
@@ -139,9 +136,9 @@ A person's command to pause, stop, or end a mission MUST take effect before any 
 - applies: core
 - evidence: model, test
 
-## Wakes and runs
+## Wakes
 
-A wake is one recorded reason for a mission to act. A run holds the mission's one slot from the wake that opens it to the manager's decision that closes it.
+A wake is one recorded reason for a mission to act. Runs are no longer a concept of missions: the statements about them are retired, and a mission's sessions are bounded by its limit on sessions running at once.
 
 spec[mission.wake.accounted]
 Every recorded wake MUST end as a run it opened, a decision that consumed it, or a recorded skip with a reason.
@@ -179,6 +176,7 @@ A mission MUST have at most one open run.
 - critical: yes
 - replaced-by: limits.parallel.waits
 - note: Retired when missions became actors: a mission has no single run slot; its sessions are bounded by its limit on sessions running at once (decision 1500).
+- note: Runs are no longer a concept of missions, so this stays retired (decision 1608).
 
 spec[mission.run.paused-holds]
 A run that is paused for fuel, paused at a usage limit, or in the state needs you MUST stay open.
@@ -187,6 +185,7 @@ A run that is paused for fuel, paused at a usage limit, or in the state needs yo
 - applies: core
 - evidence: test, model
 - note: Retired when missions became actors: a mission has no runs to hold open; a paused session stays the mission's child (decision 1500).
+- note: Runs are no longer a concept of missions, so this stays retired (decision 1608).
 
 spec[mission.start.once]
 Each session start and each manager turn MUST happen at most once, across crashes and restarts.
@@ -203,13 +202,13 @@ Every session start and manager turn in a mission MUST carry the id of the sessi
 - applies: core, trail
 - evidence: test
 
-spec[mission.reference.host-qualified]
-A reference to a mission or a run that leaves the host running the mission MUST name that host.
+spec[mission.reference.host-qualified+2]
+A reference to a mission that leaves the host running the mission MUST name that host.
 - status: proposed
 - source: decisions/0309-missions-v2-beside-v1.md
 - applies: core, web, forum, ui
 - evidence: test
-- note: A mission id is chosen by a person and is unique only on its host. A run id is unique on its own.
+- note: A mission id is chosen by a person and is unique only on its host. Runs are no longer a concept of missions (decision 1608).
 
 ## Sessions in a mission
 
@@ -262,13 +261,13 @@ A mission MUST work with no fuel budget.
 - applies: core, tui, mac, ios
 - evidence: test, journey
 
-spec[mission.fuel.only-missions]
-Vapor MUST NOT stop, pause, or refuse a session for fuel outside a mission.
+spec[mission.fuel.only-missions+2]
+A session in an ephemeral mission under the built-in ephemeral definition, with no rules or program of its own, MUST have no fuel budget, and Vapor MUST NOT stop, pause, or refuse it for fuel.
 - status: accepted
-- source: owner 2026-12-07
+- source: owner 2026-12-09
 - applies: core
 - evidence: test
-- note: Open question for the owner: with every session in a mission, "outside a mission" no longer occurs. The proposed reading is that an ephemeral mission has no fuel budget, so a plain session is never stopped for fuel (`mission.ephemeral.no-fuel-stop`). Until the owner rules, this statement stands as written (decision 1600).
+- note: That the built-in ephemeral definition itself carries no fuel budget is the proposed `mission.ephemeral.no-fuel-stop` (decision 1608).
 
 spec[mission.fuel.stop]
 While a session runs in a mission, when a turn crosses the mission's fuel budget, the session MUST stop.
@@ -306,7 +305,8 @@ When Vapor gives a mission its default daily trigger, it MUST also give the miss
 - applies: core, tui, mac, ios
 - evidence: test, journey
 - note: Owner: the default kind of trigger "runs daily, and has reasonably daily + weekly fuel budgets that cap it." The owner also says "setting a fuel budget should be optional", so a person can remove them (`mission.fuel.optional`, `mission.fuel.tune`). Their starting limits wait on the owner.
-- note: Open question for the owner: with every session in a mission, this could give every quick prompt a daily trigger and fuel budgets. The proposed reading applies it only to a mission created as standing work with no rule; ephemeral and kept missions get neither. Until the owner rules, this statement stands as written (decision 1600).
+- note: Only a mission created as standing work gets the default daily trigger (`trigger.mission.default`), and so these budgets; a quick prompt gets neither (decision 1608).
+- note: `standing work` is defined in the glossary.
 
 spec[mission.fuel.none-by-default]
 When a person creates a mission without naming a fuel budget, the mission MUST have none.
@@ -377,15 +377,15 @@ Vapor MUST show how much of a mission's fuel its manager used.
 
 The journal records every change to a mission and why. Text that a manager writes stays out of events and trails.
 
-spec[mission.why.answered]
-For any mission, Vapor MUST be able to say why its latest run started, did not start, paused, or stopped.
+spec[mission.why.answered+2]
+For any mission, Vapor MUST be able to say why it last started a session, did not start one, paused, or stopped.
 - status: proposed
 - source: decisions/0305-journal-beside-state.md
 - applies: core, tui, mac, ios
 - evidence: test, journey
 
-spec[mission.event.lifecycle]
-When a run opens, pauses, continues, or closes, Vapor MUST emit an event in the same transaction.
+spec[mission.event.lifecycle+2]
+When a mission starts, pauses, continues, or ends, Vapor MUST emit an event in the same transaction.
 - status: proposed
 - source: decisions/0305-journal-beside-state.md
 - applies: core
@@ -431,8 +431,8 @@ When a mission both needs you and is paused for fuel, every surface MUST show ne
 - applies: core, tui, mac, ios
 - evidence: test
 
-spec[mission.data.named]
-Mission state, runs, journal, and fuel MUST be offered as named queries, and mission commands as named actions, so that a Field view can use them.
+spec[mission.data.named+2]
+Mission state, journal, and fuel MUST be offered as named queries, and mission commands as named actions, so that a Field view can use them.
 - status: proposed
 - source: decisions/0309-missions-v2-beside-v1.md
 - applies: core, ui
