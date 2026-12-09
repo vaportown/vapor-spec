@@ -1,6 +1,6 @@
 # Missions
 
-A mission is standing work that a manager drives and fuel budgets may limit, while the daemon keeps the mailbox, timers, the fuel ledger, and a journal of every change. These statements hold what the owner stated and what other parts of Vapor rely on: the interfaces they read, the compatibility promises, and the safety and privacy properties.
+A mission is any unit of work, from a plain session to standing work. A mission that wakes on its own has a manager that decides its next step, and fuel budgets may limit it, while the daemon keeps the mailbox, timers, the fuel ledger, and a journal of every change. These statements hold what the owner stated and what other parts of Vapor rely on: the interfaces they read, the compatibility promises, and the safety and privacy properties.
 
 The owner asks that missions be "extremely flexible": the most basic one has a recurring trigger, others are a chain of actions in response to a trigger, and richer ones assign fuel to parts of their work. Whether Vapor should also integrate a local workflow runner with resumption is an open design question in decision 0303.
 
@@ -306,6 +306,7 @@ When Vapor gives a mission its default daily trigger, it MUST also give the miss
 - evidence: test, journey
 - note: Owner: the default kind of trigger "runs daily, and has reasonably daily + weekly fuel budgets that cap it." The owner also says "setting a fuel budget should be optional", so a person can remove them (`mission.fuel.optional`, `mission.fuel.tune`). Their starting limits wait on the owner.
 - note: Only a mission created as standing work gets the default daily trigger (`trigger.mission.default`), and so these budgets; a quick prompt gets neither (decision 1608).
+- note: `standing work` is defined in the glossary.
 
 spec[mission.fuel.none-by-default]
 When a person creates a mission without naming a fuel budget, the mission MUST have none.

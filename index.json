@@ -5051,7 +5051,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:09d370a704ca6652e71f63a68446b198c1847cae23da5d8ef73a32f98fa83100",
-      "line": 352,
+      "line": 353,
       "note": [
         "This is how missions behave before the upgrade, kept for converted missions. It departs from `mission.fuel.stop` until a person changes each mission, and the owner decides whether that departure stands."
       ],
@@ -5073,7 +5073,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:9ad7ecce67c39903fd29046f4e70b6ff98a1956df9ad41e7187447a563ee4e85",
-      "line": 344,
+      "line": 345,
       "note": [
         "The router applies this when it filters offers for a mission."
       ],
@@ -5096,7 +5096,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:ecf20d16b0ab565b04d6295effefc3924cd093aa4932a6e03bf9e0cbb932f41b",
-      "line": 336,
+      "line": 337,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0307-reserve-and-fuel-stop.md",
@@ -5116,7 +5116,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:b9dc4c74767d4f767217f1819d406f7b0d158c7198edf523223edfd453b023aa",
-      "line": 360,
+      "line": 361,
       "note": [
         "A budget on trial records where it would have stopped a session. Because it stops nothing, it is not one of the fuel budgets that `mission.fuel.stop` binds. The owner decides whether budgets on trial stand."
       ],
@@ -5416,7 +5416,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:c2451a025a9206bb1cb2af4f80817b236ce7fb899ac3cc2a65a2355c3be7cc14",
-      "line": 327,
+      "line": 328,
       "note": [
         "Because the reserve never exceeds what a covering fuel budget has left, this stop comes at or before the crossing in `mission.fuel.stop`. Stopping before a turn crosses the budget goes beyond the owner's statement, so it waits on the owner."
       ],
@@ -5439,7 +5439,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:fa75528e5aadff9a3e249387fe0179e23259ad91a6601a5015f36676936c5c25",
-      "line": 319,
+      "line": 320,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0307-reserve-and-fuel-stop.md",
@@ -6938,7 +6938,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:b34da9684da337277cd473be03670483dbc10f06d171a494f213ee68a87c689e",
-      "line": 368,
+      "line": 369,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0306-fuel-budgets-measured-first.md",
@@ -7694,7 +7694,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6ffc880ddabe5e7788df07a4353cd4b82c69d1e586f664f49b3dee567d8fa389",
-      "line": 457,
+      "line": 458,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
@@ -7714,7 +7714,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:a1abea9a35f5d5921b3934f2a7288adde426d94458ff967d9d2ab8b5f436faa5",
-      "line": 464,
+      "line": 465,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
@@ -7735,7 +7735,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:340f3fcf3a94d38b146dc245531055024056e191caa75aaae5723b7e3a28eea8",
-      "line": 433,
+      "line": 434,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
@@ -8095,7 +8095,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:1a196c2be6ab1290f4c7895216cee0ecba93ba815c6b0740b4d3d0da734751cd",
-      "line": 386,
+      "line": 387,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -8116,7 +8116,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:f3256fc668c7f477f796847d81e0541f27e47dfa576bcb226eb55915f78dc7ec",
-      "line": 393,
+      "line": 394,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -8184,7 +8184,8 @@
       "line": 301,
       "note": [
         "Owner: the default kind of trigger \"runs daily, and has reasonably daily + weekly fuel budgets that cap it.\" The owner also says \"setting a fuel budget should be optional\", so a person can remove them (`mission.fuel.optional`, `mission.fuel.tune`). Their starting limits wait on the owner.",
-        "Only a mission created as standing work gets the default daily trigger (`trigger.mission.default`), and so these budgets; a quick prompt gets neither (decision 1608)."
+        "Only a mission created as standing work gets the default daily trigger (`trigger.mission.default`), and so these budgets; a quick prompt gets neither (decision 1608).",
+        "`standing work` is defined in the glossary."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8208,7 +8209,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:8f808932e924e37310684e4b589ce2b5e0ca86c8451d69ec7f31b5cbf47898f7",
-      "line": 310,
+      "line": 311,
       "note": [
         "Retired because it contradicted the owner's default daily mission with daily and weekly fuel budgets."
       ],
@@ -8430,7 +8431,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6eae994079ffb67ed2712f826bda8f8df16a3e6da5ba939cb9e6f19b2803289f",
-      "line": 408,
+      "line": 409,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -8473,7 +8474,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:78773e7b846f9f736b962856802a201cb10af2a63c312e7ae26e50133ed60c31",
-      "line": 400,
+      "line": 401,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -8493,7 +8494,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:1f59ad92444f513f5ece074743b7932a3bfafa8725e571fd9563ebbfc93d63ae",
-      "line": 415,
+      "line": 416,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -9307,7 +9308,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:00f4c7e57c0a72b87ca6da55be210ca400b08bc8b8eb82550b52dc881af4b125",
-      "line": 426,
+      "line": 427,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0308-pause-and-continue-the-same-session.md",
@@ -9628,7 +9629,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:489e4dcbc114ccb06bb89a213d9ddf664c4d3735612e91ee4bc18ae1d7ccedae",
-      "line": 440,
+      "line": 441,
       "note": [
         "For converted missions this is an exception to the owner's `manager.mission.every`, `manager.wake.decides-run`, `manager.end.decides-next`, `trigger.overlap.pending-to-manager`, and `mission.fuel.stop`. A converted mission keeps its session-led scheduling until a person gives it a manager. The exception waits on the owner's ruling."
       ],
@@ -9651,7 +9652,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:14000e3901f1d9742aa6c8abb31ce0667cf34ae19b45cdcdbc474155e153dc20",
-      "line": 449,
+      "line": 450,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
@@ -9766,7 +9767,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:49c5482dacaafe1206a295d74c602fbf3306935c0b943cf4b4fcc77916f51474",
-      "line": 379,
+      "line": 380,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -11023,7 +11024,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ad6bcf756e7bb6966d9ae2d6e757c341f5b0aeb14e143e56762415a4fe57b587",
-      "line": 676,
+      "line": 678,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11043,7 +11044,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:cd06e9b67415e945d487223757925bc9b56b5ada70d5d1360dab5ea464431324",
-      "line": 699,
+      "line": 701,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0205-local-requests-need-a-token-and-no-page.md",
@@ -11065,7 +11066,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:240a576b6d95b1c18030306c80469874101a128a04f4c1531776986efcd9a897",
-      "line": 692,
+      "line": 694,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -11091,7 +11092,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:8e2bff45da84f807ad86742f1563066602290b27d768fd0aa4e8a8c5607d74f7",
-      "line": 669,
+      "line": 671,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11114,7 +11115,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:12759d8525f2b192a5f9fd655f908c336004598d61da32b52a7593d63305de33",
-      "line": 684,
+      "line": 686,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11135,7 +11136,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:a4a47d38d66b2c914f3a537b0af1afba7c07b96986e7196f1ac353afece580ca",
-      "line": 659,
+      "line": 661,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11159,7 +11160,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:3b59d6244199dc536373603a6d29eda0e0a2f19907e6d0d708ecd1304f850cc6",
-      "line": 589,
+      "line": 591,
       "note": [
         "Until Decisions are built, the Decisions part is the open needs-you notification records with the same subjects (decision 1604)."
       ],
@@ -11187,7 +11188,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:da11937809c2a755155675c16b6079f5fa78f799f448520d47da6618e0fe9c15",
-      "line": 643,
+      "line": 645,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11209,7 +11210,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:dd44a9c932311435f049a4594869784120cbeb7ba85a2fb176b82c8e4c1fd078",
-      "line": 636,
+      "line": 638,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11229,7 +11230,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:8dfabf777d0919022c94f4ce06aaccc36bbf4e26a589265e196a949e61efc1bb",
-      "line": 651,
+      "line": 653,
       "note": [
         "A mission converted from the earlier version meets this only after a person gives it a manager."
       ],
@@ -11251,7 +11252,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ea70ec853bbf9467c4b9a174f3e3fc49433342c79d45adaa67712c62cc9a3956",
-      "line": 711,
+      "line": 713,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -11274,7 +11275,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:5cc7c11dda59b0b02dbfa0016134480db4a29ac91b6c96ecff144fcd14ff6b55",
-      "line": 614,
+      "line": 616,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -11295,7 +11296,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:bb3abe13eefec577bbc0a9827cbf30a68ed2999528723a75b41dbc1149f6167a",
-      "line": 607,
+      "line": 609,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -11315,7 +11316,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:8eca05fb5a8e058bef4815652448ee550987c6ea7ef073eb83cf1afb41054fde",
-      "line": 621,
+      "line": 623,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11359,7 +11360,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:923382fec78d7483f9bb738c2640824b9d26ae4f92ca5a5de7f1d5810744942f",
-      "line": 628,
+      "line": 630,
       "note": [
         "Owner: \"triggers should also be how we model 'needs you'\". Decision 0206 makes the notification the record and models every interruption as a built-in trigger: `notification.interrupt.built-in-trigger`. Whether that meets the owner's intent waits on the owner."
       ],
@@ -11406,7 +11407,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:e4913acfa0d969490c63697aa85bc1ffc05fe9d59eacab54b1c22c0759a1971a",
-      "line": 597,
+      "line": 599,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11432,7 +11433,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ba98fedc1c06194bfa0da3a8f88519b74e9e6d43801810a223210f6d49b1be34",
-      "line": 575,
+      "line": 577,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -11452,7 +11453,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:0a204d691480fd8528179ee11f58b22f89d0a97b72d3b793cfa226901978e0a0",
-      "line": 582,
+      "line": 584,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11476,7 +11477,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:f503c2d9dcddbeb11a218529cb25adfd45ed05ec4df76854c20f9ee007aaafd0",
-      "line": 568,
+      "line": 570,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -20722,7 +20723,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:45fbe2aa4840230a6b08d077836c5fc7d984355ce6d66c755df3f18ccbb923fc",
-      "line": 376,
+      "line": 378,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -20742,7 +20743,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:b580429a77231fbffb3d588d89f6a1b7e9852d77e710896ffb951c7e13cb7ba2",
-      "line": 383,
+      "line": 385,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0210-triggers-are-stored-records.md",
@@ -20763,7 +20764,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ea92fcbc01d50613a79c1cdd2981e9695cdfbbfcbc46344ba843862496667626",
-      "line": 427,
+      "line": 429,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -20914,7 +20915,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:277b58e8cfaab097867ccee5a1425f5e10693aa8c62c728527af03275cd7320d",
-      "line": 468,
+      "line": 470,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -20936,7 +20937,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:338ae44238e0e2c6c0fc905eaac994656ef8aafcfffe67de0264feee57de2211",
-      "line": 476,
+      "line": 478,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -20957,7 +20958,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:9ce39797741d67672eb62de5784c339e28f1e7732b4e54641bae6f0f5979a998",
-      "line": 398,
+      "line": 400,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -20978,7 +20979,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:335acab312089c2378ad0d123a90ace72767e7b0c94569ad11b7fe8a0efb509b",
-      "line": 390,
+      "line": 392,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -20998,7 +20999,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:58348acad66171b3bd2dae28bf54882f82f0758842cc604610f5ea8d012a2555",
-      "line": 413,
+      "line": 415,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -21018,7 +21019,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:e69d51141b3f6b067933f904fc5c1dc160a8dd5d207a46f0ddc113a01822b8f6",
-      "line": 406,
+      "line": 408,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -21101,7 +21102,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:17c5e036b3c80d75f2edc671da66d0e91bb16b9c7ade95670f59a01cd846120d",
-      "line": 420,
+      "line": 422,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -21312,7 +21313,9 @@
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:fb65a79f6742b3513ee161bc5fc1b3bdce596fde73ad04d15ceb39e1a6ae694c",
       "line": 305,
-      "note": [],
+      "note": [
+        "`standing work` is defined in the glossary (decision 1608)."
+      ],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
@@ -21332,7 +21335,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:315310b2269c0bf08746bba6e7c3cd658a8ed8b8714a98484e6a65fcba5cc39f",
-      "line": 335,
+      "line": 337,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -21353,7 +21356,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:5cc47deea7919fdeed5530032261840c127bd3bcc3cd81e3cd7f2b561ec08127",
-      "line": 343,
+      "line": 345,
       "note": [
         "A mission converted from the earlier version meets this only after a person gives it a manager.",
         "With missions as actors, the wake is the entry the firing puts in the mission's mailbox (decision 1800)."
@@ -21377,9 +21380,10 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:bdd4487655088aa9ceebaf8d1e62434caef9d883485e7e3a5c9b87bc297b05d8",
-      "line": 312,
+      "line": 313,
       "note": [
-        "The limits' values and how a start waits for a free slot are proposed (`limits.parallel.waits`) (decision 1608)."
+        "The limits' values and how a start waits for a free slot are proposed (`limits.parallel.waits`) (decision 1608).",
+        "`kept mission` and `group mission` are defined in the glossary; `mission.group.from-list` says how a group mission starts."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -21400,7 +21404,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:6d2bdce301335cdfd279fd5bd991fb8418c4ca202d3633bac579d4d433466aca",
-      "line": 321,
+      "line": 323,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -21420,7 +21424,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:61cc2bc85aca5972145af11ce247a2841b064ae9f580745ceccd91730ae8fbd7",
-      "line": 328,
+      "line": 330,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0212-overlap-defaults-to-coalesce.md",
@@ -21440,7 +21444,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:36631e24307e780349e7b982eaf948c1c9379f72ff20261aa544bd8f4dc2f5a8",
-      "line": 444,
+      "line": 446,
       "note": [
         "The limits are the rule's rate, an end condition that the kernel caps, and `evolve.agent-rules-bounded` for effects that reach outside Vapor (decision 1800)."
       ],
@@ -21462,7 +21466,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:599055371bd0eddf559eb31e5feba2418b854d9a9f99f1933a6c3e1ab10b52e2",
-      "line": 436,
+      "line": 438,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -21482,7 +21486,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ee046148a802620b94d43507e4ee00dec607b742169ed9235b4484470149a432",
-      "line": 366,
+      "line": 368,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0205-local-requests-need-a-token-and-no-page.md",
@@ -21504,7 +21508,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:90fbccc37cbeeea6ac41dd349695e15374bdc7e0f7573149a1ec3f83e66fb361",
-      "line": 359,
+      "line": 361,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0210-triggers-are-stored-records.md",
@@ -21524,7 +21528,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:3346f2938d6b74f89e8490bc399de1a83be7b6c8ed78a2600ac70fffa80dec75",
-      "line": 352,
+      "line": 354,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -21692,7 +21696,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:953d477b68c879c843c386eb39ba684dc948905f8d9d6b06ed4bee8991178400",
-      "line": 514,
+      "line": 516,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21738,7 +21742,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:9fc9a1e47f96f78348372c765d4e427df64ac5834b605b1451283b787b39856d",
-      "line": 529,
+      "line": 531,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21758,7 +21762,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:38f5c57a9eb6c434f0702a0458516c6db78427c14368b10609b6d58addd7bf9c",
-      "line": 499,
+      "line": 501,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21778,7 +21782,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:00fc6019aba7a2fe9f94de19f6aa20f5127e4c3678ab062d9b979082a09290b6",
-      "line": 484,
+      "line": 486,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21798,7 +21802,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:33ee490162a3121bfb62e3d7b1b0537ea83ad0862010afb67ea99e5047d595c3",
-      "line": 492,
+      "line": 494,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21818,7 +21822,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:18ab23ef99a13ba018a813042158ae6edbb4013d611fbc1985ce41df5caa4e17",
-      "line": 558,
+      "line": 560,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21840,7 +21844,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:d027c89487b1df832fd1c11e2b37c383ba802f4a6042e3936876b140a04b521a",
-      "line": 543,
+      "line": 545,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21860,7 +21864,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:d666f96a34e13e9f7f60fa12c22f18567b2ea6f45c91a109fcd87c90ded05ca9",
-      "line": 550,
+      "line": 552,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21880,7 +21884,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:14447be514cd9295a8ffae1a5bde7149c5605448f9a34e5b067c18ad3eba260e",
-      "line": 507,
+      "line": 509,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21900,7 +21904,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:112d06b860668b6e0fc55fc034a6dac4b986c72b8d4a7a0ec49b6050b7016aa9",
-      "line": 536,
+      "line": 538,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21921,7 +21925,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:f9b535d3ab6da7fc2f143d31d6dacede5bc24eb4f26372678e2674ece5164120",
-      "line": 521,
+      "line": 523,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21941,7 +21945,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:d972a9dd832737f9bb46387ae8f6161315d7f00e7f0663426d4a0f27922e2617",
-      "line": 460,
+      "line": 462,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0205-local-requests-need-a-token-and-no-page.md",
@@ -21961,7 +21965,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:fc1e5942c657acb5651e0264ebb844c022a2c43af4b01e53acb6458ecb481610",
-      "line": 452,
+      "line": 454,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0205-local-requests-need-a-token-and-no-page.md",
@@ -23817,7 +23821,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 381,
+      "line": 383,
       "never": [],
       "note": [
         "Written with a capital letter in prose, so that it stays apart from a routing decision or a manager's choice."
@@ -23832,7 +23836,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 719,
+      "line": 733,
       "never": [
         "board"
       ],
@@ -23851,7 +23855,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 737,
+      "line": 751,
       "never": [
         "inspector"
       ],
@@ -23866,7 +23870,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 729,
+      "line": 743,
       "never": [
         "dashboard view",
         "board"
@@ -23884,7 +23888,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 645,
+      "line": 659,
       "never": [
         "board",
         "wiki"
@@ -23902,7 +23906,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 872,
+      "line": 886,
       "never": [],
       "note": [
         "The owner and the cross-repository contracts say \"Vapor account\". \"Account\" is a retired name for a harness, so statements use Vapor ID. The harness term's `ignore` pattern lets product repositories keep \"vapor.town account\"."
@@ -23917,7 +23921,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 879,
+      "line": 893,
       "never": [],
       "note": [
         "The owner's name for the plan. It waits for the owner to rule on it as a term.",
@@ -23997,7 +24001,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 542,
+      "line": 556,
       "never": [
         "permission prompt",
         "approval prompt"
@@ -24015,7 +24019,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 846,
+      "line": 860,
       "never": [
         "dismiss",
         "hide"
@@ -24033,7 +24037,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 487,
+      "line": 501,
       "never": [
         "snapshot",
         "export"
@@ -24049,7 +24053,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 776,
+      "line": 790,
       "never": [
         "component library",
         "design system"
@@ -24065,7 +24069,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 467,
+      "line": 481,
       "never": [
         "lock",
         "ownership"
@@ -24081,7 +24085,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 474,
+      "line": 488,
       "never": [],
       "note": [
         "A Forum post's holder is a different thing."
@@ -24112,7 +24116,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 408,
+      "line": 410,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24125,7 +24129,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 962,
+      "line": 976,
       "never": [
         "legacy module",
         "shim"
@@ -24141,7 +24145,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 570,
+      "line": 584,
       "never": [
         "interceptor",
         "gate"
@@ -24159,7 +24163,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 388,
+      "line": 390,
       "never": [
         "config"
       ],
@@ -24174,7 +24178,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 525,
+      "line": 539,
       "never": [
         "banner"
       ],
@@ -24191,7 +24195,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 887,
+      "line": 901,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24204,7 +24208,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 833,
+      "line": 847,
       "never": [
         "flavor",
         "provider syntax"
@@ -24235,7 +24239,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 374,
+      "line": 376,
       "never": [
         "side effect",
         "action"
@@ -24251,7 +24255,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 434,
+      "line": 436,
       "never": [
         "implicit mission",
         "scratch mission"
@@ -24280,7 +24284,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 496,
+      "line": 510,
       "never": [
         "signal"
       ],
@@ -24297,7 +24301,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 421,
+      "line": 423,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24310,7 +24314,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 709,
+      "line": 723,
       "never": [
         "lock"
       ],
@@ -24327,7 +24331,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 511,
+      "line": 525,
       "never": [
         "execution",
         "invocation"
@@ -24379,7 +24383,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 334,
+      "line": 336,
       "never": [
         "allowance",
         "fuel cap"
@@ -24412,7 +24416,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 395,
+      "line": 397,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24425,7 +24429,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 602,
+      "line": 616,
       "never": [
         "score",
         "rating"
@@ -24443,7 +24447,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 414,
+      "line": 416,
       "never": [
         "permission set",
         "role"
@@ -24459,13 +24463,26 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 840,
+      "line": 854,
       "never": [],
       "note": [],
       "since": "2026-12-08",
       "source": "decisions/1100-session-cell.md",
       "status": "proposed",
       "text": "The main window's arrangement of session and mission cells.",
+      "was": []
+    },
+    "group mission": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 455,
+      "never": [],
+      "note": [],
+      "since": "2026-12-09",
+      "source": "decisions/1605-group-missions.md",
+      "status": "proposed",
+      "text": "A mission started from several questions at once, with one session for each question, whose sessions may see and use each other through the mission's grants.",
       "was": []
     },
     "harness": {
@@ -24516,7 +24533,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 700,
+      "line": 714,
       "never": [
         "assignee",
         "claimant"
@@ -24535,7 +24552,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 578,
+      "line": 592,
       "never": [],
       "note": [
         "A decision point asks several plugins in a fixed order; a hook point asks at most one provider for advice. Plugins of the current protocol advise at hook points. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot."
@@ -24565,7 +24582,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 461,
+      "line": 475,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24578,7 +24595,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 900,
+      "line": 914,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24591,7 +24608,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 812,
+      "line": 826,
       "never": [],
       "note": [
         "A Forum \"work item\" is a post of the work item shape, a different thing."
@@ -24606,7 +24623,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 350,
+      "line": 352,
       "never": [
         "audit log"
       ],
@@ -24623,7 +24640,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 550,
+      "line": 564,
       "never": [
         "classifier",
         "approver"
@@ -24639,7 +24656,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 441,
+      "line": 443,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24652,7 +24669,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 918,
+      "line": 932,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24683,7 +24700,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 627,
+      "line": 641,
       "never": [
         "coordinator",
         "orchestrator",
@@ -24703,7 +24720,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 481,
+      "line": 495,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24716,7 +24733,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 367,
+      "line": 369,
       "never": [],
       "note": [
         "The earlier wake inbox of a mission is its mailbox, and a wake is one kind of entry."
@@ -24731,14 +24748,15 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 297,
+      "line": 298,
       "never": [
         "orchestrator",
         "supervisor",
         "coordinator"
       ],
       "note": [
-        "Owner: \"for any mission, there is a manager\", \"a session using a midtier model\"."
+        "Owner: \"for any mission, there is a manager\", \"a session using a midtier model\".",
+        "Since 2026-12-09 the accepted statements govern where this definition differs (decision 1608): only a mission that wakes on its own has a manager (`manager.mission.every`), and a manager decides a mission's next step, such as whether to start a session (`manager.wake.decides-run`, `manager.end.decides-next`), because runs are no longer a concept. A new definition waits on the owner."
       ],
       "since": "2026-12-07",
       "source": "owner 2026-12-07",
@@ -24756,7 +24774,9 @@
         "workflow",
         "automation"
       ],
-      "note": [],
+      "note": [
+        "Since 2026-12-09 the accepted statements narrow this definition (decision 1608): a mission has a manager only when it wakes on its own (`manager.mission.every`), and a plain session is a mission too (`mission.every-session`). A new definition waits on the owner."
+      ],
       "since": "2026-12-07",
       "source": "owner 2026-12-07",
       "status": "ruled",
@@ -24767,7 +24787,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 360,
+      "line": 362,
       "never": [
         "tick",
         "iteration"
@@ -24799,7 +24819,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 610,
+      "line": 624,
       "never": [
         "tier list",
         "model group",
@@ -24819,7 +24839,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 955,
+      "line": 969,
       "never": [
         "term lint",
         "vocabulary lint"
@@ -24851,7 +24871,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 533,
+      "line": 547,
       "never": [
         "blocked",
         "waiting",
@@ -24871,7 +24891,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 518,
+      "line": 532,
       "never": [
         "alert",
         "toast"
@@ -24903,7 +24923,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 325,
+      "line": 327,
       "never": [
         "stage",
         "node"
@@ -24973,7 +24993,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 594,
+      "line": 608,
       "never": [
         "routing memo",
         "brief"
@@ -25004,7 +25024,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 676,
+      "line": 690,
       "never": [
         "entry",
         "card"
@@ -25055,7 +25075,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 427,
+      "line": 429,
       "never": [
         "script"
       ],
@@ -25086,7 +25106,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 798,
+      "line": 812,
       "never": [
         "suggestion",
         "draft"
@@ -25155,7 +25175,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 744,
+      "line": 758,
       "never": [],
       "note": [
         "Grammar: `reference = kind \"/\" id [ \"#\" fragment ]`. The kind runs to the first slash; an id percent-encodes any `/`, `#`, or `@`; a part or a revision of a thing goes in the fragment (`trail/<id>#<event id>`). `@<host>` is not part of a reference: a search document id appends it, always last, to name the host its row came from.",
@@ -25171,7 +25191,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 783,
+      "line": 797,
       "never": [
         "zone",
         "slot",
@@ -25190,7 +25210,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 685,
+      "line": 699,
       "never": [
         "edge",
         "association"
@@ -25208,7 +25228,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 557,
+      "line": 571,
       "never": [
         "Cloud Relay"
       ],
@@ -25223,7 +25243,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 906,
+      "line": 920,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25236,7 +25256,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 912,
+      "line": 926,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25249,7 +25269,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 454,
+      "line": 468,
       "never": [
         "constraint",
         "affinity"
@@ -25265,7 +25285,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 342,
+      "line": 344,
       "never": [
         "allocation",
         "escrow"
@@ -25283,7 +25303,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 587,
+      "line": 601,
       "never": [
         "dispatching",
         "scheduling"
@@ -25299,7 +25319,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 447,
+      "line": 461,
       "never": [
         "status badge"
       ],
@@ -25314,7 +25334,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 401,
+      "line": 403,
       "never": [],
       "note": [
         "A routing rule, which chooses a model set, is a different thing and keeps its qualifier."
@@ -25329,7 +25349,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 305,
+      "line": 307,
       "never": [
         "pass",
         "execution",
@@ -25344,14 +25364,14 @@
       "since": "2026-12-07",
       "source": "decisions/0300-run-above-session-start.md",
       "status": "proposed",
-      "text": "One stretch of a mission's work, from the wake that opens it to the manager's decision that closes it. A run holds the manager's turns and the sessions it started, and a mission has one open run at a time.",
+      "text": "A historical term: in the earlier mission design, one stretch of a mission's work, from the wake that opened it to the manager's decision that closed it. Missions no longer have runs.",
       "was": []
     },
     "search index": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 856,
+      "line": 870,
       "never": [
         "memory",
         "knowledge base"
@@ -25416,7 +25436,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 826,
+      "line": 840,
       "never": [
         "headline",
         "status line"
@@ -25432,7 +25452,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 693,
+      "line": 707,
       "never": [
         "post type"
       ],
@@ -25447,7 +25467,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 791,
+      "line": 805,
       "never": [
         "breakpoint",
         "form factor"
@@ -25463,7 +25483,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 668,
+      "line": 682,
       "never": [
         "channel",
         "room"
@@ -25481,7 +25501,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 946,
+      "line": 960,
       "never": [
         "vendored spec"
       ],
@@ -25495,11 +25515,24 @@
       "text": "The copy of one vapor-spec release that a product repository carries: the built spec, the compact glossary, and the tool, with the release and digests they came from.",
       "was": []
     },
+    "standing work": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 449,
+      "never": [],
+      "note": [],
+      "since": "2026-12-09",
+      "source": "decisions/1608-what-a-mission-gets-by-default.md",
+      "status": "proposed",
+      "text": "Work that Vapor runs without a person starting each session, such as work a schedule or a rule wakes.",
+      "was": []
+    },
     "step": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 819,
+      "line": 833,
       "never": [],
       "note": [
         "A mission step is a different thing: one commit of a mission. Statements about missions say \"step\" only for that."
@@ -25514,7 +25547,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 760,
+      "line": 774,
       "never": [
         "frontend"
       ],
@@ -25549,7 +25582,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 893,
+      "line": 907,
       "never": [
         "analytics",
         "tracking"
@@ -25565,7 +25598,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 863,
+      "line": 877,
       "never": [
         "mirror",
         "export"
@@ -25581,7 +25614,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 805,
+      "line": 819,
       "never": [
         "transcript view",
         "chat view",
@@ -25618,7 +25651,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 564,
+      "line": 578,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -25649,7 +25682,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 504,
+      "line": 518,
       "never": [
         "hook",
         "automation rule"
@@ -25684,7 +25717,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 619,
+      "line": 633,
       "never": [
         "swarm mode",
         "parallel mode"
@@ -25702,7 +25735,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 636,
+      "line": 650,
       "never": [
         "lane limit",
         "lane cap"
@@ -25718,7 +25751,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 926,
+      "line": 940,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -25731,7 +25764,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 939,
+      "line": 953,
       "never": [
         "trail-ui",
         "chat UI"
@@ -25747,7 +25780,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 932,
+      "line": 946,
       "never": [],
       "note": [
         "Owner: vapor-ui is \"mostly intended for internal modularity\", and outside customization is \"a secondary goal\"."
@@ -25778,7 +25811,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 768,
+      "line": 782,
       "never": [
         "view spec",
         "layout file",
@@ -25797,7 +25830,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 316,
+      "line": 318,
       "never": [
         "tick",
         "kick"
@@ -25816,7 +25849,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 653,
+      "line": 667,
       "never": [
         "community",
         "public board"
@@ -25832,7 +25865,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 752,
+      "line": 766,
       "never": [
         "panel",
         "card",
@@ -25851,7 +25884,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 660,
+      "line": 674,
       "never": [
         "trigger comment"
       ],

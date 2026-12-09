@@ -308,6 +308,7 @@ When a mission is created as standing work with no trigger, Vapor MUST give it a
 - source: owner 2026-12-09
 - applies: core
 - evidence: test
+- note: `standing work` is defined in the glossary (decision 1608).
 
 spec[trigger.overlap.no-second-session+2]
 While a session of a mission is running, a firing of that mission's trigger MUST NOT start another session, except that a kept mission or a group mission MAY run several sessions at once, up to its limit.
@@ -317,6 +318,7 @@ While a session of a mission is running, a firing of that mission's trigger MUST
 - evidence: test, model
 - critical: yes
 - note: The limits' values and how a start waits for a free slot are proposed (`limits.parallel.waits`) (decision 1608).
+- note: `kept mission` and `group mission` are defined in the glossary; `mission.group.from-list` says how a group mission starts.
 
 spec[trigger.overlap.pending-to-manager+2]
 When a session of a mission that has a manager ends, Vapor MUST wake the manager and tell it how many firings arrived while that session ran, and when.
