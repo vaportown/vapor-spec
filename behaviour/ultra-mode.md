@@ -36,6 +36,7 @@ Ultra mode MUST be a built-in mode of missions, and a mission's manager MUST be 
 - applies: core
 - evidence: test
 - note: `manager.decision.limited` holds a manager to the ultra mode size its mission allows.
+- note: Open question for the owner: with routing as scoped settings, ultra mode for a mission's sessions is the mission's ultra routing setting rather than a mode the manager turns on. Until the owner rules, this statement stands as written (decision 1803).
 
 spec[routing.ultra.config]
 Ultra mode MUST have its own routing configuration, which the router applies to every session in ultra mode.

@@ -13,6 +13,7 @@ When a client shows an approval request, Vapor MAY approve it for the person onc
 - applies: core
 - evidence: test, journey
 - note: Owner: "i think there's probably a lot we can approve around permission prompts, automatically approving them".
+- note: Open question for the owner: with approvals as Decisions, a rule of a mission that holds the grant to decide approvals may allow one simple command before the judge is asked (`decision.approval.one-simple-command`). Until the owner rules, this statement stands as written (decision 1505).
 
 spec[approval-request.detected]
 Vapor MUST detect an approval request from every client it wraps, and MUST read what the request would do and the reason the client gave.
@@ -129,6 +130,7 @@ The trail MUST record every approval request of its session and its outcome, wit
 - applies: trail, core
 - evidence: test
 - note: Owner: "we should keep a log of this though as part of trail".
+- note: Open question for the owner: when a rule rather than the judge answers an approval request, the record names the rule. Until the owner rules, this statement stands as written (decision 1505).
 
 spec[timeline.vapor-mark]
 A timeline MUST mark each action Vapor took on its own in the session, including approvals and switches, with the Vapor mark.

@@ -47,10 +47,10 @@ A state inferred only from timing MUST NOT make a session need you.
 - evidence: test
 - critical: yes
 
-spec[session.turn.pause-notification]
-When a turn pauses for something a person must do, Vapor MUST open a needs-you notification for it, and MUST resolve that notification when the pause ends.
+spec[session.turn.pause-notification+2]
+When a turn pauses for something a person must do (a question, a permission, or a usage limit with no harness left), Vapor MUST raise a Decision for it, and MUST resolve it when the pause ends.
 - status: proposed
-- source: decisions/0900-turn-states-from-ranked-signals.md
+- source: decisions/1805-mission-scoped-records.md
 - applies: core
 - evidence: test, journey
 
@@ -614,4 +614,15 @@ Removing local models from the settings MUST keep the app's model helper process
 - status: proposed
 - source: decisions/0912-local-models-internal.md
 - applies: mac
+- evidence: test
+
+## Mission summaries
+
+A kept mission's summary keeps its counts and states current per turn, and its text on a schedule.
+
+spec[summary.mission.facts]
+When a session's turn ends, Vapor MUST update the counts and states in its mission's summary record; the summary's text MUST be rewritten only on the mission's summary schedule.
+- status: proposed
+- source: decisions/1607-mission-summary-and-sync.md
+- applies: core
 - evidence: test

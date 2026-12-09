@@ -112,10 +112,10 @@ Programs and plugins built for a released version MUST keep receiving events in 
 
 ## Trigger sources and schedules
 
-spec[trigger.definition]
-A trigger MUST bind one or more event sources to one or more actions, with optional conditions and one overlap policy.
+spec[trigger.definition+2]
+A trigger is a rule in a definition: it MUST bind one or more event kinds to one or more effects, with optional conditions and one overlap policy.
 - status: proposed
-- source: decisions/0210-triggers-are-stored-records.md
+- source: decisions/1800-triggers-become-rules.md
 - applies: core
 - evidence: test
 
@@ -214,10 +214,10 @@ A trigger MUST be able to select events by type, by the session, mission, or har
 - applies: core
 - evidence: test
 
-spec[trigger.match.check]
-A trigger MAY name a program that decides whether it fires, and Vapor MUST run that program isolated and under a deadline.
+spec[trigger.match.check+2]
+A rule MAY name a function of its definition's program that decides whether it fires; Vapor MUST run it in the program worker, outside the step's transaction, under the program's deadline and limits.
 - status: proposed
-- source: decisions/0211-patterns-not-an-expression-language.md
+- source: decisions/1800-triggers-become-rules.md
 - applies: core, plugins
 - evidence: test
 
@@ -308,6 +308,7 @@ When a mission is created with no trigger, Vapor MUST give it a trigger that fir
 - source: owner 2026-12-07
 - applies: core
 - evidence: test
+- note: Open question for the owner: with every session in a mission, this could give every quick prompt a daily trigger. The proposed reading applies it only to a mission created as standing work with no rule. Until the owner rules, this statement stands as written (decision 1600).
 
 spec[trigger.overlap.no-second-session]
 While a session of a mission is running, a firing of that mission's trigger MUST NOT start another session.
@@ -316,6 +317,7 @@ While a session of a mission is running, a firing of that mission's trigger MUST
 - applies: core
 - evidence: test, model
 - critical: yes
+- note: Open question for the owner: a kept or group mission may run several sessions at once up to its limit (`limits.parallel.waits`), so a firing could start a session while another runs. Until the owner rules, this statement stands as written (decision 1806).
 
 spec[trigger.overlap.pending-to-manager]
 When a session of a mission ends, Vapor MUST wake the manager and tell it how many firings arrived while the run was open, and when.
@@ -323,6 +325,7 @@ When a session of a mission ends, Vapor MUST wake the manager and tell it how ma
 - source: owner 2026-12-07
 - applies: core
 - evidence: test, model
+- note: Open question for the owner: with missions as actors, pending firings are mailbox entries, and this statement applies only to a mission that has a manager (`manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600).
 
 spec[trigger.overlap.policy]
 Each trigger MUST have one overlap policy that says what a firing does while the trigger's target is busy, and the policy MUST be to merge into one pending firing unless the person chose another.
@@ -331,10 +334,10 @@ Each trigger MUST have one overlap policy that says what a firing does while the
 - applies: core
 - evidence: test
 
-spec[trigger.mission.inbox-once]
-Vapor MUST deliver each firing of a mission's trigger to that mission exactly once, as a recorded wake.
+spec[trigger.mission.inbox-once+2]
+Vapor MUST deliver each firing of a mission's rule to that mission's mailbox exactly once.
 - status: proposed
-- source: decisions/0202-firing-recorded-once-effect-keyed.md
+- source: decisions/1800-triggers-become-rules.md
 - applies: core
 - evidence: test, model
 - critical: yes
@@ -346,11 +349,12 @@ When a mission's trigger fires, the wake MUST name the trigger, the period, how 
 - applies: core
 - evidence: test, model
 - note: A mission converted from the earlier version meets this only after a person gives it a manager.
+- note: With missions as actors, the wake is the entry the firing puts in the mission's mailbox (decision 1800).
 
-spec[trigger.owner.required]
-Every enabled trigger MUST belong to a person, a mission, a plugin, or Vapor itself.
+spec[trigger.owner.required+2]
+Every enabled rule MUST belong to the owner of its definition: the person, a mission, a plugin, or Vapor itself.
 - status: proposed
-- source: decisions/0210-triggers-are-stored-records.md
+- source: decisions/1800-triggers-become-rules.md
 - applies: core
 - evidence: test
 
@@ -422,19 +426,19 @@ For each trigger, Vapor MUST show its recent firings, the firings it suppressed 
 - applies: core, tui, mac
 - evidence: test, journey
 
-spec[trigger.action.kinds]
-A trigger's action MUST be able to wake a mission's manager, start a session, open a notification, run a command, or call a plugin's capability.
+spec[trigger.action.kinds+2]
+A rule MUST be able to start a session, open a notification or a Decision, and answer a Decision within the safe scope for automatic answers; a rule in the global definition MUST also be able to run a command and send an event to a mission.
 - status: proposed
-- source: decisions/0210-triggers-are-stored-records.md
+- source: decisions/1800-triggers-become-rules.md
 - applies: core, plugins
 - evidence: test
 
 ## Trigger safety
 
-spec[trigger.owner.agent-scope]
-A trigger written with the token of a session in a mission MUST be able to wake only that mission.
+spec[trigger.owner.agent-scope+2]
+A rule written by a session MUST be in its own mission's definition, and MUST receive only events about that mission, its sessions, and its scoped records, unless the person granted more.
 - status: proposed
-- source: decisions/0205-local-requests-need-a-token-and-no-page.md
+- source: decisions/1800-triggers-become-rules.md
 - applies: core
 - evidence: test
 - critical: yes
@@ -445,6 +449,7 @@ A trigger written with the token of a session in a mission MUST carry an expiry 
 - source: decisions/0210-triggers-are-stored-records.md
 - applies: core
 - evidence: test
+- note: The limits are the rule's rate, an end condition that the kernel caps, and `evolve.agent-rules-bounded` for effects that reach outside Vapor (decision 1800).
 
 spec[trigger.write.token]
 Vapor MUST refuse a request that creates, changes, or fires a trigger unless it carries a token that Vapor issued.
@@ -583,12 +588,13 @@ An agent or a manager MUST be able to open a report or a problem notification th
 - applies: core
 - evidence: test
 
-spec[notification.count.same-everywhere+2]
-Every surface MUST derive its needs-you count from the open needs-you notifications that are not passive, so that all surfaces show the same count.
+spec[notification.count.same-everywhere+3]
+Every surface MUST show the needs-you count that one function computes from the Decisions waiting at the person's stage and the sessions paused for the person with no Decision yet, never counting passive needs-you notifications, so that all surfaces show the same count.
 - status: proposed
-- source: decisions/0905-followups-are-passive.md
+- source: decisions/1604-one-row-state.md
 - applies: core, tui, mac, ios
 - evidence: test, journey
+- note: Until Decisions are built, the Decisions part is the open needs-you notification records with the same subjects (decision 1604).
 
 spec[notification.push.no-agent-text]
 A delivery to a phone MUST NOT contain text written by an agent unless the person turned that on.
@@ -644,10 +650,10 @@ While a needs-you notification is open, every surface MUST list it, whatever the
 - evidence: test, journey
 - critical: yes
 
-spec[notification.mission.wakes-manager+2]
-When a session in a mission needs you through a request its client declared, Vapor MUST tell the mission's manager.
+spec[notification.mission.wakes-manager+3]
+When a session in a mission needs you through a request its client declared, Vapor MUST put the request in the mission's mailbox, where the mission's handlers, its manager among them, see it.
 - status: proposed
-- source: decisions/0904-detected-items-are-notifications.md
+- source: decisions/1805-mission-scoped-records.md
 - applies: core
 - evidence: test
 - note: A mission converted from the earlier version meets this only after a person gives it a manager.
@@ -685,10 +691,10 @@ When an answer states which version of a notification the person saw and the not
 - evidence: test
 - critical: yes
 
-spec[notification.answer.plugin-action]
-When a needs-you notification names a plugin's declared action as its answer path, Vapor MUST deliver the answer by invoking that action.
+spec[notification.answer.plugin-action+2]
+When a Decision names a plugin's declared action as its answer path, Vapor MUST deliver the answer by invoking that action.
 - status: proposed
-- source: decisions/0206-notification-is-the-record.md
+- source: decisions/1805-mission-scoped-records.md
 - applies: core, plugins, forum
 - evidence: test
 
@@ -699,3 +705,14 @@ Vapor MUST refuse an answer to a notification that is sent with a session's toke
 - applies: core
 - evidence: test
 - critical: yes
+
+## Needs you as a Decision
+
+With missions as actors, each thing that needs a person is one Decision, and a needs-you notification delivers it.
+
+spec[notification.needs-you.decision]
+Each thing that needs a person MUST be one Decision, and its needs-you notification MUST be the delivery of that Decision.
+- status: proposed
+- source: decisions/1805-mission-scoped-records.md
+- applies: core
+- evidence: test

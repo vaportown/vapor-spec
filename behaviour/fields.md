@@ -60,10 +60,10 @@ When the store that keeps a kind is disabled or absent, browsing a Field MUST st
 
 Browsing sends what an agent reads to that agent's provider, so what an agent may read is one setting on each record, not a choice each route makes. Each kind's default is set by the change that specifies the kind.
 
-spec[field.agents.visibility]
-Every record in a person's Field MUST have one effective visibility for agents, and every route that lists, searches, counts, or resolves records MUST apply it to a caller with a session token or a plugin token, answering for a hidden record exactly as for an unknown one.
+spec[field.agents.visibility+2]
+Every record in a person's Field MUST have one effective visibility for agents, applied after the grants of the caller's mission, and every route that lists, searches, counts, or resolves records MUST apply it to a caller with a session token or a plugin token, answering for a hidden record exactly as for an unknown one.
 - status: proposed
-- source: decisions/1308-one-visibility-rule-for-agents.md
+- source: decisions/1805-mission-scoped-records.md
 - applies: core, forum, plugins
 - evidence: test
 - critical: yes
@@ -335,4 +335,23 @@ Field views MUST work when the Forum plugin is disabled.
 - status: proposed
 - source: decisions/0507-fields-are-core-records-on-a-grid.md
 - applies: core, mac, ios, tui
+- evidence: test
+
+## Records scoped to a mission
+
+A record can be scoped to a mission. Its sessions reach it only through grants written in its definition, never ambiently, and only the person removes the scope.
+
+spec[field.scope.blackboard]
+A session MUST reach records scoped to its mission only through grants its mission's definition names, and MUST NOT read records scoped to another mission without a grant the person gave.
+- status: proposed
+- source: decisions/1805-mission-scoped-records.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[field.scope.person-unscopes]
+Only the person MUST be able to remove a record's mission scope or move it to another mission.
+- status: proposed
+- source: decisions/1805-mission-scoped-records.md
+- applies: core
 - evidence: test

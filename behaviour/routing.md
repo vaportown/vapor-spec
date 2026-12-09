@@ -150,10 +150,10 @@ When the complexity grade is at or above its threshold, the router MUST choose f
 - applies: core
 - evidence: test
 
-spec[routing.rule.manager]
-The routing rule for managers MUST choose only mid-tier offers that can run a turn with no person at a terminal and whose fuel Vapor can measure while they run.
+spec[routing.rule.manager+2]
+The manager of a mission MUST be routed by its manager routing setting, whose model set contains only mid-tier families.
 - status: proposed
-- source: decisions/0400-router-is-grader-plus-rules.md
+- source: decisions/1803-settings-over-seven-layers.md
 - applies: core
 - evidence: test
 - note: It applies the owner's rule `manager.model.mid-tier`. The owner names "neon/sol/opus" for managers. Leaving out Antigravity, and with it Neon, until Vapor meters Antigravity launches is a limit for the owner to rule on.
@@ -256,18 +256,52 @@ After Add Harnesses, onboarding MUST go to Setup Routing, which shows the defaul
 - source: owner 2026-12-07
 - applies: core, tui, mac
 - evidence: journey
+- note: With settings over scopes, the routing configuration is the routing settings of the global definition (decision 1803).
 
-spec[routing.config.conditional-write]
-A change to the routing configuration MUST be saved only if the configuration has not changed since the writer read it.
+spec[routing.config.conditional-write+2]
+A change to the routing settings at a scope MUST be saved only if the definition that holds them has not changed since the writer read it.
 - status: proposed
-- source: decisions/0406-router-config-own-file.md
+- source: decisions/1803-settings-over-seven-layers.md
 - applies: core
 - evidence: test
 
-spec[routing.sets.earlier-file-kept]
-Vapor MUST NOT rewrite an earlier routing file that a person wrote.
+spec[routing.sets.earlier-file-kept+2]
+Vapor MUST read each earlier routing or approvals file once to seed the global definition, and MUST NOT write it.
 - status: proposed
-- source: decisions/0406-router-config-own-file.md
+- source: decisions/1803-settings-over-seven-layers.md
+- applies: core
+- evidence: test
+- critical: yes
+
+## Routing settings over scopes
+
+Routing is a set of scoped settings: a mission is a stable domain because its routing applies to every session it starts and every session moved into it.
+
+spec[routing.scope.nearest]
+Every routing setting MUST be resolved from the session, its mission, its project, and the global definition, the nearest that sets it winning.
+- status: proposed
+- source: decisions/1803-settings-over-seven-layers.md
+- applies: core
+- evidence: test
+
+spec[routing.scope.explained]
+For each routing decision, Vapor MUST be able to show which scope set each setting it used.
+- status: proposed
+- source: decisions/1803-settings-over-seven-layers.md
+- applies: core
+- evidence: test
+
+spec[routing.scope.from-next-launch]
+When a session's scopes change, Vapor MUST apply the new routing settings from the session's next launch decision and never to a turn in progress.
+- status: proposed
+- source: decisions/1803-settings-over-seven-layers.md
+- applies: core
+- evidence: test
+
+spec[routing.scope.spend-widening]
+A change a mission makes to itself that raises a spend-bearing setting's resolved value, or sets one that was unset, MUST wait for the person.
+- status: proposed
+- source: decisions/1803-settings-over-seven-layers.md
 - applies: core
 - evidence: test
 - critical: yes

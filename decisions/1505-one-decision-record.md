@@ -1,0 +1,22 @@
+# 1505. Every question is one Decision
+
+## Status
+
+proposed
+
+## Context
+
+An approval request, a usage limit, an ambiguous route, an agent's question, and an uncertain outcome each had a separate mechanism. One mechanism lets each be answered, delegated, and explained the same way.
+
+## Decision
+
+A Decision is one record with between one and eight named choices, an asker, a subject, a deadline, and a safe default that does no harm the person did not already accept. It is offered to the mission's rules, then its program, then its manager model, then the person, skipping stages its kind does not allow. A stage that passes, fails, times out, or names a choice it may not choose hands it on, and an answer takes effect only while the Decision is open and at that stage. Handoffs, self-changes under ask, changes outside the self-change limits, grants, and approvals on the fixed floor are the person's alone. Approvals keep every property of the judge: the floor goes to the person, no stage but the person chooses anything other than allowing once or leaving it to the person, Vapor never refuses on the person's behalf, a failure goes to the person, the review mode only records the judge's verdict, a rule answers only one simple command matched by its parsed words, and the person answers in the session's terminal. Ending a mission withdraws its open Decisions. A manager's answer is one of the Decision's named choices.
+
+## Alternatives
+
+- Approval rules matched by a text prefix: a chained command would pass.
+- Answering approvals from every surface: the terminal is where the person sees what will run.
+
+## Consequences
+
+- Needs-you records, Forum questions, and approval requests become views of Decisions as each is built.
