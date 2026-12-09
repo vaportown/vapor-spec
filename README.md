@@ -6,9 +6,9 @@ vapor-spec gives each concept in the Vapor projects one name, states the behavio
 
 The Vapor products share words such as harness, session, trail, and fuel. They have to agree on what each word means and on how each feature behaves, and this repository is where both are written down.
 
-- **One name per concept.** [`glossary.md`](glossary.md) defines 95 terms. When a concept is renamed, its entry records the old name, and the tool counts every use that is left in each repository until the count is zero.
-- **Behaviour as short statements.** [`behaviour/`](behaviour) holds 789 statements in 20 files. Each has a stable id such as `mission.fuel.stop`, one or two sentences that say what MUST, MUST NOT, or MAY happen, and the components it applies to.
-- **Reasons beside the rules.** [`decisions/`](decisions) holds 146 decision records. Each explains why a term or a statement reads as it does and which alternatives were set aside.
+- **One name per concept.** [`glossary.md`](glossary.md) defines 103 terms. When a concept is renamed, its entry records the old name, and the tool counts every use that is left in each repository until the count is zero.
+- **Behaviour as short statements.** [`behaviour/`](behaviour) holds 851 statements in 23 files. Each has a stable id such as `mission.fuel.stop`, one or two sentences that say what MUST, MUST NOT, or MAY happen, and the components it applies to.
+- **Reasons beside the rules.** [`decisions/`](decisions) holds 150 decision records. Each explains why a term or a statement reads as it does and which alternatives were set aside.
 - **A check that uses no model.** The `vapor-spec` tool builds `index.json` from these files. A product repository pins a copy, cites statements from its code and tests, and runs `vapor-spec check` in CI. The tool uses no network and no model, and needs only Python 3.9 or later.
 
 [`components.json`](components.json) maps each of the 13 components to the repositories that implement it. [`FORMAT.md`](FORMAT.md) defines the exact syntax the tool accepts.
@@ -46,14 +46,14 @@ Every entry says who decided it. A status tells you how far to rely on an entry.
 | Entry | Status | Meaning | Count |
 | --- | --- | --- | --- |
 | Term | `ruled` | The owner chose the name. A name it replaced is counted in every repository until none is left. | 18 |
-| Term | `proposed` | An agent chose the name, and the owner has not ruled on it. | 77 |
-| Statement | `accepted` | The owner's own text states the behaviour. The source reads `owner` and a date. | 166 |
-| Statement | `proposed` | A design choice that waits for the owner. The source is the decision record that explains it. | 621 |
+| Term | `proposed` | An agent chose the name, and the owner has not ruled on it. | 85 |
+| Statement | `accepted` | The owner's own text states the behaviour. The source reads `owner` and a date. | 177 |
+| Statement | `proposed` | A design choice that waits for the owner. The source is the decision record that explains it. | 672 |
 | Statement | `retired` | The behaviour is not required. The entry stays in its file, so its id is never used again. | 2 |
 
 Build against an accepted statement as a requirement. Treat a proposed statement as the current design: it says what an implementation should do, and the owner may change it.
 
-191 statements also carry `critical: yes`. Their authors marked them as the ones whose failure costs the most, such as session content that leaves the host or a released app that stops working.
+223 statements also carry `critical: yes`. Their authors marked them as the ones whose failure costs the most, such as session content that leaves the host or a released app that stops working.
 
 Two more states exist, and nobody writes them by hand. A statement is *implemented* in a component when that component's repository cites it with an `impl` marker, and *verified* when a `verify` marker cites it and its evidence resolves.
 
@@ -81,9 +81,12 @@ Two statements are retired, one in `missions.md` and one in `vapor-ui.md`; the t
 | [`vapor-app.md`](behaviour/vapor-app.md) | The Vapor app: the grid, the session panel, the Field panel, project chips, the menu bar, and editing a mission by chat | 27 | 34 |
 | [`search.md`](behaviour/search.md) | Search over Trail and Forum: what is indexed, ranking, interfaces, text files for grep, privacy, and the evaluation | 5 | 42 |
 | [`forum.md`](behaviour/forum.md) | Forum records, references, writes, permissions, events, needs you, sync, work a person asks for in Forum, and the web Forum | 7 | 61 |
-| [`naming.md`](behaviour/naming.md) | One name per concept, renames, wire formats, and old names that keep working | 6 | 32 |
+| [`naming.md`](behaviour/naming.md) | One name per concept, renames, wire formats, and old names that keep working | 6 | 34 |
+| [`telemetry.md`](behaviour/telemetry.md) | Telemetry: the notice and opt-outs, what an event may carry, identity, crash reports, and the proxy on vapor.town | 4 | 22 |
+| [`updates.md`](behaviour/updates.md) | The update check, the signed release manifest and key ring, installing a release, and restarting the daemon | 0 | 17 |
+| [`vapor-id.md`](behaviour/vapor-id.md) | Vapor ID and Vapor Pro: what needs a sign-in, plans and the trial, device tokens, deletion, and the iOS app | 7 | 10 |
 | [`spec.md`](behaviour/spec.md) | This repository: the spec pin, the check, and how Vapor describes itself | 2 | 9 |
-| Total | | 166 | 621 |
+| Total | | 177 | 672 |
 
 A statement lives in one file, and other files cite its id. An id starts with a glossary term or an area, so `fuel.session.shown` sits with session rendering in `vapor-trail-ui.md` while `fuel.session.every` sits in `trail.md`. `show` and `find` locate an id wherever it lives.
 
@@ -200,7 +203,7 @@ python3 -m unittest discover -s tests
 
 The tool checks names and citations. It cannot tell whether a current name is used with the wrong meaning, whether a test would catch a broken behaviour, or whether evidence passes; the CI that runs the tests decides that. It reads text line by line and parses no programming language, so an `ignore` pattern or an exception settles any case the word splitter gets wrong.
 
-Most of the specification is proposed. 621 of 789 statements and 77 of 95 terms wait for the owner, and each of them can change.
+Most of the specification is proposed. 672 of 851 statements and 85 of 103 terms wait for the owner, and each of them can change.
 
 ## License
 

@@ -26,3 +26,4 @@ The new twin of every existing resource is named here. Owning seams add optional
 - Two route trees exist for a while, and one conversion must be maintained, proven by a round-trip property.
 - Every seam adds only to the new route version, and its routes apply the same request guard and token rule.
 - An older daemon keeps serving every command it supports, and a client tells the person how to restart it when a feature is missing.
+- Decision 1401 publishes the feature list at `/v1/features`, the one route the first route version gains, because a client must read the list before it knows which routes a daemon serves. The route is new and changes no frozen format's bytes. Its fields carry the daemon's version, protocol range, feature names, any pending update, and the count of live sessions, and clients gate only on the feature names.

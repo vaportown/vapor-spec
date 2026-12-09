@@ -719,6 +719,59 @@ The folder of plain-text files, one per session and one per Forum thread, that V
 - source: decisions/1208-search-text-tree.md
 - never: mirror, export
 
+## Vapor ID, telemetry, and updates
+
+term[Vapor ID]
+The identity a person signs in with on vapor.town and on each of their devices, keyed by an opaque id that vapor.town assigns. Features that run on one host need none.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1402-vapor-id-and-vapor-pro.md
+- note: The owner and the cross-repository contracts say "Vapor account". "Account" is a retired name for a harness, so statements use Vapor ID. The harness term's `ignore` pattern lets product repositories keep "vapor.town account".
+
+term[Vapor Pro]
+The paid plan on vapor.town, monthly or annual, that turns on the relay, push notifications, and sync for a Vapor ID.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1402-vapor-id-and-vapor-pro.md
+- note: The owner's name for the plan. It waits for the owner to rule on it as a term.
+
+term[device token]
+The credential vapor.town gives a device when the person pairs it with their Vapor ID. It stops working when revoked or after a long idle period.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1402-vapor-id-and-vapor-pro.md
+
+term[telemetry]
+Usage events and crash reports that a Vapor program sends to vapor.town. Each event has a listed name and listed properties, and every value is enumerated, a version, a time, or a salted hash.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1400-telemetry-on-with-a-notice.md
+- never: analytics, tracking
+
+term[install id]
+A random id that one installation of a Vapor program sends with telemetry while no Vapor ID is signed in. It is replaced when telemetry is turned back on, when it is reset, and at sign-out.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1400-telemetry-on-with-a-notice.md
+
+term[release channel]
+The stream of releases a Vapor program follows: stable or beta. A development build reports dev.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1401-signed-releases-and-idle-restarts.md
+
+term[release manifest]
+The signed file published with each release that lists its version, release channel, daemon protocol range, and every artifact with its digest.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1401-signed-releases-and-idle-restarts.md
+
+term[key ring]
+The list of public keys a Vapor program accepts for a release manifest's signature. A signature from any one key is enough, so the signing key can change.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1401-signed-releases-and-idle-restarts.md
+
 ## Projects
 
 term[vapor-spec]
