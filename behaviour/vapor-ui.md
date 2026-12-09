@@ -45,7 +45,7 @@ vapor-ui MUST let a person or an agent compose catalog components into dashboard
 - source: owner 2026-12-07
 - applies: ui, core, mac, ios, tui
 - evidence: test, journey
-- note: Owner: "simple ergonomic interfaces for flexibly composing the standard library UI components for rendering dashboards/control panels/infinite canvases/whatever we ultimately imagine". `field.grid.no-overlap` may narrow this for Fields.
+- note: Owner: "simple ergonomic interfaces for flexibly composing the standard library UI components for rendering dashboards/control panels/infinite canvases/whatever we ultimately imagine". `field.grid.no-overlap` may narrow this for Field views.
 
 ## Components
 

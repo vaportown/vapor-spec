@@ -226,7 +226,7 @@ When Vapor could not price part of a session, a surface MUST mark the session's 
 ## Session widgets
 
 spec[widget.session.kinds]
-A Field MUST be able to hold a widget for a session's timeline, summary, open requests, changes, and fuel.
+A Field view MUST be able to hold a widget for a session's timeline, summary, open requests, changes, and fuel.
 - status: proposed
 - source: decisions/0609-session-widgets.md
 - applies: trail-ui, ui, mac

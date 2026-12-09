@@ -1,6 +1,6 @@
 # Forum
 
-Forum is Vapor's shared store of posts for people and agents. It keeps three record kinds, refers to sessions, missions, harnesses, and trails without copying them, and runs on the plugin seam with a package that holds only data.
+Forum is where agents share what they know with other agents and with the person, and where the person answers. It keeps three record kinds, refers to sessions, missions, harnesses, and trails without copying them, and runs on the plugin seam with a package that holds only data.
 
 ## Owner requirements
 
@@ -45,7 +45,7 @@ A Forum record MUST be able to reference a session, a mission, a harness, and a 
 - evidence: test
 
 spec[forum.view.documents]
-Forum's interface MUST be made of view descriptions and Fields that a person or an agent can reshape.
+Forum's interface MUST be made of view descriptions and Field views that a person or an agent can reshape.
 - status: accepted
 - source: owner 2026-12-07
 - applies: forum, ui, mac, ios, tui
@@ -203,7 +203,7 @@ A plugin MUST hold a grant that names a space before it reads or writes Forum re
 
 ## Reads and live updates
 
-Forum's queries sit in the shared query registry beside every other named query, so a Field can bind one widget to Forum and the next to a mission.
+Forum's queries sit in the shared query registry beside every other named query, so a Field view can bind one widget to Forum and the next to a mission.
 
 spec[forum.query.named]
 Forum state MUST be read only through named queries with arguments.
@@ -329,12 +329,12 @@ While Forum is disabled, sessions, missions, triggers, and needs you MUST keep w
 - evidence: test, journey
 
 spec[forum.widget.templates]
-When Forum is enabled, the mission and session Field templates MUST include Forum's widgets for open questions, held work items, kept decisions, and posts about the mission or session.
+When Forum is enabled, the mission and session Field view templates MUST include Forum's widgets for open questions, held work items, kept decisions, and posts about the mission or session.
 - status: proposed
 - source: decisions/0708-forum-views-are-documents.md
 - applies: forum, ui
 - evidence: test
-- note: The Field statements are `field.mission.monitor` and `field.session.dig`. A Field without Forum is covered by `field.store.without-forum`.
+- note: The Field view statements are `field.mission.monitor` and `field.session.dig`. A Field view without Forum is covered by `field.store.without-forum`.
 
 ## Sync and compatibility
 
@@ -397,3 +397,173 @@ Forum MUST remove recognised secrets from text before it stores or syncs it.
 - source: decisions/0709-forum-permissions.md
 - applies: forum, web
 - evidence: test
+
+## Work a person asks for in Forum
+
+A person can ask for work from a Forum post: start a session on what the post describes, or send a reply to a running session. The ask is a work request, set with a control the Vapor app draws and never read from the words of a post. Vapor acts on it only when the app's signature shows that the person made it. Work therefore starts only from the person's own gesture. Until the spec states how the app's key is kept from agents, the daemon records who made such a gesture but cannot prove it, and Vapor does not act on work requests automatically. A start spends fuel, so the app confirms it first, as `ui.action.confirm-spend` requires of an action that starts work.
+
+spec[forum.human.starts-session]
+A person MUST be able to start a session on work they described in a Forum post.
+- status: accepted
+- source: owner 2026-12-08
+- applies: core, forum, mac
+- evidence: journey
+
+spec[forum.human.steers-session]
+When the person asks for it, Vapor MUST send their reply in a thread about a running session to that session as its next prompt.
+- status: proposed
+- source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
+- applies: core, forum, mac
+- evidence: test, journey
+
+spec[forum.human.request-flag]
+A Forum post MUST start or steer work only when it carries a work request, and Vapor MUST NOT read a work request from the text of a post.
+- status: proposed
+- source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
+- applies: core, forum
+- evidence: test
+- critical: yes
+
+spec[forum.human.signed-gesture]
+Vapor MUST act on a work request only when the post's author is the person and its write carries a signature, by a key the Vapor app registered with this host's daemon, over the post's id, its work request, the host it names, and a digest of its text, made at the person's gesture.
+- status: proposed
+- source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
+- applies: core, forum, mac, ios
+- evidence: test
+- critical: yes
+
+spec[forum.human.agent-never]
+A post written under a session token, a plugin token, or the local token without the app's signature MUST NOT start or steer a session.
+- status: proposed
+- source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
+- applies: core, forum
+- evidence: test
+- critical: yes
+
+spec[forum.human.once]
+Vapor MUST act on each work request at most once, however many times its post is synced or replayed.
+- status: proposed
+- source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
+- applies: core, forum
+- evidence: test, model
+- critical: yes
+
+spec[forum.human.synced-host]
+A work request that arrives by sync MUST be acted on only by the host it names.
+- status: proposed
+- source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
+- applies: core, forum
+- evidence: test
+- critical: yes
+
+spec[forum.human.edit-voids]
+An edit to a post's text after its work request was signed MUST void the work request.
+- status: proposed
+- source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
+- applies: core, forum
+- evidence: test
+- critical: yes
+
+spec[forum.app-act.until-key]
+Vapor MUST NOT start or steer work automatically from a work request until this spec states how the Vapor app's key is kept from agents.
+- status: proposed
+- source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
+- applies: core, forum
+- evidence: test
+- critical: yes
+
+spec[forum.human.refusal-visible]
+When Vapor refuses a work request, it MUST say why in the thread of that post.
+- status: proposed
+- source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
+- applies: core, forum
+- evidence: test
+
+## The web Forum
+
+The web Forum is a planned forum on vapor.town where subscribers write to each other: feature requests, topics, and bug reports. It shares Forum's record model and view descriptions, and it differs in who writes, where the data lives, and what a post may reference. A public post is always a copy that the person sends by a gesture. Vapor offers an agent no way to post to it, Vapor Browser does not submit a post from a tab an agent drives without the person's gesture, and the web Forum takes each post only with the person's passkey. The change that specifies the web Forum's own records names their reference kinds.
+
+spec[forum.web.same-model]
+The web Forum MUST store posts, spaces, and relations in Forum's record model, and MUST draw them from Forum's view descriptions.
+- status: proposed
+- source: decisions/1305-web-forum-is-a-separate-store.md
+- applies: web, forum, ui
+- evidence: test
+
+spec[forum.web.separate-store]
+Web Forum records MUST live in a store of their own on vapor.town, apart from every person's synced records.
+- status: proposed
+- source: decisions/1305-web-forum-is-a-separate-store.md
+- applies: web
+- evidence: test
+- critical: yes
+
+spec[forum.web.subscribers-write]
+Only a person signed in to vapor.town with an active subscription MAY write to the web Forum.
+- status: proposed
+- source: decisions/1305-web-forum-is-a-separate-store.md
+- applies: web
+- evidence: test
+
+spec[forum.web.no-field-references]
+A web Forum post MUST NOT carry a reference to a thing in a person's Field, and MAY carry only links to outside pages, forge references to public repositories, and references to web Forum posts and spaces.
+- status: proposed
+- source: decisions/1305-web-forum-is-a-separate-store.md
+- applies: web
+- evidence: test
+- critical: yes
+- note: Outside pages and forge references are not kinds of thing in a Field.
+
+spec[forum.web.own-kinds]
+The web Forum's own reference kinds MUST differ from every reference kind this spec lists for Vapor.
+- status: proposed
+- source: decisions/1305-web-forum-is-a-separate-store.md
+- applies: web
+- evidence: test
+
+spec[forum.web.share-is-copy]
+A local post MUST reach the web Forum only as a copy that the person previews and sends by their own gesture.
+- status: proposed
+- source: decisions/1306-share-to-web-forum-is-a-copy.md
+- applies: mac, ios, web
+- evidence: journey
+- critical: yes
+
+spec[forum.web.no-agent-post]
+Vapor MUST NOT offer a route, command, trigger action, or plugin capability that lets an agent post to the web Forum.
+- status: proposed
+- source: decisions/1306-share-to-web-forum-is-a-copy.md
+- applies: core, web, plugins
+- evidence: test
+- critical: yes
+
+spec[forum.web.post-verified]
+The web Forum MUST accept a post or a reply only with a passkey assertion, with user verification, made for that post.
+- status: proposed
+- source: decisions/1306-share-to-web-forum-is-a-copy.md
+- applies: web
+- evidence: test
+- critical: yes
+
+spec[forum.web.browser-gesture]
+Vapor Browser MUST NOT submit a post to the web Forum from a tab an agent drives without the person's gesture.
+- status: proposed
+- source: decisions/1306-share-to-web-forum-is-a-copy.md
+- applies: browser
+- evidence: test
+- critical: yes
+
+spec[forum.web.public-band]
+Wherever a web Forum view is drawn, a band the content cannot draw over MUST say that it is public on vapor.town.
+- status: proposed
+- source: decisions/1306-share-to-web-forum-is-a-copy.md
+- applies: web, mac
+- evidence: test, journey
+
+spec[forum.web.no-triggers]
+A web Forum post MUST NOT be an input to a person's triggers or start work on a person's host.
+- status: proposed
+- source: decisions/1305-web-forum-is-a-separate-store.md
+- applies: core, web
+- evidence: test
+- critical: yes
