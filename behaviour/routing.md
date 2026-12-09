@@ -183,7 +183,7 @@ When the chosen model set has no eligible offer, the router MAY choose from a le
 
 ## Plan notes
 
-The router writes the plan note from a fixed template and places it, after the primer, in front of the first prompt on every provider.
+The router writes the plan note from a fixed template and places it in front of the first prompt on every provider.
 
 spec[routing.plan-note.written]
 When the router routes a session's work, it MUST write a plan note.

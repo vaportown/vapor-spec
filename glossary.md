@@ -187,14 +187,14 @@ The component that computes a session's fuel from native records. One fuel meter
 - note: A provider login's quota counters are its "usage meters", a different thing.
 
 term[primer]
-The short text that tells a session Vapor started what its trail id is, what a trail and fuel are, and which commands read them. It travels at the head of the first prompt.
+The short, fixed text that tells a session Vapor started how to work with Vapor and where to read more. Each client gets it through its own instructions at launch.
 - status: proposed
 - since: 2026-12-07
-- source: decisions/0105-primer-in-the-first-prompt.md
+- source: decisions/0110-primer-in-each-client-instructions.md
 - never: preamble, preload
 
 term[Vapor context]
-Text that Vapor places in a session's prompt: the primer, the plan note, and a recap. It is never the person's prompt.
+Text that Vapor gives a session: the primer, the plan note, and a recap. It is never the person's prompt.
 - status: proposed
 - since: 2026-12-07
 - source: decisions/0404-plan-note-in-first-prompt.md

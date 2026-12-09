@@ -339,7 +339,7 @@ Every command form that Vapor Trail's documents describe MUST keep its meaning w
 
 ## Switching and the primer
 
-A switch to another harness can hand over the trail id and a recap. Every session Vapor starts learns its trail id and where to read more.
+A switch to another harness can hand over the trail id and a recap. Every session Vapor starts gets the primer, which says where to read more.
 
 spec[session.switch.carries-trail]
 A session's trail id MUST be usable to carry the session's context to another harness when the session switches.
