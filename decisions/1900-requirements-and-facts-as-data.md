@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner wants missions to say what they need, such as a signed-in browser profile or a platform, and to move between the person's computers.
+Missions need to say what they need, such as a signed-in browser profile or a platform, and to move between the person's computers.
 
 ## Decision
 

@@ -7,21 +7,21 @@ Anything in Vapor that needs an answer is one record, a Decision, with named cho
 Every stage answers or passes, and an answer takes effect only while the Decision is open and at that stage.
 
 spec[decision.one-record]
-Anything in Vapor that needs an answer MUST be recorded as a Decision with named choices, its asker, what it is about, and its deadline.
+Anything in Vapor that needs an answer MUST be recorded as a Decision with named choices.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core
 - evidence: test
 
 spec[decision.named-choices]
-A Decision MUST offer between one and eight named choices, and its deadline default MUST be a choice that can do no harm the person did not already accept.
+A Decision MUST name its asker, what it is about, and its deadline, MUST offer between one and eight named choices, and its deadline default MUST be a choice that can do no harm the person did not already accept.
 - status: proposed
 - source: decisions/1505-one-decision-record.md
 - applies: core
 - evidence: test
 
 spec[decision.handler-order]
-A Decision MUST be offered to the mission's rules, then its program, then its manager model, then the person, skipping stages its kind does not allow.
+A Decision MUST be offered to the mission's rules, then its program, then its manager model, then the person.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core
@@ -33,6 +33,13 @@ A stage that passes, fails, times out, or names a choice it may not choose MUST 
 - source: decisions/1505-one-decision-record.md
 - applies: core
 - evidence: test, model
+
+spec[decision.stages.by-kind]
+A Decision MUST skip the stages its kind does not allow.
+- status: proposed
+- source: decisions/1505-one-decision-record.md
+- applies: core
+- evidence: test
 
 spec[decision.person-only]
 A Decision about a handoff, a self-change under ask, a change outside the self-change limits, a grant, or an approval on the fixed floor MUST be answered only by the person.
@@ -133,9 +140,16 @@ A grant MUST name command families, a record scope, and where relevant harnesses
 - evidence: test
 
 spec[grant.narrow-only]
-The grants of a session, a program, or a child mission MUST be contained in its mission's grants.
+The grants of a session or a program MUST be contained in its mission's grants.
 - status: accepted
 - source: owner 2026-12-09
+- applies: core
+- evidence: test, model
+
+spec[grant.child-missions]
+The grants of a child mission MUST be contained in its parent mission's grants.
+- status: proposed
+- source: decisions/1508-grants-only-narrow.md
 - applies: core
 - evidence: test, model
 

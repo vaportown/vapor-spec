@@ -567,13 +567,20 @@ The setting that lets session content and data classed as content pass through t
 - since: 2026-12-07
 - source: decisions/0606-content-through-trail-reads.md
 
+term[decision point]
+A named moment at which Vapor asks plugins to allow, deny, or change something before it happens, in a fixed order and under a deadline.
+- status: proposed
+- since: 2026-12-07
+- source: decisions/0207-plugins-observe-decide-provide.md
+- never: interceptor, gate
+- note: Plugins of the current protocol advise at hook points instead (decision 1802).
+
 term[hook point]
 A named, synchronous place where the daemon asks at most one provider for advice under a deadline, and falls back to the built-in answer.
 - status: proposed
 - since: 2026-12-09
 - source: decisions/1802-hook-points-and-one-plugin-protocol.md
-- never: interceptor, gate
-- note: Called "decision point" until 2026-12-09. It was renamed so that "Decision" names only the record that waits for an answer. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot.
+- note: A decision point asks several plugins in a fixed order; a hook point asks at most one provider for advice. Plugins of the current protocol advise at hook points. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot.
 
 ## Routing and ultra mode
 

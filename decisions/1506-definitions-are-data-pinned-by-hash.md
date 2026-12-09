@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-A mission's behaviour must be readable, checkable, diffable, syncable, and stable while it runs. The owner approved "behaviour is data first" and running work pinned to its definition.
+A mission's behaviour must be readable, checkable, diffable, syncable, and stable while it runs.
 
 ## Decision
 

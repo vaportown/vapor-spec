@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-A mission's sessions, programs, and child missions act on the person's behalf. The owner approved that authority only narrows and that sessions see each other only by grant.
+A mission's sessions, programs, and child missions act on the person's behalf. Authority only narrows, and sessions see each other only by grant.
 
 ## Decision
 

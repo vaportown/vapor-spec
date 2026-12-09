@@ -308,6 +308,7 @@ When a mission is created with no trigger, Vapor MUST give it a trigger that fir
 - source: owner 2026-12-07
 - applies: core
 - evidence: test
+- note: Open question for the owner: with every session in a mission, this could give every quick prompt a daily trigger. The proposed reading applies it only to a mission created as standing work with no rule. Until the owner rules, this statement stands as written (decision 1600).
 
 spec[trigger.overlap.no-second-session]
 While a session of a mission is running, a firing of that mission's trigger MUST NOT start another session.
@@ -316,6 +317,7 @@ While a session of a mission is running, a firing of that mission's trigger MUST
 - applies: core
 - evidence: test, model
 - critical: yes
+- note: Open question for the owner: a kept or group mission may run several sessions at once up to its limit (`limits.parallel.waits`), so a firing could start a session while another runs. Until the owner rules, this statement stands as written (decision 1806).
 
 spec[trigger.overlap.pending-to-manager]
 When a session of a mission ends, Vapor MUST wake the manager and tell it how many firings arrived while the run was open, and when.
@@ -323,6 +325,7 @@ When a session of a mission ends, Vapor MUST wake the manager and tell it how ma
 - source: owner 2026-12-07
 - applies: core
 - evidence: test, model
+- note: Open question for the owner: with missions as actors, pending firings are mailbox entries, and a mission that only the person prompts may have no manager. Until the owner rules, this statement stands as written (decision 1600).
 
 spec[trigger.overlap.policy]
 Each trigger MUST have one overlap policy that says what a firing does while the trigger's target is busy, and the policy MUST be to merge into one pending firing unless the person chose another.

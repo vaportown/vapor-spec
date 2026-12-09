@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-Routing, placement, approvals, and limits each had their own file. The owner approved scoped settings with the nearest scope winning, so a mission can be a stable domain with its own routing.
+Routing, placement, approvals, and limits each had their own file. Scoped settings, with the nearest scope winning, let a mission be a stable domain with its own routing.
 
 ## Decision
 

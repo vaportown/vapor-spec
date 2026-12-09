@@ -362,7 +362,7 @@ The public text MUST say that an agent's turn already running can act outside Va
 - evidence: none
 
 spec[claim.relay-trust]
-The public text MUST say that if vapor.town misbehaved a mission could run on two of the person's computers at once, and that vapor.town cannot move a mission the person did not move.
+The public text MUST say that the one-host guarantee assumes vapor.town follows its rules and the computers' clocks run at roughly honest rates; that if vapor.town misbehaved, a mission could run on two of the person's computers at once, a move the person cancelled could still go ahead until its request expires, and missions could be stopped from moving or from working once their time without vapor.town runs out; and that vapor.town cannot move a mission the person did not move, because every move is signed by the person's own device.
 - status: proposed
 - source: decisions/1904-what-the-claim-cannot-fence.md
 - applies: core
@@ -415,7 +415,7 @@ When a mission returns to a computer that ran it before, nothing from that compu
 - evidence: test, model
 
 spec[transfer.request-bound]
-A request to move a mission later MUST be used at most once, only while the mission's claim is the one the person saw, only before it expires, and never after the person cancelled it.
+A request to move a mission later MUST be used at most once, only while the mission's claim is the one the person saw, only before it expires, and, while vapor.town follows its rules, never after the person cancelled it.
 - status: proposed
 - source: decisions/1903-transfer-by-a-sealed-carry.md
 - applies: core
@@ -437,8 +437,8 @@ A transfer MUST NOT move credentials, tokens, harness logins, or session transcr
 
 spec[transfer.journal-stays]
 Each host MUST keep the journal of its own tenure of a mission; a transfer MUST NOT copy the journal beyond the parts that decide future behaviour.
-- status: accepted
-- source: owner 2026-12-09
+- status: proposed
+- source: decisions/1903-transfer-by-a-sealed-carry.md
 - applies: core
 - evidence: test
 

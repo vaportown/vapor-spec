@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-An approval request, a usage limit, an ambiguous route, an agent's question, and an uncertain outcome each had a separate mechanism. The owner approved one mechanism for all of them.
+An approval request, a usage limit, an ambiguous route, an agent's question, and an uncertain outcome each had a separate mechanism. One mechanism lets each be answered, delegated, and explained the same way.
 
 ## Decision
 

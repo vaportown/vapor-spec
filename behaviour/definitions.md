@@ -98,6 +98,7 @@ A mission's own agents MUST be able to change its definition without asking unle
 - source: owner 2026-12-09
 - applies: core
 - evidence: test
+- note: Open question for the owner: the proposed self-change limits (`evolve.limits.held`, `evolve.person-items-locked`, `evolve.agent-rules-bounded`, `evolve.flap-hold`, `placement.self.loosening-asks`, `routing.scope.spend-widening`, and `program.self-change.language`) send some changes to the person, which narrows this statement. Until the owner rules, this statement stands as written (decision 1507).
 
 spec[evolve.ask]
 A mission set to ask MUST turn each change its agents make into a Decision for the person, and apply it only on the person's answer.

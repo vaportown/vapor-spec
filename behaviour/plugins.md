@@ -1,6 +1,6 @@
 # Plugins
 
-A plugin extends Vapor by observing events, advising at named hook points, and providing named capabilities, and it declares all three in one manifest. Plugin code always runs outside Vapor's own processes, so a package that holds only data, such as Vapor Forum, can do everything other plugins can do without running code inside Vapor.
+A plugin extends Vapor by observing events, deciding at named decision points, and providing named capabilities, and it declares all three in one manifest. Plugin code always runs outside Vapor's own processes, so a package that holds only data, such as Vapor Forum, can do everything other plugins can do without running code inside Vapor.
 
 ## Isolation
 
@@ -12,10 +12,10 @@ Plugin code MUST run outside the daemon's process and outside every Vapor app's 
 - evidence: test
 - critical: yes
 
-spec[plugin.isolation.sandbox]
-Plugin code that runs outside Vapor's processes MUST run inside a sandbox.
+spec[plugin.isolation.sandbox+2]
+Plugin code that runs outside Vapor's processes MUST run inside a sandbox, except a released plugin of the earlier format that ran unconfined before, which Vapor MUST show as unconfined.
 - status: proposed
-- source: decisions/0208-plugin-code-runs-out-of-process.md
+- source: decisions/1802-hook-points-and-one-plugin-protocol.md
 - applies: core, plugins
 - evidence: test
 - critical: yes
@@ -64,7 +64,7 @@ A plugin MUST be able to provide a named query that a view binds to, and Vapor M
 - evidence: test
 
 spec[plugin.decide.deadline]
-If a plugin does not answer a hook point before its deadline, Vapor MUST continue with the built-in answer, and MUST deny when the hook point protects a permission.
+If a plugin does not answer a decision point before its deadline, Vapor MUST continue with the built-in answer, and MUST deny when the decision point protects a permission.
 - status: proposed
 - source: decisions/0207-plugins-observe-decide-provide.md
 - applies: core, plugins

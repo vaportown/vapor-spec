@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner wants one list and most prompts to look as sessions do today.
+One list is the goal, and most prompts should look as sessions do today.
 
 ## Decision
 

@@ -14,7 +14,7 @@ Every mission MUST have a manager.
 - source: owner 2026-12-07
 - applies: core
 - evidence: test
-- note: Open for the owner: with every session in a mission, a quick prompt's ephemeral mission behaves as a session does today. The proposed reading is that a mission which a rule or a schedule wakes on its own has a manager, and one that runs only when the person prompts it has none (decision 1600).
+- note: Open question for the owner: with every session in a mission (`mission.every-session`), this statement would give every quick prompt a manager. A proposed change would give a manager only to a mission that a rule or a schedule wakes on its own. Until the owner rules, this statement stands as written (decision 1600).
 
 spec[manager.model.mid-tier]
 A manager MUST use a mid-tier model, chosen by a routing rule that applies only to managers.
@@ -45,6 +45,7 @@ When a trigger wakes a mission, its manager MUST decide whether to run.
 - source: owner 2026-12-07
 - applies: core
 - evidence: test, journey
+- note: Open question for the owner: with missions as actors, a mission has no run, and a mission that only the person prompts may have no manager (see `manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600).
 
 spec[manager.end.decides-next]
 When a session of a mission ends, the manager MUST decide whether to run again and whether cleanup or a notification is needed.
@@ -53,6 +54,7 @@ When a session of a mission ends, the manager MUST decide whether to run again a
 - applies: core
 - evidence: test, journey
 - note: The manager sees the firings that `trigger.overlap.pending-to-manager` reports and decides whether to start another session.
+- note: Open question for the owner: with missions as actors, a mission has no run, and a mission that only the person prompts may have no manager (see `manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600).
 
 spec[manager.turn.no-terminal]
 Every manager turn MUST run as a fresh call with no terminal, and MUST NOT carry a conversation over from an earlier turn.
@@ -139,6 +141,7 @@ Every recorded wake MUST end as a run it opened, a decision that consumed it, or
 - source: decisions/0301-wake-inbox-before-action.md
 - applies: core
 - evidence: test, model
+- critical: yes
 - replaced-by: mission.mailbox.no-loss
 - note: Retired when missions became actors: every reason to act is a mailbox entry, and `mission.mailbox.no-loss` accounts for each one (decision 1500).
 
@@ -153,12 +156,11 @@ While a run is open, each trigger's wakes MUST be kept as one pending wake with 
 
 spec[mission.wake.answer]
 When a person answers a question that a mission asked, Vapor MUST wake the mission with the answer, including a mission that was converted while it waited.
-- status: retired
+- status: proposed
 - source: decisions/0301-wake-inbox-before-action.md
 - applies: core, forum
 - evidence: test
-- replaced-by: mission.mailbox.recorded-first
-- note: Retired when missions became actors: an answer is a `decision.answered` entry in the asking mission's mailbox (decision 1500).
+- note: Missions that run today still wake on an answer this way. Once missions run as actors, `forum.needs-you.mission-resumes` replaces it (decision 1500).
 
 spec[mission.run.single]
 A mission MUST have at most one open run.
@@ -166,6 +168,7 @@ A mission MUST have at most one open run.
 - source: decisions/0300-run-above-session-start.md
 - applies: core
 - evidence: test, model
+- critical: yes
 - replaced-by: limits.parallel.waits
 - note: Retired when missions became actors: a mission has no single run slot; its sessions are bounded by its limit on sessions running at once (decision 1500).
 
@@ -257,6 +260,7 @@ Vapor MUST NOT stop, pause, or refuse a session for fuel outside a mission.
 - source: owner 2026-12-07
 - applies: core
 - evidence: test
+- note: Open question for the owner: with every session in a mission, "outside a mission" no longer occurs. The proposed reading is that an ephemeral mission has no fuel budget, so a plain session is never stopped for fuel (`mission.ephemeral.no-fuel-stop`). Until the owner rules, this statement stands as written (decision 1600).
 
 spec[mission.fuel.stop]
 While a session runs in a mission, when a turn crosses the mission's fuel budget, the session MUST stop.
@@ -294,6 +298,7 @@ When Vapor gives a mission its default daily trigger, it MUST also give the miss
 - applies: core, tui, mac, ios
 - evidence: test, journey
 - note: Owner: the default kind of trigger "runs daily, and has reasonably daily + weekly fuel budgets that cap it." The owner also says "setting a fuel budget should be optional", so a person can remove them (`mission.fuel.optional`, `mission.fuel.tune`). Their starting limits wait on the owner.
+- note: Open question for the owner: with every session in a mission, this could give every quick prompt a daily trigger and fuel budgets. The proposed reading applies it only to a mission created as standing work with no rule; ephemeral and kept missions get neither. Until the owner rules, this statement stands as written (decision 1600).
 
 spec[mission.fuel.none-by-default]
 When a person creates a mission without naming a fuel budget, the mission MUST have none.

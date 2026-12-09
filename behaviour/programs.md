@@ -1,6 +1,6 @@
 # Programs
 
-A definition may carry a program: JavaScript that defines one step function from the mission's state and one entry to a new state and a list of effects. A program has no files, network, clock, or credentials, reaches nothing outside itself except by returning effects, and runs only in a separate worker process that the operating system confines to computing. Its limits count the engine's own work, so the same program, input, and engine build give the same outcome on any machine of the same build. They are not a time limit: CPU and wall time are bounded from outside the engine by ending the worker.
+A definition may carry a program: JavaScript that defines one step function from the mission's state and one entry to a new state and a list of effects. A program is given no files, network, clock, or credentials and reaches nothing outside itself except by returning effects; what enforces that is the operating system's confinement of the separate worker process it runs in, and programs run only where that confinement is available. Its limits count the engine's own work, so the same program, input, and engine build give the same outcome on any machine of the same build. They are not a time limit: CPU and wall time are bounded from outside the engine by ending the worker.
 
 ## The language and the contract
 
@@ -15,8 +15,8 @@ A mission's program MUST be JavaScript run by the engine build its definition na
 
 spec[program.shape.step]
 A program MUST define `step(state, entry, context)` returning JSON `{state, effects}`, and MUST reach anything outside itself only by returning effects.
-- status: accepted
-- source: owner 2026-12-09
+- status: proposed
+- source: decisions/1701-programs-act-only-through-effects.md
 - applies: core
 - evidence: test
 
@@ -120,7 +120,7 @@ A program worker MUST serve exactly one mission and one purpose for its whole li
 - evidence: test
 
 spec[program.crash.charged]
-A program that crashes its worker MUST be disabled only for its own mission, with a Decision, and MUST NOT affect other missions.
+When one program crashes its worker or reaches a backstop three times within an hour in one mission, Vapor MUST pause that mission and disable the program for that mission only, with a Decision, and MUST NOT affect other missions.
 - status: proposed
 - source: decisions/1704-one-confined-worker-per-mission.md
 - applies: core
@@ -139,6 +139,13 @@ Each release MUST pass a corpus of hostile programs under the shipped confinemen
 - source: decisions/1704-one-confined-worker-per-mission.md
 - applies: core
 - evidence: test
+
+spec[program.honest-limit]
+Vapor's public text MUST say that a program's limits do not cover flaws in the program engine itself; that the operating system's confinement of the worker process is the boundary, so a flaw could let a program take over its worker and make its own mission issue any command that mission's grants allow, but not reach another mission or read files itself; that running each step twice does not detect a worker that was taken over; and that a program's purity is enforced only by that confinement, so where the confined worker does not exist no program runs.
+- status: proposed
+- source: decisions/1704-one-confined-worker-per-mission.md
+- applies: core
+- evidence: none
 
 ## Determinism and engine changes
 

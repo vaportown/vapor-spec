@@ -258,7 +258,7 @@ A configuration file that an older daemon reads MUST NOT gain a key that the old
 - evidence: test
 
 spec[naming.compat.plugin-names]
-A plugin whose manifest names retired events, capabilities, or hook points MUST keep receiving the same events and requests with the same payloads.
+A plugin whose manifest names retired events, capabilities, or decision points MUST keep receiving the same events and requests with the same payloads.
 - status: proposed
 - source: decisions/0807-old-names-keep-working.md
 - applies: core, plugins

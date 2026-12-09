@@ -15,7 +15,7 @@ The limits that decide a step's outcome count the engine's own work (interrupt p
 ## Alternatives
 
 - Thread-CPU limits inside the engine: a busy computer turns honest steps into failures.
-- A patched engine in which every limit is final: removes the two observables above, but means vendoring the engine binding and reviewing a patch at every upgrade; not carried in the first version, and revisited if another engine change is needed, upstream offers a final overflow, a real program depends on depth, or the owner asks.
+- A patched engine in which every limit is final: removes the two observables above, but means vendoring the engine binding and reviewing a patch at every upgrade; not carried in the first version, and revisited if another engine change is needed, upstream offers a final overflow, a real program depends on depth, or it is asked for.
 
 ## Consequences
 

@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-Vapor sits above harnesses: it can start one, type a prompt at a turn boundary, answer the harness's own questions, stop it, and read its trail, but it has no hook into the model loop. Missions, triggers, plugins, approvals, and routing each had their own way of deciding and acting, with different failure rules. The owner approved one shape for all of them on 2026-12-09.
+Vapor sits above harnesses: it can start one, type a prompt at a turn boundary, answer the harness's own questions, stop it, and read its trail, but it has no hook into the model loop. Missions, triggers, plugins, approvals, and routing each had their own way of deciding and acting, with different failure rules. One shape for all of them makes each explainable and safe in the same way.
 
 ## Decision
 

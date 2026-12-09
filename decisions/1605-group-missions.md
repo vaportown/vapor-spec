@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner described asking about several things at once and getting related sessions that can see and use each other.
+A person may ask about several things at once and want related sessions that can see and use each other.
 
 ## Decision
 

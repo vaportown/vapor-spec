@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner chose self-evolving missions as the default, with a setting to ask the person before each change. A change that runs later runs with the person's authority, so it must not widen what the mission may do.
+Missions change themselves by default, and a setting makes a mission ask the person before each change. A change that runs later runs with the person's authority, so it must not widen what the mission may do.
 
 ## Decision
 
@@ -14,7 +14,7 @@ A mission's own agents may change its definition under its evolve setting, effec
 
 ## Alternatives
 
-- Agents propose and the person approves every change: the owner chose self-evolution as the default.
+- Agents propose and the person approves every change: self-evolution is the default.
 - Checking against the definition the change was based on: a stale base could widen what the mission now holds.
 
 ## Consequences

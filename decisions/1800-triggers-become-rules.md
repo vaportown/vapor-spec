@@ -15,7 +15,7 @@ A standalone trigger is a rule in the host's global definition, run by the root 
 ## Alternatives
 
 - Keep triggers as their own records beside definitions: two lists and two journals.
-- Put running a command into the vocabulary of steps: crosses the boundary the owner set for pure steps.
+- Put running a command into the vocabulary of steps: crosses the boundary of a pure step.
 
 ## Consequences
 

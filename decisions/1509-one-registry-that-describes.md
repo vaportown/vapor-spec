@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner approved that everything has an address and can describe itself to a person or an agent.
+Everything has an address and should describe itself to a person or an agent.
 
 ## Decision
 

@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-The owner wants a mission to move to another computer and never to run twice by accident.
+A mission must be able to move to another computer and never run twice by accident.
 
 ## Decision
 
@@ -14,7 +14,7 @@ In this version a mission moves between hosts only by the person's own act: a mo
 
 ## Alternatives
 
-- Automatic forced takeover after a silence: a laptop that is merely asleep would lose its missions, inviting the duplicate the owner wants prevented.
+- Automatic forced takeover after a silence: a laptop that is merely asleep would lose its missions, inviting the duplicate this design prevents.
 - A forced move scheduled in advance: needs more ordering rules on the relay; deferred.
 
 ## Consequences

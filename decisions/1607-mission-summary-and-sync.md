@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-A kept mission is a stable domain the person may open from any device. The owner chose that its definition and summary sync and its journal stays on its host.
+A kept mission is a stable domain the person may open from any device. Its definition and summary sync, and its journal is not synced.
 
 ## Decision
 

@@ -250,7 +250,7 @@ Every effect MUST end as ok, failed, or unknown, and a result once written MUST 
 - evidence: test, model
 
 spec[journal.unknown-no-repeat]
-Vapor MUST NOT carry out again an effect whose outcome is unknown.
+Vapor MUST NOT carry out again automatically an effect whose outcome is unknown.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core
@@ -310,6 +310,13 @@ The journal MUST be bounded by stated retention rules and MUST keep every unreso
 - applies: core
 - evidence: test
 
+spec[mission.journal.on-demand]
+The person's own signed-in devices MAY read a mission's journal from the host that runs it, on demand while that host is online.
+- status: proposed
+- source: decisions/1502-journal-beside-state.md
+- applies: core
+- evidence: test
+
 spec[effect.start.deadline]
 A session that an effect starts MUST attach within the launch deadline, measured from when the start was recorded as started or from the daemon's start if that is later; otherwise Vapor MUST record the start's outcome as unknown and ask the person with a Decision.
 - status: proposed
@@ -323,7 +330,7 @@ A session that an effect starts MUST attach within the launch deadline, measured
 People, agents, rules, programs, and managers issue the same typed commands. A definition refers to values by path and never holds an expression.
 
 spec[vocabulary.one-schema]
-Every command a person, an agent, a rule, a program, or a manager can issue MUST come from one typed, versioned vocabulary.
+Every command a person, an agent, a rule, a program, or a manager can issue MUST come from one typed vocabulary.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core
@@ -351,7 +358,7 @@ A definition MAY refer to a value of the event or state by path, and MUST NOT co
 - evidence: test
 
 spec[vocabulary.no-event-text-in-prompts]
-Text from an event or from a mission's state MUST NOT be placed into a prompt, a question, or any other text a model or a terminal receives.
+A definition's references MUST NOT place text from an event or from a mission's state into a prompt, a question, or any other text that a model or a terminal receives.
 - status: proposed
 - source: decisions/1504-one-typed-vocabulary.md
 - applies: core

@@ -18,4 +18,4 @@ Per mission, one setting bounds the sessions running at once, with a default per
 
 ## Consequences
 
-- The defaults are 1, 4, and 8 sessions per mission for the three built-in definitions, and 8 unattended sessions per host; the owner may change them.
+- The defaults are 1, 4, and 8 sessions per mission for the three built-in definitions, and 8 unattended sessions per host.

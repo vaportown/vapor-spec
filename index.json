@@ -119,7 +119,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:e5d25755342936f8a68c90ebad84fb7b1c345da3c8a643eb8924eec84362006a",
-      "line": 17,
+      "line": 18,
       "note": [
         "Owner: \"i don't think we detect these permission prompts very well either in vapor\"."
       ],
@@ -141,7 +141,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:e52dc61738fa83a8b879818c6141db175d1083b17725de7c67310b6b3863f5ae",
-      "line": 49,
+      "line": 50,
       "note": [
         "The owner chose a policy that named this floor. The floor is fixed code, so text on the screen cannot argue past it."
       ],
@@ -163,7 +163,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:37e4dcf988ce4548c76a385bab37450b5de61d46de4ea05a182b96b9e19cc842",
-      "line": 25,
+      "line": 26,
       "note": [
         "Owner: \"it should not just be claude use any avail model from agy claude codex mid-tier\"."
       ],
@@ -185,7 +185,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:2369a0d16675962154ed6772e2f9dedb22479c2759c2a7463b97be8bdc693b14",
-      "line": 33,
+      "line": 34,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0409-vapor-answers-approval-requests.md",
@@ -205,7 +205,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:fe1e9e2153597d935b4014562d88eaf49a628953892e37fdf609d719cd155b23",
-      "line": 41,
+      "line": 42,
       "note": [
         "The owner chose the permissive policy over approving only local and reversible actions."
       ],
@@ -227,7 +227,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:4a0b8870fd8c4f3b52f39b4dc009d40af180a6089c4fb0e9568be21112416404",
-      "line": 58,
+      "line": 59,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0409-vapor-answers-approval-requests.md",
@@ -251,7 +251,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:6602a74df981af1e4225e88209317516a3b44e0396376fb7ab104f44f69b89a2",
-      "line": 101,
+      "line": 102,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0409-vapor-answers-approval-requests.md",
@@ -271,7 +271,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:93e3dee74893858afdc04fc9fad8cb190541d0b9d55d12ab757a3f49c1757ceb",
-      "line": 68,
+      "line": 69,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0409-vapor-answers-approval-requests.md",
@@ -291,7 +291,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:3a50a380001bd6fb279ecd526aee2cae5e69d23df7e374a62fc13540eb91c0c8",
-      "line": 76,
+      "line": 77,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0409-vapor-answers-approval-requests.md",
@@ -311,7 +311,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:e20ecd9e91b205d471010c612e285397fd6cef5eae695eacaf24ed524bd9fcb5",
-      "line": 117,
+      "line": 124,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1806-one-rule-for-each-limit.md",
@@ -331,7 +331,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:4a1d3fdbee55ace7d90fd37c71ae776ac296650261c3594e6dea295f3f8abb21",
-      "line": 84,
+      "line": 85,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0409-vapor-answers-approval-requests.md",
@@ -354,7 +354,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:f2792900ba3fb7caf1569e1dce813f8d76091000ee5fae679bd12823a2577566",
-      "line": 94,
+      "line": 95,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0409-vapor-answers-approval-requests.md",
@@ -377,7 +377,8 @@
       "hash": "sha256:f10a344e95e2746a0a0c04c46235a4782ce28fb2292d3f1afa45404b29281af7",
       "line": 9,
       "note": [
-        "Owner: \"i think there's probably a lot we can approve around permission prompts, automatically approving them\"."
+        "Owner: \"i think there's probably a lot we can approve around permission prompts, automatically approving them\".",
+        "Open question for the owner: with approvals as Decisions, a rule of a mission that holds the grant to decide approvals may allow one simple command before the judge is asked (`decision.approval.one-simple-command`). Until the owner rules, this statement stands as written (decision 1505)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -767,13 +768,13 @@
         "none"
       ],
       "file": "behaviour/placement.md",
-      "hash": "sha256:ce6f338b8dda1764fc2c4977b859505ac0509682310bc1ff1a174312958e8201",
+      "hash": "sha256:4953ca927bad18144d98d330a8a3521af373de718b8453855fb39964fcab53b3",
       "line": 364,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1904-what-the-claim-cannot-fence.md",
       "status": "proposed",
-      "text": "The public text MUST say that if vapor.town misbehaved a mission could run on two of the person's computers at once, and that vapor.town cannot move a mission the person did not move.",
+      "text": "The public text MUST say that the one-host guarantee assumes vapor.town follows its rules and the computers' clocks run at roughly honest rates; that if vapor.town misbehaved, a mission could run on two of the person's computers at once, a move the person cancelled could still go ahead until its request expires, and missions could be stopped from moving or from working once their time without vapor.town runs out; and that vapor.town cannot move a mission the person did not move, because every move is signed by the person's own device.",
       "version": 1,
       "was": []
     },
@@ -912,7 +913,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:875a6661e8bb272f9ead6e2132221663d81c8ff38e2b08a9eb6fe56b281f8d45",
-      "line": 52,
+      "line": 59,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
@@ -932,7 +933,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:c664bd5f2433d46f29bd9b6a14399f6291e2d05fb06ed4884599efb03d6817d9",
-      "line": 72,
+      "line": 79,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
@@ -952,7 +953,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:7a3123721c126dd1cc45ddc5e075872d807910b49862e743522d27be01796e3b",
-      "line": 87,
+      "line": 94,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
@@ -972,7 +973,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:9b1b6a77129b845c3bda9277d99dc0f8674fb521ce0a3ca8461d5ec588ce2a66",
-      "line": 64,
+      "line": 71,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
@@ -992,7 +993,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:549d9f1ab03aed104bd5672a60881d8efc5df2e6bff99cd2a3c3eb94df919721",
-      "line": 80,
+      "line": 87,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
@@ -1012,7 +1013,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:be51a7fed4937025595cb00dd9c2509057ed70a19214496bbeb2a452147a2d35",
-      "line": 101,
+      "line": 108,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
@@ -1034,7 +1035,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:57fcfac98c738c19703fac939d8d1bf437c0ba994c84ab0403b1be02186dac94",
-      "line": 109,
+      "line": 116,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
@@ -1054,7 +1055,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:ee2182f193fe5e7377b3b03aed7086456f06c5a20a6591c73167117d4132c532",
-      "line": 94,
+      "line": 101,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
@@ -1075,7 +1076,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:19f3ab71c1c638427b1f5bb8361e60f82a7844cc18fb0ae7618d5888d118f34d",
-      "line": 45,
+      "line": 52,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
@@ -1116,13 +1117,13 @@
         "model"
       ],
       "file": "behaviour/decisions-and-grants.md",
-      "hash": "sha256:1ec851c701b954ac238d4705b7b083881c423ff46fa4ac166ea61488684c4a60",
+      "hash": "sha256:18c1a89681efd67a1f6cd74fb4b83506048133baeedc304d79159950af9443c6",
       "line": 23,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "A Decision MUST be offered to the mission's rules, then its program, then its manager model, then the person, skipping stages its kind does not allow.",
+      "text": "A Decision MUST be offered to the mission's rules, then its program, then its manager model, then the person.",
       "version": 1,
       "was": []
     },
@@ -1136,13 +1137,13 @@
         "test"
       ],
       "file": "behaviour/decisions-and-grants.md",
-      "hash": "sha256:8335ec2b1518fd3854bbf1f4ce2085594faca42ce9f847b5ffc5dcfda82eeff1",
+      "hash": "sha256:986b44310698f561d201493b77b52bea5f76da20eb3e8bddd5172c5b7d3f7f3c",
       "line": 16,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
       "status": "proposed",
-      "text": "A Decision MUST offer between one and eight named choices, and its deadline default MUST be a choice that can do no harm the person did not already accept.",
+      "text": "A Decision MUST name its asker, what it is about, and its deadline, MUST offer between one and eight named choices, and its deadline default MUST be a choice that can do no harm the person did not already accept.",
       "version": 1,
       "was": []
     },
@@ -1156,13 +1157,13 @@
         "test"
       ],
       "file": "behaviour/decisions-and-grants.md",
-      "hash": "sha256:e9d865578acc469cc351d296cc862b896cc3d1ab202e22ce3a0a47ad015667f8",
+      "hash": "sha256:d9aff9f870dcf04dc1477a8eb273f4c2f404203bf365ba11c3199d28a8a25ae6",
       "line": 9,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "Anything in Vapor that needs an answer MUST be recorded as a Decision with named choices, its asker, what it is about, and its deadline.",
+      "text": "Anything in Vapor that needs an answer MUST be recorded as a Decision with named choices.",
       "version": 1,
       "was": []
     },
@@ -1178,12 +1179,32 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:b2998ecd3cdc43802da64db35c1e28d1b57cd6c1a20aad2b624c4d635b2fb24d",
-      "line": 37,
+      "line": 44,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
       "status": "proposed",
       "text": "A Decision about a handoff, a self-change under ask, a change outside the self-change limits, a grant, or an approval on the fixed floor MUST be answered only by the person.",
+      "version": 1,
+      "was": []
+    },
+    "decision.stages.by-kind": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/decisions-and-grants.md",
+      "hash": "sha256:2a6af07b689a311f08d3ed7bb01dafb44b1aadc8be13382a345be41dea65b1ca",
+      "line": 37,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1505-one-decision-record.md",
+      "status": "proposed",
+      "text": "A Decision MUST skip the stages its kind does not allow.",
       "version": 1,
       "was": []
     },
@@ -1361,7 +1382,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:e0e2a672904b80fa50cef250f4d1a871f465eef966cbef1f506da08ccb8e2181",
-      "line": 213,
+      "line": 214,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -1381,7 +1402,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:9464f1e8dda3b0425ba8f0f8cacf037dfe7e00a0afded96002a0c7fb3e349c2b",
-      "line": 220,
+      "line": 221,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1509-one-registry-that-describes.md",
@@ -1401,7 +1422,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:421168ad941d38866fdd4a2c866a51aa6b49a5dbe9155c5247d94f4bd9ec3cb1",
-      "line": 227,
+      "line": 228,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1509-one-registry-that-describes.md",
@@ -1671,7 +1692,7 @@
       ],
       "file": "behaviour/mission-actors.md",
       "hash": "sha256:9a34ba78d9f65996b5994b4a6beba839ec09e11b529d8cc61fe493a39874ce81",
-      "line": 313,
+      "line": 320,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1806-one-rule-for-each-limit.md",
@@ -1989,7 +2010,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:83e1498ddd985efa764137f448af013ad72bfcdd6b3d43bb3e572f7bbcca18fb",
-      "line": 154,
+      "line": 155,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1507-self-change-within-what-a-mission-holds.md",
@@ -2009,7 +2030,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:0db4bf87c366debc930df82b785474ca5928b0a51a81cef4f1d8c2cc4461e9a7",
-      "line": 102,
+      "line": 103,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -2029,7 +2050,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:4e190c95c6bc809d68f8dcb80a2df93df60c1833a7709601e6334092bad916a5",
-      "line": 132,
+      "line": 133,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1507-self-change-within-what-a-mission-holds.md",
@@ -2050,7 +2071,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:ec8b8ea11b9f6d2a3a8751512de147e3bfebd7c871679851f66fd454471dba79",
-      "line": 117,
+      "line": 118,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1507-self-change-within-what-a-mission-holds.md",
@@ -2070,7 +2091,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:457302aede475248b691dbefb96c0c6b8d7f4a68d489de77d2c73a01633d8ace",
-      "line": 169,
+      "line": 170,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1507-self-change-within-what-a-mission-holds.md",
@@ -2091,7 +2112,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:f3e93741a4a9319dc54f6496d6a2e78d8175c0e46d33af5de82370aaa2667f9c",
-      "line": 109,
+      "line": 110,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1507-self-change-within-what-a-mission-holds.md",
@@ -2112,7 +2133,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:183b3940480021d3b80acbd62fc54844f4a4bea8bb5df421729e137ac75cc2fb",
-      "line": 125,
+      "line": 126,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1507-self-change-within-what-a-mission-holds.md",
@@ -2132,7 +2153,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:c0074df2936d0c1f7418ced2bce6c4a447c429024673d17977a7ac5237410e2b",
-      "line": 146,
+      "line": 147,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1507-self-change-within-what-a-mission-holds.md",
@@ -2152,7 +2173,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:4121b91882e255c38edf3620a71b687c200351042659778562e919848c184ad8",
-      "line": 162,
+      "line": 163,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1507-self-change-within-what-a-mission-holds.md",
@@ -2172,7 +2193,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:781ec562d214643dcf949ef657d2caaa35cece53431c5c436da7fdee2637a936",
-      "line": 139,
+      "line": 140,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1507-self-change-within-what-a-mission-holds.md",
@@ -2193,7 +2214,9 @@
       "file": "behaviour/definitions.md",
       "hash": "sha256:958cb53f779808d422b3a0a6fbf22fb5045860543357110b6cc58ec3a0657849",
       "line": 95,
-      "note": [],
+      "note": [
+        "Open question for the owner: the proposed self-change limits (`evolve.limits.held`, `evolve.person-items-locked`, `evolve.agent-rules-bounded`, `evolve.flap-hold`, `placement.self.loosening-asks`, `routing.scope.spend-widening`, and `program.self-change.language`) send some changes to the person, which narrows this statement. Until the owner rules, this statement stands as written (decision 1507)."
+      ],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
@@ -5028,7 +5051,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:09d370a704ca6652e71f63a68446b198c1847cae23da5d8ef73a32f98fa83100",
-      "line": 340,
+      "line": 345,
       "note": [
         "This is how missions behave before the upgrade, kept for converted missions. It departs from `mission.fuel.stop` until a person changes each mission, and the owner decides whether that departure stands."
       ],
@@ -5050,7 +5073,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:9ad7ecce67c39903fd29046f4e70b6ff98a1956df9ad41e7187447a563ee4e85",
-      "line": 332,
+      "line": 337,
       "note": [
         "The router applies this when it filters offers for a mission."
       ],
@@ -5073,7 +5096,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:ecf20d16b0ab565b04d6295effefc3924cd093aa4932a6e03bf9e0cbb932f41b",
-      "line": 324,
+      "line": 329,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0307-reserve-and-fuel-stop.md",
@@ -5093,7 +5116,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:b9dc4c74767d4f767217f1819d406f7b0d158c7198edf523223edfd453b023aa",
-      "line": 348,
+      "line": 353,
       "note": [
         "A budget on trial records where it would have stopped a session. Because it stops nothing, it is not one of the fuel budgets that `mission.fuel.stop` binds. The owner decides whether budgets on trial stand."
       ],
@@ -5393,7 +5416,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:c2451a025a9206bb1cb2af4f80817b236ce7fb899ac3cc2a65a2355c3be7cc14",
-      "line": 315,
+      "line": 320,
       "note": [
         "Because the reserve never exceeds what a covering fuel budget has left, this stop comes at or before the crossing in `mission.fuel.stop`. Stopping before a turn crosses the budget goes beyond the owner's statement, so it waits on the owner."
       ],
@@ -5416,7 +5439,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:fa75528e5aadff9a3e249387fe0179e23259ad91a6601a5015f36676936c5c25",
-      "line": 307,
+      "line": 312,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0307-reserve-and-fuel-stop.md",
@@ -5657,12 +5680,33 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:27b010a58ed7bed0db81349d5446664c3e1c2f2161c69d54dac60a0db7f09221",
-      "line": 158,
+      "line": 172,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1508-grants-only-narrow.md",
       "status": "proposed",
       "text": "A Vapor command run inside an agent's session MUST act as that session, and acts reserved to the person MUST be refused there.",
+      "version": 1,
+      "was": []
+    },
+    "grant.child-missions": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/decisions-and-grants.md",
+      "hash": "sha256:36d9739b63dc82d664dd8ea25671ee29bbb30750e4ef8d80606cde337aceca8f",
+      "line": 149,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1508-grants-only-narrow.md",
+      "status": "proposed",
+      "text": "The grants of a child mission MUST be contained in its parent mission's grants.",
       "version": 1,
       "was": []
     },
@@ -5677,7 +5721,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:c22ca72cc894da571d240d2060a69bb466493475f1e4ba1f67a22fe3af56bf86",
-      "line": 150,
+      "line": 164,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1508-grants-only-narrow.md",
@@ -5697,7 +5741,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:f5c41890f565fbd105f150f3c32c83e9cc6397069216565756859808737a5176",
-      "line": 142,
+      "line": 156,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1508-grants-only-narrow.md",
@@ -5717,7 +5761,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:307953e1b15828eadc6b52017076f898889f86ecf593b08338e4dfb9f8fef10c",
-      "line": 173,
+      "line": 187,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1508-grants-only-narrow.md",
@@ -5737,7 +5781,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:7db1aacba29a693b3bb77aad894e6d3db441f7575ea0656b1f2ed9541aee5fcd",
-      "line": 128,
+      "line": 135,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1508-grants-only-narrow.md",
@@ -5757,13 +5801,13 @@
         "model"
       ],
       "file": "behaviour/decisions-and-grants.md",
-      "hash": "sha256:6ac09fdd8f3b5863ea4024efc66a7a5ec8a75abb9011ab9c96e9374e7279bcdf",
-      "line": 135,
+      "hash": "sha256:0e117c85f0b019e6c2fd0ac8c1e57a670270fc054ddbc294e8eb2978bf558016",
+      "line": 142,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "The grants of a session, a program, or a child mission MUST be contained in its mission's grants.",
+      "text": "The grants of a session or a program MUST be contained in its mission's grants.",
       "version": 1,
       "was": []
     },
@@ -5778,7 +5822,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:1d50f737185ef703f1f64fb9e8d8429766d9a559c3bd9467d7423f17aa419aff",
-      "line": 166,
+      "line": 180,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -6488,13 +6532,13 @@
         "model"
       ],
       "file": "behaviour/mission-actors.md",
-      "hash": "sha256:3eefd31360f25595b657e52bd28be0d312b1d98f7ca1a0190655179775b1b724",
+      "hash": "sha256:80df2a4510c46cf0b0d358e2896e1596cb2567a975e295d4ecb62cfb9c1edf5f",
       "line": 252,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "Vapor MUST NOT carry out again an effect whose outcome is unknown.",
+      "text": "Vapor MUST NOT carry out again automatically an effect whose outcome is unknown.",
       "version": 1,
       "was": []
     },
@@ -6570,7 +6614,7 @@
       ],
       "file": "behaviour/mission-actors.md",
       "hash": "sha256:0dd89740f4c3ae5dfae48f54066a4dbdee8ec0baa49d584dde666e1e781f0fcf",
-      "line": 365,
+      "line": 372,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1806-one-rule-for-each-limit.md",
@@ -6590,7 +6634,7 @@
       ],
       "file": "behaviour/mission-actors.md",
       "hash": "sha256:41cfaa9a10a84ca0f0c064bb6f90cc033dcd3405ed9fc07ab2b0dc34a3d94a7c",
-      "line": 372,
+      "line": 379,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1806-one-rule-for-each-limit.md",
@@ -6744,7 +6788,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:43f3db758f926664da4da22ad3b2993e9a6518daaff8acd0be30b3c0dcf6c226",
-      "line": 84,
+      "line": 86,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0303-manager-chooses-daemon-guarantees.md",
@@ -6764,7 +6808,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:997637f45122b0b3be2e72e5ba38b58fa1ccb11da3b1f69a1c558eab6599a93e",
-      "line": 76,
+      "line": 78,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0304-one-token-per-caller.md",
@@ -6784,7 +6828,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6a857b74db036efddc836f92713c28bdb343f2d46c48a3695480cf8bb8d4cd61",
-      "line": 92,
+      "line": 94,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0303-manager-chooses-daemon-guarantees.md",
@@ -6804,7 +6848,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:f31af1ed7fdaa1e290963105c8d2c35a41b337c5a2a9fedbf4ccc068cf22a9fb",
-      "line": 68,
+      "line": 70,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
@@ -6827,9 +6871,10 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6f92d4333d9a93a11fd9ef27a82686b8200c2ec65a0cc2fbd1e6452a3bde50a7",
-      "line": 49,
+      "line": 50,
       "note": [
-        "The manager sees the firings that `trigger.overlap.pending-to-manager` reports and decides whether to start another session."
+        "The manager sees the firings that `trigger.overlap.pending-to-manager` reports and decides whether to start another session.",
+        "Open question for the owner: with missions as actors, a mission has no run, and a mission that only the person prompts may have no manager (see `manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -6850,7 +6895,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:fef25049a9a6b7c994ab1489609860d4d549d66b3e49221d10cc1155e44969fb",
-      "line": 99,
+      "line": 101,
       "note": [
         "With missions as actors, the default is the safe default of the Decision the manager did not answer (`decision.deadline-safe`)."
       ],
@@ -6896,7 +6941,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:b34da9684da337277cd473be03670483dbc10f06d171a494f213ee68a87c689e",
-      "line": 356,
+      "line": 361,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0306-fuel-budgets-measured-first.md",
@@ -6916,7 +6961,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:e08d0fb525d1eec407a8c0321640cfe827d583c36d70efd12977840c0a0e284f",
-      "line": 117,
+      "line": 119,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0303-manager-chooses-daemon-guarantees.md",
@@ -6938,7 +6983,7 @@
       "hash": "sha256:f28dc13544f0e16a781ecdc65af9cf7c9c562f56bd466f73b1c6a4fa3f34e545",
       "line": 11,
       "note": [
-        "Open for the owner: with every session in a mission, a quick prompt's ephemeral mission behaves as a session does today. The proposed reading is that a mission which a rule or a schedule wakes on its own has a manager, and one that runs only when the person prompts it has none (decision 1600)."
+        "Open question for the owner: with every session in a mission (`mission.every-session`), this statement would give every quick prompt a manager. A proposed change would give a manager only to a mission that a rule or a schedule wakes on its own. Until the owner rules, this statement stands as written (decision 1600)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -6981,7 +7026,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:2346a79af28da5da0316f42be794f6f5dc0e0273e1f3153f202bb19a287d0ca6",
-      "line": 125,
+      "line": 127,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0303-manager-chooses-daemon-guarantees.md",
@@ -7001,7 +7046,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:267ffc0bade36f109622cec3e8c34871b3d290d6cc081cf04559c0567c089af5",
-      "line": 57,
+      "line": 59,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0302-manager-fresh-print-turns.md",
@@ -7046,7 +7091,9 @@
       "file": "behaviour/missions.md",
       "hash": "sha256:f1c99f0309ddbc5bb8bf32b755b00ef07603333ea8628670f4519808630bceba",
       "line": 42,
-      "note": [],
+      "note": [
+        "Open question for the owner: with missions as actors, a mission has no run, and a mission that only the person prompts may have no manager (see `manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600)."
+      ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
@@ -7632,7 +7679,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6ffc880ddabe5e7788df07a4353cd4b82c69d1e586f664f49b3dee567d8fa389",
-      "line": 445,
+      "line": 450,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
@@ -7652,7 +7699,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:a1abea9a35f5d5921b3934f2a7288adde426d94458ff967d9d2ab8b5f436faa5",
-      "line": 452,
+      "line": 457,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
@@ -7675,7 +7722,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:9d1adacea04aea4e26148c2a1293930c67c0e76838cc5244db55724ec6998113",
-      "line": 421,
+      "line": 426,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
@@ -7993,7 +8040,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:51419fa1cb6fd402e4594a0fc772bbf77bea0b3dc6c5d350465507c1640e6bc3",
-      "line": 374,
+      "line": 379,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -8014,7 +8061,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:f3256fc668c7f477f796847d81e0541f27e47dfa576bcb226eb55915f78dc7ec",
-      "line": 381,
+      "line": 386,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -8055,7 +8102,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:8681fbc78a4b0b36506ae4a07c5023203c902d96d03e9f8001b687c58e1fd5ac",
-      "line": 269,
+      "line": 273,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8079,9 +8126,10 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:3b05a89c38b5b036ea9f4d83950774aa98ac091efbceb744b2fb1f660615d78a",
-      "line": 290,
+      "line": 294,
       "note": [
-        "Owner: the default kind of trigger \"runs daily, and has reasonably daily + weekly fuel budgets that cap it.\" The owner also says \"setting a fuel budget should be optional\", so a person can remove them (`mission.fuel.optional`, `mission.fuel.tune`). Their starting limits wait on the owner."
+        "Owner: the default kind of trigger \"runs daily, and has reasonably daily + weekly fuel budgets that cap it.\" The owner also says \"setting a fuel budget should be optional\", so a person can remove them (`mission.fuel.optional`, `mission.fuel.tune`). Their starting limits wait on the owner.",
+        "Open question for the owner: with every session in a mission, this could give every quick prompt a daily trigger and fuel budgets. The proposed reading applies it only to a mission created as standing work with no rule; ephemeral and kept missions get neither. Until the owner rules, this statement stands as written (decision 1600)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8105,7 +8153,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:8f808932e924e37310684e4b589ce2b5e0ca86c8451d69ec7f31b5cbf47898f7",
-      "line": 298,
+      "line": 303,
       "note": [
         "Retired because it contradicted the owner's default daily mission with daily and weekly fuel budgets."
       ],
@@ -8127,8 +8175,10 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:94800143e1fb5b7e7962238e3e5267269899eab3e22dc0945ce50faad85e15fa",
-      "line": 254,
-      "note": [],
+      "line": 257,
+      "note": [
+        "Open question for the owner: with every session in a mission, \"outside a mission\" no longer occurs. The proposed reading is that an ephemeral mission has no fuel budget, so a plain session is never stopped for fuel (`mission.ephemeral.no-fuel-stop`). Until the owner rules, this statement stands as written (decision 1600)."
+      ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
@@ -8151,7 +8201,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:ef270318f04f7f160f4fe08b6e5eb1413a06ff860a62b5b26152cbbe74010d90",
-      "line": 247,
+      "line": 250,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8171,7 +8221,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:734aab225a2301e2ef55712e3543dd39e72c9e353c93703f90843ff7d3afe6fa",
-      "line": 276,
+      "line": 280,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8192,7 +8242,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:8dfd444f3b677cd31f95b67d21dcdb0728de148e93c3a9c5144e201557ee4f52",
-      "line": 261,
+      "line": 265,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8216,7 +8266,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6b4655c81e16157f26566b024ccfdde67cc633107c12575c3eb923351f99b86e",
-      "line": 283,
+      "line": 287,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8325,12 +8375,32 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6eae994079ffb67ed2712f826bda8f8df16a3e6da5ba939cb9e6f19b2803289f",
-      "line": 396,
+      "line": 401,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
       "status": "proposed",
       "text": "Text that a manager wrote MUST NOT be stored in any trail.",
+      "version": 1,
+      "was": []
+    },
+    "mission.journal.on-demand": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/mission-actors.md",
+      "hash": "sha256:513862b2d528d3c3ccd0c9c115f560912ccc3c56e974720a194436070f2cc1f0",
+      "line": 313,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1502-journal-beside-state.md",
+      "status": "proposed",
+      "text": "The person's own signed-in devices MAY read a mission's journal from the host that runs it, on demand while that host is online.",
       "version": 1,
       "was": []
     },
@@ -8348,7 +8418,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:78773e7b846f9f736b962856802a201cb10af2a63c312e7ae26e50133ed60c31",
-      "line": 388,
+      "line": 393,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -8368,7 +8438,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:1f59ad92444f513f5ece074743b7932a3bfafa8725e571fd9563ebbfc93d63ae",
-      "line": 403,
+      "line": 408,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -8620,7 +8690,7 @@
       ],
       "file": "behaviour/missions-and-sessions.md",
       "hash": "sha256:08fcfd4fcdf761208747f6e89c71866a42affd64fd1f569217c43763a9d9637a",
-      "line": 278,
+      "line": 285,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1600-every-session-in-a-mission.md",
@@ -8640,7 +8710,7 @@
       ],
       "file": "behaviour/missions-and-sessions.md",
       "hash": "sha256:a57ea77e7fdd12ae246f978de06b21bfc3d5ee621b495d9e7c90ddd9a1036d77",
-      "line": 285,
+      "line": 292,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1600-every-session-in-a-mission.md",
@@ -8834,7 +8904,7 @@
       ],
       "file": "behaviour/missions-and-sessions.md",
       "hash": "sha256:a46c2acf15221d5155aa46a929b5ff05bcde44ab6e0ba1ee17998f4cc581f395",
-      "line": 267,
+      "line": 274,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1607-mission-summary-and-sync.md",
@@ -8879,7 +8949,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:5cf36e50166d6a07c710e7739f023ef1d2a73bcadb22fb17f3539a038566287b",
-      "line": 195,
+      "line": 198,
       "note": [
         "A mission id is chosen by a person and is unique only on its host. A run id is unique on its own."
       ],
@@ -8964,7 +9034,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:b3d26d50f18d37730efca5d3cdbbcd81ff72c01ef61ff3298c505906f053555e",
-      "line": 172,
+      "line": 175,
       "note": [
         "Retired when missions became actors: a mission has no runs to hold open; a paused session stays the mission's child (decision 1500)."
       ],
@@ -8979,7 +9049,7 @@
       "applies": [
         "core"
       ],
-      "critical": false,
+      "critical": true,
       "editorial": [],
       "evidence": [
         "test",
@@ -8987,7 +9057,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:c13ce4858a52c5c774cdcac1054df8e6a31af9e3700135845f11ea8b8fa2f20a",
-      "line": 163,
+      "line": 165,
       "note": [
         "Retired when missions became actors: a mission has no single run slot; its sessions are bounded by its limit on sessions running at once (decision 1500)."
       ],
@@ -9012,7 +9082,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:5adf2f3e42eb1ba0f75841c0c902f871833a6f6f00ee92c9f722184a253a0b08",
-      "line": 207,
+      "line": 210,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -9033,7 +9103,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6cf4dc05f684aaba1d5a12267e27d83f957486c9b1d14a8b3c4bd4e4e5d78218",
-      "line": 214,
+      "line": 217,
       "note": [
         "Outside a mission, `session.rotation.none-left` puts such a session in needs you. Inside a mission this statement applies instead, because no person has to act."
       ],
@@ -9055,7 +9125,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:5d46680765439accaa73ab4dc01ba27196f45505b974752a71eed7cf5c875bc8",
-      "line": 222,
+      "line": 225,
       "note": [
         "The fuel figure behind a stop is the daemon's alone: `fuel.session.running`."
       ],
@@ -9138,7 +9208,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:340ea73a7bf471f55a7c67527cdc5221bc5639ae3d4d779e850050aed91f4e76",
-      "line": 180,
+      "line": 183,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0300-run-above-session-start.md",
@@ -9159,7 +9229,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:4fb5f70235cc0548d9da8b91f91f04aa07b409906754ebeb8c8b96fd2c744f65",
-      "line": 188,
+      "line": 191,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0300-run-above-session-start.md",
@@ -9182,7 +9252,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:00f4c7e57c0a72b87ca6da55be210ca400b08bc8b8eb82550b52dc881af4b125",
-      "line": 414,
+      "line": 419,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0308-pause-and-continue-the-same-session.md",
@@ -9431,13 +9501,35 @@
         "test"
       ],
       "file": "behaviour/missions-and-sessions.md",
-      "hash": "sha256:5363881884d5bbc274b558c55c608391e3929f5292895f938eeeceb1a08e4eeb",
+      "hash": "sha256:820d80c9cc356d28d0b07516fc07d4aedba2aa35c65f2f7b7b08d7450480bb87",
       "line": 260,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "A kept mission's definition and summary MUST reach the person's other devices; its journal MUST NOT leave its host.",
+      "text": "A mission's definition and summary MUST sync to the person's other devices, and its journal MUST NOT be synced.",
+      "version": 1,
+      "was": []
+    },
+    "mission.sync.kept-only": {
+      "applies": [
+        "core",
+        "mac",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:d5c64f6fc1a6b91884051cda5ec00444ce0a382e8a329c8d33457e8743215f82",
+      "line": 267,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1607-mission-summary-and-sync.md",
+      "status": "proposed",
+      "text": "Vapor MUST sync the definition and summary only of kept missions.",
       "version": 1,
       "was": []
     },
@@ -9453,7 +9545,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:999ce4ba56cd821c1b62a33d41e0cf5c7ffb5fa23b7e51844331e39a17624b21",
-      "line": 231,
+      "line": 234,
       "note": [
         "This is the stop protocol that `session.ultra.fuel-guard` cites.",
         "Interrupting on projected spend can stop a turn before it crosses the budget, which goes beyond the owner's `mission.fuel.stop`. The owner decides."
@@ -9479,7 +9571,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:489e4dcbc114ccb06bb89a213d9ddf664c4d3735612e91ee4bc18ae1d7ccedae",
-      "line": 428,
+      "line": 433,
       "note": [
         "For converted missions this is an exception to the owner's `manager.mission.every`, `manager.wake.decides-run`, `manager.end.decides-next`, `trigger.overlap.pending-to-manager`, and `mission.fuel.stop`. A converted mission keeps its session-led scheduling until a person gives it a manager. The exception waits on the owner's ruling."
       ],
@@ -9502,7 +9594,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:14000e3901f1d9742aa6c8abb31ce0667cf34ae19b45cdcdbc474155e153dc20",
-      "line": 437,
+      "line": 442,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
@@ -9515,7 +9607,7 @@
       "applies": [
         "core"
       ],
-      "critical": false,
+      "critical": true,
       "editorial": [],
       "evidence": [
         "test",
@@ -9523,7 +9615,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:f2dde359b115ed0260464a58535e17e5990d870eae8d0f54f0387c917c391b30",
-      "line": 136,
+      "line": 138,
       "note": [
         "Retired when missions became actors: every reason to act is a mailbox entry, and `mission.mailbox.no-loss` accounts for each one (decision 1500)."
       ],
@@ -9546,13 +9638,13 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:2541d62ae4830ca37daa45222eec334cd9962f0025d2a32cb155d9d9b8fcafa1",
-      "line": 154,
+      "line": 157,
       "note": [
-        "Retired when missions became actors: an answer is a `decision.answered` entry in the asking mission's mailbox (decision 1500)."
+        "Missions that run today still wake on an answer this way. Once missions run as actors, `forum.needs-you.mission-resumes` replaces it (decision 1500)."
       ],
-      "replaced-by": "mission.mailbox.recorded-first",
+      "replaced-by": null,
       "source": "decisions/0301-wake-inbox-before-action.md",
-      "status": "retired",
+      "status": "proposed",
       "text": "When a person answers a question that a mission asked, Vapor MUST wake the mission with the answer, including a mission that was converted while it waited.",
       "version": 1,
       "was": []
@@ -9568,7 +9660,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:0dad0ff18029d84a2b1fd1457e58878a1ec4c87ac37d6904fb0dcc390bcbf5a8",
-      "line": 108,
+      "line": 110,
       "note": [
         "Retired when missions became actors: what a mission does when no handler answers is the Decision's safe default (decision 1500)."
       ],
@@ -9591,7 +9683,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:f6a3884b24b7cb6d4c30d7804d449452a335b5a0b364ddd72ad218e066d8cfeb",
-      "line": 145,
+      "line": 148,
       "note": [
         "Retired when missions became actors: entries that coalesce are counted by `mission.mailbox.no-loss` (decision 1500)."
       ],
@@ -9617,7 +9709,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:89795a0261accf13eb3bd7e2b97660ba727d0a150d1fb1b5281c69f6306ed0d7",
-      "line": 367,
+      "line": 372,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -9918,20 +10010,18 @@
         "plugins"
       ],
       "critical": false,
-      "editorial": [
-        "sha256:41e85a70001e8d6a2ca3ef1c00db52752ab92cb152ee4df2f1ddeab44a711776"
-      ],
+      "editorial": [],
       "evidence": [
         "test"
       ],
       "file": "behaviour/naming.md",
-      "hash": "sha256:9c751ec292f48f8851fc9e703ab2266157ec5bf5b99dd19ff0cbba4d3b7a949c",
+      "hash": "sha256:41e85a70001e8d6a2ca3ef1c00db52752ab92cb152ee4df2f1ddeab44a711776",
       "line": 260,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0807-old-names-keep-working.md",
       "status": "proposed",
-      "text": "A plugin whose manifest names retired events, capabilities, or hook points MUST keep receiving the same events and requests with the same payloads.",
+      "text": "A plugin whose manifest names retired events, capabilities, or decision points MUST keep receiving the same events and requests with the same payloads.",
       "version": 1,
       "was": []
     },
@@ -10876,7 +10966,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ad6bcf756e7bb6966d9ae2d6e757c341f5b0aeb14e143e56762415a4fe57b587",
-      "line": 675,
+      "line": 678,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -10896,7 +10986,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:cd06e9b67415e945d487223757925bc9b56b5ada70d5d1360dab5ea464431324",
-      "line": 698,
+      "line": 701,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0205-local-requests-need-a-token-and-no-page.md",
@@ -10918,7 +11008,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:240a576b6d95b1c18030306c80469874101a128a04f4c1531776986efcd9a897",
-      "line": 691,
+      "line": 694,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -10944,7 +11034,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:8e2bff45da84f807ad86742f1563066602290b27d768fd0aa4e8a8c5607d74f7",
-      "line": 668,
+      "line": 671,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -10967,7 +11057,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:12759d8525f2b192a5f9fd655f908c336004598d61da32b52a7593d63305de33",
-      "line": 683,
+      "line": 686,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -10988,7 +11078,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:a4a47d38d66b2c914f3a537b0af1afba7c07b96986e7196f1ac353afece580ca",
-      "line": 658,
+      "line": 661,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11012,7 +11102,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:3b59d6244199dc536373603a6d29eda0e0a2f19907e6d0d708ecd1304f850cc6",
-      "line": 588,
+      "line": 591,
       "note": [
         "Until Decisions are built, the Decisions part is the open needs-you notification records with the same subjects (decision 1604)."
       ],
@@ -11040,7 +11130,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:da11937809c2a755155675c16b6079f5fa78f799f448520d47da6618e0fe9c15",
-      "line": 642,
+      "line": 645,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11062,7 +11152,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:dd44a9c932311435f049a4594869784120cbeb7ba85a2fb176b82c8e4c1fd078",
-      "line": 635,
+      "line": 638,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11082,7 +11172,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:8dfabf777d0919022c94f4ce06aaccc36bbf4e26a589265e196a949e61efc1bb",
-      "line": 650,
+      "line": 653,
       "note": [
         "A mission converted from the earlier version meets this only after a person gives it a manager."
       ],
@@ -11104,7 +11194,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ea70ec853bbf9467c4b9a174f3e3fc49433342c79d45adaa67712c62cc9a3956",
-      "line": 710,
+      "line": 713,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -11127,7 +11217,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:5cc7c11dda59b0b02dbfa0016134480db4a29ac91b6c96ecff144fcd14ff6b55",
-      "line": 613,
+      "line": 616,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -11148,7 +11238,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:bb3abe13eefec577bbc0a9827cbf30a68ed2999528723a75b41dbc1149f6167a",
-      "line": 606,
+      "line": 609,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -11168,7 +11258,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:8eca05fb5a8e058bef4815652448ee550987c6ea7ef073eb83cf1afb41054fde",
-      "line": 620,
+      "line": 623,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11190,7 +11280,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:beffd113c6ecab50a8e582e8d81c97a53f0c5c07267db5b96de5dcd22fcf0859",
-      "line": 108,
+      "line": 109,
       "note": [
         "Owner: \"perhaps we need like sticky persistent notifications since it's most likely you weren't at the computer\"."
       ],
@@ -11212,7 +11302,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:923382fec78d7483f9bb738c2640824b9d26ae4f92ca5a5de7f1d5810744942f",
-      "line": 627,
+      "line": 630,
       "note": [
         "Owner: \"triggers should also be how we model 'needs you'\". Decision 0206 makes the notification the record and models every interruption as a built-in trigger: `notification.interrupt.built-in-trigger`. Whether that meets the owner's intent waits on the owner."
       ],
@@ -11237,7 +11327,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:52cbb72c0b23d02bb91b3ea1109a9f40904621eeaa2a2efb155432da221b1490",
-      "line": 116,
+      "line": 117,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0409-vapor-answers-approval-requests.md",
@@ -11259,7 +11349,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:e4913acfa0d969490c63697aa85bc1ffc05fe9d59eacab54b1c22c0759a1971a",
-      "line": 596,
+      "line": 599,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11285,7 +11375,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ba98fedc1c06194bfa0da3a8f88519b74e9e6d43801810a223210f6d49b1be34",
-      "line": 574,
+      "line": 577,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -11305,7 +11395,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:0a204d691480fd8528179ee11f58b22f89d0a97b72d3b793cfa226901978e0a0",
-      "line": 581,
+      "line": 584,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11329,7 +11419,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:f503c2d9dcddbeb11a218529cb25adfd45ed05ec4df76854c20f9ee007aaafd0",
-      "line": 567,
+      "line": 570,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -12108,21 +12198,19 @@
         "plugins"
       ],
       "critical": true,
-      "editorial": [
-        "sha256:94d7751fd7e13ac2282a32fc64f69a94d142699547d9d0f3d5bcbf445ab6275b"
-      ],
+      "editorial": [],
       "evidence": [
         "test",
         "budget"
       ],
       "file": "behaviour/plugins.md",
-      "hash": "sha256:0cb2a15d51b73941f6579f67dba7a4f6207c0c84d7d08de4ef91b2559138f4bf",
+      "hash": "sha256:94d7751fd7e13ac2282a32fc64f69a94d142699547d9d0f3d5bcbf445ab6275b",
       "line": 66,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0207-plugins-observe-decide-provide.md",
       "status": "proposed",
-      "text": "If a plugin does not answer a hook point before its deadline, Vapor MUST continue with the built-in answer, and MUST deny when the hook point protects a permission.",
+      "text": "If a plugin does not answer a decision point before its deadline, Vapor MUST continue with the built-in answer, and MUST deny when the decision point protects a permission.",
       "version": 1,
       "was": []
     },
@@ -12181,14 +12269,14 @@
         "test"
       ],
       "file": "behaviour/plugins.md",
-      "hash": "sha256:50279e9ffff611b37dbe483778272f11bc1a5ffb2d1f2ac06a7493db9a92cc13",
+      "hash": "sha256:1f01ee043a3dbfaa3d0baeb06edf7d8ba556aca559ee5bd543c81a77ed2b0d57",
       "line": 15,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0208-plugin-code-runs-out-of-process.md",
+      "source": "decisions/1802-hook-points-and-one-plugin-protocol.md",
       "status": "proposed",
-      "text": "Plugin code that runs outside Vapor's processes MUST run inside a sandbox.",
-      "version": 1,
+      "text": "Plugin code that runs outside Vapor's processes MUST run inside a sandbox, except a released plugin of the earlier format that ran unconfined before, which Vapor MUST show as unconfined.",
+      "version": 2,
       "was": []
     },
     "plugin.observe.effects-only": {
@@ -12467,7 +12555,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:8b00676f0df84b1994e0bd3985ff65818f581cd2f9a28f42dea398fb45a75711",
-      "line": 154,
+      "line": 161,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -12526,13 +12614,13 @@
         "test"
       ],
       "file": "behaviour/programs.md",
-      "hash": "sha256:6777467d928d4cdd57df39371f85dfa3c924220364432d9120f0bf82d16de39d",
+      "hash": "sha256:bc681ae59277208afa0ca2a83c11b84dc79043cdb3c27afaaacd49704fec8bb8",
       "line": 122,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1704-one-confined-worker-per-mission.md",
       "status": "proposed",
-      "text": "A program that crashes its worker MUST be disabled only for its own mission, with a Decision, and MUST NOT affect other missions.",
+      "text": "When one program crashes its worker or reaches a backstop three times within an hour in one mission, Vapor MUST pause that mission and disable the program for that mission only, with a Decision, and MUST NOT affect other missions.",
       "version": 1,
       "was": []
     },
@@ -12547,7 +12635,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:91ef63183d067d89019190ffe48de6404b78cb2eb98c4469a5bc955dd19834f9",
-      "line": 175,
+      "line": 182,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -12587,7 +12675,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:9dc3d03b0748cd1f47a70f60ee35e75679b356937eae390ee6350d21f17dfd94",
-      "line": 161,
+      "line": 168,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -12633,6 +12721,26 @@
       "source": "decisions/1700-javascript-programs-on-a-pinned-engine.md",
       "status": "proposed",
       "text": "Everything a program can reach from its globals and its syntax MUST equal a reviewed snapshot, and a test MUST fail when an engine change alters it.",
+      "version": 1,
+      "was": []
+    },
+    "program.honest-limit": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "none"
+      ],
+      "file": "behaviour/programs.md",
+      "hash": "sha256:dfc2be3789209bde1728b90fd3c5f9a66b2bf1bc009cdc5ca00c1c417d62f0e5",
+      "line": 143,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1704-one-confined-worker-per-mission.md",
+      "status": "proposed",
+      "text": "Vapor's public text MUST say that a program's limits do not cover flaws in the program engine itself; that the operating system's confinement of the worker process is the boundary, so a flaw could let a program take over its worker and make its own mission issue any command that mission's grants allow, but not reach another mission or read files itself; that running each step twice does not detect a worker that was taken over; and that a program's purity is enforced only by that confinement, so where the confined worker does not exist no program runs.",
       "version": 1,
       "was": []
     },
@@ -12767,7 +12875,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:51c00e8857965ade11dd6c253238c0b5dc30226246ec1bb507c54971176b21fd",
-      "line": 168,
+      "line": 175,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -12787,7 +12895,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:5f71cfb9f7a9b4324036d841a967065f5f6e33c9a99e72ef28aa572fc5d05a43",
-      "line": 182,
+      "line": 189,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -12810,8 +12918,8 @@
       "line": 16,
       "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-09",
-      "status": "accepted",
+      "source": "decisions/1701-programs-act-only-through-effects.md",
+      "status": "proposed",
       "text": "A program MUST define `step(state, entry, context)` returning JSON `{state, effects}`, and MUST reach anything outside itself only by returning effects.",
       "version": 1,
       "was": []
@@ -12827,7 +12935,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:e80f5680f1a0245f5e5c11ca52205b44cc7972b41215179f74c26c44fc254a8b",
-      "line": 147,
+      "line": 154,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -13787,7 +13895,7 @@
       ],
       "file": "behaviour/ultra-mode.md",
       "hash": "sha256:0dfd68bc98c928018b7db3fb626e2565314f0e7085779ec25fef1123ae01d584",
-      "line": 63,
+      "line": 64,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -13807,7 +13915,7 @@
       ],
       "file": "behaviour/ultra-mode.md",
       "hash": "sha256:15199ae040fbd606fc7d7f3917a8f7662e6c7f2206d9363a630ab69c107bfb57",
-      "line": 40,
+      "line": 41,
       "note": [
         "Owner: ultra mode \"should be a particular built-in mode of missions, and a specific routing configuration.\" `routing.rule.ultra` is the rule it starts from."
       ],
@@ -13830,7 +13938,7 @@
       ],
       "file": "behaviour/ultra-mode.md",
       "hash": "sha256:6bcebbb9ba7de85e7c6a8800be8a5014b6e99d321ceffb70543cf654d2ea36f5",
-      "line": 98,
+      "line": 99,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -13852,7 +13960,8 @@
       "hash": "sha256:d2ef5bae5bdaa68ae6e5d5e0b064575d1cf4bd99d13b6d32067fd3b7d36d0ba1",
       "line": 32,
       "note": [
-        "`manager.decision.limited` holds a manager to the ultra mode size its mission allows."
+        "`manager.decision.limited` holds a manager to the ultra mode size its mission allows.",
+        "Open question for the owner: with routing as scoped settings, ultra mode for a mission's sessions is the mission's ultra routing setting rather than a mode the manager turns on. Until the owner rules, this statement stands as written (decision 1803)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -13872,7 +13981,7 @@
       ],
       "file": "behaviour/ultra-mode.md",
       "hash": "sha256:74c031a94b5a0ec521c17872e939f7bdcd21630fdff2dcf4df2b448c4d567a7a",
-      "line": 82,
+      "line": 83,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0400-router-is-grader-plus-rules.md",
@@ -13916,7 +14025,7 @@
       ],
       "file": "behaviour/ultra-mode.md",
       "hash": "sha256:572dc9b52bb3aea66c76dadbf377132d2c596bdfd42a41dea84a39c7a2d06340",
-      "line": 70,
+      "line": 71,
       "note": [
         "`manager.decision.ultra-pin` is the same rule for a manager's choice."
       ],
@@ -13939,7 +14048,7 @@
       ],
       "file": "behaviour/ultra-mode.md",
       "hash": "sha256:4acc1451a37ad3f3ae117774da73dd04230f5c5c69f38b1e04cfb77a57ee768b",
-      "line": 89,
+      "line": 90,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0407-ultra-uses-each-clients-mechanism.md",
@@ -13961,7 +14070,7 @@
       ],
       "file": "behaviour/ultra-mode.md",
       "hash": "sha256:daf6ec4f595d3ef1cae244d97a962e651e87a5d1c957bbf1e989d351116c28e6",
-      "line": 48,
+      "line": 49,
       "note": [
         "Owner: \"prompting for a relative level of effort, and specifying ultra mode, should be enough\"."
       ],
@@ -13983,7 +14092,7 @@
       ],
       "file": "behaviour/ultra-mode.md",
       "hash": "sha256:be311d8c01435d93888820004d45bb9d3e3f5c6bc444e1891772d29bcf6f81e6",
-      "line": 56,
+      "line": 57,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0407-ultra-uses-each-clients-mechanism.md",
@@ -14003,7 +14112,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:e33d66868743ba494549fd74ab65cac2befb897a423670d7916f48459eae8022",
-      "line": 187,
+      "line": 188,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -14023,7 +14132,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:b80c37c56e8a92d5bc34f57cc9162f8edcf1b0193c5fec82adb70ceef517d892",
-      "line": 202,
+      "line": 203,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -14043,7 +14152,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:f3026fd3e2eb57e50b67197981cb520c0c097bae1fa40fac4ed88a6127978b34",
-      "line": 195,
+      "line": 196,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -14063,7 +14172,7 @@
       ],
       "file": "behaviour/definitions.md",
       "hash": "sha256:e1d43cd0f3c016bf1b2c0284e2a5c1ae2e7c9e1968d5250419a6d4b98f09e546",
-      "line": 180,
+      "line": 181,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -17462,7 +17571,7 @@
       ],
       "file": "behaviour/ultra-mode.md",
       "hash": "sha256:eabff42dcc31219a7ee30f6e7105eece5bd06f25c890a29ce62aad18132039fa",
-      "line": 112,
+      "line": 113,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0407-ultra-uses-each-clients-mechanism.md",
@@ -17482,7 +17591,7 @@
       ],
       "file": "behaviour/ultra-mode.md",
       "hash": "sha256:4d4a0574165026f5e173cd032f9d0559e4ae8788161d0adff6cf87ee1fe1a91e",
-      "line": 119,
+      "line": 120,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0407-ultra-uses-each-clients-mechanism.md",
@@ -17502,7 +17611,7 @@
       ],
       "file": "behaviour/ultra-mode.md",
       "hash": "sha256:ee5346cd72522a1f68eb82d25dba9de4c90e70be55ecfcaee10c4335161d2580",
-      "line": 130,
+      "line": 131,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0407-ultra-uses-each-clients-mechanism.md",
@@ -17523,7 +17632,7 @@
       ],
       "file": "behaviour/ultra-mode.md",
       "hash": "sha256:69ba2e77631a700df7a876c0db9bcc44616eaac2034cc203f2b5b59a61fd80fc",
-      "line": 105,
+      "line": 106,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0407-ultra-uses-each-clients-mechanism.md",
@@ -19048,7 +19157,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:96a4507be1fa0e09b64e2c4931bb981ecb1ed7698403d05452705eea312c2ba7",
-      "line": 141,
+      "line": 143,
       "note": [
         "Owner: \"render it somehow in the session, just as we should render account switches\"."
       ],
@@ -19074,7 +19183,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:4bd0e9372c590a166f4872bd141dcfdd9b5c95b8d5f59eee8d179c144f75a95e",
-      "line": 133,
+      "line": 135,
       "note": [
         "Owner: \"we can use the vapor icon to indicate when vapor like takes over and moves things along automatically\"."
       ],
@@ -19124,9 +19233,10 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:bfa88fc9272c6c1850ccccbf010945cde13b116cd063e8f03b25ae1e0d63325b",
-      "line": 125,
+      "line": 126,
       "note": [
-        "Owner: \"we should keep a log of this though as part of trail\"."
+        "Owner: \"we should keep a log of this though as part of trail\".",
+        "Open question for the owner: when a rule rather than the judge answers an approval request, the record names the rule. Until the owner rules, this statement stands as written (decision 1505)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -20415,8 +20525,8 @@
       "line": 438,
       "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-09",
-      "status": "accepted",
+      "source": "decisions/1903-transfer-by-a-sealed-carry.md",
+      "status": "proposed",
       "text": "Each host MUST keep the journal of its own tenure of a mission; a transfer MUST NOT copy the journal beyond the parts that decide future behaviour.",
       "version": 1,
       "was": []
@@ -20514,13 +20624,13 @@
         "model"
       ],
       "file": "behaviour/placement.md",
-      "hash": "sha256:2c2cfa43e3a1cf52aa6d4437c0f0d1cd5d4b99029a374bcc9754218f21ed881e",
+      "hash": "sha256:b43ce7d4817c008a4a33535fe9e0ebeb07088474afaed4cf0b3b7362ed60fa19",
       "line": 417,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1903-transfer-by-a-sealed-carry.md",
       "status": "proposed",
-      "text": "A request to move a mission later MUST be used at most once, only while the mission's claim is the one the person saw, only before it expires, and never after the person cancelled it.",
+      "text": "A request to move a mission later MUST be used at most once, only while the mission's claim is the one the person saw, only before it expires, and, while vapor.town follows its rules, never after the person cancelled it.",
       "version": 1,
       "was": []
     },
@@ -20556,7 +20666,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:45fbe2aa4840230a6b08d077836c5fc7d984355ce6d66c755df3f18ccbb923fc",
-      "line": 375,
+      "line": 378,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -20576,7 +20686,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:b580429a77231fbffb3d588d89f6a1b7e9852d77e710896ffb951c7e13cb7ba2",
-      "line": 382,
+      "line": 385,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0210-triggers-are-stored-records.md",
@@ -20597,7 +20707,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ea92fcbc01d50613a79c1cdd2981e9695cdfbbfcbc46344ba843862496667626",
-      "line": 426,
+      "line": 429,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -20748,7 +20858,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:277b58e8cfaab097867ccee5a1425f5e10693aa8c62c728527af03275cd7320d",
-      "line": 467,
+      "line": 470,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -20770,7 +20880,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:338ae44238e0e2c6c0fc905eaac994656ef8aafcfffe67de0264feee57de2211",
-      "line": 475,
+      "line": 478,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -20791,7 +20901,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:9ce39797741d67672eb62de5784c339e28f1e7732b4e54641bae6f0f5979a998",
-      "line": 397,
+      "line": 400,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -20812,7 +20922,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:335acab312089c2378ad0d123a90ace72767e7b0c94569ad11b7fe8a0efb509b",
-      "line": 389,
+      "line": 392,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -20832,7 +20942,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:58348acad66171b3bd2dae28bf54882f82f0758842cc604610f5ea8d012a2555",
-      "line": 412,
+      "line": 415,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -20852,7 +20962,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:e69d51141b3f6b067933f904fc5c1dc160a8dd5d207a46f0ddc113a01822b8f6",
-      "line": 405,
+      "line": 408,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -20935,7 +21045,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:17c5e036b3c80d75f2edc671da66d0e91bb16b9c7ade95670f59a01cd846120d",
-      "line": 419,
+      "line": 422,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -21146,7 +21256,9 @@
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ffec5d17a4adf9465f97a93bff1dde0c1d761e9aa18c3a9e1e022438126a5dcc",
       "line": 305,
-      "note": [],
+      "note": [
+        "Open question for the owner: with every session in a mission, this could give every quick prompt a daily trigger. The proposed reading applies it only to a mission created as standing work with no rule. Until the owner rules, this statement stands as written (decision 1600)."
+      ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
@@ -21166,7 +21278,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:315310b2269c0bf08746bba6e7c3cd658a8ed8b8714a98484e6a65fcba5cc39f",
-      "line": 334,
+      "line": 337,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -21187,7 +21299,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:5cc47deea7919fdeed5530032261840c127bd3bcc3cd81e3cd7f2b561ec08127",
-      "line": 342,
+      "line": 345,
       "note": [
         "A mission converted from the earlier version meets this only after a person gives it a manager.",
         "With missions as actors, the wake is the entry the firing puts in the mission's mailbox (decision 1800)."
@@ -21211,8 +21323,10 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:52a0482a836b52ef58ab4c232e8250cec235dd3ece25c24d855da99c22cc1a8f",
-      "line": 312,
-      "note": [],
+      "line": 313,
+      "note": [
+        "Open question for the owner: a kept or group mission may run several sessions at once up to its limit (`limits.parallel.waits`), so a firing could start a session while another runs. Until the owner rules, this statement stands as written (decision 1806)."
+      ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
@@ -21232,8 +21346,10 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:05d1cc0050eebe6c4cc42ba618de60c81e9431357d95f4a7f178cd7dac94bb95",
-      "line": 320,
-      "note": [],
+      "line": 322,
+      "note": [
+        "Open question for the owner: with missions as actors, pending firings are mailbox entries, and a mission that only the person prompts may have no manager. Until the owner rules, this statement stands as written (decision 1600)."
+      ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
@@ -21252,7 +21368,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:61cc2bc85aca5972145af11ce247a2841b064ae9f580745ceccd91730ae8fbd7",
-      "line": 327,
+      "line": 330,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0212-overlap-defaults-to-coalesce.md",
@@ -21272,7 +21388,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:36631e24307e780349e7b982eaf948c1c9379f72ff20261aa544bd8f4dc2f5a8",
-      "line": 443,
+      "line": 446,
       "note": [
         "The limits are the rule's rate, an end condition that the kernel caps, and `evolve.agent-rules-bounded` for effects that reach outside Vapor (decision 1800)."
       ],
@@ -21294,7 +21410,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:599055371bd0eddf559eb31e5feba2418b854d9a9f99f1933a6c3e1ab10b52e2",
-      "line": 435,
+      "line": 438,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -21314,7 +21430,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ee046148a802620b94d43507e4ee00dec607b742169ed9235b4484470149a432",
-      "line": 365,
+      "line": 368,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0205-local-requests-need-a-token-and-no-page.md",
@@ -21336,7 +21452,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:90fbccc37cbeeea6ac41dd349695e15374bdc7e0f7573149a1ec3f83e66fb361",
-      "line": 358,
+      "line": 361,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0210-triggers-are-stored-records.md",
@@ -21356,7 +21472,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:3346f2938d6b74f89e8490bc399de1a83be7b6c8ed78a2600ac70fffa80dec75",
-      "line": 351,
+      "line": 354,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -21524,7 +21640,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:953d477b68c879c843c386eb39ba684dc948905f8d9d6b06ed4bee8991178400",
-      "line": 513,
+      "line": 516,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21570,7 +21686,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:9fc9a1e47f96f78348372c765d4e427df64ac5834b605b1451283b787b39856d",
-      "line": 528,
+      "line": 531,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21590,7 +21706,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:38f5c57a9eb6c434f0702a0458516c6db78427c14368b10609b6d58addd7bf9c",
-      "line": 498,
+      "line": 501,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21610,7 +21726,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:00fc6019aba7a2fe9f94de19f6aa20f5127e4c3678ab062d9b979082a09290b6",
-      "line": 483,
+      "line": 486,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21630,7 +21746,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:33ee490162a3121bfb62e3d7b1b0537ea83ad0862010afb67ea99e5047d595c3",
-      "line": 491,
+      "line": 494,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21650,7 +21766,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:18ab23ef99a13ba018a813042158ae6edbb4013d611fbc1985ce41df5caa4e17",
-      "line": 557,
+      "line": 560,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21672,7 +21788,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:d027c89487b1df832fd1c11e2b37c383ba802f4a6042e3936876b140a04b521a",
-      "line": 542,
+      "line": 545,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21692,7 +21808,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:d666f96a34e13e9f7f60fa12c22f18567b2ea6f45c91a109fcd87c90ded05ca9",
-      "line": 549,
+      "line": 552,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21712,7 +21828,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:14447be514cd9295a8ffae1a5bde7149c5605448f9a34e5b067c18ad3eba260e",
-      "line": 506,
+      "line": 509,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21732,7 +21848,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:112d06b860668b6e0fc55fc034a6dac4b986c72b8d4a7a0ec49b6050b7016aa9",
-      "line": 535,
+      "line": 538,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21753,7 +21869,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:f9b535d3ab6da7fc2f143d31d6dacede5bc24eb4f26372678e2674ece5164120",
-      "line": 520,
+      "line": 523,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21773,7 +21889,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:d972a9dd832737f9bb46387ae8f6161315d7f00e7f0663426d4a0f27922e2617",
-      "line": 459,
+      "line": 462,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0205-local-requests-need-a-token-and-no-page.md",
@@ -21793,7 +21909,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:fc1e5942c657acb5651e0264ebb844c022a2c43af4b01e53acb6458ecb481610",
-      "line": 451,
+      "line": 454,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0205-local-requests-need-a-token-and-no-page.md",
@@ -23502,13 +23618,13 @@
         "test"
       ],
       "file": "behaviour/mission-actors.md",
-      "hash": "sha256:e37c88b511e17be9a5e7c4e2981bd4ad9a7cfaac21bb202d5af35bbe254522fd",
-      "line": 353,
+      "hash": "sha256:c9c6e20b96af6a202823fcfb2d4020ed3fdfbeb4225e06af55fee331b196ba5f",
+      "line": 360,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1504-one-typed-vocabulary.md",
       "status": "proposed",
-      "text": "Text from an event or from a mission's state MUST NOT be placed into a prompt, a question, or any other text a model or a terminal receives.",
+      "text": "A definition's references MUST NOT place text from an event or from a mission's state into a prompt, a question, or any other text that a model or a terminal receives.",
       "version": 1,
       "was": []
     },
@@ -23522,13 +23638,13 @@
         "test"
       ],
       "file": "behaviour/mission-actors.md",
-      "hash": "sha256:665ac02386bbb89ff654a41c46c95220df464fd8cd146e302ae6dfc8dd234812",
-      "line": 325,
+      "hash": "sha256:1d508fb90437e179b8121c5353b028a46f42a6d924cf6fd63e639b0bf8148b46",
+      "line": 332,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "Every command a person, an agent, a rule, a program, or a manager can issue MUST come from one typed, versioned vocabulary.",
+      "text": "Every command a person, an agent, a rule, a program, or a manager can issue MUST come from one typed vocabulary.",
       "version": 1,
       "was": []
     },
@@ -23543,7 +23659,7 @@
       ],
       "file": "behaviour/mission-actors.md",
       "hash": "sha256:f0ecadd6eb4e3848b6f68f74029fa5ac4a283d59f8795f43d73b73e3beb3cf04",
-      "line": 332,
+      "line": 339,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1504-one-typed-vocabulary.md",
@@ -23563,7 +23679,7 @@
       ],
       "file": "behaviour/mission-actors.md",
       "hash": "sha256:e27e43eda20fc89f1581a3d018cdf58c28c80a70a165a543f387bf2aa122adae",
-      "line": 346,
+      "line": 353,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1504-one-typed-vocabulary.md",
@@ -23583,7 +23699,7 @@
       ],
       "file": "behaviour/mission-actors.md",
       "hash": "sha256:aa0fe5c01903040b305521ab8f1f3119840e7d508313bfe0ef297844e8d29a97",
-      "line": 339,
+      "line": 346,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1504-one-typed-vocabulary.md",
@@ -23664,7 +23780,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 712,
+      "line": 719,
       "never": [
         "board"
       ],
@@ -23683,7 +23799,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 730,
+      "line": 737,
       "never": [
         "inspector"
       ],
@@ -23698,7 +23814,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 722,
+      "line": 729,
       "never": [
         "dashboard view",
         "board"
@@ -23716,7 +23832,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 638,
+      "line": 645,
       "never": [
         "board",
         "wiki"
@@ -23734,7 +23850,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 865,
+      "line": 872,
       "never": [],
       "note": [
         "The owner and the cross-repository contracts say \"Vapor account\". \"Account\" is a retired name for a harness, so statements use Vapor ID. The harness term's `ignore` pattern lets product repositories keep \"vapor.town account\"."
@@ -23749,7 +23865,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 872,
+      "line": 879,
       "never": [],
       "note": [
         "The owner's name for the plan. It waits for the owner to rule on it as a term.",
@@ -23847,7 +23963,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 839,
+      "line": 846,
       "never": [
         "dismiss",
         "hide"
@@ -23881,7 +23997,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 769,
+      "line": 776,
       "never": [
         "component library",
         "design system"
@@ -23957,7 +24073,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 955,
+      "line": 962,
       "never": [
         "legacy module",
         "shim"
@@ -23967,6 +24083,24 @@
       "source": "decisions/0800-rename-in-layers-into-compatibility-modules.md",
       "status": "proposed",
       "text": "The one place in a repository where Vapor's own retired names may appear, because a frozen wire format, stored format, command alias, or plugin name needs them.",
+      "was": []
+    },
+    "decision point": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 570,
+      "never": [
+        "interceptor",
+        "gate"
+      ],
+      "note": [
+        "Plugins of the current protocol advise at hook points instead (decision 1802)."
+      ],
+      "since": "2026-12-07",
+      "source": "decisions/0207-plugins-observe-decide-provide.md",
+      "status": "proposed",
+      "text": "A named moment at which Vapor asks plugins to allow, deny, or change something before it happens, in a fixed order and under a deadline.",
       "was": []
     },
     "definition": {
@@ -24005,7 +24139,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 880,
+      "line": 887,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24018,7 +24152,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 826,
+      "line": 833,
       "never": [
         "flavor",
         "provider syntax"
@@ -24124,7 +24258,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 702,
+      "line": 709,
       "never": [
         "lock"
       ],
@@ -24239,7 +24373,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 595,
+      "line": 602,
       "never": [
         "score",
         "rating"
@@ -24273,7 +24407,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 833,
+      "line": 840,
       "never": [],
       "note": [],
       "since": "2026-12-08",
@@ -24330,7 +24464,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 693,
+      "line": 700,
       "never": [
         "assignee",
         "claimant"
@@ -24349,13 +24483,10 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 570,
-      "never": [
-        "interceptor",
-        "gate"
-      ],
+      "line": 578,
+      "never": [],
       "note": [
-        "Called \"decision point\" until 2026-12-09. It was renamed so that \"Decision\" names only the record that waits for an answer. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot."
+        "A decision point asks several plugins in a fixed order; a hook point asks at most one provider for advice. Plugins of the current protocol advise at hook points. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot."
       ],
       "since": "2026-12-09",
       "source": "decisions/1802-hook-points-and-one-plugin-protocol.md",
@@ -24395,7 +24526,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 893,
+      "line": 900,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24408,7 +24539,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 805,
+      "line": 812,
       "never": [],
       "note": [
         "A Forum \"work item\" is a post of the work item shape, a different thing."
@@ -24469,7 +24600,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 911,
+      "line": 918,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24500,7 +24631,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 620,
+      "line": 627,
       "never": [
         "coordinator",
         "orchestrator",
@@ -24616,7 +24747,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 603,
+      "line": 610,
       "never": [
         "tier list",
         "model group",
@@ -24636,7 +24767,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 948,
+      "line": 955,
       "never": [
         "term lint",
         "vocabulary lint"
@@ -24790,7 +24921,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 587,
+      "line": 594,
       "never": [
         "routing memo",
         "brief"
@@ -24821,7 +24952,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 669,
+      "line": 676,
       "never": [
         "entry",
         "card"
@@ -24903,7 +25034,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 791,
+      "line": 798,
       "never": [
         "suggestion",
         "draft"
@@ -24972,7 +25103,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 737,
+      "line": 744,
       "never": [],
       "note": [
         "Grammar: `reference = kind \"/\" id [ \"#\" fragment ]`. The kind runs to the first slash; an id percent-encodes any `/`, `#`, or `@`; a part or a revision of a thing goes in the fragment (`trail/<id>#<event id>`). `@<host>` is not part of a reference: a search document id appends it, always last, to name the host its row came from.",
@@ -24988,7 +25119,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 776,
+      "line": 783,
       "never": [
         "zone",
         "slot",
@@ -25007,7 +25138,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 678,
+      "line": 685,
       "never": [
         "edge",
         "association"
@@ -25040,7 +25171,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 899,
+      "line": 906,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25053,7 +25184,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 905,
+      "line": 912,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25100,7 +25231,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 580,
+      "line": 587,
       "never": [
         "dispatching",
         "scheduling"
@@ -25168,7 +25299,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 849,
+      "line": 856,
       "never": [
         "memory",
         "knowledge base"
@@ -25233,7 +25364,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 819,
+      "line": 826,
       "never": [
         "headline",
         "status line"
@@ -25249,7 +25380,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 686,
+      "line": 693,
       "never": [
         "post type"
       ],
@@ -25264,7 +25395,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 784,
+      "line": 791,
       "never": [
         "breakpoint",
         "form factor"
@@ -25280,7 +25411,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 661,
+      "line": 668,
       "never": [
         "channel",
         "room"
@@ -25298,7 +25429,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 939,
+      "line": 946,
       "never": [
         "vendored spec"
       ],
@@ -25316,7 +25447,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 812,
+      "line": 819,
       "never": [],
       "note": [
         "A mission step is a different thing: one commit of a mission. Statements about missions say \"step\" only for that."
@@ -25331,7 +25462,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 753,
+      "line": 760,
       "never": [
         "frontend"
       ],
@@ -25366,7 +25497,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 886,
+      "line": 893,
       "never": [
         "analytics",
         "tracking"
@@ -25382,7 +25513,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 856,
+      "line": 863,
       "never": [
         "mirror",
         "export"
@@ -25398,7 +25529,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 798,
+      "line": 805,
       "never": [
         "transcript view",
         "chat view",
@@ -25501,7 +25632,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 612,
+      "line": 619,
       "never": [
         "swarm mode",
         "parallel mode"
@@ -25519,7 +25650,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 629,
+      "line": 636,
       "never": [
         "lane limit",
         "lane cap"
@@ -25535,7 +25666,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 919,
+      "line": 926,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -25548,7 +25679,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 932,
+      "line": 939,
       "never": [
         "trail-ui",
         "chat UI"
@@ -25564,7 +25695,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 925,
+      "line": 932,
       "never": [],
       "note": [
         "Owner: vapor-ui is \"mostly intended for internal modularity\", and outside customization is \"a secondary goal\"."
@@ -25595,7 +25726,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 761,
+      "line": 768,
       "never": [
         "view spec",
         "layout file",
@@ -25633,7 +25764,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 646,
+      "line": 653,
       "never": [
         "community",
         "public board"
@@ -25649,7 +25780,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 745,
+      "line": 752,
       "never": [
         "panel",
         "card",
@@ -25668,7 +25799,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 653,
+      "line": 660,
       "never": [
         "trigger comment"
       ],

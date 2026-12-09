@@ -241,7 +241,7 @@ The phone MUST NOT run, author, or edit a program; it MAY edit settings and rule
 
 ## A stable domain, and sync
 
-A kept mission's definition and summary reach the person's other devices; its journal stays on its host.
+A mission's definition and summary reach the person's other devices; its journal is read from its host on demand and is never synced.
 
 spec[mission.domain.prompt-into]
 A person MUST be able to start new work in a kept mission by addressing a prompt to it.
@@ -258,9 +258,16 @@ A mission's summary MUST be derived text, kept on its host, synced sealed, and a
 - evidence: test
 
 spec[mission.sync.definition-and-summary]
-A kept mission's definition and summary MUST reach the person's other devices; its journal MUST NOT leave its host.
+A mission's definition and summary MUST sync to the person's other devices, and its journal MUST NOT be synced.
 - status: accepted
 - source: owner 2026-12-09
+- applies: core, mac, ios
+- evidence: test
+
+spec[mission.sync.kept-only]
+Vapor MUST sync the definition and summary only of kept missions.
+- status: proposed
+- source: decisions/1607-mission-summary-and-sync.md
 - applies: core, mac, ios
 - evidence: test
 

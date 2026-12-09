@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-Rules cover most missions. What rules cannot say needs a small, deterministic, interruptible language that models write well, on macOS and Linux, and later Windows. The owner approved "code is a pure step in a confined worker".
+Rules cover most missions. What rules cannot say needs a small, deterministic, interruptible language that models write well, on macOS and Linux, and later Windows. Code is a pure step in a confined worker.
 
 ## Decision
 
