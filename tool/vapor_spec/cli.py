@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """Command line for vapor-spec. Exit 0 pass, 1 a gate failed, 2 wrong usage or a malformed file."""
 
 from __future__ import annotations

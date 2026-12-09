@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 # Repository hygiene for vaportown/vapor-spec: pinned workflows, the licence,
 # and nothing in a tracked file that should not be public.
 set -euo pipefail

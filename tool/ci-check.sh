@@ -1,4 +1,7 @@
 #!/bin/sh
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 # Check a product repository against the spec commit its pin names.
 #
 # Run from the product repository's root: ci-check.sh [BASE_REF]

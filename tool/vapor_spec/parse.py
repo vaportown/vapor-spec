@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """Read glossary.md, behaviour/*.md, decisions/*.md, and components.json.
 
 Everything here follows FORMAT.md. A line the format does not allow is a

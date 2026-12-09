@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """check in a product repository: gates 1 to 7, the report, the ledger, and sync."""
 
 import json

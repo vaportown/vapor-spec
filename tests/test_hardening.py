@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """Regression tests for review findings. Each test failed before its fix."""
 
 import hashlib

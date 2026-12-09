@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """Build index.json from the spec repository and enforce its rules."""
 
 from __future__ import annotations

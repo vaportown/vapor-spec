@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """tool/ci-check.sh: the check runs from the spec commit the pin names."""
 
 import json

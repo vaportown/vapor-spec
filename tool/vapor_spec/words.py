@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """The word splitter behind the name check.
 
 Rules, each covered by a test:

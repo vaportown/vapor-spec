@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """The command line, the launchers, the zipapp, speed, and this repository's own files."""
 
 import json
