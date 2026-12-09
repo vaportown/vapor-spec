@@ -10,7 +10,7 @@ Whatever an agent browses or searches in a person's Field goes to that agent's p
 
 ## Decision
 
-Every person record has one effective visibility for agents, computed from its own fields by the store that keeps it. Every route that lists, searches, counts, or resolves records applies it to a caller with a session token, and answers for a hidden record exactly as for an unknown one. A hidden record has no file in the text tree. Drafts and sent prompts are always hidden, and a record held by another is never more visible than its holder. Each kind's default is set by the change that specifies the kind.
+Every record in a person's Field has one effective visibility for agents, computed from its own fields by the store that keeps it. Every route that lists, searches, counts, or resolves records applies it to a caller with a session token or a plugin token, and answers for a hidden record exactly as for an unknown one. The local token is the person's own and is not bound. A hidden record does not appear in the text tree. Sessions, trails, missions, and Forum posts outside a local space are visible by default, and each later kind's default is set by the change that specifies it. A draft is never shown to an agent, nor the person's own list of drafts and sent prompts. A sent prompt is part of the trail it was sent to and is shown only there, under that trail's visibility, so a recap still carries its prompts and a Forum post sent as a prompt stays a post. A record inside another is never more visible than the record that contains it.
 
 ## Alternatives
 
@@ -19,5 +19,5 @@ Every person record has one effective visibility for agents, computed from its o
 
 ## Consequences
 
-- The rule binds every caller with a session token and keeps hidden records out of files readable without a token. It does not stop an agent that reads the local token and calls a route as the person, or reads the daemon's database file; the app's key is what later tells the person's own acts from an agent's.
+- The rule binds every caller with a session token or a plugin token and keeps hidden records out of files readable without a token. It does not stop an agent that reads the local token and calls a route as the person, or reads the daemon's database file; the app's key is what later tells the person's own acts from an agent's.
 - One test can build a record of every kind and check every route, and each new kind adds its rows to that test.

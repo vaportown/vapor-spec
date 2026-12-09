@@ -61,12 +61,13 @@ When the store that keeps a kind is disabled or absent, browsing a Field MUST st
 Browsing sends what an agent reads to that agent's provider, so what an agent may read is one setting on each record, not a choice each route makes. Each kind's default is set by the change that specifies the kind.
 
 spec[field.agents.visibility]
-Every person record MUST have one effective visibility for agents, and every route that lists, searches, counts, or resolves records MUST apply it to a caller with a session token, answering for a hidden record exactly as for an unknown one.
+Every record in a person's Field MUST have one effective visibility for agents, and every route that lists, searches, counts, or resolves records MUST apply it to a caller with a session token or a plugin token, answering for a hidden record exactly as for an unknown one.
 - status: proposed
 - source: decisions/1308-one-visibility-rule-for-agents.md
-- applies: core, forum
+- applies: core, forum, plugins
 - evidence: test
 - critical: yes
+- note: The local token is the person's own, so this rule does not bind a caller that uses it.
 
 spec[field.agents.default]
 Each kind's default visibility for agents MUST be set by the change to this spec that specifies the kind.
@@ -76,8 +77,15 @@ Each kind's default visibility for agents MUST be set by the change to this spec
 - evidence: none
 - note: Checked by review of each change that adds a kind.
 
+spec[field.agents.default-visible]
+By default, sessions, trails, missions, and Forum posts outside a local space MUST be visible to agents.
+- status: proposed
+- source: decisions/1308-one-visibility-rule-for-agents.md
+- applies: core, forum
+- evidence: test
+
 spec[field.agents.text-tree]
-A record hidden from agents MUST NOT have a file in the text tree.
+A record hidden from agents MUST NOT appear in the text tree.
 - status: proposed
 - source: decisions/1308-one-visibility-rule-for-agents.md
 - applies: core
@@ -85,15 +93,22 @@ A record hidden from agents MUST NOT have a file in the text tree.
 - critical: yes
 
 spec[field.agents.drafts-hidden]
-A draft or a sent prompt MUST be hidden from agents.
+Vapor MUST NOT show an agent a draft, or the person's own list of their drafts and sent prompts.
 - status: proposed
 - source: decisions/1308-one-visibility-rule-for-agents.md
 - applies: core
 - evidence: test
-- note: A session's agent still receives its own prompts from its client. This rule covers what Vapor's routes and the text tree show.
+
+spec[field.agents.prompt-in-trail]
+Vapor MUST show an agent a sent prompt only as part of the trail it was sent to, under that trail's visibility for agents.
+- status: proposed
+- source: decisions/1308-one-visibility-rule-for-agents.md
+- applies: core, trail
+- evidence: test
+- note: A recap of a trail still carries its prompts, and a Forum post sent as a prompt stays a post.
 
 spec[field.agents.never-wider]
-A record held by another record MUST NOT be more visible to agents than its holder.
+A record inside another record, such as a post in a space or a turn in a trail, MUST NOT be more visible to agents than the record that contains it.
 - status: proposed
 - source: decisions/1308-one-visibility-rule-for-agents.md
 - applies: core
@@ -104,21 +119,20 @@ A record held by another record MUST NOT be more visible to agents than its hold
 Every thing in a Field has one reference, written once by this grammar (`reference` in the glossary):
 
 ```abnf
-reference = kind "/" id [ "#" fragment ] [ "@" host ]
+reference = kind "/" id [ "#" fragment ]
 kind      = 1*( %x61-7A / DIGIT / "-" )
 id        = 1*( ALPHA / DIGIT / "_" / "-" / "." / ":" / pct )
 fragment  = 1*( ALPHA / DIGIT / "_" / "-" / "." / "=" )
-host      = 16HEXDIG
 pct       = "%" HEXDIG HEXDIG
 ```
 
-The kind runs to the first slash. An id percent-encodes any `/`, `#`, or `@` it holds. The fragment names a position or a revision inside the thing, such as a trail event (`trail/<id>#<event id>`). `@<host>` names the origin host, comes last, and appears only on rows a host owns. Forum relations, search results, and `vapor://` links name a thing by its reference.
+The kind runs to the first slash. An id percent-encodes any `/`, `#`, or `@` it holds. The fragment names a position or a revision inside the thing, such as a trail event (`trail/<id>#<event id>`). `@<host>` is not part of a thing's reference; a search document id appends it to name the host its row came from. Forum relations, search results, and `vapor://` links name a thing by its reference.
 
 This is the one list of reference kinds. A kind not in it is added by the change to this spec that specifies the thing it names.
 
 | Kind | Names | In a Field | Written today |
 | --- | --- | --- | --- |
-| `session` | A session, by its host's session record id | Yes | Event subjects and trigger writers |
+| `session` | A session, by its host's session record id | No (event subjects; the daemon maps it to `trail`) | Event subjects and trigger writers |
 | `trail` | A session, by its trail id, unique across hosts | Yes | No: Forum references and links (`forum.reference.session-unique`) |
 | `mission` | A mission | Yes | No: Forum references (`forum.reference.grammar`) |
 | `space`, `post` | A Forum space and a Forum post | Yes | No: Forum's records (`forum.record.kinds`) |
@@ -129,10 +143,10 @@ This is the one list of reference kinds. A kind not in it is added by the change
 | `wrapper-session` | A wrapper's session before the daemon has its record | No | Event subjects |
 | `wrapper` | A wrapper, as the writer of a trigger change | No | Trigger writers |
 
-A reference can name a thing outside the Field, such as a harness or a trigger. An event about a session names it by its host's session id, and the daemon maps that id to the trail id.
+A reference can name a thing outside the Field, such as a harness or a trigger. A trigger's firing key, such as `event/<seq>` or `manual/<id>`, is not a reference. An event about a session names it by its host's session id, and the daemon maps that id to the trail id.
 
 spec[reference.grammar.one]
-A reference MUST parse by one grammar: a kind, a slash, an id, an optional fragment after `#`, and an optional origin host after `@` that comes last and appears only on rows a host owns.
+A reference MUST parse by one grammar: a kind, a slash, an id, and an optional fragment after `#`. A host is never part of a reference.
 - status: proposed
 - source: decisions/1301-one-reference-for-the-field.md
 - applies: core, forum
@@ -198,7 +212,7 @@ A Field MUST NOT hold another person's records, and a web Forum post MUST enter 
 - critical: yes
 
 spec[field.excludes.raw-files]
-A Field MUST NOT copy or sync a file of a project, and MAY name it by its project-relative path; another file enters a Field only by an explicit save.
+A Field MUST NOT copy or sync a file of a project, and MAY name it by its project-relative path; another file enters a Field only when the person or their agent saves it, including a file the person references in a prompt.
 - status: proposed
 - source: decisions/1302-field-is-a-union-not-a-store.md
 - applies: core

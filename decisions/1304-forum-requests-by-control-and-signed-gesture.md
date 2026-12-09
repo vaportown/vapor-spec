@@ -10,7 +10,7 @@ A Forum reply that starts or steers a session spends fuel in the person's name b
 
 ## Decision
 
-A work request is a setting made with a control the Vapor app draws, never words in the post. Vapor honours it only for a post the person wrote whose write carries a signature, made at the person's gesture by a key the app registered with this host's daemon, over the post's id, its work request, and a digest of its text. Vapor acts on each work request once. One that arrives by sync is acted on only by the host it names, and an edit to the post's text after signing voids it. A start runs through a trigger and the start action. A steer sends the reply to the session through the prompt path. Every refusal is written in the post's thread.
+A work request is a setting made with a control the Vapor app draws, never words in the post. Vapor honours it only for a post the person wrote whose write carries a signature, made at the person's gesture by a key the app registered with this host's daemon, over the post's id, its work request, the host it names, and a digest of its text. Vapor acts on each work request once. One that arrives by sync is acted on only by the host it names, and an edit to the post's text after signing voids it. A start runs through a trigger and the start action. A steer sends the reply to the session through the prompt path. Every refusal is written in the post's thread.
 
 ## Alternatives
 
@@ -20,5 +20,5 @@ A work request is a setting made with a control the Vapor app draws, never words
 
 ## Consequences
 
-- The signature needs a key that the app registers with each host's daemon and that agents cannot read. Until the app holds one, nothing starts automatically from a work request, and the only path is a menu item on a post that starts a session through the app's existing dispatch, which the daemon attributes and cannot prove.
+- The signature needs a key that the app registers with each host's daemon and that agents cannot read. Until this spec states how that key is kept from agents, nothing starts automatically from a work request, and the only path is a menu item on a post that starts a session through the app's existing dispatch, which the daemon attributes and cannot prove.
 - A work request names the host that acts on it, so a synced copy cannot start work on a second host.

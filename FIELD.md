@@ -1,6 +1,6 @@
 # The Field
 
-Vapor is built on one belief: the computer of the future is the union of human and machine intelligence, and we call that union "vapor". A person and the agents that work for them share what they know and what they do, so both should be able to browse all of it easily. That body of knowledge and work is the person's Field. Vapor's direction is to keep it as one body that both can browse.
+Vapor is built on one belief: the computer of the future is the union of human and machine intelligence, and we call that union "vapor". A person and the agents that work for them share what they know and what they do, and both should be able to browse all of it. That body of knowledge and work is the person's Field, and Vapor is being built to keep it as one body for both.
 
 ## What a Field holds
 
@@ -28,7 +28,7 @@ The spec gives everything in a Field one address, a reference written `<kind>/<i
 
 A person and an agent use the same verbs on every kind: browse, search, open, link, cite, and discuss. Today people read their sessions, missions, and Forum in the Vapor app and `vapor tui`. Agents read sessions and missions with the `vapor` and `trail` commands, and search Forum with `vapor search`. The six shared verbs are specified in [`behaviour/fields.md`](behaviour/fields.md) and not yet built.
 
-The spec gives each record one setting for whether agents may read it. Drafts and sent prompts are never shown to agents, and a record held by another is never more visible than its holder. [`behaviour/fields.md`](behaviour/fields.md) states the rule.
+The spec requires one setting on each record for whether agents may read it; Vapor does not enforce it yet. Under it, an agent is never shown a draft, and sees a sent prompt only as part of the trail it was sent to. A record inside another is never more visible to agents than the record that contains it. [`behaviour/fields.md`](behaviour/fields.md) states the rule.
 
 ## Where Forum fits
 

@@ -512,7 +512,7 @@ A forum on vapor.town, with Forum's record model and look, where subscribers wri
 - never: community, public board
 
 term[work request]
-A setting on a Forum post, made with a control the Vapor app draws, that asks Vapor to start a session on the post or to send it to a running session as its next prompt.
+A setting on a Forum post, made with a control the Vapor app draws, that names the host to act on it and asks Vapor to start a session on the post or to send it to a running session as its next prompt.
 - status: proposed
 - since: 2026-12-08
 - source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
@@ -570,7 +570,7 @@ A counter on a Forum post that rises by one on every change to its state or hold
 ## The Field and interface
 
 term[Field]
-The knowledge and work that a person and the agents that work for them share, which both of them can browse easily.
+The knowledge and work that a person and the agents that work for them share, for both of them to browse.
 - status: ruled
 - since: 2026-12-07
 - source: owner 2026-12-08
@@ -595,11 +595,11 @@ The panel beside a session or a mission that shows the person's Field in tabs: F
 - never: inspector
 
 term[reference]
-The text that names one thing for Vapor: a kind, a slash, an id, then an optional fragment after `#` and an optional origin host after `@`.
+The text that names one thing for Vapor: a kind, a slash, an id, then an optional fragment after `#`.
 - status: proposed
 - since: 2026-12-08
 - source: decisions/1301-one-reference-for-the-field.md
-- note: Grammar: `reference = kind "/" id [ "#" fragment ] [ "@" host ]`. The kind runs to the first slash; an id percent-encodes any `/`, `#`, or `@`; a part or a revision of a thing goes in the fragment (`trail/<id>#<event id>`); `@host` names the origin host, always comes last, and appears only on rows a host owns.
+- note: Grammar: `reference = kind "/" id [ "#" fragment ]`. The kind runs to the first slash; an id percent-encodes any `/`, `#`, or `@`; a part or a revision of a thing goes in the fragment (`trail/<id>#<event id>`). `@<host>` is not part of a reference: a search document id appends it, always last, to name the host its row came from.
 - note: Inside Markdown a reference is written `vapor://` followed by the reference. `behaviour/fields.md` holds the one list of kinds, and a kind is added by the change that specifies the thing it names.
 
 term[widget]

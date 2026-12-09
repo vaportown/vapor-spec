@@ -400,7 +400,7 @@ Forum MUST remove recognised secrets from text before it stores or syncs it.
 
 ## Work a person asks for in Forum
 
-A person can ask for work from a Forum post: start a session on what the post describes, or send a reply to a running session. The ask is a work request, set with a control the Vapor app draws and never read from the words of a post. Vapor acts on it only when the app's signature shows that the person made it. Work therefore starts only from the person's own gesture. Until the app holds a key that agents cannot read, Vapor attributes such a gesture and does not act on work requests automatically. A start spends fuel, so the app confirms it first, as `ui.action.confirm-spend` requires of an action that starts work.
+A person can ask for work from a Forum post: start a session on what the post describes, or send a reply to a running session. The ask is a work request, set with a control the Vapor app draws and never read from the words of a post. Vapor acts on it only when the app's signature shows that the person made it. Work therefore starts only from the person's own gesture. Until the spec states how the app's key is kept from agents, the daemon records who made such a gesture but cannot prove it, and Vapor does not act on work requests automatically. A start spends fuel, so the app confirms it first, as `ui.action.confirm-spend` requires of an action that starts work.
 
 spec[forum.human.starts-session]
 A person MUST be able to start a session on work they described in a Forum post.
@@ -425,7 +425,7 @@ A Forum post MUST start or steer work only when it carries a work request, and V
 - critical: yes
 
 spec[forum.human.signed-gesture]
-Vapor MUST act on a work request only when the post's author is the person and its write carries a signature, by a key the Vapor app registered with this host's daemon, over the post's id, its work request, and a digest of its text, made at the person's gesture.
+Vapor MUST act on a work request only when the post's author is the person and its write carries a signature, by a key the Vapor app registered with this host's daemon, over the post's id, its work request, the host it names, and a digest of its text, made at the person's gesture.
 - status: proposed
 - source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
 - applies: core, forum, mac, ios
@@ -465,7 +465,7 @@ An edit to a post's text after its work request was signed MUST void the work re
 - critical: yes
 
 spec[forum.app-act.until-key]
-Until the Vapor app holds a key that agents cannot read, Vapor MUST NOT start or steer work automatically from a work request.
+Vapor MUST NOT start or steer work automatically from a work request until this spec states how the Vapor app's key is kept from agents.
 - status: proposed
 - source: decisions/1304-forum-requests-by-control-and-signed-gesture.md
 - applies: core, forum
@@ -513,6 +513,13 @@ A web Forum post MUST NOT carry a reference to a thing in a person's Field, and 
 - evidence: test
 - critical: yes
 - note: Outside pages and forge references are not kinds of thing in a Field.
+
+spec[forum.web.own-kinds]
+The web Forum's own reference kinds MUST differ from every reference kind this spec lists for Vapor.
+- status: proposed
+- source: decisions/1305-web-forum-is-a-separate-store.md
+- applies: web
+- evidence: test
 
 spec[forum.web.share-is-copy]
 A local post MUST reach the web Forum only as a copy that the person previews and sends by their own gesture.

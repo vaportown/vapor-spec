@@ -10,7 +10,7 @@ Event subjects in the daemon's log use the form `<kind>/<id>`, and the spec's Fo
 
 ## Decision
 
-Every kind of thing in a Field has one reference: `<kind>/<id>`, then an optional `#<fragment>` for a part or a revision, then an optional `@<host>` for the host it comes from, always last. Forum relations, search results, and `vapor://` links name a thing by its reference. No reference kind is spelled `field`. `behaviour/fields.md` holds the one list of kinds, including those the products write today, and Vapor writes no kind outside it. A new kind is added by the change that specifies the thing it names, not reserved ahead of it.
+Every kind of thing in a Field has one reference: `<kind>/<id>`, then an optional `#<fragment>` for a part or a revision. A host is not part of a reference; a search document id appends `@<host>` to name the host its row came from. Forum relations, search results, and `vapor://` links name a thing by its reference. No reference kind is spelled `field`. `behaviour/fields.md` holds the one list of kinds, including those the products write today, and Vapor writes no kind outside it. A new kind is added by the change that specifies the thing it names, not reserved ahead of it.
 
 ## Alternatives
 
