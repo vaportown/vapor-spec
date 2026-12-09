@@ -28,3 +28,4 @@ Grading has a deadline. When grading fails or the deadline passes, the router st
 
 - Grades differ in quality by machine: probabilities where the scorer runs, labels elsewhere. The routing decision names the grader, so the difference can be measured.
 - A session start never fails because a grader failed.
+- "Nothing leaves the machine" here means that no prompt text leaves the host. Decision 1400 adds telemetry, which carries no prompt text, so the promise holds.

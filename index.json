@@ -10,7 +10,8 @@
     "settings",
     "spec",
     "summary",
-    "ui"
+    "ui",
+    "update"
   ],
   "components": {
     "browser": {
@@ -354,6 +355,49 @@
       "source": "owner 2026-12-08",
       "status": "accepted",
       "text": "When a client shows an approval request, Vapor MAY approve it for the person once a judge approves it.",
+      "version": 1,
+      "was": []
+    },
+    "device-token.expired-as-revoked": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:c7f758d3de8d0437b7842f0628259e3a3bd2b3921533e1344d0f4c9d4a8abef2",
+      "line": 74,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
+      "status": "proposed",
+      "text": "When vapor.town reports that a device token has expired, the client MUST delete the token and ask the person to pair the device again, as it does for a revoked token.",
+      "version": 1,
+      "was": []
+    },
+    "device-token.idle-expiry": {
+      "applies": [
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:807fc3a301dc300d40a9ae59a1596aab1e7691b0db0096bceabd79a17ed23c4a",
+      "line": 66,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A device token MUST stop working when it is revoked or when it has not been used for 90 days, and each use MUST extend it, with the last use recorded at most once an hour.",
       "version": 1,
       "was": []
     },
@@ -4729,6 +4773,46 @@
       "version": 1,
       "was": []
     },
+    "key-ring.any-key": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:8147c98dade9fdbfb9bda27295eb9a7995613269e94729aa9110057d6ca0a7bb",
+      "line": 62,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "A Vapor program MUST accept a release manifest signed by any one key in its key ring.",
+      "version": 1,
+      "was": []
+    },
+    "key-ring.rotation": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:818eb16de280085cd2771f63f0a79b233521265e9bf8bef14a1d3d3e38408d48",
+      "line": 69,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "A new signing key MUST ship in the key ring of a release before any release manifest is signed with it, and a key MUST stay in the key ring until every supported release carries its successor.",
+      "version": 1,
+      "was": []
+    },
     "manager.decision.limited": {
       "applies": [
         "core"
@@ -6386,7 +6470,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:4baee959c5f907c287fcbb818c504c7525546f2e78157cef79237dc56e7ce228",
-      "line": 232,
+      "line": 239,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0807-old-names-keep-working.md",
@@ -6407,7 +6491,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:6bc5fc475c0640eae844d2e85d3da268f95edffdc8b1a68fc2887fd01eb3904c",
-      "line": 267,
+      "line": 274,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0806-provider-and-vendor-words.md",
@@ -6428,7 +6512,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:f11d7b339dabc31a590eb10c67fb1d8b82f7a60ad5821570fac9db0e830a3388",
-      "line": 300,
+      "line": 307,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0808-storage-follows-the-wire.md",
@@ -6475,7 +6559,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:b5646dfdd106e722964ba0b8144b343369f29035436284058fc174ee3ffb4368",
-      "line": 239,
+      "line": 246,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0807-old-names-keep-working.md",
@@ -6496,7 +6580,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:713e973748f76f147c75ad8eae769585666d51a97a950dfba61eaa73b3ea6c4c",
-      "line": 274,
+      "line": 281,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0806-provider-and-vendor-words.md",
@@ -6517,7 +6601,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:4ec2d0ec332c03ce4731022922cfc5e5ad99a3280a4262e9a920072fca4aef30",
-      "line": 293,
+      "line": 300,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0808-storage-follows-the-wire.md",
@@ -6547,6 +6631,29 @@
       "version": 1,
       "was": []
     },
+    "naming.compat.no-feature-list": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/naming.md",
+      "hash": "sha256:36e4a704c392b5fe7698a0a3f5529e4b21369a880e6e6bbae200ddb0ce4f721f",
+      "line": 172,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "When a daemon does not serve the feature list route, an app or command-line tool MUST treat it as predating the feature list and serving no new routes, and MAY read its health version only to tell the person to update it.",
+      "version": 1,
+      "was": []
+    },
     "naming.compat.older-config": {
       "applies": [
         "core"
@@ -6558,7 +6665,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:f3340bf443e139ba190803051ad4ea9e264fa449057b5fbe3460278e1e07a04c",
-      "line": 246,
+      "line": 253,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0807-old-names-keep-working.md",
@@ -6582,7 +6689,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:87c681e1f3237cc01ada659ed125e1c3df6a41a4bcce378d1d65f4164496823e",
-      "line": 186,
+      "line": 193,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0803-new-wire-names-beside-frozen-shapes.md",
@@ -6605,7 +6712,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:acd5a83498ef00dc838fbfeccbbb8817f8b7fb59d8e11f9c198d318663ef9981",
-      "line": 179,
+      "line": 186,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0803-new-wire-names-beside-frozen-shapes.md",
@@ -6627,7 +6734,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:1c8fd5c172808e10ae210f275894f3a2907590df2251f58820cdeea293271c2e",
-      "line": 172,
+      "line": 179,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0803-new-wire-names-beside-frozen-shapes.md",
@@ -6648,7 +6755,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:41e85a70001e8d6a2ca3ef1c00db52752ab92cb152ee4df2f1ddeab44a711776",
-      "line": 253,
+      "line": 260,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0807-old-names-keep-working.md",
@@ -6669,7 +6776,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:02598604b04e1005bafc85d8efbc467ed2c2ce735a78a050541e0482099001a1",
-      "line": 260,
+      "line": 267,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0807-old-names-keep-working.md",
@@ -6692,7 +6799,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:ea7d01a2276c34f65c33c70c1e3f4c5fc56360c0a39fbfd756d09124bdecb472",
-      "line": 212,
+      "line": 219,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0804-one-table-for-path-keys.md",
@@ -6715,7 +6822,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:45d0f2e9bdb8f64ac96557ddfa7d2b6e59d24dafcfb29d0fe88b5b890136f6b2",
-      "line": 204,
+      "line": 211,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0804-one-table-for-path-keys.md",
@@ -6738,7 +6845,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:1c20722867d0ec5262e47ec2284c431bc3878b55f90744207159268b8961b675",
-      "line": 220,
+      "line": 227,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0804-one-table-for-path-keys.md",
@@ -6761,7 +6868,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:04d8402c9d121dd7c314f6871d6f9c5280ad16b9da90a3f4d463abdb2be4abf0",
-      "line": 193,
+      "line": 200,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0803-new-wire-names-beside-frozen-shapes.md",
@@ -6785,7 +6892,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:587a10c207627a46bcbf73ff0ed751d50e673bffaadf550ae161370326533de1",
-      "line": 285,
+      "line": 292,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0808-storage-follows-the-wire.md",
@@ -8581,6 +8688,66 @@
       "source": "decisions/1301-one-reference-for-the-field.md",
       "status": "proposed",
       "text": "A reference MUST parse by one grammar: a kind, a slash, an id, and an optional fragment after `#`. A host is never part of a reference.",
+      "version": 1,
+      "was": []
+    },
+    "release-manifest.absent": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:f6438f3e10a669438b1dd23814a1f69a3ce86a35be4291d603a8e803b3791c4a",
+      "line": 46,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "When a release has no signed release manifest, self-update MUST install nothing and MUST tell the person that no signed manifest exists.",
+      "version": 1,
+      "was": []
+    },
+    "release-manifest.digest": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:5a92b2f6ed5159f6babb2dfb133c04c2988f1f2f4d5c5bb0e35639efc442d4cc",
+      "line": 54,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "A Vapor program MUST NOT install an artifact whose digest differs from the one the release manifest lists for it.",
+      "version": 1,
+      "was": []
+    },
+    "release-manifest.signed": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:7db22d75a8ae8f63166e98ca1c059db6a25a2c8ce5e369e9d560273ecd8aa30a",
+      "line": 38,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A Vapor program MUST NOT install a release unless its release manifest carries a valid signature from a key in the program's key ring.",
       "version": 1,
       "was": []
     },
@@ -13694,6 +13861,670 @@
       "version": 1,
       "was": []
     },
+    "telemetry.consent.debug-local": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:797c35d9b1e6862021784bdd03613366991471ba3b02af575e961100a0de6ac0",
+      "line": 51,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "While telemetry debug output is turned on, a Vapor program MUST print each event on the host and MUST send none.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.consent.default-on": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:5129006df900663ad42594c7d4e9f7f789e49d0dae8ac9f73343893fa50c5bb7",
+      "line": 9,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "Telemetry MUST be on by default.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.consent.notice-first": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:683da64c1cc3ce428e81e6174a1112f3b0a5bcb93e4876396775e09bb8a02f1a",
+      "line": 16,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A Vapor program MUST NOT send any telemetry event until the telemetry notice has been shown to the person once.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.consent.notice-interactive": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:d087c488169b3c097469e6e306b8cb2d8d301c3c3242c1ee30af66faae116f66",
+      "line": 24,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "The CLI MUST show the telemetry notice only on a run with a terminal attached, and a run without one before the notice has been shown MUST send nothing.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.consent.opt-out": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:bcdeb4792bfe4292acf757cfbaacaf8c868749caf3833119fc32d7bcc194ccf0",
+      "line": 32,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A person MUST be able to turn telemetry off with one command in the CLI and one setting in each app, and the choice MUST hold for every Vapor program on the host.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.consent.overrides": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:492e6b056225ba2180e23da8db17c66f7257a7cc2dc77d370cd873d0ca964c67",
+      "line": 43,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "While any telemetry override in the environment, the build, or managed preferences is set, a Vapor program MUST send no telemetry, whatever the consent file says.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.consent.remote-off": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser",
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:8ecfafcf475a41f3b928dd7c7e413187d28aa28f44c404646403ff455d500ce9",
+      "line": 58,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "When vapor.town turns telemetry off, every Vapor program MUST stop sending, and a program that cannot read that setting MUST keep the last setting it read.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.crash.frames": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:945cc9e8838f4ea46913fd3b874c333cd0d61ba20ff0fb34f355ff3a88846478",
+      "line": 172,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "A crash report MUST carry stack frames as module and function names only, with no absolute path.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.crash.scrubbed": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:95b6c6116f033c1ae428ed063cc33de9e69abd5c3c9891243e139ff4cb535463",
+      "line": 180,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "Before a crash report leaves the host, its message MUST have home directories, email addresses, and credentials removed, and MUST be cut to the length decision 1400 sets.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.event.allowlist": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser",
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:f9c39ae41fce3c900e4a89b529ec2e89da2c6889e5727f90173bf6df889fb0a7",
+      "line": 69,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "A Vapor program MUST send only events whose names are on the telemetry allowlist, with only the properties the allowlist names for each event.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.event.daily-once": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:801bc748b66793b5e8b099efadca787e37a66043c2c12e184ec00308beaceda6",
+      "line": 125,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "A Vapor program MUST send its daily active event at most once per day, counted in UTC, for each install.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.event.enumerated": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser",
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:cf54f463420cf0220a1ba9535e1bf059f5c19707b06b3833d332938690a45446",
+      "line": 77,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "Every property value in a telemetry event MUST be an enumerated value, a version or build, a duration bucket, a time, a salted hash, the install id, the Vapor ID's opaque id, or the event's own random id. No value MUST be free text, except a crash report's scrubbed message and stack frames under `telemetry.crash.scrubbed` and `telemetry.crash.frames`.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.event.never-content": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser",
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:7e8053a74b89c0f075a83f1f614a61e6438eaa43e533ca689a9c26266af9de80",
+      "line": 85,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "A telemetry event MUST NOT carry session content, prompts, terminal content, file paths, repository, host, or branch names, command-line argument values, email addresses, names, or credentials.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.event.no-query-results": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:f5ba54d2db024eae1fe7c5a92d892b2f23e1443126b91c64d34e193ea68b8619",
+      "line": 105,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "A telemetry event MUST NOT carry a value read from a named query result, whatever the query's data class and whether trail content relay is on or off.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.event.no-redaction-keys": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "browser",
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:85177f3bbb4f61011a331bfa327da49df172e192b67d6cc5036338f41d57701b",
+      "line": 97,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "The telemetry allowlist MUST NOT name any key that the redaction table lists, under any of its names and in any class.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.event.salt-stays": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:14d515d66bb1c071c269b04fd90b6202739512d40ff8bedee07c4f1b8f6118a7",
+      "line": 117,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "The salt that a Vapor program hashes grouping keys with MUST NOT leave the host.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.identity.anonymous": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:b120c5ce3dc42abe5f53f4cade23ce19d8a3c9be7e1dd4518b20928b039bde23",
+      "line": 142,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "While no Vapor ID is signed in, telemetry MUST carry only the install id as its identity and MUST NOT create a person profile.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.identity.link-once": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:c297ce498218f3acf301f792fc84c87dca2aa906a577ca22eac3a04a13b8a9e3",
+      "line": 149,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "When a person signs in with a Vapor ID, a Vapor program MUST link its install id to the Vapor ID's opaque id once, and then send the opaque id while signed in.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.identity.re-enable-rotates": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:29a0edf1c74d2aeb83df84fa59b6b5f408944a8e9ad12bd3e2821c17612f13d0",
+      "line": 163,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "When telemetry is turned back on or reset, a Vapor program MUST replace its install id and its salt.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.identity.sign-out-rotates": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:1063071091e2a908ddc3e0115338ce4d41488f38dcd8299a0b59ddb9863f28dc",
+      "line": 156,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "When a person signs out, a Vapor program MUST replace its install id before it sends another anonymous event.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.identity.vapor-id-only": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser",
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:a37ac0824e9caa92e233b40a31b4facd81df98198f4e3539e06fbd52d139dba3",
+      "line": 134,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "While a person is signed in with a Vapor ID, telemetry MUST identify them only by the Vapor ID's opaque id, and MUST NOT carry their email address or name.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.privacy.deletion": {
+      "applies": [
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:502dbc616b2eb7eb707b10881369dac406b97b43a45a0d8907beda52e1887f8c",
+      "line": 246,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "The privacy page on vapor.town MUST say what deleting a Vapor ID leaves with the analytics service and with the billing provider.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.privacy.page": {
+      "applies": [
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:a4376b6ba3b8c29d17395ef32e25ab607340b1190b526edf3920cc28d6e94182",
+      "line": 225,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "The privacy page on vapor.town MUST list every telemetry event, every property it may carry, and every way to turn telemetry off.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.privacy.server-events": {
+      "applies": [
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:a6bbc4e4a27c0763174b8668a59d97cd84b432fdff343bae59d269baffd64c3e",
+      "line": 232,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "The privacy page on vapor.town MUST list the events vapor.town sends about a Vapor ID and say that a device's telemetry setting does not stop them.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.privacy.update-check": {
+      "applies": [
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:171599281edb398b960146300e87fcaf802e35ab47328bc64578137b89f61f35",
+      "line": 239,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "The privacy page on vapor.town MUST say that the update check runs while telemetry is off, what it sends, what vapor.town logs from it, and that it falls back to GitHub.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.proxy.filter": {
+      "applies": [
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:1e4ff5ba37f965cf2909eb9876e3d1115ae287a650caafd9e96093bcf6d4bfca",
+      "line": 198,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "vapor.town MUST drop every event and property outside the telemetry allowlist before it forwards a batch.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.proxy.no-address": {
+      "applies": [
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:45d4b96e5927b80ac32ad030a180ac9eaa80f1ba3393c0a0cd03767a020c5e3d",
+      "line": 206,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "vapor.town MUST NOT forward the sender's network address, cookies, or a location derived from them to the analytics service.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.proxy.only-destination": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:f0aec3c280332f506019f1ada2c4b213433b527e64099e5d82c4057c608786af",
+      "line": 190,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "A Vapor program MUST send telemetry only to vapor.town and never to the analytics service directly.",
+      "version": 1,
+      "was": []
+    },
+    "telemetry.proxy.server-events": {
+      "applies": [
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:1415cd62e37212376147d30f0c5c3ab98e76b38ccc274bd150351e3ece3d0692",
+      "line": 214,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "The events vapor.town sends about sign-in, billing, and pairing MUST identify the person only by the Vapor ID's opaque id.",
+      "version": 1,
+      "was": []
+    },
     "timeline.approval.shown": {
       "applies": [
         "trail-ui",
@@ -17244,6 +18075,602 @@
       "version": 1,
       "was": []
     },
+    "update.apps.own-channel": {
+      "applies": [
+        "mac",
+        "browser",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:b96ac8de2e7c202a976dd6d5e8e584f558df6136e01069109123db3295186f8e",
+      "line": 119,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "The Mac app and Vapor Browser MUST update only from a signed Sparkle appcast and MUST NOT replace their own files when a package manager installed them. The iOS app MUST update only through the App Store, and MUST ask the person to update when it is older than the minimum supported version that vapor.town reports.",
+      "version": 1,
+      "was": []
+    },
+    "update.check.anonymous": {
+      "applies": [
+        "core",
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:9e175044451476e0eb439f8dd6e03a10f612e28889c1ca3c4fd33af9e4d7132a",
+      "line": 14,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "An update check MUST carry only the product, version, release channel, operating system, architecture, and install method, and MUST NOT carry an install id, a Vapor ID, or a cookie.",
+      "version": 1,
+      "was": []
+    },
+    "update.check.opt-out": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:0261ce66ff098ccb0a27f3ee2224ae3ab03155a6b82b54d2db5a50ee4deaf535",
+      "line": 29,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "While updates are turned off, a Vapor program MUST NOT check for or install updates, and while automatic updates are off or it runs in continuous integration, it MUST NOT check in the background.",
+      "version": 1,
+      "was": []
+    },
+    "update.check.vapor-town": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:e0351ff66ae24858e0e8fdbbfadda59b9ebd623325b3630e29e0565cf51d857b",
+      "line": 7,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A Vapor program MUST ask vapor.town for the newest release on its release channel, and MUST read the latest release manifest from GitHub only when vapor.town does not answer.",
+      "version": 1,
+      "was": []
+    },
+    "update.daemon.idle-restart": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:e56de0303796e0858e2a0a72e2778b46f65612d53af1aa0960ee1d16e7cb6d2f",
+      "line": 128,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "An update MUST NOT restart the daemon while any session is live, and MUST NOT end a session to restart it.",
+      "version": 1,
+      "was": []
+    },
+    "update.daemon.pending-shown": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:1e677cbccbfff9c0e36220d9ffb91e8ebea2fbe580f7487176cba94ba2bb3a69",
+      "line": 147,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "The daemon MUST publish any pending update and its count of live sessions beside its feature list.",
+      "version": 1,
+      "was": []
+    },
+    "update.daemon.restart-when-idle": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:0931339ce305880601565a963d9152f64a93247813325299d10171894cf171ed",
+      "line": 136,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "The daemon MUST restart into a pending update only after 60 seconds with no live session, or when the person asks it to restart.",
+      "version": 1,
+      "was": []
+    },
+    "update.install.atomic": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:1459e253d5fb5029a8b8f1f48e851f7f523eff1fc0773374538245084e664bba",
+      "line": 94,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "A Vapor program MUST switch to a new version in one atomic step, so an interrupted update leaves the installed version runnable.",
+      "version": 1,
+      "was": []
+    },
+    "update.install.blocked": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:d6ebcfc8a330535b0405b8a113266711b1ff81575aa105c8e602490f5bed6c10",
+      "line": 86,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "A Vapor program MUST NOT install a blocked version, and while it runs one it MUST roll back to the newest older version kept on the host.",
+      "version": 1,
+      "was": []
+    },
+    "update.install.newer-only": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:4709400ca32ed4a865f1597e5852b806db61cdbbb770e1eed6b9c708d4293660",
+      "line": 79,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "A Vapor program MUST NOT install a version that is not newer than the installed one, except when it rolls back from a blocked version.",
+      "version": 1,
+      "was": []
+    },
+    "update.install.package-manager": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:e173313c79f397395c26f4fa6c0fd01053abeb617640ef53c402186a0484cab6",
+      "line": 109,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A Vapor program installed by a package manager MUST NOT replace its own files, and MUST instead tell the person that a release is available and how their package manager updates it.",
+      "version": 1,
+      "was": []
+    },
+    "update.install.rollout": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:928d41a85283d018272f769b8fec59be1d5ea3bea86c02877e9169c8a469fd9e",
+      "line": 102,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "A Vapor program MUST take a release only when its rollout bucket is below the release's rollout percentage or the release is critical, and MUST derive the bucket from a local rollout seed that never leaves the host and is not the telemetry salt.",
+      "version": 1,
+      "was": []
+    },
+    "update.policy.reviewed": {
+      "applies": [
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:50631fea88db77058ccd6693ee12af14b6ba6aae23a33a8cc687ec62b78e40cf",
+      "line": 22,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "vapor.town MUST take a release's rollout percentage, blocked versions, minimum supported version, and critical flag only from a policy file that changes through a reviewed change to its repository.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-id.delete.analytics": {
+      "applies": [
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:82e1e292a152ba1b0009b7dc9305beffaa1d9e676b177f26bf6ff5861e8b1a24",
+      "line": 98,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
+      "status": "proposed",
+      "text": "When vapor.town holds a key for the analytics service's deletion API, deleting a Vapor ID MUST also ask that service to delete the person profile for the Vapor ID's opaque id.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-id.delete.effects": {
+      "applies": [
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:8129c4b32ff760615c81a48c419301f186c2030a2fe125db5aba13a52319e2d0",
+      "line": 90,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
+      "status": "proposed",
+      "text": "Deleting a Vapor ID MUST cancel its Vapor Pro plan at once, revoke every device token, close its relay connections, and delete its records and synced data on vapor.town.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-id.delete.in-app": {
+      "applies": [
+        "mac",
+        "ios",
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:2ffeca074f9be73fbd07397776789cb66d0562d4e226e4b206728302700ad35d",
+      "line": 83,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A person MUST be able to delete their Vapor ID from inside every app they are signed in to, after confirming with the Vapor ID's email address.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-id.ios.required": {
+      "applies": [
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:1e96bd1cbd4d6cf3e6b7d5a1ed04e173a2d6b4be672a2856a41f0c50313c2f9f",
+      "line": 116,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "The iOS app MUST require the person to sign in with a Vapor ID.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-id.local.not-needed": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:2e0164c46219304c04b268317b70ac0d8a4fa3ae7951013eea06251d14ceac44",
+      "line": 9,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "Every feature that runs on one host MUST work without a Vapor ID.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-pro.active.grace": {
+      "applies": [
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:382cb304bf01024502036cb3488d62c377c8834e928a1c4357558cc9c055e6f6",
+      "line": 33,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "Vapor Pro MUST count as active while the plan is paid or in trial, and for seven days after a renewal payment fails.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-pro.enforce.server": {
+      "applies": [
+        "web",
+        "core",
+        "mac",
+        "ios"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:ff46ed4602e52774ef018e37af4c20a1231634dc674af000ca2266abbaa8ac0d",
+      "line": 25,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "vapor.town MUST check Vapor Pro on every request for a hosted feature, and a client's copy of the plan MUST change only what the client shows.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-pro.hosted.required": {
+      "applies": [
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:256bfd149037035da4f0367c869a78c58e83fbbd172d19f25d132ea8fa5ebbed",
+      "line": 17,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "The relay, push notifications, and sync MUST serve a device only while its Vapor ID has an active Vapor Pro plan.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-pro.ios.free": {
+      "applies": [
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:a76c604386318fa4ecd145869e2c32c727cc31ff6548226a33c6712587163ae7",
+      "line": 109,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "The iOS app MUST be free on every storefront and MUST NOT offer an in-app purchase.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-pro.ios.other-storefronts": {
+      "applies": [
+        "ios"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:62510993a82f5259a673524ac69ae6b6cc86a46d4b348e5c4a405ee9ab8f86ed",
+      "line": 137,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "On every storefront other than the United States, the iOS app MUST NOT show a price, purchase wording, or a link to buy.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-pro.ios.storefront-decides": {
+      "applies": [
+        "ios"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:f799c9f86017b714d0d6cdd5dec419649e8af29ee5c9c498e2a59ff46a6e840b",
+      "line": 145,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
+      "status": "proposed",
+      "text": "The iOS app MUST decide what it shows about buying from the App Store storefront, never from the device's region or language.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-pro.ios.us-link": {
+      "applies": [
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:f1b2e12868803bc2a4cfd6be1e6d7773e754db945b33bd15e49bfa37045e1343",
+      "line": 123,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "On the United States storefront, the iOS app MUST show one link that opens vapor.town in the browser to subscribe to Vapor Pro, except while vapor.town has the link turned off.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-pro.ios.us-link-switch": {
+      "applies": [
+        "ios",
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:164efa985307a6365b4a6399da3fecc0594ce9cbb07f0cd831b9fb10864c5b69",
+      "line": 130,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
+      "status": "proposed",
+      "text": "The iOS app MUST show the subscribe link only while vapor.town's update policy has the link turned on.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-pro.plans.monthly-annual": {
+      "applies": [
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:aa85a21cfe4a95c52d936a84a8f1eb0a84f4c94e26a5d5549116a562ad12ac4e",
+      "line": 42,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "Vapor Pro MUST be offered as a monthly plan and as an annual plan.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-pro.price.from-billing": {
+      "applies": [
+        "web",
+        "mac",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:4d75d50585bf44839bbfc6e6fef87b55a50c28f89900ae16ebc5deb1e7c7b00a",
+      "line": 57,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "Every price that Vapor shows for Vapor Pro MUST come from the billing provider's price records and never from a number written in code.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-pro.trial.once": {
+      "applies": [
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-id.md",
+      "hash": "sha256:70ba25f04d2583158be157d299ba1c6ec026ed677502a54780ac2658fba6fc69",
+      "line": 49,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A Vapor ID MUST receive at most one free trial of Vapor Pro, lasting 30 days, and starting it MUST require a payment card.",
+      "version": 1,
+      "was": []
+    },
     "widget.session.kinds": {
       "applies": [
         "trail-ui",
@@ -17365,6 +18792,37 @@
       "source": "owner 2026-12-08",
       "status": "ruled",
       "text": "Where agents share what they know with other agents and with the person, and the person answers: posts, threads, and work items. It is also the first plugin with its own interface that a person can reshape, and sessions, missions, harnesses, and trails are part of its data model.",
+      "was": []
+    },
+    "Vapor ID": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 724,
+      "never": [],
+      "note": [
+        "The owner and the cross-repository contracts say \"Vapor account\". \"Account\" is a retired name for a harness, so statements use Vapor ID. The harness term's `ignore` pattern lets product repositories keep \"vapor.town account\"."
+      ],
+      "since": "2026-12-09",
+      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
+      "status": "proposed",
+      "text": "The identity a person signs in with on vapor.town and on each of their devices, keyed by an opaque id that vapor.town assigns. Features that run on one host need none.",
+      "was": []
+    },
+    "Vapor Pro": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 731,
+      "never": [],
+      "note": [
+        "The owner's name for the plan. It waits for the owner to rule on it as a term.",
+        "The active subscription that writing to the web Forum requires is Vapor Pro."
+      ],
+      "since": "2026-12-09",
+      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
+      "status": "proposed",
+      "text": "The paid plan on vapor.town, monthly or annual, that turns on the relay, push notifications, and sync for a Vapor ID.",
       "was": []
     },
     "Vapor context": {
@@ -17503,7 +18961,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 760,
+      "line": 814,
       "never": [
         "legacy module",
         "shim"
@@ -17546,6 +19004,19 @@
       "source": "decisions/0206-notification-is-the-record.md",
       "status": "proposed",
       "text": "One showing of a notification on one interface for one device. A notification has many deliveries, and resolving the notification withdraws them all.",
+      "was": []
+    },
+    "device token": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 739,
+      "never": [],
+      "note": [],
+      "since": "2026-12-09",
+      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
+      "status": "proposed",
+      "text": "The credential vapor.town gives a device when the person pairs it with their Vapor ID. It stops working when revoked or after a long idle period.",
       "was": []
     },
     "dialect": {
@@ -17819,6 +19290,19 @@
       "text": "One machine that runs a Vapor daemon, with its own host id. Missions, events, and session ids are unique only on their host.",
       "was": []
     },
+    "install id": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 752,
+      "never": [],
+      "note": [],
+      "since": "2026-12-09",
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "A random id that one installation of a Vapor program sends with telemetry while no Vapor ID is signed in. It is replaced when telemetry is turned back on, when it is reset, and at sign-out.",
+      "was": []
+    },
     "item": {
       "file": "glossary.md",
       "ignore": [],
@@ -17865,6 +19349,19 @@
       "source": "decisions/0409-vapor-answers-approval-requests.md",
       "status": "proposed",
       "text": "The model Vapor asks whether to approve an approval request, run on a harness from the pool.",
+      "was": []
+    },
+    "key ring": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 770,
+      "never": [],
+      "note": [],
+      "since": "2026-12-09",
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "The list of public keys a Vapor program accepts for a release manifest's signature. A signature from any one key is enough, so the signing key can change.",
       "was": []
     },
     "lane": {
@@ -17981,7 +19478,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 753,
+      "line": 807,
       "never": [
         "term lint",
         "vocabulary lint"
@@ -18366,6 +19863,32 @@
       "text": "The service on vapor.town that forwards requests and live data between a host and the person's other devices.",
       "was": []
     },
+    "release channel": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 758,
+      "never": [],
+      "note": [],
+      "since": "2026-12-09",
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "The stream of releases a Vapor program follows: stable or beta. A development build reports dev.",
+      "was": []
+    },
+    "release manifest": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 764,
+      "never": [],
+      "note": [],
+      "since": "2026-12-09",
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "The signed file published with each release that lists its version, release channel, daemon protocol range, and every artifact with its digest.",
+      "was": []
+    },
     "reserve": {
       "file": "glossary.md",
       "ignore": [],
@@ -18555,7 +20078,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 744,
+      "line": 798,
       "never": [
         "vendored spec"
       ],
@@ -18615,6 +20138,22 @@
       "source": "decisions/0408-manual-switch-in-the-rotation-machine.md",
       "status": "proposed",
       "text": "A session's move to another harness or model. Vapor switches a session at a usage limit, and a person or an agent can switch one by hand.",
+      "was": []
+    },
+    "telemetry": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 745,
+      "never": [
+        "analytics",
+        "tracking"
+      ],
+      "note": [],
+      "since": "2026-12-09",
+      "source": "decisions/1400-telemetry-on-with-a-notice.md",
+      "status": "proposed",
+      "text": "Usage events and crash reports that a Vapor program sends to vapor.town. Each event has a listed name and listed properties. Every value is enumerated, a version or build, a time, a salted hash, or an id: the install id, the Vapor ID's opaque id, or the event's own id. A crash report also carries a scrubbed message and stack frames.",
       "was": []
     },
     "text tree": {
@@ -18774,7 +20313,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 724,
+      "line": 778,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -18787,7 +20326,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 737,
+      "line": 791,
       "never": [
         "trail-ui",
         "chat UI"
@@ -18803,7 +20342,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 730,
+      "line": 784,
       "never": [],
       "note": [
         "Owner: vapor-ui is \"mostly intended for internal modularity\", and outside customization is \"a secondary goal\"."

@@ -1,0 +1,151 @@
+# Vapor ID and Vapor Pro
+
+A person uses Vapor on one host with no sign-in. A Vapor ID and an active Vapor Pro plan turn on the features that run on vapor.town: the relay, push notifications, and sync. vapor.town alone decides whether Vapor Pro is active. Decision 1402 explains each choice.
+
+## Local use and hosted features
+
+The hosted features are the relay, push notifications, sync, and writing to the web Forum. The active subscription that `forum.web.subscribers-write` requires is Vapor Pro.
+
+spec[vapor-id.local.not-needed]
+Every feature that runs on one host MUST work without a Vapor ID.
+- status: accepted
+- source: owner 2026-12-09
+- applies: core, tui, mac, browser
+- evidence: test
+- critical: yes
+
+spec[vapor-pro.hosted.required]
+The relay, push notifications, and sync MUST serve a device only while its Vapor ID has an active Vapor Pro plan.
+- status: accepted
+- source: owner 2026-12-09
+- applies: web
+- evidence: test
+- critical: yes
+
+spec[vapor-pro.enforce.server]
+vapor.town MUST check Vapor Pro on every request for a hosted feature, and a client's copy of the plan MUST change only what the client shows.
+- status: accepted
+- source: owner 2026-12-09
+- applies: web, core, mac, ios
+- evidence: test
+- critical: yes
+
+spec[vapor-pro.active.grace]
+Vapor Pro MUST count as active while the plan is paid or in trial, and for seven days after a renewal payment fails.
+- status: accepted
+- source: owner 2026-12-09
+- applies: web
+- evidence: test
+
+## Plans and trial
+
+spec[vapor-pro.plans.monthly-annual]
+Vapor Pro MUST be offered as a monthly plan and as an annual plan.
+- status: accepted
+- source: owner 2026-12-09
+- applies: web
+- evidence: test
+
+spec[vapor-pro.trial.once]
+A Vapor ID MUST receive at most one free trial of Vapor Pro, lasting 30 days, and starting it MUST require a payment card.
+- status: accepted
+- source: owner 2026-12-09
+- applies: web
+- evidence: test
+- critical: yes
+
+spec[vapor-pro.price.from-billing]
+Every price that Vapor shows for Vapor Pro MUST come from the billing provider's price records and never from a number written in code.
+- status: accepted
+- source: owner 2026-12-09
+- applies: web, mac, ios
+- evidence: test
+
+## Device tokens
+
+spec[device-token.idle-expiry]
+A device token MUST stop working when it is revoked or when it has not been used for 90 days, and each use MUST extend it, with the last use recorded at most once an hour.
+- status: accepted
+- source: owner 2026-12-09
+- applies: web
+- evidence: test
+- critical: yes
+
+spec[device-token.expired-as-revoked]
+When vapor.town reports that a device token has expired, the client MUST delete the token and ask the person to pair the device again, as it does for a revoked token.
+- status: proposed
+- source: decisions/1402-vapor-id-and-vapor-pro.md
+- applies: core, mac, ios, browser
+- evidence: test
+
+## Deleting a Vapor ID
+
+spec[vapor-id.delete.in-app]
+A person MUST be able to delete their Vapor ID from inside every app they are signed in to, after confirming with the Vapor ID's email address.
+- status: accepted
+- source: owner 2026-12-09
+- applies: mac, ios, web
+- evidence: test, journey
+
+spec[vapor-id.delete.effects]
+Deleting a Vapor ID MUST cancel its Vapor Pro plan at once, revoke every device token, close its relay connections, and delete its records and synced data on vapor.town.
+- status: proposed
+- source: decisions/1402-vapor-id-and-vapor-pro.md
+- applies: web
+- evidence: test
+- critical: yes
+
+spec[vapor-id.delete.analytics]
+When vapor.town holds a key for the analytics service's deletion API, deleting a Vapor ID MUST also ask that service to delete the person profile for the Vapor ID's opaque id.
+- status: proposed
+- source: decisions/1402-vapor-id-and-vapor-pro.md
+- applies: web
+- evidence: test
+
+## The iOS app
+
+The iOS app is free on every storefront and sells nothing. What it says about buying depends on the App Store storefront.
+
+spec[vapor-pro.ios.free]
+The iOS app MUST be free on every storefront and MUST NOT offer an in-app purchase.
+- status: accepted
+- source: owner 2026-12-09
+- applies: ios
+- evidence: test
+
+spec[vapor-id.ios.required]
+The iOS app MUST require the person to sign in with a Vapor ID.
+- status: accepted
+- source: owner 2026-12-09
+- applies: ios
+- evidence: test, journey
+
+spec[vapor-pro.ios.us-link]
+On the United States storefront, the iOS app MUST show one link that opens vapor.town in the browser to subscribe to Vapor Pro, except while vapor.town has the link turned off.
+- status: accepted
+- source: owner 2026-12-09
+- applies: ios
+- evidence: test
+
+spec[vapor-pro.ios.us-link-switch]
+The iOS app MUST show the subscribe link only while vapor.town's update policy has the link turned on.
+- status: proposed
+- source: decisions/1402-vapor-id-and-vapor-pro.md
+- applies: ios, web
+- evidence: test
+
+spec[vapor-pro.ios.other-storefronts]
+On every storefront other than the United States, the iOS app MUST NOT show a price, purchase wording, or a link to buy.
+- status: accepted
+- source: owner 2026-12-09
+- applies: ios
+- evidence: test
+- critical: yes
+
+spec[vapor-pro.ios.storefront-decides]
+The iOS app MUST decide what it shows about buying from the App Store storefront, never from the device's region or language.
+- status: proposed
+- source: decisions/1402-vapor-id-and-vapor-pro.md
+- applies: ios
+- evidence: test
+- critical: yes

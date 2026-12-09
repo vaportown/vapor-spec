@@ -6,7 +6,7 @@ proposed
 
 ## Context
 
-Before this change nothing recorded why a mission did not run. The manager now writes reasons, focus text for each session, and notes, which are text a person or an agent wrote and which Vapor's public privacy wording has to cover.
+Before this change nothing recorded why a mission did not run. The manager now writes reasons, focus text for each session, and notes, which are text a person or an agent wrote and which Vapor's public privacy wording, the privacy page at `https://vapor.town/privacy`, has to cover.
 
 ## Decision
 
@@ -21,4 +21,4 @@ State stays in records. Every change of state writes a journal entry in the same
 
 ## Consequences
 
-Each transition writes one more row, and a property test holds the rule that no transition skips its entry. The relay needs typed public formats for mission routes, because removing fields by name cannot tell manager text from any other string. The public privacy wording names where mission text is kept and who can read it.
+Each transition writes one more row, and a property test holds the rule that no transition skips its entry. The relay needs typed public formats for mission routes, because removing fields by name cannot tell manager text from any other string. The privacy page at `https://vapor.town/privacy` names where mission text is kept and who can read it.

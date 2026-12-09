@@ -16,7 +16,7 @@ Every piece of session data belongs to one of three classes.
 - **Derived text** is kept by default: titles, session and turn summaries, needs-you item questions, and error signatures (decision 1014). One setting, `trail.derived`, turns it off. That setting belongs to the person, not to a device, and it syncs. Turning it off stops summary calls and deletes derived text on every device and on the relay, and a device that was offline applies it before it shows anything.
 - **Content** is the session's own words: prompts and answers. It is kept only when the person turns retention on, and it never syncs.
 
-Deep search reads content from the client's files at query time and stores nothing. The public privacy wording becomes one paragraph that names derived text: a short title and summary of each turn, plus facts, kept on the person's devices and sealed so the relay cannot read them, with one setting that turns summaries off and deletes them.
+Deep search reads content from the client's files at query time and stores nothing. The public privacy wording on `https://vapor.town/privacy` gains one paragraph that names derived text: a short title and summary of each turn, plus facts, kept on the person's devices and sealed so the relay cannot read them, with one setting that turns summaries off and deletes them.
 
 ## Alternatives
 

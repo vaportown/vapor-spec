@@ -169,6 +169,13 @@ An app or command-line tool MUST learn which new routes a daemon serves only fro
 - applies: core, tui, mac, ios, web
 - evidence: test
 
+spec[naming.compat.no-feature-list]
+When a daemon does not serve the feature list route, an app or command-line tool MUST treat it as predating the feature list and serving no new routes, and MAY read its health version only to tell the person to update it.
+- status: proposed
+- source: decisions/1401-signed-releases-and-idle-restarts.md
+- applies: core, tui, mac, ios
+- evidence: test
+
 spec[naming.compat.one-map]
 Each retired wire name MUST map to exactly one new name in one shared map.
 - status: proposed
