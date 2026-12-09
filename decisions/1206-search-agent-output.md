@@ -23,4 +23,4 @@ The primer gets one sentence that tells an agent when to search: before work tha
 ## Consequences
 
 - The fetch commands, `vapor trail read` and `vapor search show`, must stay fast, and the end-to-end evaluation measures them.
-- The primer sentence counts against the primer's hundred-word cap (decision 0105), and it ships only if agents given it succeed at least as often as agents without it.
+- The primer sentence counts against the primer's hundred-word cap (decision 0110), and it ships only if agents given it succeed at least as often as agents without it.
