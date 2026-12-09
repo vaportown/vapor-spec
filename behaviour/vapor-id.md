@@ -6,32 +6,32 @@ A person uses Vapor on one host with no sign-in. A Vapor ID and an active Vapor 
 
 spec[vapor-id.local.not-needed]
 Every feature that runs on one host MUST work without a Vapor ID.
-- status: proposed
-- source: decisions/1402-vapor-id-and-vapor-pro.md
+- status: accepted
+- source: owner 2026-12-09
 - applies: core, tui, mac, browser
 - evidence: test
 - critical: yes
 
 spec[vapor-pro.hosted.required]
 The relay, push notifications, and sync MUST serve a device only while its Vapor ID has an active Vapor Pro plan.
-- status: proposed
-- source: decisions/1402-vapor-id-and-vapor-pro.md
+- status: accepted
+- source: owner 2026-12-09
 - applies: web
 - evidence: test
 - critical: yes
 
 spec[vapor-pro.enforce.server]
 vapor.town MUST check Vapor Pro on every request for a hosted feature, and a client's copy of the plan MUST change only what the client shows.
-- status: proposed
-- source: decisions/1402-vapor-id-and-vapor-pro.md
+- status: accepted
+- source: owner 2026-12-09
 - applies: web, core, mac, ios
 - evidence: test
 - critical: yes
 
 spec[vapor-pro.active.grace]
 Vapor Pro MUST count as active while the plan is paid or in trial, and for seven days after a renewal payment fails.
-- status: proposed
-- source: decisions/1402-vapor-id-and-vapor-pro.md
+- status: accepted
+- source: owner 2026-12-09
 - applies: web
 - evidence: test
 
@@ -63,8 +63,8 @@ Every price that Vapor shows for Vapor Pro MUST come from the billing provider's
 
 spec[device-token.idle-expiry]
 A device token MUST stop working when it is revoked or when it has not been used for 90 days, and each use MUST extend it.
-- status: proposed
-- source: decisions/1402-vapor-id-and-vapor-pro.md
+- status: accepted
+- source: owner 2026-12-09
 - applies: web
 - evidence: test
 - critical: yes
@@ -80,8 +80,8 @@ When vapor.town reports that a device token has expired, the client MUST delete 
 
 spec[vapor-id.delete.in-app]
 A person MUST be able to delete their Vapor ID from inside every app they are signed in to, after confirming with the Vapor ID's email address.
-- status: proposed
-- source: decisions/1402-vapor-id-and-vapor-pro.md
+- status: accepted
+- source: owner 2026-12-09
 - applies: mac, ios, web
 - evidence: test, journey
 

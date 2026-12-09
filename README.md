@@ -47,8 +47,8 @@ Every entry says who decided it. A status tells you how far to rely on an entry.
 | --- | --- | --- | --- |
 | Term | `ruled` | The owner chose the name. A name it replaced is counted in every repository until none is left. | 18 |
 | Term | `proposed` | An agent chose the name, and the owner has not ruled on it. | 85 |
-| Statement | `accepted` | The owner's own text states the behaviour. The source reads `owner` and a date. | 177 |
-| Statement | `proposed` | A design choice that waits for the owner. The source is the decision record that explains it. | 672 |
+| Statement | `accepted` | The owner's own text states the behaviour. The source reads `owner` and a date. | 188 |
+| Statement | `proposed` | A design choice that waits for the owner. The source is the decision record that explains it. | 661 |
 | Statement | `retired` | The behaviour is not required. The entry stays in its file, so its id is never used again. | 2 |
 
 Build against an accepted statement as a requirement. Treat a proposed statement as the current design: it says what an implementation should do, and the owner may change it.
@@ -83,10 +83,10 @@ Two statements are retired, one in `missions.md` and one in `vapor-ui.md`; the t
 | [`forum.md`](behaviour/forum.md) | Forum records, references, writes, permissions, events, needs you, sync, work a person asks for in Forum, and the web Forum | 7 | 61 |
 | [`naming.md`](behaviour/naming.md) | One name per concept, renames, wire formats, and old names that keep working | 6 | 34 |
 | [`telemetry.md`](behaviour/telemetry.md) | Telemetry: the notice and opt-outs, what an event may carry, identity, crash reports, and the proxy on vapor.town | 4 | 22 |
-| [`updates.md`](behaviour/updates.md) | The update check, the signed release manifest and key ring, installing a release, and restarting the daemon | 0 | 17 |
-| [`vapor-id.md`](behaviour/vapor-id.md) | Vapor ID and Vapor Pro: what needs a sign-in, plans and the trial, device tokens, deletion, and the iOS app | 7 | 10 |
+| [`updates.md`](behaviour/updates.md) | The update check, the signed release manifest and key ring, installing a release, and restarting the daemon | 5 | 12 |
+| [`vapor-id.md`](behaviour/vapor-id.md) | Vapor ID and Vapor Pro: what needs a sign-in, plans and the trial, device tokens, deletion, and the iOS app | 13 | 4 |
 | [`spec.md`](behaviour/spec.md) | This repository: the spec pin, the check, and how Vapor describes itself | 2 | 9 |
-| Total | | 177 | 672 |
+| Total | | 188 | 661 |
 
 A statement lives in one file, and other files cite its id. An id starts with a glossary term or an area, so `fuel.session.shown` sits with session rendering in `vapor-trail-ui.md` while `fuel.session.every` sits in `trail.md`. `show` and `find` locate an id wherever it lives.
 
@@ -203,7 +203,7 @@ python3 -m unittest discover -s tests
 
 The tool checks names and citations. It cannot tell whether a current name is used with the wrong meaning, whether a test would catch a broken behaviour, or whether evidence passes; the CI that runs the tests decides that. It reads text line by line and parses no programming language, so an `ignore` pattern or an exception settles any case the word splitter gets wrong.
 
-Most of the specification is proposed. 672 of 851 statements and 85 of 103 terms wait for the owner, and each of them can change.
+Most of the specification is proposed. 661 of 851 statements and 85 of 103 terms wait for the owner, and each of them can change.
 
 ## License
 

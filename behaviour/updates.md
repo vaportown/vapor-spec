@@ -6,8 +6,8 @@ A Vapor program learns about a new release from vapor.town, installs it only fro
 
 spec[update.check.vapor-town]
 A Vapor program MUST ask vapor.town for the newest release on its release channel, and MUST read the latest release manifest from GitHub only when vapor.town does not answer.
-- status: proposed
-- source: decisions/1401-signed-releases-and-idle-restarts.md
+- status: accepted
+- source: owner 2026-12-09
 - applies: core, mac, ios, browser, web
 - evidence: test
 
@@ -37,8 +37,8 @@ While updates are turned off, a Vapor program MUST NOT check for or install upda
 
 spec[release-manifest.signed]
 A Vapor program MUST NOT install a release unless its release manifest carries a valid signature from a key in the program's key ring.
-- status: proposed
-- source: decisions/1401-signed-releases-and-idle-restarts.md
+- status: accepted
+- source: owner 2026-12-09
 - applies: core, mac, browser
 - evidence: test
 - critical: yes
@@ -108,8 +108,8 @@ A Vapor program MUST take a release only when its rollout bucket is below the re
 
 spec[update.install.package-manager]
 A Vapor program installed by a package manager MUST NOT replace its own files, and MUST instead tell the person that a release is available and how their package manager updates it.
-- status: proposed
-- source: decisions/1401-signed-releases-and-idle-restarts.md
+- status: accepted
+- source: owner 2026-12-09
 - applies: core, mac, browser
 - evidence: test
 - critical: yes
@@ -118,16 +118,16 @@ A Vapor program installed by a package manager MUST NOT replace its own files, a
 
 spec[update.daemon.idle-restart]
 An update MUST NOT restart the daemon while any session is live, and MUST NOT end a session to restart it.
-- status: proposed
-- source: decisions/1401-signed-releases-and-idle-restarts.md
+- status: accepted
+- source: owner 2026-12-09
 - applies: core
 - evidence: test
 - critical: yes
 
 spec[update.daemon.restart-when-idle]
 The daemon MUST restart into a pending update only after the idle period that decision 1401 sets has passed with no live session, or when the person asks it to restart.
-- status: proposed
-- source: decisions/1401-signed-releases-and-idle-restarts.md
+- status: accepted
+- source: owner 2026-12-09
 - applies: core
 - evidence: test
 
