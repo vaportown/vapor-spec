@@ -734,6 +734,7 @@ The paid plan on vapor.town, monthly or annual, that turns on the relay, push no
 - since: 2026-12-09
 - source: decisions/1402-vapor-id-and-vapor-pro.md
 - note: The owner's name for the plan. It waits for the owner to rule on it as a term.
+- note: The active subscription that writing to the web Forum requires is Vapor Pro.
 
 term[device token]
 The credential vapor.town gives a device when the person pairs it with their Vapor ID. It stops working when revoked or after a long idle period.
@@ -742,7 +743,7 @@ The credential vapor.town gives a device when the person pairs it with their Vap
 - source: decisions/1402-vapor-id-and-vapor-pro.md
 
 term[telemetry]
-Usage events and crash reports that a Vapor program sends to vapor.town. Each event has a listed name and listed properties, and every value is enumerated, a version, a time, or a salted hash.
+Usage events and crash reports that a Vapor program sends to vapor.town. Each event has a listed name and listed properties. Every value is enumerated, a version or build, a time, a salted hash, or an id: the install id, the Vapor ID's opaque id, or the event's own id. A crash report also carries a scrubbed message and stack frames.
 - status: proposed
 - since: 2026-12-09
 - source: decisions/1400-telemetry-on-with-a-notice.md

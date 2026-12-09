@@ -75,7 +75,7 @@ A Vapor program MUST send only events whose names are on the telemetry allowlist
 - critical: yes
 
 spec[telemetry.event.enumerated]
-Every property value in a telemetry event MUST be an enumerated value, a version, a duration bucket, a time, or a salted hash, and MUST NOT be free text.
+Every property value in a telemetry event MUST be an enumerated value, a version or build, a duration bucket, a time, a salted hash, the install id, the Vapor ID's opaque id, or the event's own random id. No value MUST be free text, except a crash report's scrubbed message and stack frames under `telemetry.crash.scrubbed` and `telemetry.crash.frames`.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
 - applies: core, tui, mac, ios, browser, web
@@ -224,6 +224,27 @@ Earlier records refer to "Vapor's public privacy wording". That wording is the p
 
 spec[telemetry.privacy.page]
 The privacy page on vapor.town MUST list every telemetry event, every property it may carry, and every way to turn telemetry off.
+- status: proposed
+- source: decisions/1400-telemetry-on-with-a-notice.md
+- applies: web
+- evidence: test
+
+spec[telemetry.privacy.server-events]
+The privacy page on vapor.town MUST list the events vapor.town sends about a Vapor ID and say that a device's telemetry setting does not stop them.
+- status: proposed
+- source: decisions/1400-telemetry-on-with-a-notice.md
+- applies: web
+- evidence: test
+
+spec[telemetry.privacy.update-check]
+The privacy page on vapor.town MUST say that the update check runs while telemetry is off, what it sends, what vapor.town logs from it, and that it falls back to GitHub.
+- status: proposed
+- source: decisions/1400-telemetry-on-with-a-notice.md
+- applies: web
+- evidence: test
+
+spec[telemetry.privacy.deletion]
+The privacy page on vapor.town MUST say what deleting a Vapor ID leaves with the analytics service and with the billing provider.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
 - applies: web

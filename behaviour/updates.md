@@ -8,14 +8,14 @@ spec[update.check.vapor-town]
 A Vapor program MUST ask vapor.town for the newest release on its release channel, and MUST read the latest release manifest from GitHub only when vapor.town does not answer.
 - status: accepted
 - source: owner 2026-12-09
-- applies: core, mac, ios, browser, web
+- applies: core
 - evidence: test
 
 spec[update.check.anonymous]
 An update check MUST carry only the product, version, release channel, operating system, architecture, and install method, and MUST NOT carry an install id, a Vapor ID, or a cookie.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
-- applies: core, mac, ios, browser, web
+- applies: core, web
 - evidence: test
 - critical: yes
 
@@ -30,7 +30,7 @@ spec[update.check.opt-out]
 While updates are turned off, a Vapor program MUST NOT check for or install updates, and while automatic updates are off or it runs in continuous integration, it MUST NOT check in the background.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
-- applies: core, mac, browser
+- applies: core
 - evidence: test
 
 ## The release manifest
@@ -39,7 +39,7 @@ spec[release-manifest.signed]
 A Vapor program MUST NOT install a release unless its release manifest carries a valid signature from a key in the program's key ring.
 - status: accepted
 - source: owner 2026-12-09
-- applies: core, mac, browser
+- applies: core
 - evidence: test
 - critical: yes
 
@@ -47,7 +47,7 @@ spec[release-manifest.absent]
 When a release has no signed release manifest, self-update MUST install nothing and MUST tell the person that no signed manifest exists.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
-- applies: core, mac, browser
+- applies: core
 - evidence: test
 - critical: yes
 
@@ -55,7 +55,7 @@ spec[release-manifest.digest]
 A Vapor program MUST NOT install an artifact whose digest differs from the one the release manifest lists for it.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
-- applies: core, mac, browser
+- applies: core
 - evidence: test
 - critical: yes
 
@@ -63,14 +63,14 @@ spec[key-ring.any-key]
 A Vapor program MUST accept a release manifest signed by any one key in its key ring.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
-- applies: core, mac, browser
+- applies: core
 - evidence: test
 
 spec[key-ring.rotation]
 A new signing key MUST ship in the key ring of a release before any release manifest is signed with it, and a key MUST stay in the key ring until every supported release carries its successor.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
-- applies: core, mac, browser
+- applies: core
 - evidence: test
 - critical: yes
 
@@ -80,14 +80,14 @@ spec[update.install.newer-only]
 A Vapor program MUST NOT install a version that is not newer than the installed one, except when it rolls back from a blocked version.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
-- applies: core, mac, browser
+- applies: core
 - evidence: test
 
 spec[update.install.blocked]
 A Vapor program MUST NOT install a blocked version, and while it runs one it MUST roll back to the newest older version kept on the host.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
-- applies: core, mac, browser
+- applies: core
 - evidence: test
 - critical: yes
 
@@ -95,24 +95,33 @@ spec[update.install.atomic]
 A Vapor program MUST switch to a new version in one atomic step, so an interrupted update leaves the installed version runnable.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
-- applies: core, mac, browser
+- applies: core
 - evidence: test
 - critical: yes
 
 spec[update.install.rollout]
-A Vapor program MUST take a release only when its rollout bucket is below the release's rollout percentage or the release is critical, and MUST derive the bucket from a salt that never leaves the host.
+A Vapor program MUST take a release only when its rollout bucket is below the release's rollout percentage or the release is critical, and MUST derive the bucket from a local rollout seed that never leaves the host and is not the telemetry salt.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
-- applies: core, mac, browser
+- applies: core
 - evidence: test
 
 spec[update.install.package-manager]
 A Vapor program installed by a package manager MUST NOT replace its own files, and MUST instead tell the person that a release is available and how their package manager updates it.
 - status: accepted
 - source: owner 2026-12-09
-- applies: core, mac, browser
+- applies: core
 - evidence: test
 - critical: yes
+
+## The apps
+
+spec[update.apps.own-channel]
+The Mac app and Vapor Browser MUST update only from a signed Sparkle appcast and MUST NOT replace their own files when a package manager installed them. The iOS app MUST update only through the App Store, and MUST ask the person to update when it is older than the minimum supported version that vapor.town reports.
+- status: proposed
+- source: decisions/1401-signed-releases-and-idle-restarts.md
+- applies: mac, browser, ios
+- evidence: test
 
 ## Restarting the daemon
 
@@ -125,7 +134,7 @@ An update MUST NOT restart the daemon while any session is live, and MUST NOT en
 - critical: yes
 
 spec[update.daemon.restart-when-idle]
-The daemon MUST restart into a pending update only after the idle period that decision 1401 sets has passed with no live session, or when the person asks it to restart.
+The daemon MUST restart into a pending update only after 60 seconds with no live session, or when the person asks it to restart.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core
@@ -133,7 +142,7 @@ The daemon MUST restart into a pending update only after the idle period that de
 
 ## The feature list
 
-The daemon's feature list, at one route in the first route version, is the list that `naming.compat.features` requires. `naming.compat.features-route` places it, and `naming.compat.new-routes+2` names it as the one route the first route version gains.
+The daemon already publishes its feature list under the second route version, which is the list that `naming.compat.features` requires. Decision 1401 adds the update fields to that same route, and `naming.compat.no-feature-list` covers a daemon that predates it.
 
 spec[update.daemon.pending-shown]
 The daemon MUST publish any pending update and its count of live sessions beside its feature list.

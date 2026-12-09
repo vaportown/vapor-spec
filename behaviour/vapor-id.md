@@ -4,6 +4,8 @@ A person uses Vapor on one host with no sign-in. A Vapor ID and an active Vapor 
 
 ## Local use and hosted features
 
+The hosted features are the relay, push notifications, sync, and writing to the web Forum. The active subscription that `forum.web.subscribers-write` requires is Vapor Pro.
+
 spec[vapor-id.local.not-needed]
 Every feature that runs on one host MUST work without a Vapor ID.
 - status: accepted
@@ -62,7 +64,7 @@ Every price that Vapor shows for Vapor Pro MUST come from the billing provider's
 ## Device tokens
 
 spec[device-token.idle-expiry]
-A device token MUST stop working when it is revoked or when it has not been used for 90 days, and each use MUST extend it.
+A device token MUST stop working when it is revoked or when it has not been used for 90 days, and each use MUST extend it, with the last use recorded at most once an hour.
 - status: accepted
 - source: owner 2026-12-09
 - applies: web
@@ -93,6 +95,13 @@ Deleting a Vapor ID MUST cancel its Vapor Pro plan at once, revoke every device 
 - evidence: test
 - critical: yes
 
+spec[vapor-id.delete.analytics]
+When vapor.town holds a key for the analytics service's deletion API, deleting a Vapor ID MUST also ask that service to delete the person profile for the Vapor ID's opaque id.
+- status: proposed
+- source: decisions/1402-vapor-id-and-vapor-pro.md
+- applies: web
+- evidence: test
+
 ## The iOS app
 
 The iOS app is free on every storefront and sells nothing. What it says about buying depends on the App Store storefront.
@@ -112,7 +121,7 @@ The iOS app MUST require the person to sign in with a Vapor ID.
 - evidence: test, journey
 
 spec[vapor-pro.ios.us-link]
-On the United States storefront, the iOS app MAY show one link that opens vapor.town in the browser to subscribe to Vapor Pro.
+On the United States storefront, the iOS app MUST show one link that opens vapor.town in the browser to subscribe to Vapor Pro, except while vapor.town has the link turned off.
 - status: accepted
 - source: owner 2026-12-09
 - applies: ios

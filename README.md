@@ -7,7 +7,7 @@ vapor-spec gives each concept in the Vapor projects one name, states the behavio
 The Vapor products share words such as harness, session, trail, and fuel. They have to agree on what each word means and on how each feature behaves, and this repository is where both are written down.
 
 - **One name per concept.** [`glossary.md`](glossary.md) defines 103 terms. When a concept is renamed, its entry records the old name, and the tool counts every use that is left in each repository until the count is zero.
-- **Behaviour as short statements.** [`behaviour/`](behaviour) holds 851 statements in 23 files. Each has a stable id such as `mission.fuel.stop`, one or two sentences that say what MUST, MUST NOT, or MAY happen, and the components it applies to.
+- **Behaviour as short statements.** [`behaviour/`](behaviour) holds 855 statements in 23 files. Each has a stable id such as `mission.fuel.stop`, one or two sentences that say what MUST, MUST NOT, or MAY happen, and the components it applies to.
 - **Reasons beside the rules.** [`decisions/`](decisions) holds 150 decision records. Each explains why a term or a statement reads as it does and which alternatives were set aside.
 - **A check that uses no model.** The `vapor-spec` tool builds `index.json` from these files. A product repository pins a copy, cites statements from its code and tests, and runs `vapor-spec check` in CI. The tool uses no network and no model, and needs only Python 3.9 or later.
 
@@ -48,7 +48,7 @@ Every entry says who decided it. A status tells you how far to rely on an entry.
 | Term | `ruled` | The owner chose the name. A name it replaced is counted in every repository until none is left. | 18 |
 | Term | `proposed` | An agent chose the name, and the owner has not ruled on it. | 85 |
 | Statement | `accepted` | The owner's own text states the behaviour. The source reads `owner` and a date. | 188 |
-| Statement | `proposed` | A design choice that waits for the owner. The source is the decision record that explains it. | 661 |
+| Statement | `proposed` | A design choice that waits for the owner. The source is the decision record that explains it. | 665 |
 | Statement | `retired` | The behaviour is not required. The entry stays in its file, so its id is never used again. | 2 |
 
 Build against an accepted statement as a requirement. Treat a proposed statement as the current design: it says what an implementation should do, and the owner may change it.
@@ -81,12 +81,12 @@ Two statements are retired, one in `missions.md` and one in `vapor-ui.md`; the t
 | [`vapor-app.md`](behaviour/vapor-app.md) | The Vapor app: the grid, the session panel, the Field panel, project chips, the menu bar, and editing a mission by chat | 27 | 34 |
 | [`search.md`](behaviour/search.md) | Search over Trail and Forum: what is indexed, ranking, interfaces, text files for grep, privacy, and the evaluation | 5 | 42 |
 | [`forum.md`](behaviour/forum.md) | Forum records, references, writes, permissions, events, needs you, sync, work a person asks for in Forum, and the web Forum | 7 | 61 |
-| [`naming.md`](behaviour/naming.md) | One name per concept, renames, wire formats, and old names that keep working | 6 | 34 |
-| [`telemetry.md`](behaviour/telemetry.md) | Telemetry: the notice and opt-outs, what an event may carry, identity, crash reports, and the proxy on vapor.town | 4 | 22 |
-| [`updates.md`](behaviour/updates.md) | The update check, the signed release manifest and key ring, installing a release, and restarting the daemon | 5 | 12 |
-| [`vapor-id.md`](behaviour/vapor-id.md) | Vapor ID and Vapor Pro: what needs a sign-in, plans and the trial, device tokens, deletion, and the iOS app | 13 | 4 |
+| [`naming.md`](behaviour/naming.md) | One name per concept, renames, wire formats, and old names that keep working | 6 | 33 |
+| [`telemetry.md`](behaviour/telemetry.md) | Telemetry: the notice and opt-outs, what an event may carry, identity, crash reports, and the proxy on vapor.town, and the privacy page | 4 | 25 |
+| [`updates.md`](behaviour/updates.md) | The update check, the signed release manifest and key ring, installing a release, how the apps update, and restarting the daemon | 5 | 13 |
+| [`vapor-id.md`](behaviour/vapor-id.md) | Vapor ID and Vapor Pro: what needs a sign-in, plans and the trial, device tokens, deletion, and the iOS app | 13 | 5 |
 | [`spec.md`](behaviour/spec.md) | This repository: the spec pin, the check, and how Vapor describes itself | 2 | 9 |
-| Total | | 188 | 661 |
+| Total | | 188 | 665 |
 
 A statement lives in one file, and other files cite its id. An id starts with a glossary term or an area, so `fuel.session.shown` sits with session rendering in `vapor-trail-ui.md` while `fuel.session.every` sits in `trail.md`. `show` and `find` locate an id wherever it lives.
 
@@ -203,7 +203,7 @@ python3 -m unittest discover -s tests
 
 The tool checks names and citations. It cannot tell whether a current name is used with the wrong meaning, whether a test would catch a broken behaviour, or whether evidence passes; the CI that runs the tests decides that. It reads text line by line and parses no programming language, so an `ignore` pattern or an exception settles any case the word splitter gets wrong.
 
-Most of the specification is proposed. 661 of 851 statements and 85 of 103 terms wait for the owner, and each of them can change.
+Most of the specification is proposed. 665 of 855 statements and 85 of 103 terms wait for the owner, and each of them can change.
 
 ## License
 

@@ -155,10 +155,10 @@ Every wire format released before a rename MUST keep its bytes for as long as an
 - evidence: test
 - critical: yes
 
-spec[naming.compat.new-routes+2]
-A new route MUST be added to the new route version and never to the frozen one, except the daemon's feature list.
+spec[naming.compat.new-routes]
+A new route MUST be added to the new route version and never to the frozen one.
 - status: proposed
-- source: decisions/1401-signed-releases-and-idle-restarts.md
+- source: decisions/0803-new-wire-names-beside-frozen-shapes.md
 - applies: core, web
 - evidence: test
 
@@ -169,15 +169,8 @@ An app or command-line tool MUST learn which new routes a daemon serves only fro
 - applies: core, tui, mac, ios, web
 - evidence: test
 
-spec[naming.compat.features-route]
-The daemon MUST publish its feature list, its version, and its protocol range at one route in the first route version.
-- status: proposed
-- source: decisions/1401-signed-releases-and-idle-restarts.md
-- applies: core
-- evidence: test
-
 spec[naming.compat.no-feature-list]
-When a daemon publishes no feature list, an app or command-line tool MUST treat it as serving no new routes, and MAY read its version only to tell the person to update or restart it.
+When a daemon does not serve the feature list route, an app or command-line tool MUST treat it as predating the feature list and serving no new routes, and MAY read its health version only to tell the person to update it.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
 - applies: core, tui, mac, ios
