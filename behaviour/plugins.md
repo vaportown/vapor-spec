@@ -1,6 +1,6 @@
 # Plugins
 
-A plugin extends Vapor by observing events, deciding at named decision points, and providing named capabilities, and it declares all three in one manifest. Plugin code always runs outside Vapor's own processes, so a package that holds only data, such as Vapor Forum, can do everything other plugins can do without running code inside Vapor.
+A plugin extends Vapor by observing events, advising at named hook points, and providing named capabilities, and it declares all three in one manifest. Plugin code always runs outside Vapor's own processes, so a package that holds only data, such as Vapor Forum, can do everything other plugins can do without running code inside Vapor.
 
 ## Isolation
 
@@ -64,7 +64,7 @@ A plugin MUST be able to provide a named query that a view binds to, and Vapor M
 - evidence: test
 
 spec[plugin.decide.deadline]
-If a plugin does not answer a decision point before its deadline, Vapor MUST continue with the built-in answer, and MUST deny when the decision point protects a permission.
+If a plugin does not answer a hook point before its deadline, Vapor MUST continue with the built-in answer, and MUST deny when the hook point protects a permission.
 - status: proposed
 - source: decisions/0207-plugins-observe-decide-provide.md
 - applies: core, plugins
@@ -108,3 +108,29 @@ A plugin written for a released version MUST receive the same payload bytes, sen
 - evidence: test
 - critical: yes
 - note: `naming.compat.plugin-names` covers plugins that use retired names. This statement covers the payload and how it arrives.
+
+## Plugins on the substrate
+
+Plugins speak one protocol in three tiers: data, process, and lens. In the first vocabulary they advise at hook points and answer named queries. Released plugins of the earlier format keep today's dispatcher and sandbox default, and Vapor shows each plugin that runs unconfined.
+
+spec[plugin.observe.effects-only]
+A plugin MUST act on Vapor only by returning answers at hook points, rows of queries, or, once available, effects, which Vapor carries out and records.
+- status: proposed
+- source: decisions/1802-hook-points-and-one-plugin-protocol.md
+- applies: core, plugins
+- evidence: test
+
+spec[plugin.hook.scoped-provider]
+The provider of a hook point MUST be chosen by the nearest scope that names one.
+- status: proposed
+- source: decisions/1802-hook-points-and-one-plugin-protocol.md
+- applies: core, plugins
+- evidence: test
+
+spec[plugin.sandbox.default]
+Vapor MUST run plugins of the current protocol, the commands that rules run, the lens host, and the program worker inside a sandbox, and MUST show every plugin that runs unconfined as unconfined.
+- status: proposed
+- source: decisions/1802-hook-points-and-one-plugin-protocol.md
+- applies: core, plugins
+- evidence: test
+- critical: yes

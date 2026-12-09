@@ -311,6 +311,7 @@ One stretch of a mission's work, from the wake that opens it to the manager's de
 - note: Earlier interfaces and the CLI say "pass" for one session of a mission. A run is wider: it may hold several sessions, and it stays open while one is paused. The CLI keeps `passes` as an alias of `runs`.
 - note: "Pass" is refused as a synonym and not retired, because it is also a common verb.
 - note: A run ends when the manager's decision closes it, not when a session ends.
+- note: Since 2026-12-09 a mission is a supervised actor (decision 1500). It has no single run slot: its sessions are bounded by its limit on sessions running at once, and the word stays for the earlier mission commands.
 
 term[wake]
 One recorded reason for a mission to act: a trigger fired, a session ended, a session needs you, fuel returned, a usage limit reset, a timer came due, a person answered, or a person asked for a run.
@@ -319,6 +320,7 @@ One recorded reason for a mission to act: a trigger fired, a session ended, a se
 - source: decisions/0301-wake-inbox-before-action.md
 - never: tick, kick
 - note: The owner's text uses the verb: the manager's job is "to get woken up by the trigger". A trigger's action that delivers to a mission is also named `wake`.
+- note: Since 2026-12-09 a wake is one kind of entry in a mission's mailbox (decision 1500).
 
 term[part]
 A named share of a mission's work that sessions can be started for. A part can have its own prompt text, effort, and fuel budget.
@@ -352,6 +354,142 @@ The append-only record of everything that happened in a mission and why: each wa
 - source: decisions/0305-journal-beside-state.md
 - never: audit log
 - note: Other journals keep a qualifier, as in "command journal". Interfaces call the list of entries the journal view; "timeline" stays the word for the view of one session.
+
+## Missions as actors
+
+term[mission step]
+One commit of a mission: one mailbox entry in, a new state and a list of effects out, in one transaction.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1501-one-step-one-transaction.md
+- never: tick, iteration
+
+term[mailbox]
+A mission's ordered list of entries: each reason for it to act, recorded before anything acts on it.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1500-missions-are-supervised-actors.md
+- note: The earlier wake inbox of a mission is its mailbox, and a wake is one kind of entry.
+
+term[effect]
+A command that a mission step returns and the daemon carries out, recorded before it starts and after it settles as ok, failed, or unknown.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1503-effects-recorded-before-and-after.md
+- never: side effect, action
+
+term[Decision]
+One record of something that needs an answer, with named choices, an asker, a subject, and a deadline with a safe default. It is offered to a mission's rules, then its program, then its manager, then the person.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1505-one-decision-record.md
+- note: Written with a capital letter in prose, so that it stays apart from a routing decision or a manager's choice.
+
+term[definition]
+The data document that says how a mission behaves: its rules, settings, child templates, views, grants, and an optional program. A version is named by the hash of its canonical bytes.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1506-definitions-are-data-pinned-by-hash.md
+- never: config
+
+term[global definition]
+The host's own definition, which only the person writes. It holds host-wide settings, project sections, standalone rules, and command rules, and the daemon's root actor runs it.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1506-definitions-are-data-pinned-by-hash.md
+
+term[rule]
+An entry in a definition that binds event kinds and patterns to effects. A trigger is a rule.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1800-triggers-become-rules.md
+- note: A routing rule, which chooses a model set, is a different thing and keeps its qualifier.
+
+term[command rule]
+A rule in the global definition that runs a command on the host. It keeps the trigger evaluator's behaviour and stays outside the vocabulary of mission steps.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1800-triggers-become-rules.md
+
+term[grant]
+A capability a mission holds: command families on a scope of records, with harnesses, paths, fuel, and an expiry where they apply. The grants of its sessions, programs, and child missions are contained in it.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1508-grants-only-narrow.md
+- never: permission set, role
+
+term[evolve setting]
+A mission's setting for changes its own agents make to its definition: applied within what it holds, which is the default, or asked of the person.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1507-self-change-within-what-a-mission-holds.md
+
+term[program]
+A definition's optional JavaScript that defines one step from state and entry to state and effects. It runs only in a confined worker.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1700-javascript-programs-on-a-pinned-engine.md
+- never: script
+
+term[ephemeral mission]
+A mission made by a prompt, a terminal session, or a rule's start that names no mission. It ends with its sessions and is shown as its session while it has had at most one.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1600-every-session-in-a-mission.md
+- never: implicit mission, scratch mission
+
+term[kept mission]
+A mission the person named or kept. It ends only when the person ends it.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1600-every-session-in-a-mission.md
+
+term[row state]
+The one word a row of the list of missions and sessions shows: needs you, working, paused, queued, ready, waiting, idle, or ended.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1604-one-row-state.md
+- never: status badge
+
+term[requirement]
+A named pattern over one kind of host fact in a mission's definition, hard or preferred, with its author and a remedy.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1900-requirements-and-facts-as-data.md
+- never: constraint, affinity
+
+term[host fact]
+What a host says about itself, of one fact kind, probed on that host.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1900-requirements-and-facts-as-data.md
+
+term[claim]
+The ordered chain of signed versions, kept by the relay, that names the one host that may run a kept mission unattended. Its version number is the fencing number in every effect key.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1902-one-claim-chain-and-a-lease.md
+- never: lock, ownership
+
+term[claim holder]
+The host whose device the head of a mission's claim names.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1902-one-claim-chain-and-a-lease.md
+- note: A Forum post's holder is a different thing.
+
+term[lease]
+How long a claim holder may act unattended after the request that last confirmed its claim, measured on its own clocks.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1902-one-claim-chain-and-a-lease.md
+
+term[carry]
+The sealed document that moves a mission's deciding state from one claim holder to the next, named by its hash.
+- status: proposed
+- since: 2026-12-09
+- source: decisions/1903-transfer-by-a-sealed-carry.md
+- never: snapshot, export
 
 ## Events, triggers, and notifications
 
@@ -429,12 +567,13 @@ The setting that lets session content and data classed as content pass through t
 - since: 2026-12-07
 - source: decisions/0606-content-through-trail-reads.md
 
-term[decision point]
-A named moment at which Vapor asks plugins to allow, deny, or change something before it happens, in a fixed order and under a deadline.
+term[hook point]
+A named, synchronous place where the daemon asks at most one provider for advice under a deadline, and falls back to the built-in answer.
 - status: proposed
-- since: 2026-12-07
-- source: decisions/0207-plugins-observe-decide-provide.md
+- since: 2026-12-09
+- source: decisions/1802-hook-points-and-one-plugin-protocol.md
 - never: interceptor, gate
+- note: Called "decision point" until 2026-12-09. It was renamed so that "Decision" names only the record that waits for an answer. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot.
 
 ## Routing and ultra mode
 
@@ -558,6 +697,7 @@ The one actor who must move a Forum post next: a person, a session, a harness, a
 - source: decisions/0702-forum-operations-and-guarded-pair.md
 - never: assignee, claimant
 - note: Today's code calls it "assignee" on Forum work items.
+- note: The host that holds a mission's claim is a claim holder, a different thing.
 
 term[fence]
 A counter on a Forum post that rises by one on every change to its state or holder. A guarded change names the fence it expects and fails when the fence has moved.
@@ -674,6 +814,7 @@ One action inside a turn, such as a tool call and its result. When a turn finish
 - status: proposed
 - since: 2026-12-07
 - source: decisions/0604-timeline-is-a-projection.md
+- note: A mission step is a different thing: one commit of a mission. Statements about missions say "step" only for that.
 
 term[session summary]
 The current facts about one session that a row or header shows: its state and reason, its harness and model, what it is doing now, its newest result, its open request, its fuel, and its changes.

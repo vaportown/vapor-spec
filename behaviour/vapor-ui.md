@@ -84,10 +84,10 @@ Every surface MUST show needs you with the same glyph and the same colour token.
 
 A view description is data. The daemon checks every write, and surfaces draw what they can.
 
-spec[ui.view.document]
-A view description MUST be a versioned document that names its schema version, its catalog version, its elements, its queries, and its layout.
+spec[ui.view.document+2]
+A view MUST be a named query from the registry, its arguments as literals or host-bound parameters, a catalog layout, and optional actions, contributed by a definition or a data package.
 - status: proposed
-- source: decisions/0502-view-descriptions-and-typed-operations.md
+- source: decisions/1804-views-are-queries-and-layouts.md
 - applies: ui, core
 - evidence: test
 
@@ -170,6 +170,7 @@ An edit from a caller that holds a session or plugin token MUST enter as a propo
 - evidence: test
 - critical: yes
 - note: Turning agent edits into proposals by default narrows `ui.region.redesign`. The owner decides.
+- note: These apply to the person's regions and Field layouts; a mission's own views change under its evolve setting (decision 1804).
 
 spec[ui.proposal.person-applies]
 The daemon MUST refuse to apply a proposal, turn on live edits, reset a region or page, or delete a view for a caller that holds a session or plugin token.
@@ -309,3 +310,36 @@ The daemon MUST compose each region from the data that plugins contribute to it.
 - applies: plugins, core
 - evidence: test
 - note: `plugin.isolation.out-of-process` keeps plugin code out of the daemon's process, and `plugin.ui.data-only` makes every contribution data.
+
+## Views on the substrate
+
+Every record kind has an inspector view that Vapor generates, and definitions and packages contribute more small views per kind. A view holds no code.
+
+spec[view.inspector.every-kind]
+Every record kind MUST have a view Vapor generates from its declared shape, showing its fields, references both ways, recent events, description, and allowed actions.
+- status: proposed
+- source: decisions/1804-views-are-queries-and-layouts.md
+- applies: core, ui
+- evidence: test
+
+spec[view.contributed.per-kind]
+A definition or a data package MUST be able to contribute further views for any record kind, and a person MUST be able to choose among them on each record.
+- status: proposed
+- source: decisions/1804-views-are-queries-and-layouts.md
+- applies: core, ui
+- evidence: test
+
+spec[view.param.host-bound]
+A view's parameters MUST be bound only by the host, from the mission, session, or record it is drawn for.
+- status: proposed
+- source: decisions/1804-views-are-queries-and-layouts.md
+- applies: core, ui
+- evidence: test
+- critical: yes
+
+spec[view.terminal.fallback]
+When the terminal interface cannot draw a view's layout, it MUST show the same rows as a table or the inspector and say so.
+- status: proposed
+- source: decisions/1804-views-are-queries-and-layouts.md
+- applies: tui
+- evidence: test

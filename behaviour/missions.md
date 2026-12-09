@@ -14,6 +14,7 @@ Every mission MUST have a manager.
 - source: owner 2026-12-07
 - applies: core
 - evidence: test
+- note: Open for the owner: with every session in a mission, a quick prompt's ephemeral mission behaves as a session does today. The proposed reading is that a mission which a rule or a schedule wakes on its own has a manager, and one that runs only when the person prompts it has none (decision 1600).
 
 spec[manager.model.mid-tier]
 A manager MUST use a mid-tier model, chosen by a routing rule that applies only to managers.
@@ -64,10 +65,10 @@ Every manager turn MUST run as a fresh call with no terminal, and MUST NOT carry
 
 The manager chooses and the daemon guarantees: every decision is checked, held to the mission's limits, and applied once, and every wake the manager decides on has a default.
 
-spec[manager.decision.validated]
-A manager's answer MUST be one decision from a fixed set of kinds, and Vapor MUST validate it before it has any effect.
+spec[manager.decision.validated+2]
+A manager's answer MUST be one of the named choices of the Decision it answers, and Vapor MUST validate it before it has any effect.
 - status: proposed
-- source: decisions/0303-manager-chooses-daemon-guarantees.md
+- source: decisions/1505-one-decision-record.md
 - applies: core
 - evidence: test
 - critical: yes
@@ -102,14 +103,16 @@ When a manager cannot produce a valid decision, Vapor MUST apply the mission's d
 - applies: core
 - evidence: test, model
 - critical: yes
-- note: `mission.wake.default` gives every kind of wake its default.
+- note: With missions as actors, the default is the safe default of the Decision the manager did not answer (`decision.deadline-safe`).
 
 spec[mission.wake.default]
 Every kind of wake MUST have a default decision that Vapor applies when the manager gives no valid decision for it.
-- status: proposed
+- status: retired
 - source: decisions/0303-manager-chooses-daemon-guarantees.md
 - applies: core
 - evidence: test
+- replaced-by: decision.deadline-safe
+- note: Retired when missions became actors: what a mission does when no handler answers is the Decision's safe default (decision 1500).
 
 spec[manager.input.labelled]
 Text that comes from outside Vapor or from a working session MUST reach the manager labelled as data, apart from its instructions.
@@ -132,40 +135,47 @@ A wake is one recorded reason for a mission to act. A run holds the mission's on
 
 spec[mission.wake.accounted]
 Every recorded wake MUST end as a run it opened, a decision that consumed it, or a recorded skip with a reason.
-- status: proposed
+- status: retired
 - source: decisions/0301-wake-inbox-before-action.md
 - applies: core
 - evidence: test, model
-- critical: yes
+- replaced-by: mission.mailbox.no-loss
+- note: Retired when missions became actors: every reason to act is a mailbox entry, and `mission.mailbox.no-loss` accounts for each one (decision 1500).
 
 spec[mission.wake.pending]
 While a run is open, each trigger's wakes MUST be kept as one pending wake with a count and the first and last times.
-- status: proposed
+- status: retired
 - source: decisions/0301-wake-inbox-before-action.md
 - applies: core
 - evidence: test, model
+- replaced-by: mission.mailbox.no-loss
+- note: Retired when missions became actors: entries that coalesce are counted by `mission.mailbox.no-loss` (decision 1500).
 
 spec[mission.wake.answer]
 When a person answers a question that a mission asked, Vapor MUST wake the mission with the answer, including a mission that was converted while it waited.
-- status: proposed
+- status: retired
 - source: decisions/0301-wake-inbox-before-action.md
 - applies: core, forum
 - evidence: test
+- replaced-by: mission.mailbox.recorded-first
+- note: Retired when missions became actors: an answer is a `decision.answered` entry in the asking mission's mailbox (decision 1500).
 
 spec[mission.run.single]
 A mission MUST have at most one open run.
-- status: proposed
+- status: retired
 - source: decisions/0300-run-above-session-start.md
 - applies: core
 - evidence: test, model
-- critical: yes
+- replaced-by: limits.parallel.waits
+- note: Retired when missions became actors: a mission has no single run slot; its sessions are bounded by its limit on sessions running at once (decision 1500).
 
 spec[mission.run.paused-holds]
 A run that is paused for fuel, paused at a usage limit, or in the state needs you MUST stay open.
-- status: proposed
+- status: retired
 - source: decisions/0300-run-above-session-start.md
 - applies: core
 - evidence: test, model
+- note: Retired when missions became actors: a mission has no runs to hold open; a paused session stays the mission's child (decision 1500).
 
 spec[mission.start.once]
 Each session start and each manager turn MUST happen at most once, across crashes and restarts.

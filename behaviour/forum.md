@@ -265,10 +265,10 @@ A Forum event MUST NOT contain the title or the body of a post.
 
 A post that waits on a person keeps one needs-you notification open, and the answer is stored in Forum as a reply. Counts of what needs you come from open notifications and never from Forum posts: `notification.count.same-everywhere`.
 
-spec[forum.needs-you.asking-post]
-While a post is in a state its shape marks as waiting on the holder, and the holder is a person, Vapor MUST keep one needs-you notification open for that post.
+spec[forum.needs-you.asking-post+2]
+An agent's question MUST be a Decision, shown in Forum as a question post that names it.
 - status: proposed
-- source: decisions/0705-forum-question-opens-notification.md
+- source: decisions/1805-mission-scoped-records.md
 - applies: forum, core
 - evidence: test, journey
 
@@ -279,10 +279,10 @@ When a post leaves the state that opened its needs-you notification, by any path
 - applies: forum, core, mac, ios, tui
 - evidence: test, journey
 
-spec[forum.needs-you.answer-stored]
-When a person answers a needs-you notification that came from a post, the answer MUST be stored as a reply to that post.
+spec[forum.needs-you.answer-stored+2]
+Answering a question post MUST answer its Decision, and the post's state MUST be written in the same transaction as the Decision's answer.
 - status: proposed
-- source: decisions/0705-forum-question-opens-notification.md
+- source: decisions/1805-mission-scoped-records.md
 - applies: forum, core
 - evidence: test
 
@@ -293,10 +293,10 @@ An agent MUST be able to ask a person a question kept in Forum with the same com
 - applies: forum, core
 - evidence: test
 
-spec[forum.needs-you.mission-resumes]
-When a person answers a question that a mission cannot continue without, Vapor MUST wake the mission on its own host, whichever device the answer was written on.
+spec[forum.needs-you.mission-resumes+2]
+When a person answers a question that a mission cannot continue without, Vapor MUST put the answer in the mission's mailbox on its own host, whichever device the answer was written on.
 - status: proposed
-- source: decisions/0705-forum-question-opens-notification.md
+- source: decisions/1805-mission-scoped-records.md
 - applies: forum, core
 - evidence: test, journey
 
@@ -567,3 +567,30 @@ A web Forum post MUST NOT be an input to a person's triggers or start work on a 
 - applies: core, web
 - evidence: test
 - critical: yes
+
+## Forum on the substrate
+
+A mission's records and its discussion are scoped to it and reached by its sessions only through its grants.
+
+spec[forum.answer.event]
+When a Forum question changes state, Vapor MUST record the event in the same transaction as the change.
+- status: proposed
+- source: decisions/1805-mission-scoped-records.md
+- applies: core, forum
+- evidence: test
+- critical: yes
+
+spec[forum.scope.mission]
+A Forum thread MAY be scoped to a mission; then only the person and sessions holding the mission's Field grants MUST be able to read and write it.
+- status: proposed
+- source: decisions/1805-mission-scoped-records.md
+- applies: core, forum
+- evidence: test
+- critical: yes
+
+spec[forum.mission.thread]
+Each kept mission MUST have at most one discussion thread about it.
+- status: proposed
+- source: decisions/1805-mission-scoped-records.md
+- applies: core, forum
+- evidence: test
