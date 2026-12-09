@@ -325,7 +325,7 @@ When a session of a mission ends, Vapor MUST wake the manager and tell it how ma
 - source: owner 2026-12-07
 - applies: core
 - evidence: test, model
-- note: Open question for the owner: with missions as actors, pending firings are mailbox entries, and a mission that only the person prompts may have no manager. Until the owner rules, this statement stands as written (decision 1600).
+- note: Open question for the owner: with missions as actors, pending firings are mailbox entries, and this statement applies only to a mission that has a manager (`manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600).
 
 spec[trigger.overlap.policy]
 Each trigger MUST have one overlap policy that says what a firing does while the trigger's target is busy, and the policy MUST be to merge into one pending firing unless the person chose another.

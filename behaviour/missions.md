@@ -8,13 +8,21 @@ The owner asks that missions be "extremely flexible": the most basic one has a r
 
 Every mission has a manager: a session on a mid-tier model that takes short turns, decides whether to run when a trigger wakes it, and decides again when a session ends.
 
-spec[manager.mission.every]
-Every mission MUST have a manager.
+spec[manager.mission.every+2]
+Every mission MUST have a manager, except an ephemeral mission, which MUST NOT have one.
 - status: accepted
-- source: owner 2026-12-07
+- source: owner 2026-12-09
 - applies: core
 - evidence: test
-- note: Open question for the owner: with every session in a mission (`mission.every-session`), this statement would give every quick prompt a manager. A proposed change would give a manager only to a mission that a rule or a schedule wakes on its own. Until the owner rules, this statement stands as written (decision 1600).
+- note: With every session in a mission, a manager behind every quick prompt would be a model running where nobody asked for one (decision 1600). A wider narrowing is proposed in `manager.mission.self-waking`.
+
+spec[manager.mission.self-waking]
+A mission MUST have a manager only when a rule or a schedule wakes it on its own; a kept mission that only the person prompts MUST NOT have one.
+- status: proposed
+- source: decisions/1600-every-session-in-a-mission.md
+- applies: core
+- evidence: test
+- note: This narrows `manager.mission.every` further and is proposed; until the owner rules, a kept mission has a manager (decision 1600).
 
 spec[manager.model.mid-tier]
 A manager MUST use a mid-tier model, chosen by a routing rule that applies only to managers.
@@ -45,7 +53,7 @@ When a trigger wakes a mission, its manager MUST decide whether to run.
 - source: owner 2026-12-07
 - applies: core
 - evidence: test, journey
-- note: Open question for the owner: with missions as actors, a mission has no run, and a mission that only the person prompts may have no manager (see `manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600).
+- note: Open question for the owner: with missions as actors, a mission has no run, and this statement applies only to a mission that has a manager (`manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600).
 
 spec[manager.end.decides-next]
 When a session of a mission ends, the manager MUST decide whether to run again and whether cleanup or a notification is needed.
@@ -54,7 +62,7 @@ When a session of a mission ends, the manager MUST decide whether to run again a
 - applies: core
 - evidence: test, journey
 - note: The manager sees the firings that `trigger.overlap.pending-to-manager` reports and decides whether to start another session.
-- note: Open question for the owner: with missions as actors, a mission has no run, and a mission that only the person prompts may have no manager (see `manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600).
+- note: Open question for the owner: with missions as actors, a mission has no run, and this statement applies only to a mission that has a manager (`manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600).
 
 spec[manager.turn.no-terminal]
 Every manager turn MUST run as a fresh call with no terminal, and MUST NOT carry a conversation over from an earlier turn.
