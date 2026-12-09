@@ -9,12 +9,12 @@ The owner asks that missions be "extremely flexible": the most basic one has a r
 Every mission has a manager: a session on a mid-tier model that takes short turns, decides whether to run when a trigger wakes it, and decides again when a session ends.
 
 spec[manager.mission.every+2]
-Every mission MUST have a manager, except an ephemeral mission, which MUST NOT have one.
+Every mission MUST have a manager, except an ephemeral mission under the built-in ephemeral definition, with no rules or program of its own, which MUST NOT have one.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core
 - evidence: test
-- note: With every session in a mission, a manager behind every quick prompt would be a model running where nobody asked for one (decision 1600). A wider narrowing is proposed in `manager.mission.self-waking`.
+- note: With every session in a mission, a manager behind every quick prompt would be a model running where nobody asked for one (decision 1600). Whether any other mission has no manager is the proposed `manager.mission.self-waking`.
 
 spec[manager.mission.self-waking]
 A mission MUST have a manager only when a rule or a schedule wakes it on its own; a kept mission that only the person prompts MUST NOT have one.

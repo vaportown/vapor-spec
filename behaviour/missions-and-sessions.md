@@ -42,12 +42,19 @@ The built-in ephemeral definition MUST have no fuel budget.
 - evidence: test
 
 spec[mission.ephemeral.no-manager]
-An ephemeral mission MUST NOT have a manager.
+An ephemeral mission under the built-in ephemeral definition, with no rules or program of its own, MUST NOT have a manager.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core
 - evidence: test
-- note: This is the exception in `manager.mission.every`, stated for the built-in ephemeral definition (decision 1600).
+- note: This is the exception in `manager.mission.every`, which is what a plain session gets. Whether any other mission has no manager is `manager.mission.self-waking` (decision 1600).
+
+spec[mission.ephemeral.built-in-definition]
+The built-in ephemeral definition MUST hold no rules and no program.
+- status: proposed
+- source: decisions/1600-every-session-in-a-mission.md
+- applies: core
+- evidence: test
 
 spec[mission.ephemeral.no-standing-work]
 A mission that is not kept MUST NOT restart its sessions, and MUST NOT add an action outside Vapor by its own change without the person's answer.
@@ -271,6 +278,7 @@ A mission's definition and summary MUST sync to the person's other devices, and 
 - source: owner 2026-12-09
 - applies: core, mac, ios
 - evidence: test
+- note: Open question for the owner: the proposed `mission.sync.kept-only` syncs only kept missions, so an ephemeral mission's definition and summary would not sync. Until the owner rules, this statement stands as written (decision 1607).
 
 spec[mission.sync.kept-only]
 Vapor MUST sync the definition and summary only of kept missions.
