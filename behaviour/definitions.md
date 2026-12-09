@@ -92,13 +92,13 @@ Vapor MUST refuse at save an unknown setting, or a setting at a scope where it m
 
 Self-evolving missions are the default, and a mission can be set to ask the person before each change. A change a mission makes to itself is checked against what it holds, never widens it, and can be undone with one command.
 
-spec[evolve.self-default]
-A mission's own agents MUST be able to change its definition without asking unless the mission is set to ask.
+spec[evolve.self-default+2]
+A mission's own agents MUST be able to change its definition without asking unless the mission is set to ask, and some changes MUST still go to the person.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core
 - evidence: test
-- note: Open question for the owner: the proposed self-change limits (`evolve.limits.held`, `evolve.person-items-locked`, `evolve.agent-rules-bounded`, `evolve.flap-hold`, `placement.self.loosening-asks`, `routing.scope.spend-widening`, and `program.self-change.language`) send some changes to the person, which narrows this statement. Until the owner rules, this statement stands as written (decision 1507).
+- note: Which changes go to the person is proposed: `evolve.limits.held`, `evolve.person-items-locked`, `evolve.agent-rules-bounded`, `evolve.flap-hold`, `placement.self.loosening-asks`, `routing.scope.spend-widening`, and `program.self-change.language` (decision 1608).
 
 spec[evolve.ask]
 A mission set to ask MUST turn each change its agents make into a Decision for the person, and apply it only on the person's answer.

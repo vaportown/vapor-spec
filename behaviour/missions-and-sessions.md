@@ -47,7 +47,7 @@ An ephemeral mission under the built-in ephemeral definition, with no rules or p
 - source: owner 2026-12-09
 - applies: core
 - evidence: test
-- note: This is the exception in `manager.mission.every`, which is what a plain session gets. Whether any other mission has no manager is `manager.mission.self-waking` (decision 1600).
+- note: A plain session does not wake on its own, so `manager.mission.every` also gives it no manager (decision 1608).
 
 spec[mission.ephemeral.built-in-definition]
 The built-in ephemeral definition MUST hold no rules and no program.
@@ -272,18 +272,18 @@ A mission's summary MUST be derived text, kept on its host, synced sealed, and a
 - applies: core
 - evidence: test
 
-spec[mission.sync.definition-and-summary]
-A mission's definition and summary MUST sync to the person's other devices, and its journal MUST NOT be synced.
+spec[mission.sync.definition-and-summary+2]
+A kept mission's definition and summary MUST sync to the person's other devices, and a mission's journal MUST NOT be synced.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core, mac, ios
 - evidence: test
-- note: Open question for the owner: the proposed `mission.sync.kept-only` syncs only kept missions, so an ephemeral mission's definition and summary would not sync. Until the owner rules, this statement stands as written (decision 1607).
+- note: What the person's devices may read on demand is the proposed `mission.journal.on-demand` (decision 1608).
 
 spec[mission.sync.kept-only]
 Vapor MUST sync the definition and summary only of kept missions.
-- status: proposed
-- source: decisions/1607-mission-summary-and-sync.md
+- status: accepted
+- source: owner 2026-12-09
 - applies: core, mac, ios
 - evidence: test
 

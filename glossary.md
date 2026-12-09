@@ -311,10 +311,10 @@ One stretch of a mission's work, from the wake that opens it to the manager's de
 - note: Earlier interfaces and the CLI say "pass" for one session of a mission. A run is wider: it may hold several sessions, and it stays open while one is paused. The CLI keeps `passes` as an alias of `runs`.
 - note: "Pass" is refused as a synonym and not retired, because it is also a common verb.
 - note: A run ends when the manager's decision closes it, not when a session ends.
-- note: Since 2026-12-09 a mission is a supervised actor (decision 1500). It has no single run slot: its sessions are bounded by its limit on sessions running at once, and the word stays for the earlier mission commands.
+- note: Since 2026-12-09 runs are no longer a concept of missions (decision 1608). A mission's sessions are bounded by its limit on sessions running at once, and the word stays only for the earlier mission commands.
 
 term[wake]
-One recorded reason for a mission to act: a trigger fired, a session ended, a session needs you, fuel returned, a usage limit reset, a timer came due, a person answered, or a person asked for a run.
+One recorded reason for a mission to act: a trigger fired, a session ended, a session needs you, fuel returned, a usage limit reset, a timer came due, a person answered, or a person asked the mission to act.
 - status: proposed
 - since: 2026-12-07
 - source: decisions/0301-wake-inbox-before-action.md

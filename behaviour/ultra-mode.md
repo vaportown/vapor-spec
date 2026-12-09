@@ -29,14 +29,14 @@ A person MUST be able to start a one-off session in ultra mode.
 - applies: core, tui, mac, ios
 - evidence: test, journey
 
-spec[routing.ultra.mission]
-Ultra mode MUST be a built-in mode of missions, and a mission's manager MUST be able to turn it on for a session it starts.
+spec[routing.ultra.mission+2]
+Ultra mode MUST be a scoped setting rather than a flag of a mission, and a mission's manager MUST be able to turn it on for a session it starts.
 - status: accepted
-- source: owner 2026-12-07
+- source: owner 2026-12-09
 - applies: core
 - evidence: test
 - note: `manager.decision.limited` holds a manager to the ultra mode size its mission allows.
-- note: Open question for the owner: with routing as scoped settings, ultra mode for a mission's sessions is the mission's ultra routing setting rather than a mode the manager turns on. Until the owner rules, this statement stands as written (decision 1803).
+- note: Which scopes set it, and how the nearest wins, are the proposed `routing.scope.*` statements (decision 1608).
 
 spec[routing.ultra.config]
 Ultra mode MUST have its own routing configuration, which the router applies to every session in ultra mode.

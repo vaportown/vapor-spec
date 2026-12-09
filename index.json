@@ -374,17 +374,17 @@
         "journey"
       ],
       "file": "behaviour/approval-requests.md",
-      "hash": "sha256:f10a344e95e2746a0a0c04c46235a4782ce28fb2292d3f1afa45404b29281af7",
+      "hash": "sha256:15181ba8316767019e7f1f3db4cf069dd310de872bfe9914b222ec16d0b88d58",
       "line": 9,
       "note": [
         "Owner: \"i think there's probably a lot we can approve around permission prompts, automatically approving them\".",
-        "Open question for the owner: with approvals as Decisions, a rule of a mission that holds the grant to decide approvals may allow one simple command before the judge is asked (`decision.approval.one-simple-command`). Until the owner rules, this statement stands as written (decision 1505)."
+        "What counts as one simple command is the proposed `decision.approval.one-simple-command` (decision 1608)."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-08",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "When a client shows an approval request, Vapor MAY approve it for the person once a judge approves it.",
-      "version": 1,
+      "text": "When a client shows an approval request, Vapor MAY approve it for the person once a judge approves it, or, before the judge is asked, when the request is one simple command and a rule of a mission that holds the grant to decide approvals allows it.",
+      "version": 2,
       "was": []
     },
     "claim.act-bound-enforced": {
@@ -2212,16 +2212,16 @@
         "test"
       ],
       "file": "behaviour/definitions.md",
-      "hash": "sha256:958cb53f779808d422b3a0a6fbf22fb5045860543357110b6cc58ec3a0657849",
+      "hash": "sha256:3c26b51030f397042d4ad5023cb610a44022c10aeb3f5bacd23a5f1760cf5d4f",
       "line": 95,
       "note": [
-        "Open question for the owner: the proposed self-change limits (`evolve.limits.held`, `evolve.person-items-locked`, `evolve.agent-rules-bounded`, `evolve.flap-hold`, `placement.self.loosening-asks`, `routing.scope.spend-widening`, and `program.self-change.language`) send some changes to the person, which narrows this statement. Until the owner rules, this statement stands as written (decision 1507)."
+        "Which changes go to the person is proposed: `evolve.limits.held`, `evolve.person-items-locked`, `evolve.agent-rules-bounded`, `evolve.flap-hold`, `placement.self.loosening-asks`, `routing.scope.spend-widening`, and `program.self-change.language` (decision 1608)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "A mission's own agents MUST be able to change its definition without asking unless the mission is set to ask.",
-      "version": 1,
+      "text": "A mission's own agents MUST be able to change its definition without asking unless the mission is set to ask, and some changes MUST still go to the person.",
+      "version": 2,
       "was": []
     },
     "field.address.kind-unique": {
@@ -5051,7 +5051,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:09d370a704ca6652e71f63a68446b198c1847cae23da5d8ef73a32f98fa83100",
-      "line": 353,
+      "line": 352,
       "note": [
         "This is how missions behave before the upgrade, kept for converted missions. It departs from `mission.fuel.stop` until a person changes each mission, and the owner decides whether that departure stands."
       ],
@@ -5073,7 +5073,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:9ad7ecce67c39903fd29046f4e70b6ff98a1956df9ad41e7187447a563ee4e85",
-      "line": 345,
+      "line": 344,
       "note": [
         "The router applies this when it filters offers for a mission."
       ],
@@ -5096,7 +5096,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:ecf20d16b0ab565b04d6295effefc3924cd093aa4932a6e03bf9e0cbb932f41b",
-      "line": 337,
+      "line": 336,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0307-reserve-and-fuel-stop.md",
@@ -5116,7 +5116,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:b9dc4c74767d4f767217f1819d406f7b0d158c7198edf523223edfd453b023aa",
-      "line": 361,
+      "line": 360,
       "note": [
         "A budget on trial records where it would have stopped a session. Because it stops nothing, it is not one of the fuel budgets that `mission.fuel.stop` binds. The owner decides whether budgets on trial stand."
       ],
@@ -5416,7 +5416,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:c2451a025a9206bb1cb2af4f80817b236ce7fb899ac3cc2a65a2355c3be7cc14",
-      "line": 328,
+      "line": 327,
       "note": [
         "Because the reserve never exceeds what a covering fuel budget has left, this stop comes at or before the crossing in `mission.fuel.stop`. Stopping before a turn crosses the budget goes beyond the owner's statement, so it waits on the owner."
       ],
@@ -5439,7 +5439,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:fa75528e5aadff9a3e249387fe0179e23259ad91a6601a5015f36676936c5c25",
-      "line": 320,
+      "line": 319,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0307-reserve-and-fuel-stop.md",
@@ -6788,7 +6788,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:43f3db758f926664da4da22ad3b2993e9a6518daaff8acd0be30b3c0dcf6c226",
-      "line": 94,
+      "line": 91,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0303-manager-chooses-daemon-guarantees.md",
@@ -6808,7 +6808,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:997637f45122b0b3be2e72e5ba38b58fa1ccb11da3b1f69a1c558eab6599a93e",
-      "line": 86,
+      "line": 83,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0304-one-token-per-caller.md",
@@ -6828,7 +6828,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6a857b74db036efddc836f92713c28bdb343f2d46c48a3695480cf8bb8d4cd61",
-      "line": 102,
+      "line": 99,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0303-manager-chooses-daemon-guarantees.md",
@@ -6848,7 +6848,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:f31af1ed7fdaa1e290963105c8d2c35a41b337c5a2a9fedbf4ccc068cf22a9fb",
-      "line": 78,
+      "line": 75,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1505-one-decision-record.md",
@@ -6862,25 +6862,22 @@
         "core"
       ],
       "critical": false,
-      "editorial": [
-        "sha256:f093cf46d6ce575c1d190b81106226bf012364ca61d78dbd01036b8917348849"
-      ],
+      "editorial": [],
       "evidence": [
         "test",
         "journey"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:6f92d4333d9a93a11fd9ef27a82686b8200c2ec65a0cc2fbd1e6452a3bde50a7",
-      "line": 58,
+      "hash": "sha256:0382f36158ffd8e0642e1c5ce15e6999b62db0583b0fca4715734d1669a186c3",
+      "line": 56,
       "note": [
-        "The manager sees the firings that `trigger.overlap.pending-to-manager` reports and decides whether to start another session.",
-        "Open question for the owner: with missions as actors, a mission has no run, and this statement applies only to a mission that has a manager (`manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600)."
+        "The manager sees the firings that `trigger.overlap.pending-to-manager` reports and decides whether to start another session."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "When a session of a mission ends, the manager MUST decide whether to run again and whether cleanup or a notification is needed.",
-      "version": 1,
+      "text": "When a session of a mission that has a manager ends, the manager MUST decide whether to start another session and whether cleanup or a notification is needed.",
+      "version": 2,
       "was": []
     },
     "manager.failure.default": {
@@ -6895,7 +6892,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:fef25049a9a6b7c994ab1489609860d4d549d66b3e49221d10cc1155e44969fb",
-      "line": 109,
+      "line": 106,
       "note": [
         "With missions as actors, the default is the safe default of the Decision the manager did not answer (`decision.deadline-safe`)."
       ],
@@ -6918,7 +6915,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:79c2e2e060424b0be4f779d236f13ee341ef1ec398bc86f065f086138e31c6a1",
-      "line": 43,
+      "line": 42,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -6941,7 +6938,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:b34da9684da337277cd473be03670483dbc10f06d171a494f213ee68a87c689e",
-      "line": 369,
+      "line": 368,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0306-fuel-budgets-measured-first.md",
@@ -6961,7 +6958,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:e08d0fb525d1eec407a8c0321640cfe827d583c36d70efd12977840c0a0e284f",
-      "line": 127,
+      "line": 124,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0303-manager-chooses-daemon-guarantees.md",
@@ -6980,16 +6977,16 @@
         "test"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:a0058d502061e9e8e8fe04eeaaa916bf2f984c8aee569555a75d4345f532ff8b",
+      "hash": "sha256:a29139759a03e78b9ff36c966f5a47b77f369e444a572ee6fa74ac91f99f8bc4",
       "line": 11,
       "note": [
-        "With every session in a mission, a manager behind every quick prompt would be a model running where nobody asked for one (decision 1600). Whether any other mission has no manager is the proposed `manager.mission.self-waking`."
+        "What counts as waking on its own is the proposed `manager.mission.self-waking` (decision 1608)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "Every mission MUST have a manager, except an ephemeral mission under the built-in ephemeral definition, with no rules or program of its own, which MUST NOT have one.",
-      "version": 2,
+      "text": "A mission that wakes on its own MUST have a manager, and a mission that does not, such as a kept mission that never wakes on its own, MUST NOT have one.",
+      "version": 3,
       "was": []
     },
     "manager.mission.self-waking": {
@@ -7002,16 +6999,14 @@
         "test"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:e5f914e8eb479f18173baaa7281c70fce37fd3d90c8eaefdc68b5a7cca01bce5",
+      "hash": "sha256:69f5f75b481c44bf2d51f47dbf9fd470e02c662c869ad02e3496a54d1c1c2553",
       "line": 19,
-      "note": [
-        "This narrows `manager.mission.every` further and is proposed; until the owner rules, a kept mission has a manager (decision 1600)."
-      ],
+      "note": [],
       "replaced-by": null,
       "source": "decisions/1600-every-session-in-a-mission.md",
       "status": "proposed",
-      "text": "A mission MUST have a manager only when a rule or a schedule wakes it on its own; a kept mission that only the person prompts MUST NOT have one.",
-      "version": 1,
+      "text": "Vapor MUST count a mission as waking on its own when a rule or a schedule of its own can wake it without the person.",
+      "version": 2,
       "was": []
     },
     "manager.model.mid-tier": {
@@ -7025,7 +7020,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:8b3a49b76f53e03ef8eb5a3c57bc3ce328a434e8a91a1c24321d72eda56f5cb1",
-      "line": 27,
+      "line": 26,
       "note": [
         "Owner: \"a session using a midtier model, neon/sol/opus (we should have a specific routing rule around this)\". `routing.rule.manager` is that rule."
       ],
@@ -7048,7 +7043,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:2346a79af28da5da0316f42be794f6f5dc0e0273e1f3153f202bb19a287d0ca6",
-      "line": 135,
+      "line": 132,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0303-manager-chooses-daemon-guarantees.md",
@@ -7068,7 +7063,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:267ffc0bade36f109622cec3e8c34871b3d290d6cc081cf04559c0567c089af5",
-      "line": 67,
+      "line": 64,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0302-manager-fresh-print-turns.md",
@@ -7089,7 +7084,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:b7b76b920f56ac38d236f9bcae8aed4b28d93aea14f2cf800144c4975321fb16",
-      "line": 35,
+      "line": 34,
       "note": [
         "Owner: \"it should only take short turns.\""
       ],
@@ -7111,16 +7106,14 @@
         "journey"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:f1c99f0309ddbc5bb8bf32b755b00ef07603333ea8628670f4519808630bceba",
-      "line": 50,
-      "note": [
-        "Open question for the owner: with missions as actors, a mission has no run, and this statement applies only to a mission that has a manager (`manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600)."
-      ],
+      "hash": "sha256:1a50adc7bf88598709b4a7bab42f1d87a9ff81a5b8696ae562f35cd8bad74e51",
+      "line": 49,
+      "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "When a trigger wakes a mission, its manager MUST decide whether to run.",
-      "version": 1,
+      "text": "When a trigger wakes a mission that has a manager, the manager MUST decide whether to start a session.",
+      "version": 2,
       "was": []
     },
     "markdown.budget.degrade": {
@@ -7701,7 +7694,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6ffc880ddabe5e7788df07a4353cd4b82c69d1e586f664f49b3dee567d8fa389",
-      "line": 458,
+      "line": 457,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
@@ -7721,7 +7714,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:a1abea9a35f5d5921b3934f2a7288adde426d94458ff967d9d2ab8b5f436faa5",
-      "line": 465,
+      "line": 464,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
@@ -7736,21 +7729,19 @@
         "ui"
       ],
       "critical": false,
-      "editorial": [
-        "sha256:c4d15f0c7c582d66a7bff54becf491fdc27a156ca7a3edc7aec82eb0ea4079ea"
-      ],
+      "editorial": [],
       "evidence": [
         "test"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:9d1adacea04aea4e26148c2a1293930c67c0e76838cc5244db55724ec6998113",
-      "line": 434,
+      "hash": "sha256:340f3fcf3a94d38b146dc245531055024056e191caa75aaae5723b7e3a28eea8",
+      "line": 433,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
       "status": "proposed",
-      "text": "Mission state, runs, journal, and fuel MUST be offered as named queries, and mission commands as named actions, so that a Field view can use them.",
-      "version": 1,
+      "text": "Mission state, journal, and fuel MUST be offered as named queries, and mission commands as named actions, so that a Field view can use them.",
+      "version": 2,
       "was": []
     },
     "mission.domain.prompt-into": {
@@ -8044,7 +8035,7 @@
       "hash": "sha256:54e26ac3b69392dd0861b5ccaf3996aa0c3648319d9ea3ad5f8f7239ac7d2818",
       "line": 44,
       "note": [
-        "This is the exception in `manager.mission.every`, which is what a plain session gets. Whether any other mission has no manager is `manager.mission.self-waking` (decision 1600)."
+        "A plain session does not wake on its own, so `manager.mission.every` also gives it no manager (decision 1608)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -8103,14 +8094,14 @@
         "test"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:51419fa1cb6fd402e4594a0fc772bbf77bea0b3dc6c5d350465507c1640e6bc3",
-      "line": 387,
+      "hash": "sha256:1a196c2be6ab1290f4c7895216cee0ecba93ba815c6b0740b4d3d0da734751cd",
+      "line": 386,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
       "status": "proposed",
-      "text": "When a run opens, pauses, continues, or closes, Vapor MUST emit an event in the same transaction.",
-      "version": 1,
+      "text": "When a mission starts, pauses, continues, or ends, Vapor MUST emit an event in the same transaction.",
+      "version": 2,
       "was": []
     },
     "mission.event.no-text": {
@@ -8125,7 +8116,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:f3256fc668c7f477f796847d81e0541f27e47dfa576bcb226eb55915f78dc7ec",
-      "line": 394,
+      "line": 393,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -8166,7 +8157,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:8681fbc78a4b0b36506ae4a07c5023203c902d96d03e9f8001b687c58e1fd5ac",
-      "line": 281,
+      "line": 280,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8190,10 +8181,10 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:3b05a89c38b5b036ea9f4d83950774aa98ac091efbceb744b2fb1f660615d78a",
-      "line": 302,
+      "line": 301,
       "note": [
         "Owner: the default kind of trigger \"runs daily, and has reasonably daily + weekly fuel budgets that cap it.\" The owner also says \"setting a fuel budget should be optional\", so a person can remove them (`mission.fuel.optional`, `mission.fuel.tune`). Their starting limits wait on the owner.",
-        "Open question for the owner: with every session in a mission, this could give every quick prompt a daily trigger and fuel budgets. The proposed reading applies it only to a mission created as standing work with no rule; ephemeral and kept missions get neither. Until the owner rules, this statement stands as written (decision 1600)."
+        "Only a mission created as standing work gets the default daily trigger (`trigger.mission.default`), and so these budgets; a quick prompt gets neither (decision 1608)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8217,7 +8208,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:8f808932e924e37310684e4b589ce2b5e0ca86c8451d69ec7f31b5cbf47898f7",
-      "line": 311,
+      "line": 310,
       "note": [
         "Retired because it contradicted the owner's default daily mission with daily and weekly fuel budgets."
       ],
@@ -8238,16 +8229,16 @@
         "test"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:94800143e1fb5b7e7962238e3e5267269899eab3e22dc0945ce50faad85e15fa",
-      "line": 265,
+      "hash": "sha256:1b2b701cb879c17d4bf2d2e622e4a9ba9602886b9bad3a931f5729beb68cc0aa",
+      "line": 264,
       "note": [
-        "Open question for the owner: with every session in a mission, \"outside a mission\" no longer occurs. The proposed reading is that an ephemeral mission has no fuel budget, so a plain session is never stopped for fuel (`mission.ephemeral.no-fuel-stop`). Until the owner rules, this statement stands as written (decision 1600)."
+        "That the built-in ephemeral definition itself carries no fuel budget is the proposed `mission.ephemeral.no-fuel-stop` (decision 1608)."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "Vapor MUST NOT stop, pause, or refuse a session for fuel outside a mission.",
-      "version": 1,
+      "text": "A session in an ephemeral mission under the built-in ephemeral definition, with no rules or program of its own, MUST have no fuel budget, and Vapor MUST NOT stop, pause, or refuse it for fuel.",
+      "version": 2,
       "was": []
     },
     "mission.fuel.optional": {
@@ -8265,7 +8256,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:ef270318f04f7f160f4fe08b6e5eb1413a06ff860a62b5b26152cbbe74010d90",
-      "line": 258,
+      "line": 257,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8285,7 +8276,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:734aab225a2301e2ef55712e3543dd39e72c9e353c93703f90843ff7d3afe6fa",
-      "line": 288,
+      "line": 287,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8306,7 +8297,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:8dfd444f3b677cd31f95b67d21dcdb0728de148e93c3a9c5144e201557ee4f52",
-      "line": 273,
+      "line": 272,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8330,7 +8321,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6b4655c81e16157f26566b024ccfdde67cc633107c12575c3eb923351f99b86e",
-      "line": 295,
+      "line": 294,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8439,7 +8430,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6eae994079ffb67ed2712f826bda8f8df16a3e6da5ba939cb9e6f19b2803289f",
-      "line": 409,
+      "line": 408,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -8482,7 +8473,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:78773e7b846f9f736b962856802a201cb10af2a63c312e7ae26e50133ed60c31",
-      "line": 401,
+      "line": 400,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -8502,7 +8493,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:1f59ad92444f513f5ece074743b7932a3bfafa8725e571fd9563ebbfc93d63ae",
-      "line": 416,
+      "line": 415,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
@@ -9005,23 +8996,21 @@
         "ui"
       ],
       "critical": false,
-      "editorial": [
-        "sha256:3fd5c68a2d47f609ffa5968a3d4782d3e52dd1dbb3ac6bc3e18a3331450e757b"
-      ],
+      "editorial": [],
       "evidence": [
         "test"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:5cf36e50166d6a07c710e7739f023ef1d2a73bcadb22fb17f3539a038566287b",
-      "line": 206,
+      "hash": "sha256:0b25825339bba05b7434b532ad588fa7ce101304819768b8f3ce4a657601cd73",
+      "line": 205,
       "note": [
-        "A mission id is chosen by a person and is unique only on its host. A run id is unique on its own."
+        "A mission id is chosen by a person and is unique only on its host. Runs are no longer a concept of missions (decision 1608)."
       ],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
       "status": "proposed",
-      "text": "A reference to a mission or a run that leaves the host running the mission MUST name that host.",
-      "version": 1,
+      "text": "A reference to a mission that leaves the host running the mission MUST name that host.",
+      "version": 2,
       "was": []
     },
     "mission.restart.no-step-twice": {
@@ -9098,9 +9087,10 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:b3d26d50f18d37730efca5d3cdbbcd81ff72c01ef61ff3298c505906f053555e",
-      "line": 183,
+      "line": 181,
       "note": [
-        "Retired when missions became actors: a mission has no runs to hold open; a paused session stays the mission's child (decision 1500)."
+        "Retired when missions became actors: a mission has no runs to hold open; a paused session stays the mission's child (decision 1500).",
+        "Runs are no longer a concept of missions, so this stays retired (decision 1608)."
       ],
       "replaced-by": null,
       "source": "decisions/0300-run-above-session-start.md",
@@ -9121,9 +9111,10 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:c13ce4858a52c5c774cdcac1054df8e6a31af9e3700135845f11ea8b8fa2f20a",
-      "line": 173,
+      "line": 170,
       "note": [
-        "Retired when missions became actors: a mission has no single run slot; its sessions are bounded by its limit on sessions running at once (decision 1500)."
+        "Retired when missions became actors: a mission has no single run slot; its sessions are bounded by its limit on sessions running at once (decision 1500).",
+        "Runs are no longer a concept of missions, so this stays retired (decision 1608)."
       ],
       "replaced-by": "limits.parallel.waits",
       "source": "decisions/0300-run-above-session-start.md",
@@ -9146,7 +9137,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:5adf2f3e42eb1ba0f75841c0c902f871833a6f6f00ee92c9f722184a253a0b08",
-      "line": 218,
+      "line": 217,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -9167,7 +9158,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:6cf4dc05f684aaba1d5a12267e27d83f957486c9b1d14a8b3c4bd4e4e5d78218",
-      "line": 225,
+      "line": 224,
       "note": [
         "Outside a mission, `session.rotation.none-left` puts such a session in needs you. Inside a mission this statement applies instead, because no person has to act."
       ],
@@ -9189,7 +9180,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:5d46680765439accaa73ab4dc01ba27196f45505b974752a71eed7cf5c875bc8",
-      "line": 233,
+      "line": 232,
       "note": [
         "The fuel figure behind a stop is the daemon's alone: `fuel.session.running`."
       ],
@@ -9272,7 +9263,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:340ea73a7bf471f55a7c67527cdc5221bc5639ae3d4d779e850050aed91f4e76",
-      "line": 191,
+      "line": 190,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0300-run-above-session-start.md",
@@ -9293,7 +9284,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:4fb5f70235cc0548d9da8b91f91f04aa07b409906754ebeb8c8b96fd2c744f65",
-      "line": 199,
+      "line": 198,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0300-run-above-session-start.md",
@@ -9316,7 +9307,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:00f4c7e57c0a72b87ca6da55be210ca400b08bc8b8eb82550b52dc881af4b125",
-      "line": 427,
+      "line": 426,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0308-pause-and-continue-the-same-session.md",
@@ -9565,16 +9556,16 @@
         "test"
       ],
       "file": "behaviour/missions-and-sessions.md",
-      "hash": "sha256:820d80c9cc356d28d0b07516fc07d4aedba2aa35c65f2f7b7b08d7450480bb87",
+      "hash": "sha256:5e841ca246c76c3e6afdba0a9a1e2115a2571036d06033d80f540e67c074ff2b",
       "line": 275,
       "note": [
-        "Open question for the owner: the proposed `mission.sync.kept-only` syncs only kept missions, so an ephemeral mission's definition and summary would not sync. Until the owner rules, this statement stands as written (decision 1607)."
+        "What the person's devices may read on demand is the proposed `mission.journal.on-demand` (decision 1608)."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "A mission's definition and summary MUST sync to the person's other devices, and its journal MUST NOT be synced.",
-      "version": 1,
+      "text": "A kept mission's definition and summary MUST sync to the person's other devices, and a mission's journal MUST NOT be synced.",
+      "version": 2,
       "was": []
     },
     "mission.sync.kept-only": {
@@ -9593,8 +9584,8 @@
       "line": 283,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/1607-mission-summary-and-sync.md",
-      "status": "proposed",
+      "source": "owner 2026-12-09",
+      "status": "accepted",
       "text": "Vapor MUST sync the definition and summary only of kept missions.",
       "version": 1,
       "was": []
@@ -9611,7 +9602,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:999ce4ba56cd821c1b62a33d41e0cf5c7ffb5fa23b7e51844331e39a17624b21",
-      "line": 242,
+      "line": 241,
       "note": [
         "This is the stop protocol that `session.ultra.fuel-guard` cites.",
         "Interrupting on projected spend can stop a turn before it crosses the budget, which goes beyond the owner's `mission.fuel.stop`. The owner decides."
@@ -9637,7 +9628,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:489e4dcbc114ccb06bb89a213d9ddf664c4d3735612e91ee4bc18ae1d7ccedae",
-      "line": 441,
+      "line": 440,
       "note": [
         "For converted missions this is an exception to the owner's `manager.mission.every`, `manager.wake.decides-run`, `manager.end.decides-next`, `trigger.overlap.pending-to-manager`, and `mission.fuel.stop`. A converted mission keeps its session-led scheduling until a person gives it a manager. The exception waits on the owner's ruling."
       ],
@@ -9660,7 +9651,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:14000e3901f1d9742aa6c8abb31ce0667cf34ae19b45cdcdbc474155e153dc20",
-      "line": 450,
+      "line": 449,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0309-missions-v2-beside-v1.md",
@@ -9681,7 +9672,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:f2dde359b115ed0260464a58535e17e5990d870eae8d0f54f0387c917c391b30",
-      "line": 146,
+      "line": 143,
       "note": [
         "Retired when missions became actors: every reason to act is a mailbox entry, and `mission.mailbox.no-loss` accounts for each one (decision 1500)."
       ],
@@ -9704,7 +9695,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:2541d62ae4830ca37daa45222eec334cd9962f0025d2a32cb155d9d9b8fcafa1",
-      "line": 165,
+      "line": 162,
       "note": [
         "Missions that run today still wake on an answer this way. Once missions run as actors, `forum.needs-you.mission-resumes` replaces it (decision 1500)."
       ],
@@ -9726,7 +9717,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:0dad0ff18029d84a2b1fd1457e58878a1ec4c87ac37d6904fb0dcc390bcbf5a8",
-      "line": 118,
+      "line": 115,
       "note": [
         "Retired when missions became actors: what a mission does when no handler answers is the Decision's safe default (decision 1500)."
       ],
@@ -9749,7 +9740,7 @@
       ],
       "file": "behaviour/missions.md",
       "hash": "sha256:f6a3884b24b7cb6d4c30d7804d449452a335b5a0b364ddd72ad218e066d8cfeb",
-      "line": 156,
+      "line": 153,
       "note": [
         "Retired when missions became actors: entries that coalesce are counted by `mission.mailbox.no-loss` (decision 1500)."
       ],
@@ -9774,14 +9765,14 @@
         "journey"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:89795a0261accf13eb3bd7e2b97660ba727d0a150d1fb1b5281c69f6306ed0d7",
-      "line": 380,
+      "hash": "sha256:49c5482dacaafe1206a295d74c602fbf3306935c0b943cf4b4fcc77916f51474",
+      "line": 379,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0305-journal-beside-state.md",
       "status": "proposed",
-      "text": "For any mission, Vapor MUST be able to say why its latest run started, did not start, paused, or stopped.",
-      "version": 1,
+      "text": "For any mission, Vapor MUST be able to say why it last started a session, did not start one, paused, or stopped.",
+      "version": 2,
       "was": []
     },
     "naming.compat.alias": {
@@ -11032,7 +11023,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ad6bcf756e7bb6966d9ae2d6e757c341f5b0aeb14e143e56762415a4fe57b587",
-      "line": 678,
+      "line": 676,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11052,7 +11043,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:cd06e9b67415e945d487223757925bc9b56b5ada70d5d1360dab5ea464431324",
-      "line": 701,
+      "line": 699,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0205-local-requests-need-a-token-and-no-page.md",
@@ -11074,7 +11065,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:240a576b6d95b1c18030306c80469874101a128a04f4c1531776986efcd9a897",
-      "line": 694,
+      "line": 692,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -11100,7 +11091,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:8e2bff45da84f807ad86742f1563066602290b27d768fd0aa4e8a8c5607d74f7",
-      "line": 671,
+      "line": 669,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11123,7 +11114,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:12759d8525f2b192a5f9fd655f908c336004598d61da32b52a7593d63305de33",
-      "line": 686,
+      "line": 684,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11144,7 +11135,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:a4a47d38d66b2c914f3a537b0af1afba7c07b96986e7196f1ac353afece580ca",
-      "line": 661,
+      "line": 659,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11168,7 +11159,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:3b59d6244199dc536373603a6d29eda0e0a2f19907e6d0d708ecd1304f850cc6",
-      "line": 591,
+      "line": 589,
       "note": [
         "Until Decisions are built, the Decisions part is the open needs-you notification records with the same subjects (decision 1604)."
       ],
@@ -11196,7 +11187,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:da11937809c2a755155675c16b6079f5fa78f799f448520d47da6618e0fe9c15",
-      "line": 645,
+      "line": 643,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11218,7 +11209,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:dd44a9c932311435f049a4594869784120cbeb7ba85a2fb176b82c8e4c1fd078",
-      "line": 638,
+      "line": 636,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11238,7 +11229,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:8dfabf777d0919022c94f4ce06aaccc36bbf4e26a589265e196a949e61efc1bb",
-      "line": 653,
+      "line": 651,
       "note": [
         "A mission converted from the earlier version meets this only after a person gives it a manager."
       ],
@@ -11260,7 +11251,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ea70ec853bbf9467c4b9a174f3e3fc49433342c79d45adaa67712c62cc9a3956",
-      "line": 713,
+      "line": 711,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -11283,7 +11274,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:5cc7c11dda59b0b02dbfa0016134480db4a29ac91b6c96ecff144fcd14ff6b55",
-      "line": 616,
+      "line": 614,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -11304,7 +11295,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:bb3abe13eefec577bbc0a9827cbf30a68ed2999528723a75b41dbc1149f6167a",
-      "line": 609,
+      "line": 607,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -11324,7 +11315,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:8eca05fb5a8e058bef4815652448ee550987c6ea7ef073eb83cf1afb41054fde",
-      "line": 623,
+      "line": 621,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11368,7 +11359,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:923382fec78d7483f9bb738c2640824b9d26ae4f92ca5a5de7f1d5810744942f",
-      "line": 630,
+      "line": 628,
       "note": [
         "Owner: \"triggers should also be how we model 'needs you'\". Decision 0206 makes the notification the record and models every interruption as a built-in trigger: `notification.interrupt.built-in-trigger`. Whether that meets the owner's intent waits on the owner."
       ],
@@ -11415,7 +11406,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:e4913acfa0d969490c63697aa85bc1ffc05fe9d59eacab54b1c22c0759a1971a",
-      "line": 599,
+      "line": 597,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11441,7 +11432,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ba98fedc1c06194bfa0da3a8f88519b74e9e6d43801810a223210f6d49b1be34",
-      "line": 577,
+      "line": 575,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -11461,7 +11452,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:0a204d691480fd8528179ee11f58b22f89d0a97b72d3b793cfa226901978e0a0",
-      "line": 584,
+      "line": 582,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11485,7 +11476,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:f503c2d9dcddbeb11a218529cb25adfd45ed05ec4df76854c20f9ee007aaafd0",
-      "line": 570,
+      "line": 568,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -14023,17 +14014,17 @@
         "test"
       ],
       "file": "behaviour/ultra-mode.md",
-      "hash": "sha256:d2ef5bae5bdaa68ae6e5d5e0b064575d1cf4bd99d13b6d32067fd3b7d36d0ba1",
+      "hash": "sha256:08aa27d5aef4864da368dcc4fec09986000504868d149f86879f0480fdb5e717",
       "line": 32,
       "note": [
         "`manager.decision.limited` holds a manager to the ultra mode size its mission allows.",
-        "Open question for the owner: with routing as scoped settings, ultra mode for a mission's sessions is the mission's ultra routing setting rather than a mode the manager turns on. Until the owner rules, this statement stands as written (decision 1803)."
+        "Which scopes set it, and how the nearest wins, are the proposed `routing.scope.*` statements (decision 1608)."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "Ultra mode MUST be a built-in mode of missions, and a mission's manager MUST be able to turn it on for a session it starts.",
-      "version": 1,
+      "text": "Ultra mode MUST be a scoped setting rather than a flag of a mission, and a mission's manager MUST be able to turn it on for a session it starts.",
+      "version": 2,
       "was": []
     },
     "routing.ultra.needs-confidence": {
@@ -19223,7 +19214,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:96a4507be1fa0e09b64e2c4931bb981ecb1ed7698403d05452705eea312c2ba7",
-      "line": 143,
+      "line": 142,
       "note": [
         "Owner: \"render it somehow in the session, just as we should render account switches\"."
       ],
@@ -19249,7 +19240,7 @@
       ],
       "file": "behaviour/approval-requests.md",
       "hash": "sha256:4bd0e9372c590a166f4872bd141dcfdd9b5c95b8d5f59eee8d179c144f75a95e",
-      "line": 135,
+      "line": 134,
       "note": [
         "Owner: \"we can use the vapor icon to indicate when vapor like takes over and moves things along automatically\"."
       ],
@@ -19298,17 +19289,16 @@
         "test"
       ],
       "file": "behaviour/approval-requests.md",
-      "hash": "sha256:bfa88fc9272c6c1850ccccbf010945cde13b116cd063e8f03b25ae1e0d63325b",
+      "hash": "sha256:66329d726a9edb8920df13ca04fa59d4f1144a4d15c0719cf0b9bfecf20bf95d",
       "line": 126,
       "note": [
-        "Owner: \"we should keep a log of this though as part of trail\".",
-        "Open question for the owner: when a rule rather than the judge answers an approval request, the record names the rule. Until the owner rules, this statement stands as written (decision 1505)."
+        "Owner: \"we should keep a log of this though as part of trail\"."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-08",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "The trail MUST record every approval request of its session and its outcome, with who answered it, the judge's provider and model, and the judge's reason.",
-      "version": 1,
+      "text": "The trail MUST record every approval request of its session and its outcome, with who answered it, the judge's provider and model, and the judge's reason, and, when a rule answered it, that rule.",
+      "version": 2,
       "was": []
     },
     "trail.cli.staged-forms": {
@@ -20732,7 +20722,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:45fbe2aa4840230a6b08d077836c5fc7d984355ce6d66c755df3f18ccbb923fc",
-      "line": 378,
+      "line": 376,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -20752,7 +20742,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:b580429a77231fbffb3d588d89f6a1b7e9852d77e710896ffb951c7e13cb7ba2",
-      "line": 385,
+      "line": 383,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0210-triggers-are-stored-records.md",
@@ -20773,7 +20763,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ea92fcbc01d50613a79c1cdd2981e9695cdfbbfcbc46344ba843862496667626",
-      "line": 429,
+      "line": 427,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -20924,7 +20914,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:277b58e8cfaab097867ccee5a1425f5e10693aa8c62c728527af03275cd7320d",
-      "line": 470,
+      "line": 468,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -20946,7 +20936,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:338ae44238e0e2c6c0fc905eaac994656ef8aafcfffe67de0264feee57de2211",
-      "line": 478,
+      "line": 476,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -20967,7 +20957,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:9ce39797741d67672eb62de5784c339e28f1e7732b4e54641bae6f0f5979a998",
-      "line": 400,
+      "line": 398,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -20988,7 +20978,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:335acab312089c2378ad0d123a90ace72767e7b0c94569ad11b7fe8a0efb509b",
-      "line": 392,
+      "line": 390,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -21008,7 +20998,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:58348acad66171b3bd2dae28bf54882f82f0758842cc604610f5ea8d012a2555",
-      "line": 415,
+      "line": 413,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -21028,7 +21018,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:e69d51141b3f6b067933f904fc5c1dc160a8dd5d207a46f0ddc113a01822b8f6",
-      "line": 408,
+      "line": 406,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -21111,7 +21101,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:17c5e036b3c80d75f2edc671da66d0e91bb16b9c7ade95670f59a01cd846120d",
-      "line": 422,
+      "line": 420,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0202-firing-recorded-once-effect-keyed.md",
@@ -21320,16 +21310,14 @@
         "test"
       ],
       "file": "behaviour/events-triggers-notifications.md",
-      "hash": "sha256:ffec5d17a4adf9465f97a93bff1dde0c1d761e9aa18c3a9e1e022438126a5dcc",
+      "hash": "sha256:fb65a79f6742b3513ee161bc5fc1b3bdce596fde73ad04d15ceb39e1a6ae694c",
       "line": 305,
-      "note": [
-        "Open question for the owner: with every session in a mission, this could give every quick prompt a daily trigger. The proposed reading applies it only to a mission created as standing work with no rule. Until the owner rules, this statement stands as written (decision 1600)."
-      ],
+      "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "When a mission is created with no trigger, Vapor MUST give it a trigger that fires once a day on a loose schedule.",
-      "version": 1,
+      "text": "When a mission is created as standing work with no trigger, Vapor MUST give it a trigger that fires once a day on a loose schedule.",
+      "version": 2,
       "was": []
     },
     "trigger.mission.inbox-once": {
@@ -21344,7 +21332,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:315310b2269c0bf08746bba6e7c3cd658a8ed8b8714a98484e6a65fcba5cc39f",
-      "line": 337,
+      "line": 335,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -21365,7 +21353,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:5cc47deea7919fdeed5530032261840c127bd3bcc3cd81e3cd7f2b561ec08127",
-      "line": 345,
+      "line": 343,
       "note": [
         "A mission converted from the earlier version meets this only after a person gives it a manager.",
         "With missions as actors, the wake is the entry the firing puts in the mission's mailbox (decision 1800)."
@@ -21388,16 +21376,16 @@
         "model"
       ],
       "file": "behaviour/events-triggers-notifications.md",
-      "hash": "sha256:52a0482a836b52ef58ab4c232e8250cec235dd3ece25c24d855da99c22cc1a8f",
-      "line": 313,
+      "hash": "sha256:bdd4487655088aa9ceebaf8d1e62434caef9d883485e7e3a5c9b87bc297b05d8",
+      "line": 312,
       "note": [
-        "Open question for the owner: a kept or group mission may run several sessions at once up to its limit (`limits.parallel.waits`), so a firing could start a session while another runs. Until the owner rules, this statement stands as written (decision 1806)."
+        "The limits' values and how a start waits for a free slot are proposed (`limits.parallel.waits`) (decision 1608)."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "While a session of a mission is running, a firing of that mission's trigger MUST NOT start another session.",
-      "version": 1,
+      "text": "While a session of a mission is running, a firing of that mission's trigger MUST NOT start another session, except that a kept mission or a group mission MAY run several sessions at once, up to its limit.",
+      "version": 2,
       "was": []
     },
     "trigger.overlap.pending-to-manager": {
@@ -21411,16 +21399,14 @@
         "model"
       ],
       "file": "behaviour/events-triggers-notifications.md",
-      "hash": "sha256:05d1cc0050eebe6c4cc42ba618de60c81e9431357d95f4a7f178cd7dac94bb95",
-      "line": 322,
-      "note": [
-        "Open question for the owner: with missions as actors, pending firings are mailbox entries, and this statement applies only to a mission that has a manager (`manager.mission.every`). Until the owner rules, this statement stands as written (decision 1600)."
-      ],
+      "hash": "sha256:6d2bdce301335cdfd279fd5bd991fb8418c4ca202d3633bac579d4d433466aca",
+      "line": 321,
+      "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "When a session of a mission ends, Vapor MUST wake the manager and tell it how many firings arrived while the run was open, and when.",
-      "version": 1,
+      "text": "When a session of a mission that has a manager ends, Vapor MUST wake the manager and tell it how many firings arrived while that session ran, and when.",
+      "version": 2,
       "was": []
     },
     "trigger.overlap.policy": {
@@ -21434,7 +21420,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:61cc2bc85aca5972145af11ce247a2841b064ae9f580745ceccd91730ae8fbd7",
-      "line": 330,
+      "line": 328,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0212-overlap-defaults-to-coalesce.md",
@@ -21454,7 +21440,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:36631e24307e780349e7b982eaf948c1c9379f72ff20261aa544bd8f4dc2f5a8",
-      "line": 446,
+      "line": 444,
       "note": [
         "The limits are the rule's rate, an end condition that the kernel caps, and `evolve.agent-rules-bounded` for effects that reach outside Vapor (decision 1800)."
       ],
@@ -21476,7 +21462,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:599055371bd0eddf559eb31e5feba2418b854d9a9f99f1933a6c3e1ab10b52e2",
-      "line": 438,
+      "line": 436,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -21496,7 +21482,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ee046148a802620b94d43507e4ee00dec607b742169ed9235b4484470149a432",
-      "line": 368,
+      "line": 366,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0205-local-requests-need-a-token-and-no-page.md",
@@ -21518,7 +21504,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:90fbccc37cbeeea6ac41dd349695e15374bdc7e0f7573149a1ec3f83e66fb361",
-      "line": 361,
+      "line": 359,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0210-triggers-are-stored-records.md",
@@ -21538,7 +21524,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:3346f2938d6b74f89e8490bc399de1a83be7b6c8ed78a2600ac70fffa80dec75",
-      "line": 354,
+      "line": 352,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1800-triggers-become-rules.md",
@@ -21706,7 +21692,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:953d477b68c879c843c386eb39ba684dc948905f8d9d6b06ed4bee8991178400",
-      "line": 516,
+      "line": 514,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21752,7 +21738,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:9fc9a1e47f96f78348372c765d4e427df64ac5834b605b1451283b787b39856d",
-      "line": 531,
+      "line": 529,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21772,7 +21758,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:38f5c57a9eb6c434f0702a0458516c6db78427c14368b10609b6d58addd7bf9c",
-      "line": 501,
+      "line": 499,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21792,7 +21778,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:00fc6019aba7a2fe9f94de19f6aa20f5127e4c3678ab062d9b979082a09290b6",
-      "line": 486,
+      "line": 484,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21812,7 +21798,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:33ee490162a3121bfb62e3d7b1b0537ea83ad0862010afb67ea99e5047d595c3",
-      "line": 494,
+      "line": 492,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21832,7 +21818,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:18ab23ef99a13ba018a813042158ae6edbb4013d611fbc1985ce41df5caa4e17",
-      "line": 560,
+      "line": 558,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21854,7 +21840,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:d027c89487b1df832fd1c11e2b37c383ba802f4a6042e3936876b140a04b521a",
-      "line": 545,
+      "line": 543,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21874,7 +21860,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:d666f96a34e13e9f7f60fa12c22f18567b2ea6f45c91a109fcd87c90ded05ca9",
-      "line": 552,
+      "line": 550,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21894,7 +21880,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:14447be514cd9295a8ffae1a5bde7149c5605448f9a34e5b067c18ad3eba260e",
-      "line": 509,
+      "line": 507,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21914,7 +21900,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:112d06b860668b6e0fc55fc034a6dac4b986c72b8d4a7a0ec49b6050b7016aa9",
-      "line": 538,
+      "line": 536,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21935,7 +21921,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:f9b535d3ab6da7fc2f143d31d6dacede5bc24eb4f26372678e2674ece5164120",
-      "line": 523,
+      "line": 521,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0204-webhooks-loopback-then-relay.md",
@@ -21955,7 +21941,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:d972a9dd832737f9bb46387ae8f6161315d7f00e7f0663426d4a0f27922e2617",
-      "line": 462,
+      "line": 460,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0205-local-requests-need-a-token-and-no-page.md",
@@ -21975,7 +21961,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:fc1e5942c657acb5651e0264ebb844c022a2c43af4b01e53acb6458ecb481610",
-      "line": 454,
+      "line": 452,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0205-local-requests-need-a-token-and-no-page.md",
@@ -25353,7 +25339,7 @@
         "Earlier interfaces and the CLI say \"pass\" for one session of a mission. A run is wider: it may hold several sessions, and it stays open while one is paused. The CLI keeps `passes` as an alias of `runs`.",
         "\"Pass\" is refused as a synonym and not retired, because it is also a common verb.",
         "A run ends when the manager's decision closes it, not when a session ends.",
-        "Since 2026-12-09 a mission is a supervised actor (decision 1500). It has no single run slot: its sessions are bounded by its limit on sessions running at once, and the word stays for the earlier mission commands."
+        "Since 2026-12-09 runs are no longer a concept of missions (decision 1608). A mission's sessions are bounded by its limit on sessions running at once, and the word stays only for the earlier mission commands."
       ],
       "since": "2026-12-07",
       "source": "decisions/0300-run-above-session-start.md",
@@ -25823,7 +25809,7 @@
       "since": "2026-12-07",
       "source": "decisions/0301-wake-inbox-before-action.md",
       "status": "proposed",
-      "text": "One recorded reason for a mission to act: a trigger fired, a session ended, a session needs you, fuel returned, a usage limit reset, a timer came due, a person answered, or a person asked for a run.",
+      "text": "One recorded reason for a mission to act: a trigger fired, a session ended, a session needs you, fuel returned, a usage limit reset, a timer came due, a person answered, or a person asked the mission to act.",
       "was": []
     },
     "web Forum": {

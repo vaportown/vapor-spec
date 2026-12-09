@@ -6,14 +6,14 @@ The owner asked for this on 2026-12-08: "in general i just want things to run au
 
 ## When Vapor answers
 
-spec[approval-request.vapor-answers]
-When a client shows an approval request, Vapor MAY approve it for the person once a judge approves it.
+spec[approval-request.vapor-answers+2]
+When a client shows an approval request, Vapor MAY approve it for the person once a judge approves it, or, before the judge is asked, when the request is one simple command and a rule of a mission that holds the grant to decide approvals allows it.
 - status: accepted
-- source: owner 2026-12-08
+- source: owner 2026-12-09
 - applies: core
 - evidence: test, journey
 - note: Owner: "i think there's probably a lot we can approve around permission prompts, automatically approving them".
-- note: Open question for the owner: with approvals as Decisions, a rule of a mission that holds the grant to decide approvals may allow one simple command before the judge is asked (`decision.approval.one-simple-command`). Until the owner rules, this statement stands as written (decision 1505).
+- note: What counts as one simple command is the proposed `decision.approval.one-simple-command` (decision 1608).
 
 spec[approval-request.detected]
 Vapor MUST detect an approval request from every client it wraps, and MUST read what the request would do and the reason the client gave.
@@ -123,14 +123,13 @@ When a needs-you notification is resolved, every delivery of it MUST be withdraw
 
 ## What is kept
 
-spec[trail.approval.recorded]
-The trail MUST record every approval request of its session and its outcome, with who answered it, the judge's provider and model, and the judge's reason.
+spec[trail.approval.recorded+2]
+The trail MUST record every approval request of its session and its outcome, with who answered it, the judge's provider and model, and the judge's reason, and, when a rule answered it, that rule.
 - status: accepted
-- source: owner 2026-12-08
+- source: owner 2026-12-09
 - applies: trail, core
 - evidence: test
 - note: Owner: "we should keep a log of this though as part of trail".
-- note: Open question for the owner: when a rule rather than the judge answers an approval request, the record names the rule. Until the owner rules, this statement stands as written (decision 1505).
 
 spec[timeline.vapor-mark]
 A timeline MUST mark each action Vapor took on its own in the session, including approvals and switches, with the Vapor mark.
