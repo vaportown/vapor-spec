@@ -10,6 +10,7 @@
     "ios": "iPhone/iPad device",
     "ios-sim": "iOS Simulator",
     "android": "Android device",
+    "android-arm64": "Android ARM64 build target",
     "android-emu": "Android Emulator",
     "web": "Web",
     "linux": "Linux (vendor, ABI unspecified)",
@@ -107,6 +108,7 @@
       "requested": [
         "windows",
         "android",
+        "android-arm64",
         "android-emu",
         "windows-x64",
         "windows-arm"
@@ -241,6 +243,13 @@
         "windows-arm",
         "android",
         "android-emu"
+      ]
+    },
+    "provider-enrollment": {
+      "name": "Provider enrollment and account identity rules",
+      "requested": [
+        "windows-x64",
+        "windows-arm"
       ]
     }
   },
@@ -726,6 +735,27 @@
       ]
     },
     {
+      "id": "android-arm64-kotlin",
+      "kind": "compile",
+      "features": [
+        "sdk"
+      ],
+      "platforms": [
+        "android-arm64"
+      ],
+      "detail": "The Android NDK linked the shared library for ARM64. A Kotlin caller compiled against its generated session and Forum methods and both error variants. The 2,506,968-byte stripped library retained both method exports.",
+      "repo": "vapor",
+      "sha": "aa3434860a0d23113068756f8d679aaec9d0656f",
+      "job": 149433029354,
+      "run": 48624953147,
+      "name": "Compile a Kotlin consumer of the Android arm64 library",
+      "runner": "ubuntu-24.04",
+      "steps": [
+        "Link the Android library, generate its Kotlin bindings and compile the consumer",
+        "Keep the checked Kotlin sources"
+      ]
+    },
+    {
       "id": "android-core",
       "kind": "emulator",
       "features": [
@@ -784,20 +814,22 @@
       "id": "windows-core",
       "kind": "runtime",
       "features": [
-        "shared-routing"
+        "shared-routing",
+        "provider-enrollment"
       ],
       "platforms": [
         "windows-x64"
       ],
-      "detail": "245 routing and runtime library tests and nine wire-format tests ran on the native Windows x86-64 runner. This covers the shared crates.",
+      "detail": "Windows x86-64 ran 245 shared routing tests, nine wire-format tests, nine provider enrollment fixtures, and a refusal to start sign-in without a private directory. The provider cases used synthetic accounts.",
       "repo": "vapor",
-      "sha": "4b030d25ba967befe8be79c080b9ee513bb53047",
-      "job": 149415808120,
-      "run": 48620129576,
+      "sha": "be2b687c46f88515c2df2f6280ffb34ad5c49a0d",
+      "job": 149436976660,
+      "run": 48626064600,
       "name": "Shared Rust behaviors on Windows x86-64",
       "runner": "windows-2025",
       "steps": [
-        "Test the production routing and wire crates"
+        "Test the production routing and wire crates",
+        "Test provider enrollment and private login requirements"
       ]
     },
     {
