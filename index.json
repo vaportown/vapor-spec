@@ -8144,14 +8144,14 @@
         "test"
       ],
       "file": "behaviour/turns-and-summaries.md",
-      "hash": "sha256:c6f523925702651e4cee0481cb84146ce5b4070664695f12ce2688e3b2b92eb5",
+      "hash": "sha256:648a80fdca876ce8576c906d25dc2bbf72947afed8d7a8f9488da9aa5cff0e45",
       "line": 464,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0910-helper-is-not-a-session.md",
+      "source": "decisions/0914-system-missions-for-derived-work.md",
       "status": "proposed",
-      "text": "A model call Vapor makes for its own purposes MUST NOT appear as a session or in the session list, MUST NOT have a trail, and MUST NOT leave a transcript.",
-      "version": 1,
+      "text": "Vapor MUST keep a helper call out of a person's session list, search results, and usage comparisons by default. A call admitted by a system mission MUST have a labelled run and a derived receipt. Other helper calls MUST NOT create a session, trail, or retained transcript.",
+      "version": 2,
       "was": []
     },
     "helper.one-per-turn": {
@@ -12037,6 +12037,27 @@
       "version": 1,
       "was": []
     },
+    "mission.system.admit": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "budget"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:90d463e95b41c44e0da26abe17072ac4dec1ffda3ea908372b9351c82069362a",
+      "line": 108,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0914-system-missions-for-derived-work.md",
+      "status": "proposed",
+      "text": "A model run MUST reserve capacity and a bounded amount of Fuel before dispatch. The host MUST commit its reservation, input revision, selected model, rotation cursor, and idempotency key together. An unknown cost bound, exhausted budget, unavailable harness, or missing grant MUST keep the work pending.",
+      "version": 1,
+      "was": []
+    },
     "mission.system.diagram": {
       "applies": [
         "core",
@@ -12101,6 +12122,110 @@
       "source": "owner 2026-12-10",
       "status": "accepted",
       "text": "The work systems library MUST pair each reusable example with its definition or program and a diagram of the work.",
+      "version": 1,
+      "was": []
+    },
+    "mission.system.receipt": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:71e42b9d1bdc92593786087cb9c614d73f1f1301b11894e52a0387e1b2531832",
+      "line": 122,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0914-system-missions-for-derived-work.md",
+      "status": "proposed",
+      "text": "The local receipt of a system run MUST distinguish the source revision, purpose, selection policy, model, outcome, and actual priced usage or the reason usage is unknown. Receipts for comparison MUST omit prompts, summaries, answers, private labels, paths, provider identifiers for people, and credentials.",
+      "version": 1,
+      "was": []
+    },
+    "mission.system.replay": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:3bd7c864048765f263114602669ac3dc2905afd8f0f165dade8bb5e1792c4d4c",
+      "line": 129,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0914-system-missions-for-derived-work.md",
+      "status": "proposed",
+      "text": "An observation or replay MUST NOT dispatch a model, claim a reset, charge Fuel, open a pane, or advance the live cursor. It MUST record which inputs and policy version produced each proposal. A live run MUST separately pass current admission checks.",
+      "version": 1,
+      "was": []
+    },
+    "mission.system.rex": {
+      "applies": [
+        "core",
+        "mac"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "journey"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:cc81a52ab277f655e0548725abd6aea14e724d21394024338ba7ba0011faeb50",
+      "line": 115,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0914-system-missions-for-derived-work.md",
+      "status": "proposed",
+      "text": "When a system run needs a Rex pane, Vapor MUST label it with the purpose and source mission, retain unfinished or paused work, and close only that run's pane after it has confirmed a terminal result and persisted the receipt.",
+      "version": 1,
+      "was": []
+    },
+    "mission.system.rotation": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:9a94c28fee567f9b6e1efdc849bf403c3038a9a382de8a3479eb010d6f90aaa6",
+      "line": 101,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0914-system-missions-for-derived-work.md",
+      "status": "proposed",
+      "text": "For a purpose eligible for small-model rotation, Vapor MUST visit eligible model families in a stable round-robin order. A family gets one place regardless of how many logins serve it. A family is eligible only if its tools, data access, model tier and vendor permissions satisfy the purpose.",
+      "version": 1,
+      "was": []
+    },
+    "mission.system.scope": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:1c093217d7d781c25d3514ab39c9cd6439e9232d61ba64ce9b23f52a56082454",
+      "line": 94,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0914-system-missions-for-derived-work.md",
+      "status": "proposed",
+      "text": "A system mission that runs a model MUST identify its purpose, the source revision it serves, the input it may read, and the result it may write. It MUST NOT enqueue work from its own output or from another system run by default.",
       "version": 1,
       "was": []
     },
