@@ -109,7 +109,7 @@ A Vapor file MUST be removed only as the result of a person's deletion or of a r
 - note: Agents can call the person's routes with the local token. Their deletions are attributed and pass through the same trash, notice, and pause.
 
 spec[files.delete.through-trash]
-A deletion or expiry MUST put the file in the trash. Routine removal MUST wait for both 30 days in the trash and seven days after a notice shown to the person naming that file. Only the person can choose immediate removal in the Vapor app.
+A deletion or expiry MUST put the file in the trash. Routine removal MUST wait for both 30 days in the trash and seven days after a notice shown to the person naming that file. Immediate removal MUST require the Vapor app's explicit confirmation for the named files.
 - status: proposed
 - source: decisions/2100-local-files-and-trash.md
 - applies: core, mac, ios

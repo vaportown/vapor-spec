@@ -4777,13 +4777,13 @@
         "model"
       ],
       "file": "behaviour/files.md",
-      "hash": "sha256:08fc4c122da74153816b81f50b37cb4845fc90b87e3b949089f78c47579e9c52",
+      "hash": "sha256:447476941ac0ed595f3ad4cbdc63c34ceb65738ec84f22e53168fd64397aff61",
       "line": 111,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2100-local-files-and-trash.md",
       "status": "proposed",
-      "text": "A deletion or expiry MUST put the file in the trash. Routine removal MUST wait for both 30 days in the trash and seven days after a notice shown to the person naming that file. Only the person can choose immediate removal in the Vapor app.",
+      "text": "A deletion or expiry MUST put the file in the trash. Routine removal MUST wait for both 30 days in the trash and seven days after a notice shown to the person naming that file. Immediate removal MUST require the Vapor app's explicit confirmation for the named files.",
       "version": 1,
       "was": []
     },

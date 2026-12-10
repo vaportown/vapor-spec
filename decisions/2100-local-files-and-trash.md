@@ -16,6 +16,8 @@ A person can keep a file they made or imported in Vapor. A path only identifies 
 - Moving a file to the trash records who did it, on which device, and which visible retention rule requested it, if any. The person can restore it. A live reference or a device pin keeps the file.
 - Allow routine removal only after 30 days in the trash and seven days after a notice that names the file. Pause routine removal when all actors and devices together trash 200 distinct files or 1 GiB in a rolling day. Show which actors and devices contributed to the count. The person can inspect the affected files and decide whether to continue.
 
+The app records who requested immediate removal and from which device. Deleting a named file everywhere requires typed confirmation in the app. Attribution alone cannot establish who held a local credential.
+
 ## Alternatives
 
 Watching a folder would import files without an explicit action. Using a source path again could read different bytes. Removing a file when any one record expires would lose files still used by another record.
