@@ -132,3 +132,43 @@ A file that a live record on any device references MUST survive a concurrent del
 - evidence: test, model
 - critical: yes
 - note: Model: TLA+ `specs/FileGc.tla`, `ReferencedHeld`.
+
+## Attach and share
+
+spec[files.compose.system-pickers]
+On iOS and Android, the attachment menu MUST offer the photo library first, then the camera, then the system file picker. Desktop apps MUST offer the system file picker.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, ios, mac
+- evidence: journey
+
+spec[files.compose.system-share]
+Vapor MUST accept text, links, images and files from the platform's share interface into the prompt draft on mobile and desktop.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, ios, mac
+- evidence: journey
+
+## Preview a session attachment
+
+spec[files.preview.read-only-sheet]
+A session MUST show a file reference as a chip with its name and type. Opening a supported file MUST show a read-only preview in a sheet.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, ios, mac, trail-ui
+- evidence: test, journey
+
+spec[files.preview.from-paired-host]
+A person on a paired device MUST be able to open a read-only preview of a file referenced by a session on their other host.
+- status: accepted
+- source: owner 2026-12-10
+- applies: core, ui, ios, mac
+- evidence: test, journey
+
+spec[files.preview.host-reference]
+The host MUST issue a preview reference only for a file the person selected or allowed that session to read. It MUST check the pairing, session and reference before serving bytes.
+- status: proposed
+- source: decisions/2101-attach-share-and-preview.md
+- applies: core, ui, ios, mac
+- evidence: test, journey
+- critical: yes
