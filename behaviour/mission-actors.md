@@ -109,6 +109,13 @@ A step MUST commit its new state, the consumed entry, its journal row, and its e
 - evidence: test, model
 - critical: yes
 
+spec[mission.revision.rises]
+A mission's revision MUST never fall and MUST rise in every transaction that changes what a step reads, and it MAY rise by more than one in one transaction.
+- status: proposed
+- source: decisions/1610-settle-entries-before-ending-starting-or-moving.md
+- applies: core
+- evidence: test, model
+
 spec[mission.step.pure-handlers]
 A step's result MUST depend only on the mission's state, the entry, and its definitions; a model MUST NOT be called inside a step.
 - status: proposed
@@ -177,6 +184,13 @@ A child whose start has an unknown outcome MUST NOT be restarted automatically.
 - applies: core
 - evidence: test, model
 
+spec[mission.supervision.one-start-in-flight]
+A session child MUST have at most one start in flight, from when the start is planned until the session reports, and the session's own report MUST count as the start's result.
+- status: proposed
+- source: decisions/1610-settle-entries-before-ending-starting-or-moving.md
+- applies: core
+- evidence: test, model
+
 spec[mission.end.no-orphan]
 A mission MUST NOT end while a session it started may still be running; a session not observed gone MUST be handed to the root supervisor with a Decision for the person.
 - status: proposed
@@ -193,10 +207,17 @@ Once a mission has begun to end, Vapor MUST NOT start or restart any session for
 - evidence: test, model
 - critical: yes
 
-spec[mission.ephemeral.ends-with-children]
-An ephemeral mission MUST end when its last session ends or leaves, Vapor MUST NOT restart its sessions automatically, and no definition MUST be able to change either.
+spec[mission.end.entries-closed]
+When a mission ends, every waiting entry about a session of it that already ended MUST be closed as done, with the mission's end as the reason, in the same transaction, and MUST NOT be passed to the root supervisor.
 - status: proposed
-- source: decisions/1600-every-session-in-a-mission.md
+- source: decisions/1610-settle-entries-before-ending-starting-or-moving.md
+- applies: core
+- evidence: test, model
+
+spec[mission.ephemeral.ends-with-children+2]
+An ephemeral mission MUST end when its last session ends or leaves and no entry about its sessions is still waiting, Vapor MUST NOT restart its sessions automatically, and no definition MUST be able to change either.
+- status: proposed
+- source: decisions/1610-settle-entries-before-ending-starting-or-moving.md
 - applies: core
 - evidence: test
 - critical: yes

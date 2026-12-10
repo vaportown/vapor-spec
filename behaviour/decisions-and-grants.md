@@ -56,10 +56,10 @@ A Decision that reaches its deadline MUST take its stated safe default or expire
 - applies: core
 - evidence: test, model
 
-spec[decision.answer.conditional]
-An answer to a Decision MUST take effect only if the Decision is still open and at the answering stage, and ending a mission MUST withdraw its open Decisions.
+spec[decision.answer.conditional+2]
+An answer to a Decision MUST take effect only if the Decision is still open and at the answering stage, and ending a mission MUST withdraw its open Decisions, except that an outcome question opened after the end MUST be the person's alone, MUST only record the outcome, and MUST NOT offer a retry.
 - status: proposed
-- source: decisions/1505-one-decision-record.md
+- source: decisions/1610-settle-entries-before-ending-starting-or-moving.md
 - applies: core
 - evidence: test, model
 - critical: yes
