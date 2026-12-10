@@ -1,6 +1,6 @@
 # Sync of session records
 
-What a session record carries when it leaves its device through sync, what a host keeps of its own records, and what released apps still read. These rules cover sync only. The link that lets a person's own devices reach each other through the relay still carries session records in transit.
+What a session record carries when it leaves its device through sync, what a host keeps of its own records, and what released apps still read. These rules cover sync only. A title a person pinned is sent as written, session facets are sent as they are, including the one that names the repository, and the link that lets a person's own devices reach each other through the relay still carries session records in transit.
 
 ## What leaves the device
 
@@ -13,7 +13,7 @@ When a session record leaves its device through sync, its prompt, folder, projec
 - applies: core
 - evidence: test
 - critical: yes
-- note: This holds for sync only. The link between a person's own devices through the relay still carries session records in transit.
+- note: This holds for sync only. A title a person pinned is sent as written, session facets are sent as they are, including the one that names the repository, and the link between a person's own devices through the relay still carries session records in transit.
 
 spec[sync.compat.released-apps]
 A session record sent through sync MUST keep every field a released app reads, and the title of a session no person pinned MUST be sent as one constant neutral title.

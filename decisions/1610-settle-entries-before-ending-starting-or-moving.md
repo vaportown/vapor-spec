@@ -10,11 +10,11 @@ A simulation of the mission kernel found orders of events that the earlier rules
 
 ## Decision
 
-- When a mission ends, waiting entries about its sessions that already ended are closed as done in the end's transaction, with the end as the reason. None of them is passed to the root supervisor.
+- When a mission ends, waiting entries about its sessions that already ended are dropped in the end's transaction, with the end as the recorded reason. None of them is passed to the root supervisor.
 - An ephemeral mission ends only when its last session has ended or left and no entry about its sessions still waits.
 - A session child has at most one start in flight, from planning until the session reports, and the session's own report settles the start.
-- An answer still takes effect only while its Decision is open, and ending a mission withdraws its open Decisions. The one exception is an outcome question opened after the end: it is the person's alone, only records the outcome, and offers no retry.
-- A move waits until the old mission has received every earlier event about the session. A move that comes too early changes nothing, and whoever asked for it is told to try again shortly: the person sees a message, and a rule or a program gets a failure it may retry at its next step.
+- An answer still takes effect only while its Decision is open, and ending a mission withdraws its open Decisions. A Decision about an uncertain outcome that is opened after its mission ended is answered only by the person, only records the outcome, and offers no retry.
+- A move waits until the old mission has received every earlier event about the session. A move that comes too early changes nothing, and whoever asked for it is told to try again shortly: the person sees a message, and a rule or a program gets a failure it may retry at its next step, and an approved request from an agent stays open. The receiving mission never shows a session that has ended as running.
 - A mission's revision never falls and rises in every transaction that changes what a step reads. It may rise by more than one.
 
 ## Alternatives

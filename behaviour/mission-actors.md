@@ -208,7 +208,7 @@ Once a mission has begun to end, Vapor MUST NOT start or restart any session for
 - critical: yes
 
 spec[mission.end.entries-closed]
-When a mission ends, every waiting entry about a session of it that already ended MUST be closed as done, with the mission's end as the reason, in the same transaction, and MUST NOT be passed to the root supervisor.
+When a mission ends, every waiting entry about a session of it that already ended MUST be dropped with the mission's end as the recorded reason, in the same transaction, and MUST NOT be passed to the root supervisor.
 - status: proposed
 - source: decisions/1610-settle-entries-before-ending-starting-or-moving.md
 - applies: core

@@ -913,13 +913,13 @@
         "model"
       ],
       "file": "behaviour/decisions-and-grants.md",
-      "hash": "sha256:cfce78009370f7ef8d440de99ecde4394c75d614804b03241b883a6044e1e812",
+      "hash": "sha256:95acc1f08dc06f961c904f6efbc84eedc3a573f7b28cc6d69b7a93323ca35fb7",
       "line": 59,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1610-settle-entries-before-ending-starting-or-moving.md",
       "status": "proposed",
-      "text": "An answer to a Decision MUST take effect only if the Decision is still open and at the answering stage, and ending a mission MUST withdraw its open Decisions, except that an outcome question opened after the end MUST be the person's alone, MUST only record the outcome, and MUST NOT offer a retry.",
+      "text": "An answer to a Decision MUST take effect only if the Decision is still open and at the answering stage, and ending a mission MUST withdraw its open Decisions. A Decision about an uncertain outcome that is opened after its mission ended MUST be answered only by the person, MUST only record the outcome, and MUST NOT offer a retry.",
       "version": 2,
       "was": []
     },
@@ -7868,13 +7868,13 @@
         "model"
       ],
       "file": "behaviour/mission-actors.md",
-      "hash": "sha256:587a82c3afdf8176ef2f8d6539bae6ecf59aed31eebb4c41b0693f3eb4a301a4",
+      "hash": "sha256:307c3d20ea0c04a602db735be0d44e91eb01d13a1022bbdd907e91a4e77a84b0",
       "line": 210,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1610-settle-entries-before-ending-starting-or-moving.md",
       "status": "proposed",
-      "text": "When a mission ends, every waiting entry about a session of it that already ended MUST be closed as done, with the mission's end as the reason, in the same transaction, and MUST NOT be passed to the root supervisor.",
+      "text": "When a mission ends, every waiting entry about a session of it that already ended MUST be dropped with the mission's end as the recorded reason, in the same transaction, and MUST NOT be passed to the root supervisor.",
       "version": 1,
       "was": []
     },
@@ -8831,15 +8831,15 @@
         "model"
       ],
       "file": "behaviour/missions-and-sessions.md",
-      "hash": "sha256:4dfb632bff1f7dec50a0e4d8fb954a17ed6c5858405758f67aa13074f0d9d772",
+      "hash": "sha256:dc390e4617bef3ef2d75fa4d132f213949bc018c63fd818bc3a4a7b8d7c0855f",
       "line": 140,
       "note": [
-        "This covers both sides of the rule: the kernel's refusal and what the person, a rule, or a program sees. A refused move never shows a session that has ended as running in the receiving mission."
+        "This covers both sides of the rule: the kernel's refusal and what the person, a rule, or a program sees."
       ],
       "replaced-by": null,
       "source": "decisions/1610-settle-entries-before-ending-starting-or-moving.md",
       "status": "proposed",
-      "text": "Vapor MUST refuse to move a session between missions until the old mission has received every earlier event about that session, and a move refused for this reason MUST change nothing and MUST tell whoever asked for it that it may try again shortly.",
+      "text": "Vapor MUST refuse to move a session between missions until the old mission has received every earlier event about that session, so that the receiving mission never shows a session that has ended as running. A move refused for this reason MUST change nothing, MUST tell whoever asked for it that it may try again shortly, and MUST leave an approved request from an agent open.",
       "version": 1,
       "was": []
     },
@@ -18661,7 +18661,7 @@
       "hash": "sha256:a7c1c241448447e240ffec19d60bd620d08c882a10c31467b8415b6890d08e08",
       "line": 9,
       "note": [
-        "This holds for sync only. The link between a person's own devices through the relay still carries session records in transit."
+        "This holds for sync only. A title a person pinned is sent as written, session facets are sent as they are, including the one that names the repository, and the link between a person's own devices through the relay still carries session records in transit."
       ],
       "replaced-by": null,
       "source": "decisions/1609-session-records-leave-their-host-blank.md",
