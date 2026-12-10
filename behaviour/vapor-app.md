@@ -465,3 +465,84 @@ The iOS app and the terminal UI MUST draw cells, marks, chips, stats, and answer
 - source: decisions/1100-session-cell.md
 - applies: ui, ios, tui
 - evidence: test
+
+## Navigation and settings
+
+spec[ui.navigation.compact-detail]
+At wide sizes, the app MUST show the session list and selected detail side by side. At compact sizes it MUST push into the detail and support the platform back gesture on touch screens.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios
+- evidence: test, journey
+
+spec[ui.navigation.touch-sheets]
+Mobile surfaces SHOULD present menus and temporary control panels in bottom sheets within reach of the lower half of the screen.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios
+- evidence: test, journey
+
+spec[ui.row.context-actions]
+A dense session list MUST reveal its action button on hover on desktop and offer the same actions by right-click. On touch screens, it MUST offer swipe actions and long press to open the full menu in a bottom sheet.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios
+- evidence: test, journey
+
+spec[ui.settings.findability]
+Settings MUST explain each option, put commonly used choices first and group advanced options separately.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios, tui
+- evidence: test, journey
+
+spec[ui.navigation.field-shortcut]
+Command-J MUST toggle the selected session or mission’s Field or Forum panel on an Apple keyboard, including an attached tablet keyboard. The panel MUST appear beside details when space allows and below them at narrower widths.
+- status: accepted
+- source: owner 2026-12-10
+- applies: mac, ios
+- evidence: test, journey
+
+## Choosing a model
+
+spec[ui.model.open]
+Command-/ MUST open the model selector on an Apple keyboard, including an attached tablet keyboard.
+- status: accepted
+- source: owner 2026-12-10
+- applies: mac, ios
+- evidence: test, journey
+
+spec[ui.model.choices]
+The selector MUST show Auto, Frontier, Standard and Light in that order. Auto follows routing rules. Each tier uses the routing rules to select an eligible model in that tier.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios, tui, core
+- evidence: test, journey
+
+spec[ui.model.families]
+The selector MUST offer Fable, Astra and Carbon under Frontier, Opus, Neon and Sol under Standard, and Sonnet, Terra and Hydrogen under Light.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios, tui, core
+- evidence: test
+
+spec[ui.model.detail]
+Right Arrow on a model tier MUST open its model list. A person using touch MUST be able to open the same list with a trailing chevron.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios, tui
+- evidence: test, journey
+
+spec[ui.model.ultra-footer]
+The model selector MUST show an Ultra switch in its footer. Command-period MUST toggle that switch while the selector is open on an Apple keyboard.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios
+- evidence: test, journey
+
+spec[ui.model.device-choice]
+A device MUST remember its most recent model choice and Ultra setting for the next prompt on that device.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios, tui
+- evidence: test, journey

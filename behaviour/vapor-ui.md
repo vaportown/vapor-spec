@@ -343,3 +343,68 @@ When the terminal interface cannot draw a view's layout, it MUST show the same r
 - source: decisions/1804-views-are-queries-and-layouts.md
 - applies: tui
 - evidence: test
+
+## Controls and appearance
+
+spec[ui.design.site-and-app]
+The public site and app surfaces MUST use the same shared tokens for appearance, typography, status, project colours and provider marks.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, web, mac, ios, tui, browser
+- evidence: test
+
+spec[ui.appearance.system]
+An app MUST follow system appearance on first use and let the person choose an appearance in Settings.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios, tui
+- evidence: test, journey
+
+spec[ui.status.colours]
+Status colours MUST use blue for neutral, green for success, yellow for warning and red for error.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios, tui, web
+- evidence: test
+
+spec[ui.provider.marks]
+Where a surface identifies a provider by its mark, it MUST use the shared provider icon and colour for Claude (orange), Codex (blue) or Antigravity (blue-violet).
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios, tui, web
+- evidence: test
+
+spec[ui.button.icon]
+An icon button MUST use a recognizable action icon, a generous hit target and a short action tooltip shown on hover or, on touch screens, on long press.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios, web, browser
+- evidence: test, journey
+
+spec[ui.button.group-label]
+Buttons MUST pair an icon with a text label only when the icon helps a person tell nearby buttons apart. Back uses a leading chevron beside its label.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios, web, browser
+- evidence: test, journey
+
+spec[ui.type.weight]
+Dense lists MUST use regular weight by default. They SHOULD reserve heavier type for emphasis and may use lighter type for large text.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios, tui, web
+- evidence: test
+
+spec[ui.chip.project-label]
+A project chip MUST show the project name in small regular-weight lowercase type. When a multiword name needs shortening, its label MUST elide the middle and preserve enough of the name to distinguish nearby projects when space allows.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios, tui, web
+- evidence: test
+
+spec[ui.chip.palette-roles]
+The project palette MUST start with a colour distinct from status and provider colours, such as purple, and prioritise distinct colours as further projects appear.
+- status: accepted
+- source: owner 2026-12-10
+- applies: ui, mac, ios, tui, web
+- evidence: test
