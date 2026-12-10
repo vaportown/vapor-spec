@@ -159,6 +159,12 @@ One prompt to a session, or to one lane of its trail, and everything the agent d
 - note: Owner: "if a turn crosses the fuel budget, it will stop." The owner used the word and has not ruled on it.
 - note: One entry shared by trails, missions, and session rendering. Vapor Trail has called this an exchange.
 
+term[chapter]
+A sequence of turns in one session that share an objective. Its summary describes the work through its latest finished turn.
+- status: proposed
+- since: 2026-12-10
+- source: decisions/0913-turns-form-chapters.md
+
 term[segment]
 One stretch of a session on one harness and one native session. A trail holds one segment per stretch, and a switch ends one segment and starts the next.
 - status: proposed

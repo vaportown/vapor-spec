@@ -77,6 +77,51 @@ Vapor MUST record each pause of a turn with the time it started and the time it 
 - applies: core, trail
 - evidence: test
 
+## Chapters
+
+spec[summary.chapter.same-call]
+When Vapor summarizes a finished turn, the same call MUST decide whether the turn opens a chapter and return the summary of its chapter so far.
+- status: accepted
+- source: owner 2026-12-10
+- applies: core, trail
+- evidence: test
+
+spec[summary.chapter.context]
+The turn summary call MUST receive the running summary of the preceding turns in the current chapter, when one exists.
+- status: accepted
+- source: owner 2026-12-10
+- applies: core
+- evidence: test
+
+spec[summary.chapter.length]
+A turn summary MUST stay short. A chapter summary MAY take more space to explain the work across its turns.
+- status: accepted
+- source: owner 2026-12-10
+- applies: core, trail-ui
+- evidence: test
+
+spec[summary.chapter.boundary]
+Vapor MUST group turns by the objective they advance, preserving chapter membership across a change of harness that continues the same work.
+- status: proposed
+- source: decisions/0913-turns-form-chapters.md
+- applies: core, trail
+- evidence: test
+
+spec[summary.chapter.apply-once]
+Vapor MUST apply a turn and its chapter summary together, once for each revision, against the preceding chapter revision used by the call.
+- status: proposed
+- source: decisions/0913-turns-form-chapters.md
+- applies: core, trail
+- evidence: test
+
+spec[summary.chapter.retention]
+Vapor MUST apply the turn digest's redaction, retention, deletion, and sync settings to chapter summaries, including revisions awaiting delivery.
+- status: proposed
+- source: decisions/0913-turns-form-chapters.md
+- applies: core, trail, web
+- evidence: test
+- critical: yes
+
 ## Live activity
 
 spec[session.activity.thinking-first]
