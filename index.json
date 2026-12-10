@@ -4,6 +4,7 @@
     "describe",
     "evolve",
     "helper",
+    "identity",
     "limits",
     "list",
     "markdown",
@@ -1610,12 +1611,12 @@
       "evidence": [
         "test"
       ],
-      "file": "behaviour/vapor-id.md",
+      "file": "behaviour/vapor-town-account.md",
       "hash": "sha256:c7f758d3de8d0437b7842f0628259e3a3bd2b3921533e1344d0f4c9d4a8abef2",
-      "line": 74,
+      "line": 75,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
+      "source": "decisions/1402-hosted-identity-and-vapor-pro.md",
       "status": "proposed",
       "text": "When vapor.town reports that a device token has expired, the client MUST delete the token and ask the person to pair the device again, as it does for a revoked token.",
       "version": 1,
@@ -1630,9 +1631,9 @@
       "evidence": [
         "test"
       ],
-      "file": "behaviour/vapor-id.md",
+      "file": "behaviour/vapor-town-account.md",
       "hash": "sha256:807fc3a301dc300d40a9ae59a1596aab1e7691b0db0096bceabd79a17ed23c4a",
-      "line": 66,
+      "line": 67,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -6522,6 +6523,133 @@
       "text": "The person MUST be able to keep session text from reaching any vendor other than the session's own.",
       "version": 1,
       "was": []
+    },
+    "identity.delete.analytics": {
+      "applies": [
+        "web"
+      ],
+      "critical": false,
+      "editorial": [
+        "sha256:82e1e292a152ba1b0009b7dc9305beffaa1d9e676b177f26bf6ff5861e8b1a24"
+      ],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-town-account.md",
+      "hash": "sha256:ecdc29776cdc196d612007fed648dc20a9e4c150c759a0b1965ed7aa01df8235",
+      "line": 101,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1402-hosted-identity-and-vapor-pro.md",
+      "status": "proposed",
+      "text": "When vapor.town holds a key for the analytics service's deletion API, deleting a vapor.town account MUST also ask that service to delete the person profile for the vapor.town account's opaque id.",
+      "version": 1,
+      "was": [
+        "vapor-id.delete.analytics"
+      ]
+    },
+    "identity.delete.effects": {
+      "applies": [
+        "web"
+      ],
+      "critical": true,
+      "editorial": [
+        "sha256:8129c4b32ff760615c81a48c419301f186c2030a2fe125db5aba13a52319e2d0"
+      ],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-town-account.md",
+      "hash": "sha256:2c369292c2b5cfffd535acb37a2874968a1b36914ac840d1ef77deb271f59e94",
+      "line": 92,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1402-hosted-identity-and-vapor-pro.md",
+      "status": "proposed",
+      "text": "Deleting a vapor.town account MUST cancel its Vapor Pro plan at once, revoke every device token, close its relay connections, and delete its records and synced data on vapor.town.",
+      "version": 1,
+      "was": [
+        "vapor-id.delete.effects"
+      ]
+    },
+    "identity.delete.in-app": {
+      "applies": [
+        "mac",
+        "ios",
+        "web"
+      ],
+      "critical": false,
+      "editorial": [
+        "sha256:2ffeca074f9be73fbd07397776789cb66d0562d4e226e4b206728302700ad35d"
+      ],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/vapor-town-account.md",
+      "hash": "sha256:6792f16187459c3d51eb2e28a14f33406e04ac52c1f173344e94f456f5532604",
+      "line": 84,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A person MUST be able to delete their vapor.town account from inside every app they are signed in to, after confirming with the vapor.town account's email address.",
+      "version": 1,
+      "was": [
+        "vapor-id.delete.in-app"
+      ]
+    },
+    "identity.ios.required": {
+      "applies": [
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [
+        "sha256:1e96bd1cbd4d6cf3e6b7d5a1ed04e173a2d6b4be672a2856a41f0c50313c2f9f"
+      ],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/vapor-town-account.md",
+      "hash": "sha256:3aeea44ecec21d82d0628dc390835e46e66b8334d56182fae7acd3161d99d8b3",
+      "line": 120,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "The iOS app MUST require the person to sign in with a vapor.town account.",
+      "version": 1,
+      "was": [
+        "vapor-id.ios.required"
+      ]
+    },
+    "identity.local.not-needed": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [
+        "sha256:2e0164c46219304c04b268317b70ac0d8a4fa3ae7951013eea06251d14ceac44"
+      ],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-town-account.md",
+      "hash": "sha256:e4014d4ff75f0a1df278876b9e28d12e7ba7bb65c665e55a5e47699044a83411",
+      "line": 9,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "Every feature that runs on one host MUST work without a vapor.town account.",
+      "version": 1,
+      "was": [
+        "vapor-id.local.not-needed"
+      ]
     },
     "journal.failed-fenced": {
       "applies": [
@@ -19063,7 +19191,7 @@
       ],
       "file": "behaviour/telemetry.md",
       "hash": "sha256:945cc9e8838f4ea46913fd3b874c333cd0d61ba20ff0fb34f355ff3a88846478",
-      "line": 172,
+      "line": 173,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
@@ -19086,7 +19214,7 @@
       ],
       "file": "behaviour/telemetry.md",
       "hash": "sha256:95b6c6116f033c1ae428ed063cc33de9e69abd5c3c9891243e139ff4cb535463",
-      "line": 180,
+      "line": 181,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
@@ -19153,18 +19281,20 @@
         "web"
       ],
       "critical": true,
-      "editorial": [],
+      "editorial": [
+        "sha256:cf54f463420cf0220a1ba9535e1bf059f5c19707b06b3833d332938690a45446"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/telemetry.md",
-      "hash": "sha256:cf54f463420cf0220a1ba9535e1bf059f5c19707b06b3833d332938690a45446",
+      "hash": "sha256:3892edd12f39d6c1f9c51658d524cf1d5e6a789483c1168edc718b6a48f80f89",
       "line": 77,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
       "status": "proposed",
-      "text": "Every property value in a telemetry event MUST be an enumerated value, a version or build, a duration bucket, a time, a salted hash, the install id, the Vapor ID's opaque id, or the event's own random id. No value MUST be free text, except a crash report's scrubbed message and stack frames under `telemetry.crash.scrubbed` and `telemetry.crash.frames`.",
+      "text": "Every property value in a telemetry event MUST be an enumerated value, a version or build, a duration bucket, a time, a salted hash, the install id, the vapor.town account's opaque id, or the event's own random id. No value MUST be free text, except a crash report's scrubbed message and stack frames under `telemetry.crash.scrubbed` and `telemetry.crash.frames`.",
       "version": 1,
       "was": []
     },
@@ -19273,18 +19403,20 @@
         "browser"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:b120c5ce3dc42abe5f53f4cade23ce19d8a3c9be7e1dd4518b20928b039bde23"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/telemetry.md",
-      "hash": "sha256:b120c5ce3dc42abe5f53f4cade23ce19d8a3c9be7e1dd4518b20928b039bde23",
-      "line": 142,
+      "hash": "sha256:fdebda1312339d7dc6230873bc3cbda32dd43b89168f284b3884e2005290bf80",
+      "line": 143,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
       "status": "proposed",
-      "text": "While no Vapor ID is signed in, telemetry MUST carry only the install id as its identity and MUST NOT create a person profile.",
+      "text": "While no vapor.town account is signed in, telemetry MUST carry only the install id as its identity and MUST NOT create a person profile.",
       "version": 1,
       "was": []
     },
@@ -19296,20 +19428,51 @@
         "browser"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:c297ce498218f3acf301f792fc84c87dca2aa906a577ca22eac3a04a13b8a9e3"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/telemetry.md",
-      "hash": "sha256:c297ce498218f3acf301f792fc84c87dca2aa906a577ca22eac3a04a13b8a9e3",
-      "line": 149,
+      "hash": "sha256:304f7a170afa57ea14a7724c9dce6e9cefa36497fc624201e2a05d21193d3838",
+      "line": 150,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
       "status": "proposed",
-      "text": "When a person signs in with a Vapor ID, a Vapor program MUST link its install id to the Vapor ID's opaque id once, and then send the opaque id while signed in.",
+      "text": "When a person signs in with a vapor.town account, a Vapor program MUST link its install id to the vapor.town account's opaque id once, and then send the opaque id while signed in.",
       "version": 1,
       "was": []
+    },
+    "telemetry.identity.opaque-id-only": {
+      "applies": [
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser",
+        "web"
+      ],
+      "critical": true,
+      "editorial": [
+        "sha256:a37ac0824e9caa92e233b40a31b4facd81df98198f4e3539e06fbd52d139dba3"
+      ],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/telemetry.md",
+      "hash": "sha256:8421b8ab2086b4677f621d5e12e5ae2dd71419b7e3c7fe09163ebc942b6a3b66",
+      "line": 134,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "While a person is signed in with a vapor.town account, telemetry MUST identify them only by the vapor.town account's opaque id, and MUST NOT carry their email address or name.",
+      "version": 1,
+      "was": [
+        "telemetry.identity.vapor-id-only"
+      ]
     },
     "telemetry.identity.re-enable-rotates": {
       "applies": [
@@ -19326,7 +19489,7 @@
       ],
       "file": "behaviour/telemetry.md",
       "hash": "sha256:29a0edf1c74d2aeb83df84fa59b6b5f408944a8e9ad12bd3e2821c17612f13d0",
-      "line": 163,
+      "line": 164,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
@@ -19349,7 +19512,7 @@
       ],
       "file": "behaviour/telemetry.md",
       "hash": "sha256:1063071091e2a908ddc3e0115338ce4d41488f38dcd8299a0b59ddb9863f28dc",
-      "line": 156,
+      "line": 157,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
@@ -19358,48 +19521,25 @@
       "version": 1,
       "was": []
     },
-    "telemetry.identity.vapor-id-only": {
-      "applies": [
-        "core",
-        "tui",
-        "mac",
-        "ios",
-        "browser",
-        "web"
-      ],
-      "critical": true,
-      "editorial": [],
-      "evidence": [
-        "test"
-      ],
-      "file": "behaviour/telemetry.md",
-      "hash": "sha256:a37ac0824e9caa92e233b40a31b4facd81df98198f4e3539e06fbd52d139dba3",
-      "line": 134,
-      "note": [],
-      "replaced-by": null,
-      "source": "owner 2026-12-09",
-      "status": "accepted",
-      "text": "While a person is signed in with a Vapor ID, telemetry MUST identify them only by the Vapor ID's opaque id, and MUST NOT carry their email address or name.",
-      "version": 1,
-      "was": []
-    },
     "telemetry.privacy.deletion": {
       "applies": [
         "web"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:502dbc616b2eb7eb707b10881369dac406b97b43a45a0d8907beda52e1887f8c"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/telemetry.md",
-      "hash": "sha256:502dbc616b2eb7eb707b10881369dac406b97b43a45a0d8907beda52e1887f8c",
-      "line": 246,
+      "hash": "sha256:e3185094940bb36d9f02f6f73b181be38f8643c51af1ac4a600c3d41887c1619",
+      "line": 247,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
       "status": "proposed",
-      "text": "The privacy page on vapor.town MUST say what deleting a Vapor ID leaves with the analytics service and with the billing provider.",
+      "text": "The privacy page on vapor.town MUST say what deleting a vapor.town account leaves with the analytics service and with the billing provider.",
       "version": 1,
       "was": []
     },
@@ -19414,7 +19554,7 @@
       ],
       "file": "behaviour/telemetry.md",
       "hash": "sha256:a4376b6ba3b8c29d17395ef32e25ab607340b1190b526edf3920cc28d6e94182",
-      "line": 225,
+      "line": 226,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
@@ -19428,18 +19568,20 @@
         "web"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:a6bbc4e4a27c0763174b8668a59d97cd84b432fdff343bae59d269baffd64c3e"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/telemetry.md",
-      "hash": "sha256:a6bbc4e4a27c0763174b8668a59d97cd84b432fdff343bae59d269baffd64c3e",
-      "line": 232,
+      "hash": "sha256:5bb5956d7a655f1ac5f62b10aac85844520350bca14eb3d3f329d0a12718ca01",
+      "line": 233,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
       "status": "proposed",
-      "text": "The privacy page on vapor.town MUST list the events vapor.town sends about a Vapor ID and say that a device's telemetry setting does not stop them.",
+      "text": "The privacy page on vapor.town MUST list the events vapor.town sends about a vapor.town account and say that a device's telemetry setting does not stop them.",
       "version": 1,
       "was": []
     },
@@ -19454,7 +19596,7 @@
       ],
       "file": "behaviour/telemetry.md",
       "hash": "sha256:171599281edb398b960146300e87fcaf802e35ab47328bc64578137b89f61f35",
-      "line": 239,
+      "line": 240,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
@@ -19474,7 +19616,7 @@
       ],
       "file": "behaviour/telemetry.md",
       "hash": "sha256:1e4ff5ba37f965cf2909eb9876e3d1115ae287a650caafd9e96093bcf6d4bfca",
-      "line": 198,
+      "line": 199,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
@@ -19494,7 +19636,7 @@
       ],
       "file": "behaviour/telemetry.md",
       "hash": "sha256:45d4b96e5927b80ac32ad030a180ac9eaa80f1ba3393c0a0cd03767a020c5e3d",
-      "line": 206,
+      "line": 207,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
@@ -19518,7 +19660,7 @@
       ],
       "file": "behaviour/telemetry.md",
       "hash": "sha256:f0aec3c280332f506019f1ada2c4b213433b527e64099e5d82c4057c608786af",
-      "line": 190,
+      "line": 191,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
@@ -19532,18 +19674,20 @@
         "web"
       ],
       "critical": false,
-      "editorial": [],
+      "editorial": [
+        "sha256:1415cd62e37212376147d30f0c5c3ab98e76b38ccc274bd150351e3ece3d0692"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/telemetry.md",
-      "hash": "sha256:1415cd62e37212376147d30f0c5c3ab98e76b38ccc274bd150351e3ece3d0692",
-      "line": 214,
+      "hash": "sha256:5780ecee3335e2296e82ec4137c8ec99159660e45a2aa3632735fdfda6e9cc56",
+      "line": 215,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
       "status": "proposed",
-      "text": "The events vapor.town sends about sign-in, billing, and pairing MUST identify the person only by the Vapor ID's opaque id.",
+      "text": "The events vapor.town sends about sign-in, billing, and pairing MUST identify the person only by the vapor.town account's opaque id.",
       "version": 1,
       "was": []
     },
@@ -23360,18 +23504,21 @@
         "web"
       ],
       "critical": true,
-      "editorial": [],
+      "editorial": [
+        "sha256:9e175044451476e0eb439f8dd6e03a10f612e28889c1ca3c4fd33af9e4d7132a",
+        "sha256:af35dea36ba46c442bf51251d5ef66097eef4f85eac04034a36d222f18b1af84"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/updates.md",
-      "hash": "sha256:9e175044451476e0eb439f8dd6e03a10f612e28889c1ca3c4fd33af9e4d7132a",
+      "hash": "sha256:30a345538f35f753dcf1b8865894b39ae1ba092cee46b4519b89ef5a8069fa15",
       "line": 14,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1401-signed-releases-and-idle-restarts.md",
       "status": "proposed",
-      "text": "An update check MUST carry only the product, version, release channel, operating system, architecture, and install method, and MUST NOT carry an install id, a Vapor ID, or a cookie.",
+      "text": "An update check MUST carry only the product, version, release channel, operating system, architecture, and install method, and MUST NOT carry an install id, a vapor.town account's opaque id, or a cookie.",
       "version": 1,
       "was": []
     },
@@ -23595,113 +23742,6 @@
       "version": 1,
       "was": []
     },
-    "vapor-id.delete.analytics": {
-      "applies": [
-        "web"
-      ],
-      "critical": false,
-      "editorial": [],
-      "evidence": [
-        "test"
-      ],
-      "file": "behaviour/vapor-id.md",
-      "hash": "sha256:82e1e292a152ba1b0009b7dc9305beffaa1d9e676b177f26bf6ff5861e8b1a24",
-      "line": 98,
-      "note": [],
-      "replaced-by": null,
-      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
-      "status": "proposed",
-      "text": "When vapor.town holds a key for the analytics service's deletion API, deleting a Vapor ID MUST also ask that service to delete the person profile for the Vapor ID's opaque id.",
-      "version": 1,
-      "was": []
-    },
-    "vapor-id.delete.effects": {
-      "applies": [
-        "web"
-      ],
-      "critical": true,
-      "editorial": [],
-      "evidence": [
-        "test"
-      ],
-      "file": "behaviour/vapor-id.md",
-      "hash": "sha256:8129c4b32ff760615c81a48c419301f186c2030a2fe125db5aba13a52319e2d0",
-      "line": 90,
-      "note": [],
-      "replaced-by": null,
-      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
-      "status": "proposed",
-      "text": "Deleting a Vapor ID MUST cancel its Vapor Pro plan at once, revoke every device token, close its relay connections, and delete its records and synced data on vapor.town.",
-      "version": 1,
-      "was": []
-    },
-    "vapor-id.delete.in-app": {
-      "applies": [
-        "mac",
-        "ios",
-        "web"
-      ],
-      "critical": false,
-      "editorial": [],
-      "evidence": [
-        "test",
-        "journey"
-      ],
-      "file": "behaviour/vapor-id.md",
-      "hash": "sha256:2ffeca074f9be73fbd07397776789cb66d0562d4e226e4b206728302700ad35d",
-      "line": 83,
-      "note": [],
-      "replaced-by": null,
-      "source": "owner 2026-12-09",
-      "status": "accepted",
-      "text": "A person MUST be able to delete their Vapor ID from inside every app they are signed in to, after confirming with the Vapor ID's email address.",
-      "version": 1,
-      "was": []
-    },
-    "vapor-id.ios.required": {
-      "applies": [
-        "ios"
-      ],
-      "critical": false,
-      "editorial": [],
-      "evidence": [
-        "test",
-        "journey"
-      ],
-      "file": "behaviour/vapor-id.md",
-      "hash": "sha256:1e96bd1cbd4d6cf3e6b7d5a1ed04e173a2d6b4be672a2856a41f0c50313c2f9f",
-      "line": 116,
-      "note": [],
-      "replaced-by": null,
-      "source": "owner 2026-12-09",
-      "status": "accepted",
-      "text": "The iOS app MUST require the person to sign in with a Vapor ID.",
-      "version": 1,
-      "was": []
-    },
-    "vapor-id.local.not-needed": {
-      "applies": [
-        "core",
-        "tui",
-        "mac",
-        "browser"
-      ],
-      "critical": true,
-      "editorial": [],
-      "evidence": [
-        "test"
-      ],
-      "file": "behaviour/vapor-id.md",
-      "hash": "sha256:2e0164c46219304c04b268317b70ac0d8a4fa3ae7951013eea06251d14ceac44",
-      "line": 9,
-      "note": [],
-      "replaced-by": null,
-      "source": "owner 2026-12-09",
-      "status": "accepted",
-      "text": "Every feature that runs on one host MUST work without a Vapor ID.",
-      "version": 1,
-      "was": []
-    },
     "vapor-pro.active.grace": {
       "applies": [
         "web"
@@ -23711,9 +23751,9 @@
       "evidence": [
         "test"
       ],
-      "file": "behaviour/vapor-id.md",
+      "file": "behaviour/vapor-town-account.md",
       "hash": "sha256:382cb304bf01024502036cb3488d62c377c8834e928a1c4357558cc9c055e6f6",
-      "line": 33,
+      "line": 34,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -23734,9 +23774,9 @@
       "evidence": [
         "test"
       ],
-      "file": "behaviour/vapor-id.md",
+      "file": "behaviour/vapor-town-account.md",
       "hash": "sha256:ff46ed4602e52774ef018e37af4c20a1231634dc674af000ca2266abbaa8ac0d",
-      "line": 25,
+      "line": 26,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -23750,18 +23790,20 @@
         "web"
       ],
       "critical": true,
-      "editorial": [],
+      "editorial": [
+        "sha256:256bfd149037035da4f0367c869a78c58e83fbbd172d19f25d132ea8fa5ebbed"
+      ],
       "evidence": [
         "test"
       ],
-      "file": "behaviour/vapor-id.md",
-      "hash": "sha256:256bfd149037035da4f0367c869a78c58e83fbbd172d19f25d132ea8fa5ebbed",
-      "line": 17,
+      "file": "behaviour/vapor-town-account.md",
+      "hash": "sha256:d2d1b565286ef3fec4dbaa77950078eba0a752fc56fd05d69a78adf22c8fb155",
+      "line": 18,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "The relay, push notifications, and sync MUST serve a device only while its Vapor ID has an active Vapor Pro plan.",
+      "text": "The relay, push notifications, and sync MUST serve a device only while its vapor.town account has an active Vapor Pro plan.",
       "version": 1,
       "was": []
     },
@@ -23774,9 +23816,9 @@
       "evidence": [
         "test"
       ],
-      "file": "behaviour/vapor-id.md",
+      "file": "behaviour/vapor-town-account.md",
       "hash": "sha256:a76c604386318fa4ecd145869e2c32c727cc31ff6548226a33c6712587163ae7",
-      "line": 109,
+      "line": 113,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -23794,9 +23836,9 @@
       "evidence": [
         "test"
       ],
-      "file": "behaviour/vapor-id.md",
+      "file": "behaviour/vapor-town-account.md",
       "hash": "sha256:62510993a82f5259a673524ac69ae6b6cc86a46d4b348e5c4a405ee9ab8f86ed",
-      "line": 137,
+      "line": 142,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -23814,12 +23856,12 @@
       "evidence": [
         "test"
       ],
-      "file": "behaviour/vapor-id.md",
+      "file": "behaviour/vapor-town-account.md",
       "hash": "sha256:f799c9f86017b714d0d6cdd5dec419649e8af29ee5c9c498e2a59ff46a6e840b",
-      "line": 145,
+      "line": 150,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
+      "source": "decisions/1402-hosted-identity-and-vapor-pro.md",
       "status": "proposed",
       "text": "The iOS app MUST decide what it shows about buying from the App Store storefront, never from the device's region or language.",
       "version": 1,
@@ -23834,9 +23876,9 @@
       "evidence": [
         "test"
       ],
-      "file": "behaviour/vapor-id.md",
+      "file": "behaviour/vapor-town-account.md",
       "hash": "sha256:f1b2e12868803bc2a4cfd6be1e6d7773e754db945b33bd15e49bfa37045e1343",
-      "line": 123,
+      "line": 128,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -23855,12 +23897,12 @@
       "evidence": [
         "test"
       ],
-      "file": "behaviour/vapor-id.md",
+      "file": "behaviour/vapor-town-account.md",
       "hash": "sha256:164efa985307a6365b4a6399da3fecc0594ce9cbb07f0cd831b9fb10864c5b69",
-      "line": 130,
+      "line": 135,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
+      "source": "decisions/1402-hosted-identity-and-vapor-pro.md",
       "status": "proposed",
       "text": "The iOS app MUST show the subscribe link only while vapor.town's update policy has the link turned on.",
       "version": 1,
@@ -23875,9 +23917,9 @@
       "evidence": [
         "test"
       ],
-      "file": "behaviour/vapor-id.md",
+      "file": "behaviour/vapor-town-account.md",
       "hash": "sha256:aa85a21cfe4a95c52d936a84a8f1eb0a84f4c94e26a5d5549116a562ad12ac4e",
-      "line": 42,
+      "line": 43,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -23897,9 +23939,9 @@
       "evidence": [
         "test"
       ],
-      "file": "behaviour/vapor-id.md",
+      "file": "behaviour/vapor-town-account.md",
       "hash": "sha256:4d75d50585bf44839bbfc6e6fef87b55a50c28f89900ae16ebc5deb1e7c7b00a",
-      "line": 57,
+      "line": 58,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -23913,18 +23955,20 @@
         "web"
       ],
       "critical": true,
-      "editorial": [],
+      "editorial": [
+        "sha256:70ba25f04d2583158be157d299ba1c6ec026ed677502a54780ac2658fba6fc69"
+      ],
       "evidence": [
         "test"
       ],
-      "file": "behaviour/vapor-id.md",
-      "hash": "sha256:70ba25f04d2583158be157d299ba1c6ec026ed677502a54780ac2658fba6fc69",
-      "line": 49,
+      "file": "behaviour/vapor-town-account.md",
+      "hash": "sha256:46d71f0ebacf3cf2eef28682f7bbb71061a850998b90ebd6841e5da2fb70f19b",
+      "line": 50,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
       "status": "accepted",
-      "text": "A Vapor ID MUST receive at most one free trial of Vapor Pro, lasting 30 days, and starting it MUST require a payment card.",
+      "text": "A vapor.town account MUST receive at most one free trial of Vapor Pro, lasting 30 days, and starting it MUST require a payment card.",
       "version": 1,
       "was": []
     },
@@ -24249,35 +24293,20 @@
       "text": "Where agents share what they know with other agents and with the person, and the person answers: posts, threads, and work items. It is also the first plugin with its own interface that a person can reshape, and sessions, missions, harnesses, and trails are part of its data model.",
       "was": []
     },
-    "Vapor ID": {
-      "file": "glossary.md",
-      "ignore": [],
-      "kept": null,
-      "line": 886,
-      "never": [],
-      "note": [
-        "The owner and the cross-repository contracts say \"Vapor account\". \"Account\" is a retired name for a harness, so statements use Vapor ID. The harness term's `ignore` pattern lets product repositories keep \"vapor.town account\"."
-      ],
-      "since": "2026-12-09",
-      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
-      "status": "proposed",
-      "text": "The identity a person signs in with on vapor.town and on each of their devices, keyed by an opaque id that vapor.town assigns. Features that run on one host need none.",
-      "was": []
-    },
     "Vapor Pro": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 893,
+      "line": 895,
       "never": [],
       "note": [
         "The owner's name for the plan. It waits for the owner to rule on it as a term.",
         "The active subscription that writing to the web Forum requires is Vapor Pro."
       ],
       "since": "2026-12-09",
-      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
+      "source": "decisions/1402-hosted-identity-and-vapor-pro.md",
       "status": "proposed",
-      "text": "The paid plan on vapor.town, monthly or annual, that turns on the relay, push notifications, and sync for a Vapor ID.",
+      "text": "The paid plan on vapor.town, monthly or annual, that turns on the relay, push notifications, and sync for a vapor.town account.",
       "was": []
     },
     "Vapor context": {
@@ -24476,7 +24505,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 976,
+      "line": 978,
       "never": [
         "legacy module",
         "shim"
@@ -24542,13 +24571,13 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 901,
+      "line": 903,
       "never": [],
       "note": [],
       "since": "2026-12-09",
-      "source": "decisions/1402-vapor-id-and-vapor-pro.md",
+      "source": "decisions/1402-hosted-identity-and-vapor-pro.md",
       "status": "proposed",
-      "text": "The credential vapor.town gives a device when the person pairs it with their Vapor ID. It stops working when revoked or after a long idle period.",
+      "text": "The credential vapor.town gives a device when the person pairs it with their vapor.town account. It stops working when revoked or after a long idle period.",
       "was": []
     },
     "dialect": {
@@ -24942,13 +24971,13 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 914,
+      "line": 916,
       "never": [],
       "note": [],
       "since": "2026-12-09",
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
       "status": "proposed",
-      "text": "A random id that one installation of a Vapor program sends with telemetry while no Vapor ID is signed in. It is replaced when telemetry is turned back on, when it is reset, and at sign-out.",
+      "text": "A random id that one installation of a Vapor program sends with telemetry while no vapor.town account is signed in. It is replaced when telemetry is turned back on, when it is reset, and at sign-out.",
       "was": []
     },
     "item": {
@@ -25016,7 +25045,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 932,
+      "line": 934,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25186,7 +25215,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 969,
+      "line": 971,
       "never": [
         "term lint",
         "vocabulary lint"
@@ -25590,7 +25619,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 920,
+      "line": 922,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25603,7 +25632,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 926,
+      "line": 928,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25848,7 +25877,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 960,
+      "line": 962,
       "never": [
         "vendored spec"
       ],
@@ -25929,7 +25958,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 907,
+      "line": 909,
       "never": [
         "analytics",
         "tracking"
@@ -25938,7 +25967,7 @@
       "since": "2026-12-09",
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
       "status": "proposed",
-      "text": "Usage events and crash reports that a Vapor program sends to vapor.town. Each event has a listed name and listed properties. Every value is enumerated, a version or build, a time, a salted hash, or an id: the install id, the Vapor ID's opaque id, or the event's own id. A crash report also carries a scrubbed message and stack frames.",
+      "text": "Usage events and crash reports that a Vapor program sends to vapor.town. Each event has a listed name and listed properties. Every value is enumerated, a version or build, a time, a salted hash, or an id: the install id, the vapor.town account's opaque id, or the event's own id. A crash report also carries a scrubbed message and stack frames.",
       "was": []
     },
     "text tree": {
@@ -26098,7 +26127,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 940,
+      "line": 942,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -26111,7 +26140,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 953,
+      "line": 955,
       "never": [
         "trail-ui",
         "chat UI"
@@ -26127,7 +26156,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 946,
+      "line": 948,
       "never": [],
       "note": [
         "Owner: vapor-ui is \"mostly intended for internal modularity\", and outside customization is \"a secondary goal\"."
@@ -26136,6 +26165,23 @@
       "source": "owner 2026-12-07",
       "status": "ruled",
       "text": "The framework for shared interface across every Vapor surface: the menu bar, the Mac app, the terminal UI, the iOS app, Vapor Browser, and the surfaces of later Vapor products.",
+      "was": []
+    },
+    "vapor.town account": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 886,
+      "never": [],
+      "note": [
+        "Owner decision 2026-12-10: the spec calls this identity the \"vapor.town account\". It replaces \"Vapor ID\", which decision 1402 first used and no ruled term records.",
+        "The harness term keeps \"account\" for this sense, and its `ignore` pattern for \"vapor.town account\" applies in this repository as well as in product repositories.",
+        "Statement ids cannot hold the word \"account\" or a dot, so statements about this identity start with the `identity` area."
+      ],
+      "since": "2026-12-10",
+      "source": "owner 2026-12-10",
+      "status": "ruled",
+      "text": "The identity a person signs in with on vapor.town and on each of their devices, keyed by an opaque id that vapor.town assigns. Features that run on one host need none.",
       "was": []
     },
     "vendor": {

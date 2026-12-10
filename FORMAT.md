@@ -41,7 +41,7 @@ One AI subscription profile set up on a machine. Two Codex logins are two Codex 
 - ignore: \baccount (email|login)\b
 ```
 
-The word inside the brackets is the canonical name. It may hold spaces (`term[needs you]`). Names are unique without regard to case or to the difference between a space and a hyphen, so `term[needs you]` and `term[needs-you]` are the same name. A retired name belongs to one term and is never the name of a current term.
+The word inside the brackets is the canonical name. It may hold spaces (`term[needs you]`) and dots inside a word (`term[vapor.town account]`). Names are unique without regard to case or to the difference between a space and a hyphen, so `term[needs you]` and `term[needs-you]` are the same name. A retired name belongs to one term and is never the name of a current term.
 
 | Key | Count | Value |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ The word inside the brackets is the canonical name. It may hold spaces (`term[ne
 
 A retired name is one lowercase word. The name check splits identifiers into words (`AccountRecord`, `account_id`, and `accounts` each contain `account`), so it counts the word wherever it appears as a whole word of an identifier or of prose. It also counts the names of files and directories (`tasks.rs`, `AccountsView/`), each once, at line 0 of that path. Only `ruled` terms are gated.
 
-In this repository, no term name or statement id holds a retired name of a ruled term, and neither do the text of any term or statement or any field except `was`, `kept`, `note`, and `ignore`, outside quotation marks. `ignore` patterns apply only to product repositories.
+In this repository, no term name or statement id holds a retired name of a ruled term, and neither do the text of any term or statement or any field except `was`, `kept`, `note`, and `ignore`, outside quotation marks. A use that lies inside a match of the owning term's `ignore` patterns is not counted here either, so a term name or text may say "vapor.town account" where the harness term keeps that sense. Statement ids are checked without `ignore` patterns.
 
 ### Statements
 

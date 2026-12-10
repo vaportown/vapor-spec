@@ -1,13 +1,14 @@
-# Vapor ID and Vapor Pro
+# The vapor.town account and Vapor Pro
 
-A person uses Vapor on one host with no sign-in. A Vapor ID and an active Vapor Pro plan turn on the features that run on vapor.town: the relay, push notifications, and sync. vapor.town alone decides whether Vapor Pro is active. Decision 1402 explains each choice.
+A person uses Vapor on one host with no sign-in. A vapor.town account and an active Vapor Pro plan turn on the features that run on vapor.town: the relay, push notifications, and sync. vapor.town alone decides whether Vapor Pro is active. Decision 1402 explains each choice.
 
 ## Local use and hosted features
 
 The hosted features are the relay, push notifications, sync, and writing to the web Forum. The active subscription that `forum.web.subscribers-write` requires is Vapor Pro.
 
-spec[vapor-id.local.not-needed]
-Every feature that runs on one host MUST work without a Vapor ID.
+spec[identity.local.not-needed]
+Every feature that runs on one host MUST work without a vapor.town account.
+- was: vapor-id.local.not-needed
 - status: accepted
 - source: owner 2026-12-09
 - applies: core, tui, mac, browser
@@ -15,7 +16,7 @@ Every feature that runs on one host MUST work without a Vapor ID.
 - critical: yes
 
 spec[vapor-pro.hosted.required]
-The relay, push notifications, and sync MUST serve a device only while its Vapor ID has an active Vapor Pro plan.
+The relay, push notifications, and sync MUST serve a device only while its vapor.town account has an active Vapor Pro plan.
 - status: accepted
 - source: owner 2026-12-09
 - applies: web
@@ -47,7 +48,7 @@ Vapor Pro MUST be offered as a monthly plan and as an annual plan.
 - evidence: test
 
 spec[vapor-pro.trial.once]
-A Vapor ID MUST receive at most one free trial of Vapor Pro, lasting 30 days, and starting it MUST require a payment card.
+A vapor.town account MUST receive at most one free trial of Vapor Pro, lasting 30 days, and starting it MUST require a payment card.
 - status: accepted
 - source: owner 2026-12-09
 - applies: web
@@ -74,31 +75,34 @@ A device token MUST stop working when it is revoked or when it has not been used
 spec[device-token.expired-as-revoked]
 When vapor.town reports that a device token has expired, the client MUST delete the token and ask the person to pair the device again, as it does for a revoked token.
 - status: proposed
-- source: decisions/1402-vapor-id-and-vapor-pro.md
+- source: decisions/1402-hosted-identity-and-vapor-pro.md
 - applies: core, mac, ios, browser
 - evidence: test
 
-## Deleting a Vapor ID
+## Deleting a vapor.town account
 
-spec[vapor-id.delete.in-app]
-A person MUST be able to delete their Vapor ID from inside every app they are signed in to, after confirming with the Vapor ID's email address.
+spec[identity.delete.in-app]
+A person MUST be able to delete their vapor.town account from inside every app they are signed in to, after confirming with the vapor.town account's email address.
+- was: vapor-id.delete.in-app
 - status: accepted
 - source: owner 2026-12-09
 - applies: mac, ios, web
 - evidence: test, journey
 
-spec[vapor-id.delete.effects]
-Deleting a Vapor ID MUST cancel its Vapor Pro plan at once, revoke every device token, close its relay connections, and delete its records and synced data on vapor.town.
+spec[identity.delete.effects]
+Deleting a vapor.town account MUST cancel its Vapor Pro plan at once, revoke every device token, close its relay connections, and delete its records and synced data on vapor.town.
+- was: vapor-id.delete.effects
 - status: proposed
-- source: decisions/1402-vapor-id-and-vapor-pro.md
+- source: decisions/1402-hosted-identity-and-vapor-pro.md
 - applies: web
 - evidence: test
 - critical: yes
 
-spec[vapor-id.delete.analytics]
-When vapor.town holds a key for the analytics service's deletion API, deleting a Vapor ID MUST also ask that service to delete the person profile for the Vapor ID's opaque id.
+spec[identity.delete.analytics]
+When vapor.town holds a key for the analytics service's deletion API, deleting a vapor.town account MUST also ask that service to delete the person profile for the vapor.town account's opaque id.
+- was: vapor-id.delete.analytics
 - status: proposed
-- source: decisions/1402-vapor-id-and-vapor-pro.md
+- source: decisions/1402-hosted-identity-and-vapor-pro.md
 - applies: web
 - evidence: test
 
@@ -113,8 +117,9 @@ The iOS app MUST be free on every storefront and MUST NOT offer an in-app purcha
 - applies: ios
 - evidence: test
 
-spec[vapor-id.ios.required]
-The iOS app MUST require the person to sign in with a Vapor ID.
+spec[identity.ios.required]
+The iOS app MUST require the person to sign in with a vapor.town account.
+- was: vapor-id.ios.required
 - status: accepted
 - source: owner 2026-12-09
 - applies: ios
@@ -130,7 +135,7 @@ On the United States storefront, the iOS app MUST show one link that opens vapor
 spec[vapor-pro.ios.us-link-switch]
 The iOS app MUST show the subscribe link only while vapor.town's update policy has the link turned on.
 - status: proposed
-- source: decisions/1402-vapor-id-and-vapor-pro.md
+- source: decisions/1402-hosted-identity-and-vapor-pro.md
 - applies: ios, web
 - evidence: test
 
@@ -145,7 +150,7 @@ On every storefront other than the United States, the iOS app MUST NOT show a pr
 spec[vapor-pro.ios.storefront-decides]
 The iOS app MUST decide what it shows about buying from the App Store storefront, never from the device's region or language.
 - status: proposed
-- source: decisions/1402-vapor-id-and-vapor-pro.md
+- source: decisions/1402-hosted-identity-and-vapor-pro.md
 - applies: ios
 - evidence: test
 - critical: yes

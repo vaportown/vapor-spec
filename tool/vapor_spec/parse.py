@@ -24,7 +24,7 @@ STATEMENT_STATUSES = ("accepted", "proposed", "retired")
 SEGMENT = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 SEGMENT_RE = re.compile(r"^%s$" % SEGMENT)
 ID_RE = re.compile(r"^%s(?:\.%s){1,3}$" % (SEGMENT, SEGMENT))
-TERM_NAME_RE = re.compile(r"^[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*$")
+TERM_NAME_RE = re.compile(r"^[A-Za-z0-9]+(?:[ .-][A-Za-z0-9]+)*$")
 RETIRED_NAME_RE = re.compile(r"^[a-z]+$")
 HEADING_RE = re.compile(r"^#{1,6}(?:[ \t]|$)")
 MARKER_LINE_RE = re.compile(r"^(term|spec)\[([^\[\]]*)\]$")
@@ -300,7 +300,7 @@ def term_from_raw(raw: RawEntry):
     problems = []
     if not TERM_NAME_RE.match(raw.inner):
         problems.append(Problem(
-            raw.file, raw.line, "term name \"%s\" must be letters and digits, joined by single spaces or hyphens" % raw.inner,
+            raw.file, raw.line, "term name \"%s\" must be letters and digits, joined by single spaces, hyphens, or dots" % raw.inner,
             "rename the term inside the brackets", malformed=True))
     values, more = _collect(raw, TERM_KEYS, label)
     problems += more

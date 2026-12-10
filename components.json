@@ -14,5 +14,5 @@
     "guides": {"repositories": ["vaportown/.github"], "is": "The org style guides and shared repository instructions"},
     "spec": {"repositories": ["vaportown/vapor-spec"], "is": "This repository and its tool"}
   },
-  "areas": ["naming", "onboarding", "routing", "ui", "markdown", "plugin", "spec", "helper", "summary", "settings", "search", "update", "vocabulary", "evolve", "describe", "list", "placement", "transfer", "limits", "view", "sync", "crypto"]
+  "areas": ["naming", "onboarding", "routing", "ui", "markdown", "plugin", "spec", "helper", "summary", "settings", "search", "update", "vocabulary", "evolve", "describe", "list", "placement", "transfer", "limits", "view", "sync", "crypto", "identity"]
 }

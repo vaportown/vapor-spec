@@ -90,7 +90,7 @@ Eight statements are retired, six in `missions.md`, one in `missions-and-session
 | [`naming.md`](behaviour/naming.md) | One name per concept, renames, wire formats, and old names that keep working | 6 | 33 |
 | [`telemetry.md`](behaviour/telemetry.md) | Telemetry: the notice and opt-outs, what an event may carry, identity, crash reports, and the proxy on vapor.town, and the privacy page | 4 | 25 |
 | [`updates.md`](behaviour/updates.md) | The update check, the signed release manifest and key ring, installing a release, how the apps update, and restarting the daemon | 5 | 13 |
-| [`vapor-id.md`](behaviour/vapor-id.md) | Vapor ID and Vapor Pro: what needs a sign-in, plans and the trial, device tokens, deletion, and the iOS app | 13 | 5 |
+| [`vapor-town-account.md`](behaviour/vapor-town-account.md) | The vapor.town account and Vapor Pro: what needs a sign-in, plans and the trial, device tokens, deletion, and the iOS app | 13 | 5 |
 | [`spec.md`](behaviour/spec.md) | This repository: the spec pin, the check, and how Vapor describes itself | 2 | 9 |
 | [`sync.md`](behaviour/sync.md) | Sync of session records: what leaves the device, what a host keeps of its own records, and what released apps read | 0 | 3 |
 | Total | | 211 | 890 |

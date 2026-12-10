@@ -227,13 +227,25 @@ def _rules(spec: Spec) -> None:
                     "name the current id of the statement that took over"))
 
     # Retired names of ruled terms may not appear in any entry's text.
+    # A use inside a match of the owning term's `ignore` patterns is a sense the
+    # glossary keeps, such as "vapor.town account", and is not counted.
     ruled = [(name, term) for term in spec.terms if term.status == "ruled" for name, _ in term.was]
+    kept = {}
+    for _, term in ruled:
+        if term.name not in kept:
+            patterns = []
+            for value, _ in term.ignore:
+                try:
+                    patterns.append(re.compile(value))
+                except re.error:
+                    pass  # parse already reported it
+            kept[term.name] = patterns
     if ruled:
         for entry in list(spec.terms) + list(spec.statements):
             own = entry.name if isinstance(entry, Term) else entry.id
-            for word, _, _ in words(own):
+            for word, a, b in words(own):
                 for name, owner in ruled:
-                    if matches(word, name):
+                    if matches(word, name) and not _inside_match(kept[owner.name], own, a, b):
                         kind = "term name" if isinstance(entry, Term) else "id"
                         problems.append(Problem(
                             entry.file, entry.line, "%s %s holds the retired name \"%s\"" % (kind, own, name),
@@ -245,12 +257,21 @@ def _rules(spec: Spec) -> None:
             for number, text in lines:
                 for word, a, b in words(blank_quotes(text)):
                     for name, owner in ruled:
-                        if matches(word, name):
+                        if matches(word, name) and not _inside_match(kept[owner.name], text, a, b):
                             problems.append(Problem(
                                 entry.file, number,
                                 "retired name \"%s\" in %s: \"%s\"" % (name, label, _context(text, a, b)),
                                 "write \"%s\", or put the word in quotation marks when the text quotes the old name" % owner.name,
                                 detail="glossary: %s (was \"%s\" until %s)" % (owner.name, name, owner.since)))
+
+
+def _inside_match(patterns, text: str, a: int, b: int) -> bool:
+    """True when a match of one of the patterns covers text[a:b]."""
+    for p in patterns:
+        for x in p.finditer(text):
+            if x.start() <= a and b <= x.end() and x.end() > x.start():
+                return True
+    return False
 
 
 def term_key(name: str) -> str:

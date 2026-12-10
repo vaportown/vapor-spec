@@ -75,7 +75,7 @@ A Vapor program MUST send only events whose names are on the telemetry allowlist
 - critical: yes
 
 spec[telemetry.event.enumerated]
-Every property value in a telemetry event MUST be an enumerated value, a version or build, a duration bucket, a time, a salted hash, the install id, the Vapor ID's opaque id, or the event's own random id. No value MUST be free text, except a crash report's scrubbed message and stack frames under `telemetry.crash.scrubbed` and `telemetry.crash.frames`.
+Every property value in a telemetry event MUST be an enumerated value, a version or build, a duration bucket, a time, a salted hash, the install id, the vapor.town account's opaque id, or the event's own random id. No value MUST be free text, except a crash report's scrubbed message and stack frames under `telemetry.crash.scrubbed` and `telemetry.crash.frames`.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
 - applies: core, tui, mac, ios, browser, web
@@ -131,8 +131,9 @@ A Vapor program MUST send its daily active event at most once per day, counted i
 
 ## Identity
 
-spec[telemetry.identity.vapor-id-only]
-While a person is signed in with a Vapor ID, telemetry MUST identify them only by the Vapor ID's opaque id, and MUST NOT carry their email address or name.
+spec[telemetry.identity.opaque-id-only]
+While a person is signed in with a vapor.town account, telemetry MUST identify them only by the vapor.town account's opaque id, and MUST NOT carry their email address or name.
+- was: telemetry.identity.vapor-id-only
 - status: accepted
 - source: owner 2026-12-09
 - applies: core, tui, mac, ios, browser, web
@@ -140,14 +141,14 @@ While a person is signed in with a Vapor ID, telemetry MUST identify them only b
 - critical: yes
 
 spec[telemetry.identity.anonymous]
-While no Vapor ID is signed in, telemetry MUST carry only the install id as its identity and MUST NOT create a person profile.
+While no vapor.town account is signed in, telemetry MUST carry only the install id as its identity and MUST NOT create a person profile.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
 - applies: core, tui, mac, ios, browser
 - evidence: test
 
 spec[telemetry.identity.link-once]
-When a person signs in with a Vapor ID, a Vapor program MUST link its install id to the Vapor ID's opaque id once, and then send the opaque id while signed in.
+When a person signs in with a vapor.town account, a Vapor program MUST link its install id to the vapor.town account's opaque id once, and then send the opaque id while signed in.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
 - applies: core, mac, ios, browser
@@ -212,7 +213,7 @@ vapor.town MUST NOT forward the sender's network address, cookies, or a location
 - critical: yes
 
 spec[telemetry.proxy.server-events]
-The events vapor.town sends about sign-in, billing, and pairing MUST identify the person only by the Vapor ID's opaque id.
+The events vapor.town sends about sign-in, billing, and pairing MUST identify the person only by the vapor.town account's opaque id.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
 - applies: web
@@ -230,7 +231,7 @@ The privacy page on vapor.town MUST list every telemetry event, every property i
 - evidence: test
 
 spec[telemetry.privacy.server-events]
-The privacy page on vapor.town MUST list the events vapor.town sends about a Vapor ID and say that a device's telemetry setting does not stop them.
+The privacy page on vapor.town MUST list the events vapor.town sends about a vapor.town account and say that a device's telemetry setting does not stop them.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
 - applies: web
@@ -244,7 +245,7 @@ The privacy page on vapor.town MUST say that the update check runs while telemet
 - evidence: test
 
 spec[telemetry.privacy.deletion]
-The privacy page on vapor.town MUST say what deleting a Vapor ID leaves with the analytics service and with the billing provider.
+The privacy page on vapor.town MUST say what deleting a vapor.town account leaves with the analytics service and with the billing provider.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
 - applies: web
