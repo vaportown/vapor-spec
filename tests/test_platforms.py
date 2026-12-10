@@ -54,6 +54,17 @@ class PlatformTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "architecture"):
                 platforms.validate(matrix)
 
+    def test_android_kotlin_compiles_for_arm64_without_certifying_phone_execution(self):
+        self.assertIn("Build checked", platforms.table(self.matrix, "sdk", "android-arm64"))
+        self.assertIn("Requested", platforms.table(self.matrix, "sdk", "android"))
+        for kind, target in (("compile", "android"), ("runtime", "android-arm64"),
+                             ("emulator", "android-arm64"), ("device", "android-arm64")):
+            matrix = copy.deepcopy(self.matrix)
+            proof = next(p for p in matrix["evidence"] if p["id"] == "android-arm64-kotlin")
+            proof.update(kind=kind, platforms=[target])
+            with self.assertRaises(ValueError):
+                platforms.validate(matrix)
+
     def test_sdk_claim_requires_the_correct_abi_job_and_actual_slices(self):
         self.assertIn("Library only.", platforms.table(self.matrix, "sdk", "ios"))
         for change in ("archive", "intel", "job"):
