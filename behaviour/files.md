@@ -78,6 +78,13 @@ A Vapor file's bytes MUST NOT change after it is stored. A changed version MUST 
 - applies: core
 - evidence: test
 
+spec[files.placement.by-kind]
+The person MUST be able to see and change where each kind of file is kept. The choices are every desktop, on open, or only on the device that made the file.
+- status: proposed
+- source: decisions/2100-local-files-and-trash.md
+- applies: core, mac, ios
+- evidence: test
+
 spec[files.desktop.local-copy]
 A desktop device MUST keep a whole local copy of every Vapor file it holds, readable by path, and MUST hold every file whose placement says every desktop.
 - status: accepted
@@ -86,7 +93,7 @@ A desktop device MUST keep a whole local copy of every Vapor file it holds, read
 - evidence: test
 
 spec[files.free.local]
-Every Vapor feature that makes files MUST support keeping and exporting them on the device with a free plan.
+Every Vapor feature that makes files MUST work locally without signing in or paying. The person MUST be able to export the files.
 - status: proposed
 - source: decisions/2100-local-files-and-trash.md
 - applies: core, mac, ios
@@ -102,7 +109,7 @@ A Vapor file MUST be removed only as the result of a person's deletion or of a r
 - note: Agents can call the person's routes with the local token. Their deletions are attributed and pass through the same trash, notice, and pause.
 
 spec[files.delete.through-trash]
-Every deletion and every expiry of a Vapor file MUST put it in the trash, and Vapor MUST remove it only after the person has been shown it in a notice and at least thirty days have passed, unless the person chose to delete it at once in the Vapor app.
+A deletion or expiry MUST put the file in the trash. Routine removal MUST wait for both 30 days in the trash and seven days after a notice shown to the person naming that file. Only the person can choose immediate removal in the Vapor app.
 - status: proposed
 - source: decisions/2100-local-files-and-trash.md
 - applies: core, mac, ios
@@ -110,7 +117,7 @@ Every deletion and every expiry of a Vapor file MUST put it in the trash, and Va
 - critical: yes
 
 spec[files.delete.mass-pause]
-When an actor or device reaches the daily threshold for the number or size of files moved to the trash, Vapor MUST pause every permanent removal until the person decides.
+Vapor MUST count distinct files and their bytes moved to the trash across all actors and devices over the past day. Reaching either threshold MUST pause routine removal until the person confirms or restores.
 - status: proposed
 - source: decisions/2100-local-files-and-trash.md
 - applies: core, mac, ios

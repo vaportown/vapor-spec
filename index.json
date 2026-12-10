@@ -4728,13 +4728,13 @@
         "model"
       ],
       "file": "behaviour/files.md",
-      "hash": "sha256:13122eb7e7810b476013dbf1e5b664e23f80fda788a77b724372ee70f38a9245",
-      "line": 112,
+      "hash": "sha256:6e917681816744cf3fd568419acf7bbd5eae847dc949a653bb081f352137c7a8",
+      "line": 119,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2100-local-files-and-trash.md",
       "status": "proposed",
-      "text": "When an actor or device reaches the daily threshold for the number or size of files moved to the trash, Vapor MUST pause every permanent removal until the person decides.",
+      "text": "Vapor MUST count distinct files and their bytes moved to the trash across all actors and devices over the past day. Reaching either threshold MUST pause routine removal until the person confirms or restores.",
       "version": 1,
       "was": []
     },
@@ -4753,7 +4753,7 @@
       ],
       "file": "behaviour/files.md",
       "hash": "sha256:8a4eece2b5531501697b2ec8ae90d0bd5f6b14f830be6ea7644dba2c3a7c1192",
-      "line": 95,
+      "line": 102,
       "note": [
         "Agents can call the person's routes with the local token. Their deletions are attributed and pass through the same trash, notice, and pause."
       ],
@@ -4777,13 +4777,13 @@
         "model"
       ],
       "file": "behaviour/files.md",
-      "hash": "sha256:0320fe09b4594289ad3a3cfe86e14ab02dc3563c52db77fc098468a51927ae64",
-      "line": 104,
+      "hash": "sha256:08fc4c122da74153816b81f50b37cb4845fc90b87e3b949089f78c47579e9c52",
+      "line": 111,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2100-local-files-and-trash.md",
       "status": "proposed",
-      "text": "Every deletion and every expiry of a Vapor file MUST put it in the trash, and Vapor MUST remove it only after the person has been shown it in a notice and at least thirty days have passed, unless the person chose to delete it at once in the Vapor app.",
+      "text": "A deletion or expiry MUST put the file in the trash. Routine removal MUST wait for both 30 days in the trash and seven days after a notice shown to the person naming that file. Only the person can choose immediate removal in the Vapor app.",
       "version": 1,
       "was": []
     },
@@ -4799,7 +4799,7 @@
       ],
       "file": "behaviour/files.md",
       "hash": "sha256:3d11c6244a7f6f3458ac7c0fc68ff280be4722cfe5d0f912bf6e9a3b1ae16922",
-      "line": 81,
+      "line": 88,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -4820,13 +4820,13 @@
         "test"
       ],
       "file": "behaviour/files.md",
-      "hash": "sha256:af63894396a60227f3162d59a2e474a0ba947fdaa0c838d5688a8818c5faad52",
-      "line": 88,
+      "hash": "sha256:cff45532621b2c2d91ae7a11b768cba460090c59e8865d2c1f133f0634c0407d",
+      "line": 95,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2100-local-files-and-trash.md",
       "status": "proposed",
-      "text": "Every Vapor feature that makes files MUST support keeping and exporting them on the device with a free plan.",
+      "text": "Every Vapor feature that makes files MUST work locally without signing in or paying. The person MUST be able to export the files.",
       "version": 1,
       "was": []
     },
@@ -4912,6 +4912,28 @@
       "version": 1,
       "was": []
     },
+    "files.placement.by-kind": {
+      "applies": [
+        "core",
+        "mac",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/files.md",
+      "hash": "sha256:573b2bb221754cdfb1894e63828d998413899ccb42624fa7c4e4b8f58a79e82a",
+      "line": 81,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2100-local-files-and-trash.md",
+      "status": "proposed",
+      "text": "The person MUST be able to see and change where each kind of file is kept. The choices are every desktop, on open, or only on the device that made the file.",
+      "version": 1,
+      "was": []
+    },
     "files.reference.revives": {
       "applies": [
         "core",
@@ -4926,7 +4948,7 @@
       ],
       "file": "behaviour/files.md",
       "hash": "sha256:4f82ef9fe98763a617162d1f86abce55ffe8613f4a2c9d1ba96ddcaa8f918725",
-      "line": 120,
+      "line": 127,
       "note": [
         "Model: TLA+ `specs/FileGc.tla`, `ReferencedHeld`."
       ],
