@@ -304,6 +304,18 @@ One normalized line that identifies an error a tool or a client reported in a tu
 - since: 2026-12-08
 - source: decisions/1207-search-content-classes.md
 
+term[facet]
+A named value that Vapor or a plugin attaches to a session or another record, under its own namespace, such as the landing of a pull request or session art.
+- status: proposed
+- since: 2026-12-10
+- source: decisions/1612-session-facets-leave-by-an-allow-list.md
+
+term[typed prompt]
+Text that Vapor types into a running harness's terminal as if the person typed it, such as a handoff prompt, an inbox message, or the sentence that continues a session.
+- status: proposed
+- since: 2026-12-10
+- source: decisions/1613-typed-prompts-refuse-what-is-not-text.md
+
 ## Missions
 
 term[mission]

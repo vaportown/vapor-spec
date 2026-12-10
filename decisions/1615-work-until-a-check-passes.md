@@ -14,7 +14,7 @@ The owner approved a built-in definition that works until a check passes, with t
 - Its templates list reviewed, then ask.
 - One attempt runs at a time, and none starts while the last start's outcome is unknown.
 - A session may report passed, failed, done, or blocked. Blocked asks the person, who may tell the same attempt to continue or count it as failed. A prompt wait or a blocked report is never a failed attempt.
-- Only the person counts an attempt as passed or raises the limit of attempts. Vapor never runs a check command itself; a command check runs in a session under its own mode.
+- A passing check, or the deciding session's report that it passed, passes an attempt by itself. Only the person counts as passed an attempt whose check could not be judged, or raises the limit of attempts. Vapor never runs a check command itself; a command check runs in a session under its own mode.
 
 ## Alternatives
 

@@ -147,6 +147,64 @@ When a session cannot receive commands, Vapor MUST refuse a switch request for i
 - evidence: test
 - note: Sessions started by a release without the command channel cannot receive commands.
 
+## Text Vapor types into a session
+
+Vapor sometimes types text into a running harness's terminal as if the person typed it: a handoff prompt, an inbox message, or the sentence that continues a session. Typed text reaches the harness as keys, so Vapor refuses text that is not plain text rather than cleaning it.
+
+spec[typed-prompt.one-line]
+Vapor MUST join a typed prompt's lines into one line before typing it, counting a carriage return alone as a line break, so that no line break reaches the harness as the key that submits a turn.
+- status: proposed
+- source: decisions/1613-typed-prompts-refuse-what-is-not-text.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[typed-prompt.refuse-control]
+Vapor MUST refuse a typed prompt as a whole, typing none of it, when it holds a control character other than a tab, a character that reorders, reshapes, or hides a span of text (a bidirectional embedding, override, or isolate, a deprecated format control, or an interlinear annotation), or a line or paragraph separator.
+- status: proposed
+- source: decisions/1613-typed-prompts-refuse-what-is-not-text.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[typed-prompt.tab-space]
+Outside a bracketed paste, Vapor MUST type each tab in a typed prompt as one space.
+- status: proposed
+- source: decisions/1613-typed-prompts-refuse-what-is-not-text.md
+- applies: core
+- evidence: test
+
+spec[typed-prompt.tag-flags]
+Vapor MUST refuse a typed prompt that holds a tag character outside the three subdivision flags that Unicode recommends for general use.
+- status: proposed
+- source: decisions/1613-typed-prompts-refuse-what-is-not-text.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[typed-prompt.length]
+Vapor MUST refuse a typed prompt longer than a fixed limit once its lines are joined.
+- status: proposed
+- source: decisions/1613-typed-prompts-refuse-what-is-not-text.md
+- applies: core
+- evidence: test
+
+spec[typed-prompt.copied-data]
+Text copied from a screen MUST reach an agent in a typed prompt only inside a quoted block that marks it as data, with its zero-width characters and its tag characters outside the three recommended flags replaced.
+- status: proposed
+- source: decisions/1613-typed-prompts-refuse-what-is-not-text.md
+- applies: core
+- evidence: test
+- critical: yes
+- note: Zero-width characters stay allowed in text the person or Vapor wrote, because several scripts and emoji sequences need them.
+
+spec[typed-prompt.refusal-shown]
+When Vapor refuses a typed prompt, it MUST record the refusal with its reason where the person can see it: as the session's needs-you error, as the outcome of the inbox message, or as a hold on the continuing session.
+- status: proposed
+- source: decisions/1613-typed-prompts-refuse-what-is-not-text.md
+- applies: core
+- evidence: test
+
 ## Rotation at a usage limit
 
 Rotation is the switch Vapor starts by itself when a session meets a usage limit. It walks the fallback order stored with the session's routing decision and never moves to a more costly model set.

@@ -1,6 +1,6 @@
 # Client programs
 
-A client program is a person's own program that drives Vapor on the same computer through a typed client library or an MCP surface. It acts under one grant the person gave it, never under the person's authority. It may run one-shot work, act on kept missions the person named, read what it started, and wait. It never steers or interrupts a session, and Vapor never waits on it.
+A client program is a person's own program that drives Vapor on the same computer through a typed client library or an MCP surface. It acts under one grant the person gave it, never under the person's authority. It may run one-shot work, act on kept missions the person named, read what it started, and wait. It never steers or interrupts a session, and Vapor never waits on it. Vapor does not offer this yet; the statements below are the design.
 
 ## Authority
 
@@ -10,6 +10,7 @@ Vapor MUST offer a typed client library through which a person's own program dri
 - source: owner 2026-12-09
 - applies: core
 - evidence: test
+- note: Its name, where it lives, and its licence wait on the owner.
 
 spec[client-program.no-ambient-authority]
 Vapor MUST attribute every request that carries a client program's token to that client program and MUST check it against that client program's grant, never the person's.
@@ -60,12 +61,42 @@ A client program's grant MUST come only from a command the person types on that 
 - critical: yes
 
 spec[client-program.secret-hashed]
-Vapor MUST show a client program's secret once and MUST store only a hash of it, and requests other than a token exchange MUST carry a short-lived token instead of the secret.
+Vapor MUST show a client program's secret once and MUST store only a hash of it, and requests MUST carry a short-lived token instead of the secret.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core
 - evidence: test
 - critical: yes
+
+spec[client-program.token-exchange]
+A client program MUST get each short-lived token by exchanging its secret with the daemon on the same computer.
+- status: proposed
+- source: decisions/1707-client-programs-act-under-their-own-grant.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[client-program.prompt-within-reviewed]
+A client program MUST prompt or continue only a session whose recorded permission mode is no wider than reviewed, with an unknown mode counted as the widest.
+- status: proposed
+- source: decisions/1707-client-programs-act-under-their-own-grant.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[client-program.start-ask]
+A session a client program starts MUST default to the ask mode.
+- status: proposed
+- source: decisions/1707-client-programs-act-under-their-own-grant.md
+- applies: core
+- evidence: test
+
+spec[client-program.fuel-per-client]
+Fuel MUST be counted per client program, across all its missions.
+- status: proposed
+- source: decisions/1707-client-programs-act-under-their-own-grant.md
+- applies: core
+- evidence: test
 
 spec[client-program.revocable]
 The person MUST be able to see and revoke each client program, and after revocation Vapor MUST NOT start any command that client program sent.

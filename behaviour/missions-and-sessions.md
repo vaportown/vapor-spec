@@ -313,12 +313,19 @@ A definition change written on another device MUST be applied by the host only w
 
 ## Permission modes
 
-A permission mode says how a session's harness asks before it acts. Vapor's closed list, from narrowest to widest, is ask, reviewed, and full auto. In ask, the harness asks and Vapor's approvals answer. In reviewed, the harness's own automatic reviewer decides each action within its configured limits. In full auto, the harness does not ask within its own limits. A session the person starts themselves keeps the harness's own settings.
+A permission mode says how a session's harness asks before it acts. Vapor's closed list, from narrowest to widest, is ask, reviewed, and full auto. In ask, the harness asks and Vapor's approvals answer. In reviewed, the harness's own automatic reviewer decides each action within its configured limits. In full auto, the harness does not ask within its own limits. A session the person starts themselves keeps the harness's own settings. Vapor does not offer this yet; the statements below are the design.
 
 spec[session.permissions.explicit]
-Every child-session template MUST state a permission mode from Vapor's closed list.
+Every child-session template MUST state a permission mode.
 - status: accepted
 - source: owner 2026-12-09
+- applies: core
+- evidence: test
+
+spec[session.permissions.closed-list]
+A child-session template's permission mode MUST be one of Vapor's closed list, ask, reviewed, or full auto, or an ordered list of them that only narrows.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
 - applies: core
 - evidence: test
 
@@ -419,14 +426,14 @@ Vapor's ask mode MUST pass the harness's explicit asking setting wherever the ha
 - evidence: test
 
 spec[session.prompt.to-person]
-A permission prompt in a session that no person is answering MUST become a question to the person, and MUST NOT be denied silently or left waiting unseen.
+A permission prompt in a session that no person is answering MUST become a question to the person, and MUST NOT be left waiting unseen.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core, mac, ios, tui
 - evidence: test, journey
 
 spec[session.prompt.never-auto-approved]
-A permission prompt MUST NOT be approved by a default, a deadline, or any automatic answer the person has not granted, and where approvals are automatic, which is the default, Vapor MUST say that its approvals judge answers what it can.
+A permission prompt MUST NOT be denied silently, nor approved by a default, a deadline, or any automatic answer the person has not granted, and where approvals are automatic, which is the default, Vapor MUST say that its approvals judge answers what it can.
 - status: proposed
 - source: decisions/1614-every-started-session-has-a-permission-mode.md
 - applies: core
@@ -460,12 +467,12 @@ Only the person MUST be able to set or change such a mission's check, and a clie
 - critical: yes
 
 spec[mission.until-check.reviewed]
-The built-in definition that works until a check passes MUST start its sessions in the reviewed mode where the harness offers it, rather than in the ask mode.
+The built-in definition that works until a check passes MUST start its sessions in the reviewed mode rather than the ask mode.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core
 - evidence: test
-- note: Its templates list reviewed, then ask, so a harness without the reviewed mode starts in ask under `session.permissions.list-narrows`.
+- note: Where the harness does not offer the reviewed mode, the templates' list, reviewed then ask, starts the session in ask under `session.permissions.list-narrows`.
 
 spec[mission.until-check.one-attempt]
 Such a mission MUST NOT start an attempt while another is in flight or while the outcome of the last one's start is unknown.
@@ -475,9 +482,16 @@ Such a mission MUST NOT start an attempt while another is in flight or while the
 - evidence: test, model
 
 spec[mission.until-check.blocked]
-A session working toward a mission's check MUST be able to report that it is blocked, besides reporting that it passed, failed, or is done.
+A session's own report MUST be able to give the verdict blocked.
 - status: accepted
 - source: owner 2026-12-09
+- applies: core
+- evidence: test
+
+spec[mission.until-check.verdicts]
+A session working toward a mission's check MUST be able to report that it passed, failed, is done, or is blocked.
+- status: proposed
+- source: decisions/1615-work-until-a-check-passes.md
 - applies: core
 - evidence: test
 
@@ -496,7 +510,7 @@ An attempt waiting on a permission prompt, or reporting that it is blocked, MUST
 - evidence: test, model
 
 spec[mission.until-check.person-passes]
-Only the person MUST be able to count an attempt as passed or to raise the limit of attempts.
+Only the person MUST be able to count an attempt as passed when its check could not be judged, or to raise the limit of attempts.
 - status: proposed
 - source: decisions/1615-work-until-a-check-passes.md
 - applies: core

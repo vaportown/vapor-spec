@@ -147,14 +147,14 @@ When the mission's host cannot run it, Vapor MUST ask the person with one Decisi
 - evidence: test
 
 spec[placement.facts.harness-capabilities]
-A host MUST describe each installed harness by a closed list of capabilities, so that a mission's requirement on a capability refuses a host before any session starts there.
+A host MUST describe each installed harness by a list of capabilities, so that a mission's requirement on a capability refuses a host before any session starts there.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core
 - evidence: test
 
 spec[placement.facts.capability-derived]
-Each harness capability MUST be `yes`, `no`, or `unknown`, derived from the product's table of qualified versions and a read-only help-text probe, with the more limiting value winning, and `unknown` MUST never be taken as `yes` or `no`.
+The list of harness capabilities MUST be closed, and each capability MUST be `yes`, `no`, or `unknown`, derived from the product's table of qualified versions and a read-only help-text probe, with the more limiting value winning, and `unknown` MUST never be taken as `yes` or `no`.
 - status: proposed
 - source: decisions/1905-a-forced-move-holds-outside-steps.md
 - applies: core
@@ -511,7 +511,7 @@ A phone MAY show where missions run, answer placement Decisions, and start or fo
 
 ## After a forced move
 
-A forced move takes a mission from a holder that cannot be reached. That holder may still have started outside effects, or read answers, that the new holder never saw. The new holder therefore treats what it cannot account for as uncertain, and holds any step that would act outside the mission until every displaced holder has reported or the person decides. Steps that change only the mission's own state go on.
+A forced move takes a mission from a holder that cannot be reached. That holder may still have started outside effects, or read answers, that the new holder never saw. The new holder therefore treats as uncertain what it cannot trace, and holds any step that would act outside the mission until every displaced holder has reported or the person decides. Steps that change only the mission's own state go on. Vapor does not offer this yet; the statements below are the design.
 
 spec[transfer.forced-no-auto-duplicate]
 After a forced move, the new holder MUST NOT carry out automatically any outside effect that an earlier holder since the fenced carry may have started, including one recorded only on that holder, planned before the last carry, or left in flight, or a timer due before the latest lease end of any such holder; each such effect MUST be treated as uncertain until the person or a report from that holder resolves it, and a late report MUST NOT be dropped.

@@ -567,7 +567,7 @@ The relay MUST NOT hold a webhook listener's signing secret or be able to read a
 
 ## Rules that keep failing, and input to a running session
 
-A rule that keeps failing in the same way pauses instead of failing forever, and the person hears about failures at most once an hour. A rule's firing that waits too long is dropped. Input a rule sends to a running session waits for the session to be idle unless the person chose otherwise, and carries no text from the event that fired it.
+A rule that keeps failing in the same way pauses instead of failing forever, and the person hears about failures at most once an hour. A rule's firing that waits too long is dropped. Input a rule sends to a running session waits for the session to be idle unless the person chose otherwise, and carries no text from the event that fired it. Vapor does not offer this yet; the statements below are the design.
 
 spec[rule.pause.same-kind]
 A rule that keeps failing for the same reason MUST be paused.
@@ -635,7 +635,7 @@ Each failure notice MUST give the number of failures since the last notice, by r
 - evidence: test
 
 spec[rule.expire.undelivered]
-A rule firing that is not delivered within its rule's age limit MUST be dropped and MUST NOT act.
+A rule firing that waits undelivered past its age limit MUST expire and MUST NOT act.
 - status: accepted
 - source: owner 2026-12-09
 - applies: core
@@ -643,7 +643,7 @@ A rule firing that is not delivered within its rule's age limit MUST be dropped 
 - note: The owner approved undelivered events expiring. Only a rule's own firings expire (`rule.expire.rule-firings-only`).
 
 spec[rule.expire.default-day]
-A rule's age limit MUST default to 24 hours.
+Each rule MUST have its own age limit, 24 hours by default.
 - status: proposed
 - source: decisions/1807-rules-that-keep-failing-pause.md
 - applies: core

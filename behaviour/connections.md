@@ -1,6 +1,6 @@
 # Connections
 
-A connection is a credential the person stores on one computer, together with where it may be sent. A session uses it without holding it: by a brokered request, or by a credential helper that a tool already speaks. A connection keeps the credential out of the agent's view and out of Vapor's records. It does not stop a program the agent runs from reading the person's own credential store where the platform allows it.
+A connection is a credential the person stores on one computer, together with where it may be sent. A session uses it without holding it: by a brokered request, or by a credential helper that a tool already speaks. A connection keeps the credential out of the agent's view and out of Vapor's records. It does not stop a program the agent runs from reading the person's own credential store where the platform allows it. Vapor does not offer this yet; the statements below are the design.
 
 ## The connection
 
@@ -83,7 +83,7 @@ A mission MUST NOT add or widen its own grant to use a connection without the pe
 - evidence: test
 - critical: yes
 
-spec[connection.client.through-session]
+spec[connection.client-program.through-session]
 A client program MUST use a connection only through a session it runs, and MUST NOT add a connection or widen a grant.
 - status: proposed
 - source: decisions/2000-connections-keep-credentials-from-sessions.md
