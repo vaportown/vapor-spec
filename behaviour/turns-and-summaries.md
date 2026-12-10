@@ -461,10 +461,10 @@ Vapor MUST NOT open a needs-you notification from a session summarized after it 
 
 ## The helper call
 
-spec[helper.not-a-session]
-A model call Vapor makes for its own purposes MUST NOT appear as a session or in the session list, MUST NOT have a trail, and MUST NOT leave a transcript.
+spec[helper.not-a-session+2]
+Vapor MUST keep a helper call out of a person's session list, search results, and usage comparisons by default. A call admitted by a system mission MUST have a labelled run and a derived receipt. Other helper calls MUST NOT create a session, trail, or retained transcript.
 - status: proposed
-- source: decisions/0910-helper-is-not-a-session.md
+- source: decisions/0914-system-missions-for-derived-work.md
 - applies: core, trail
 - evidence: test
 - critical: yes
