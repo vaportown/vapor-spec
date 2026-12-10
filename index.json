@@ -7516,14 +7516,14 @@
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:215e1c7624baf310f82d94e97482dc01f02bccbb6afcf91e55b6c8c9a86df857",
+      "hash": "sha256:002d5846e96425ecc65ea21d18c44e0180935b2b54785a0693db35755fda536a",
       "line": 159,
       "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-08",
+      "source": "owner 2026-12-10",
       "status": "accepted",
-      "text": "Each turn MUST show its fuel as a bar scaled to the largest turn of the session, with the count to its right.",
-      "version": 1,
+      "text": "Each turn MUST show its measured Fuel beside a gauge that compares its usage with the distribution for turns.",
+      "version": 2,
       "was": []
     },
     "fuel.turn.lanes": {
