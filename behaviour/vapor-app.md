@@ -476,7 +476,7 @@ At wide sizes, the app MUST show the session list and selected detail side by si
 - evidence: test, journey
 
 spec[ui.navigation.touch-sheets]
-Touch surfaces MUST present menus and control panels in bottom sheets within reach of the lower half of the screen.
+Mobile surfaces SHOULD present menus and temporary control panels in bottom sheets within reach of the lower half of the screen.
 - status: accepted
 - source: owner 2026-12-10
 - applies: ui, mac, ios

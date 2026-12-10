@@ -26873,13 +26873,13 @@
         "journey"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:77415ca239716e9aea3db09de25971285c985d0422844a9e46262db463e962d2",
+      "hash": "sha256:4be7f98b6b9c1483a950b0b74d7dda606df99254c975609be0240bdf78f9ec4b",
       "line": 478,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-10",
       "status": "accepted",
-      "text": "Touch surfaces MUST present menus and control panels in bottom sheets within reach of the lower half of the screen.",
+      "text": "Mobile surfaces SHOULD present menus and temporary control panels in bottom sheets within reach of the lower half of the screen.",
       "version": 1,
       "was": []
     },
