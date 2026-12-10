@@ -185,3 +185,33 @@ Ctrl-G in the terminal composer MUST open its Markdown using VISUAL, or EDITOR i
 - source: decisions/2200-local-drafts-and-notes.md
 - applies: tui
 - evidence: test, journey
+
+## Recovering work in the editor
+
+spec[compose.draft.recover]
+Vapor MUST preserve the current unsent prompt and attachment references across closing the editor and relaunching the app. Clearing or replacing a draft MUST leave a way to recover the prior text without losing newer edits.
+- status: proposed
+- source: decisions/2201-recovering-the-prompt-being-edited.md
+- applies: mac, ios, tui
+- evidence: test
+
+spec[compose.dictation.interleaved]
+Confirmed speech MUST apply once to the current draft. A later speech callback or a change of model, status, or focus MUST NOT discard an intervening edit or undo.
+- status: proposed
+- source: decisions/2201-recovering-the-prompt-being-edited.md
+- applies: mac, ios
+- evidence: test
+
+spec[compose.undo.programmatic]
+The composer MUST preserve native undo and redo across programmatic edits. An uninterrupted dictation MUST be undoable as a unit. Touch users MUST be able to undo without an attached keyboard.
+- status: proposed
+- source: decisions/2201-recovering-the-prompt-being-edited.md
+- applies: mac, ios
+- evidence: test
+
+spec[compose.send.observed-revision]
+Completion of an asynchronous send MUST clear only the draft revision that was submitted. Restoring sent text to the editor MUST NOT send it again.
+- status: proposed
+- source: decisions/2201-recovering-the-prompt-being-edited.md
+- applies: mac, ios, tui
+- evidence: test

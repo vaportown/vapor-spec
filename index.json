@@ -1501,6 +1501,49 @@
       "version": 1,
       "was": []
     },
+    "compose.dictation.interleaved": {
+      "applies": [
+        "mac",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/writings.md",
+      "hash": "sha256:5a6652d51d69e09ea7b75551c0c975b0ecbbaad5270a468108d54df2ecafab9d",
+      "line": 198,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2201-recovering-the-prompt-being-edited.md",
+      "status": "proposed",
+      "text": "Confirmed speech MUST apply once to the current draft. A later speech callback or a change of model, status, or focus MUST NOT discard an intervening edit or undo.",
+      "version": 1,
+      "was": []
+    },
+    "compose.draft.recover": {
+      "applies": [
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/writings.md",
+      "hash": "sha256:d0e5c45164409abae08db441eb2e025890fb58a93a45d3bc5b664fc9240c9db2",
+      "line": 191,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2201-recovering-the-prompt-being-edited.md",
+      "status": "proposed",
+      "text": "Vapor MUST preserve the current unsent prompt and attachment references across closing the editor and relaunching the app. Clearing or replacing a draft MUST leave a way to recover the prior text without losing newer edits.",
+      "version": 1,
+      "was": []
+    },
     "compose.editor.markup-visible": {
       "applies": [
         "mac",
@@ -1567,6 +1610,28 @@
       "version": 1,
       "was": []
     },
+    "compose.send.observed-revision": {
+      "applies": [
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/writings.md",
+      "hash": "sha256:eaee39e70d111795dfc625c726d6af94ab09bdc115dd5f8e0130ac04efc9c07b",
+      "line": 212,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2201-recovering-the-prompt-being-edited.md",
+      "status": "proposed",
+      "text": "Completion of an asynchronous send MUST clear only the draft revision that was submitted. Restoring sent text to the editor MUST NOT send it again.",
+      "version": 1,
+      "was": []
+    },
     "compose.terminal.edit": {
       "applies": [
         "tui"
@@ -1606,6 +1671,27 @@
       "source": "decisions/2200-local-drafts-and-notes.md",
       "status": "proposed",
       "text": "Ctrl-G in the terminal composer MUST open its Markdown using VISUAL, or EDITOR if VISUAL is unset. The temporary file MUST be readable and writable only by its owner, under Vapor’s state directory, and removed after editing. A successful edit MUST replace the body, and a failed edit MUST preserve the draft.",
+      "version": 1,
+      "was": []
+    },
+    "compose.undo.programmatic": {
+      "applies": [
+        "mac",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/writings.md",
+      "hash": "sha256:17bac0f3a26fb9c62fbd6b4f73f6dd4130324c785b0f67eab02d7a1ff1d48e32",
+      "line": 205,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2201-recovering-the-prompt-being-edited.md",
+      "status": "proposed",
+      "text": "The composer MUST preserve native undo and redo across programmatic edits. An uninterrupted dictation MUST be undoable as a unit. Touch users MUST be able to undo without an attached keyboard.",
       "version": 1,
       "was": []
     },
