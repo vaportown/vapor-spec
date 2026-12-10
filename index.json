@@ -1468,7 +1468,7 @@
       ],
       "file": "behaviour/writings.md",
       "hash": "sha256:0ffea02e184a3f52509e216070a9a82fdd245b2966ce96c2f9ea33f9a410bd58",
-      "line": 131,
+      "line": 154,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -1490,7 +1490,7 @@
       ],
       "file": "behaviour/writings.md",
       "hash": "sha256:3d58bf3ecd59241dbebc51fc78d187ade3490ec0099ca26bfabbcc039bc29587",
-      "line": 138,
+      "line": 161,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
@@ -1512,7 +1512,7 @@
       ],
       "file": "behaviour/writings.md",
       "hash": "sha256:6d9adb53201dbd4d0c2aa4c0c18b99906b340a907b6c0be0e5c79415d9c431f0",
-      "line": 124,
+      "line": 147,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
@@ -1534,7 +1534,7 @@
       ],
       "file": "behaviour/writings.md",
       "hash": "sha256:9b9ec1b8198d0f5339c26caf96392040998ebb852f5d8c20f3fb92846ca1959f",
-      "line": 116,
+      "line": 139,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
@@ -1556,7 +1556,7 @@
       ],
       "file": "behaviour/writings.md",
       "hash": "sha256:5fbde3fb86ffac7e9f4d1ec80a3352750850feb3d32de964c76e60d696c228fa",
-      "line": 145,
+      "line": 168,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
@@ -1577,7 +1577,7 @@
       ],
       "file": "behaviour/writings.md",
       "hash": "sha256:f05409d40e68498fcbb126dcc94c0c003e77c1e7fc29fe69b6cf4f0a46270eea",
-      "line": 152,
+      "line": 175,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
@@ -1597,13 +1597,13 @@
         "journey"
       ],
       "file": "behaviour/writings.md",
-      "hash": "sha256:0962f8c97ce929638e7f5c88f1236c060da819f2f1c2d15117827a41cc7ae330",
-      "line": 159,
+      "hash": "sha256:8123a4024862f3085d7fd6ed547b2c51c6fcc821253600199d9d2a3af00aa0b3",
+      "line": 182,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
       "status": "proposed",
-      "text": "Ctrl-G in the terminal composer MUST open its Markdown using VISUAL, or EDITOR if VISUAL is unset. The temporary file MUST be private and removed after editing. A successful edit MUST replace the body, and a failed edit MUST preserve the draft.",
+      "text": "Ctrl-G in the terminal composer MUST open its Markdown using VISUAL, or EDITOR if VISUAL is unset. The temporary file MUST be readable and writable only by its owner, under Vapor’s state directory, and removed after editing. A successful edit MUST replace the body, and a failed edit MUST preserve the draft.",
       "version": 1,
       "was": []
     },
@@ -27575,7 +27575,7 @@
       ],
       "file": "behaviour/writings.md",
       "hash": "sha256:21c6e7e738412dd1439b9247d50162399db63fb886919ea270f7f8f27f088480",
-      "line": 94,
+      "line": 117,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
@@ -27594,13 +27594,13 @@
         "test"
       ],
       "file": "behaviour/writings.md",
-      "hash": "sha256:0ab4b0a50359c2234c30e4d8b61ded48a4e73288ae7481fc201a6b37384e85fa",
-      "line": 80,
+      "hash": "sha256:f756b29770fbeb2ceef0718bb9eda37bcb2f09030e77d71cb9610b8b652e699e",
+      "line": 103,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
       "status": "proposed",
-      "text": "A writing event MUST identify the writing and its change of state. It MUST omit the body and label.",
+      "text": "A writing event MUST carry only record ids and states, including the session id for a send. Its fields MUST exclude the body, label, and attachment paths.",
       "version": 1,
       "was": []
     },
@@ -27626,6 +27626,28 @@
       "version": 1,
       "was": []
     },
+    "writing.files.other-host": {
+      "applies": [
+        "core",
+        "mac",
+        "ios"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/writings.md",
+      "hash": "sha256:e0b431610fa402530a4b6864485663eb1f9b914f9d3cf0cfd6d37b7979bc9d32",
+      "line": 49,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2200-local-drafts-and-notes.md",
+      "status": "proposed",
+      "text": "A host MUST refuse to send a writing with an in-place attachment whose path belongs to another host. The path MUST stay on its owning host.",
+      "version": 1,
+      "was": []
+    },
     "writing.history.local": {
       "applies": [
         "core"
@@ -27637,7 +27659,7 @@
       ],
       "file": "behaviour/writings.md",
       "hash": "sha256:ef516fa60b305d656ebf0d8c44a1828094e3daaffe9213af715b8dc04c60062b",
-      "line": 87,
+      "line": 110,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
@@ -27658,7 +27680,7 @@
       ],
       "file": "behaviour/writings.md",
       "hash": "sha256:4efe53ed6b12f226c59a5a24583787c0cdadf97112bae28c60e19c8d5ebd1a94",
-      "line": 101,
+      "line": 124,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
@@ -27701,7 +27723,7 @@
       ],
       "file": "behaviour/writings.md",
       "hash": "sha256:9e3055998bfd750f81ffba461b1793c46645988fb910e12cf518f20a7420aefc",
-      "line": 72,
+      "line": 95,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
@@ -27733,6 +27755,29 @@
       "version": 1,
       "was": []
     },
+    "writing.send.draft-only": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/writings.md",
+      "hash": "sha256:dbd462b27a367b4004e2443bbc7bf5b1a164a69282e6546b5c281d9b0798850c",
+      "line": 64,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2200-local-drafts-and-notes.md",
+      "status": "proposed",
+      "text": "Only an unsent prompt draft MAY start a new session. A failed send MUST leave the writing editable as a draft.",
+      "version": 1,
+      "was": []
+    },
     "writing.send.freezes": {
       "applies": [
         "core",
@@ -27747,7 +27792,7 @@
       ],
       "file": "behaviour/writings.md",
       "hash": "sha256:5480a98c50c1145b535ff6b879f06c116eb586584705b1029fa627a429f88afb",
-      "line": 49,
+      "line": 57,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
@@ -27768,12 +27813,35 @@
       ],
       "file": "behaviour/writings.md",
       "hash": "sha256:2fa2b8d05d7de26e1485931048336b50c1f81664f98f9fa234785f4f1ec51167",
-      "line": 56,
+      "line": 79,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
       "status": "proposed",
       "text": "A host MUST start at most one session for a send request id and at most one for a given writing. A retry MUST return the existing send result when one was recorded.",
+      "version": 1,
+      "was": []
+    },
+    "writing.send.reconcile": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/writings.md",
+      "hash": "sha256:44325f6d6ef4f4e220a0bb13acb8a358ba1ea497567cfa79df977a1ff5063528",
+      "line": 71,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2200-local-drafts-and-notes.md",
+      "status": "proposed",
+      "text": "When the outcome of a send is unknown, the client MUST read the writing and its recorded sends before retrying. Any retry MUST reuse the same request id.",
       "version": 1,
       "was": []
     },
@@ -27790,7 +27858,7 @@
       ],
       "file": "behaviour/writings.md",
       "hash": "sha256:f8fd4f6748b03c2eb2c7e1eb84de9df059c17fd0fadcc14918e0194bdf0adf05",
-      "line": 108,
+      "line": 131,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
@@ -27809,13 +27877,13 @@
         "test"
       ],
       "file": "behaviour/writings.md",
-      "hash": "sha256:11247beea1364dc197502719265f42c16b7356bf52706103b6d4fb278287f5d4",
-      "line": 64,
+      "hash": "sha256:6b3679402f0825c8b0cdf67b70515729dd5eaaaaf09e8df2021469c3ae02e1b6",
+      "line": 87,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2200-local-drafts-and-notes.md",
       "status": "proposed",
-      "text": "The daemon MUST require the person’s local credentials to create, edit, send, or delete a writing. It MUST refuse a request attributed to a session, including a request to change a note that session can read.",
+      "text": "To create, edit, send, or delete a writing, the daemon MUST require the person’s local credentials or an authenticated request from their paired device. It MUST refuse a request attributed to a session, even for a note the session can read.",
       "version": 1,
       "was": []
     }

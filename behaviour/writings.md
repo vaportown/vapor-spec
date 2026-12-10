@@ -46,12 +46,35 @@ A writing MUST reference the person’s own attached file in place. Its path MUS
 - evidence: test
 - critical: yes
 
+spec[writing.files.other-host]
+A host MUST refuse to send a writing with an in-place attachment whose path belongs to another host. The path MUST stay on its owning host.
+- status: proposed
+- source: decisions/2200-local-drafts-and-notes.md
+- applies: core, mac, ios
+- evidence: test
+- critical: yes
+
 spec[writing.send.freezes]
 A successful send MUST freeze the writing’s body, kind, and attachments. Changing its label later MUST preserve what was sent.
 - status: proposed
 - source: decisions/2200-local-drafts-and-notes.md
 - applies: core, mac, ios, tui
 - evidence: test
+
+spec[writing.send.draft-only]
+Only an unsent prompt draft MAY start a new session. A failed send MUST leave the writing editable as a draft.
+- status: proposed
+- source: decisions/2200-local-drafts-and-notes.md
+- applies: core, mac, ios, tui
+- evidence: test
+
+spec[writing.send.reconcile]
+When the outcome of a send is unknown, the client MUST read the writing and its recorded sends before retrying. Any retry MUST reuse the same request id.
+- status: proposed
+- source: decisions/2200-local-drafts-and-notes.md
+- applies: core, mac, ios, tui
+- evidence: test
+- critical: yes
 
 spec[writing.send.once-per-request]
 A host MUST start at most one session for a send request id and at most one for a given writing. A retry MUST return the existing send result when one was recorded.
@@ -62,7 +85,7 @@ A host MUST start at most one session for a send request id and at most one for 
 - critical: yes
 
 spec[writing.write.person-only]
-The daemon MUST require the person’s local credentials to create, edit, send, or delete a writing. It MUST refuse a request attributed to a session, including a request to change a note that session can read.
+To create, edit, send, or delete a writing, the daemon MUST require the person’s local credentials or an authenticated request from their paired device. It MUST refuse a request attributed to a session, even for a note the session can read.
 - status: proposed
 - source: decisions/2200-local-drafts-and-notes.md
 - applies: core
@@ -78,7 +101,7 @@ An agent MAY read a note only when the person allows agent reads and the note is
 - critical: yes
 
 spec[writing.events.no-text]
-A writing event MUST identify the writing and its change of state. It MUST omit the body and label.
+A writing event MUST carry only record ids and states, including the session id for a send. Its fields MUST exclude the body, label, and attachment paths.
 - status: proposed
 - source: decisions/2200-local-drafts-and-notes.md
 - applies: core
@@ -157,7 +180,7 @@ The terminal composer MUST support editing a body of up to 1 MiB, including curs
 - evidence: test, journey
 
 spec[compose.terminal.external]
-Ctrl-G in the terminal composer MUST open its Markdown using VISUAL, or EDITOR if VISUAL is unset. The temporary file MUST be private and removed after editing. A successful edit MUST replace the body, and a failed edit MUST preserve the draft.
+Ctrl-G in the terminal composer MUST open its Markdown using VISUAL, or EDITOR if VISUAL is unset. The temporary file MUST be readable and writable only by its owner, under Vapor’s state directory, and removed after editing. A successful edit MUST replace the body, and a failed edit MUST preserve the draft.
 - status: proposed
 - source: decisions/2200-local-drafts-and-notes.md
 - applies: tui

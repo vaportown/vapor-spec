@@ -14,7 +14,7 @@ Keep draft prompts, sent prompts, and notes in the daemon as writings. Convertin
 
 Store Markdown as text. The editor can wrap a long line, show an attachment as a chip, or fold pasted code. The stored text preserves the indentation, line endings after paste normalization, links, and final newline. A terminal editor can work on a temporary file readable and writable only by its owner.
 
-Keep the path of a referenced file on the host that owns the file. Publish writing changes by record id and state. Keep editing history local. Attribute changes to the person using the local daemon's credentials and refuse a session credential on the same routes.
+Keep the path of a referenced file on the host that owns the file. Publish writing changes by record id and state. Keep editing history local. Attribute changes to the person using their local credentials or their authenticated paired device. Refuse session credentials on write routes. On a shared operating system account, the local credential identifies the credential holder.
 
 ## Alternatives
 
@@ -22,4 +22,4 @@ Separate tables for drafts and notes would require moving their attachments and 
 
 ## Consequences
 
-A retry can look up its existing send before launching a session. A copied writing can be edited independently. Recovering a deleted writing also needs the references to its attachments. A person who wants an attached file copied into Vapor can import it separately.
+A failed send leaves the draft editable. When the network fails before the client learns the result, it reads the existing sends before retrying under the same request id. A copied writing can be edited independently. Recovering a deleted writing also needs the references to its attachments. A person who wants an attached file copied into Vapor can import it separately.
