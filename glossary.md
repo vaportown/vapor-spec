@@ -84,6 +84,25 @@ One model that one harness can run, with its vendor, its efforts, its context si
 - source: decisions/0002-harness-provider-client-vendor.md
 - never: route option, model slot
 
+term[client program]
+A person's own program that drives Vapor on the same computer through the typed client library or the MCP surface, under one grant the person gave it.
+- status: proposed
+- since: 2026-12-10
+- source: decisions/1707-client-programs-act-under-their-own-grant.md
+- note: A client alone is the agent program a harness runs. A client program is never that.
+
+term[connection]
+A credential the person stores on one computer, with the hosts it may be sent to and how it authenticates, written by the person and never shown again.
+- status: proposed
+- since: 2026-12-10
+- source: decisions/2000-connections-keep-credentials-from-sessions.md
+
+term[brokered request]
+An HTTP request that Vapor builds and sends with a connection on a session's behalf, returning only the response to the session.
+- status: proposed
+- since: 2026-12-10
+- source: decisions/2000-connections-keep-credentials-from-sessions.md
+
 ## Sessions and trails
 
 term[session]

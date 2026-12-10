@@ -146,6 +146,42 @@ When the mission's host cannot run it, Vapor MUST ask the person with one Decisi
 - applies: core
 - evidence: test
 
+spec[placement.facts.harness-capabilities]
+A host MUST describe each installed harness by a closed list of capabilities, so that a mission's requirement on a capability refuses a host before any session starts there.
+- status: accepted
+- source: owner 2026-12-09
+- applies: core
+- evidence: test
+
+spec[placement.facts.capability-derived]
+Each harness capability MUST be `yes`, `no`, or `unknown`, derived from the product's table of qualified versions and a read-only help-text probe, with the more limiting value winning, and `unknown` MUST never be taken as `yes` or `no`.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core
+- evidence: test
+
+spec[placement.facts.mode-order]
+A host MUST list the permission modes it can start each harness in, ordered ask, reviewed, full auto, and a harness flag that removes every check MUST NOT count as full auto.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core
+- evidence: test
+
+spec[placement.facts.argument-allow-list]
+A permission mode MUST count as offered only where Vapor's adapter passes nothing but arguments on that harness's closed allow-list, and a launch that is not the person's own MUST refuse any other argument and any flag the adapter does not know.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[placement.requires.capability-named]
+A mission's requirement on a capability MUST refuse a host, or a child session's start before it is planned, with the missing capability named in plain words.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core, mac, ios, tui
+- evidence: test, journey
+
 ## Who moves a mission
 
 In this version only the person moves a mission between hosts.
@@ -350,6 +386,30 @@ A device removed from the person's group MUST NOT get any mission row accepted e
 - applies: core
 - evidence: test, model
 
+spec[claim.authority-at-use]
+A claim version, a move request, and a force MUST be honoured only if their signer is, when the relay appends them or the holder uses them, an active member holding the capability the act needs, so that a capability revoked or a device removed or replaced after signing makes the act refused.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
+spec[claim.holder-by-rule]
+Every holder of a mission's claim after the first MUST be the target or the releaser of a release, or the target of a force signed with the app's keys, and the relay MUST accept a mission's rows only from the current holder at the current claim number.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core
+- evidence: model
+- critical: yes
+
+spec[claim.forced-away-served-nothing]
+After a force, the relay MUST serve a displaced holder nothing of that mission on any route except the notice that it was forced away, MUST accept from it only its one late batch, and MUST order every serve of the mission's rows against the force.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
 ## What the claim cannot fence
 
 Vapor says plainly what moving a mission does not stop.
@@ -448,3 +508,68 @@ A phone MAY show where missions run, answer placement Decisions, and start or fo
 - source: decisions/1903-transfer-by-a-sealed-carry.md
 - applies: core, ios
 - evidence: test
+
+## After a forced move
+
+A forced move takes a mission from a holder that cannot be reached. That holder may still have started outside effects, or read answers, that the new holder never saw. The new holder therefore treats what it cannot account for as uncertain, and holds any step that would act outside the mission until every displaced holder has reported or the person decides. Steps that change only the mission's own state go on.
+
+spec[transfer.forced-no-auto-duplicate]
+After a forced move, the new holder MUST NOT carry out automatically any outside effect that an earlier holder since the fenced carry may have started, including one recorded only on that holder, planned before the last carry, or left in flight, or a timer due before the latest lease end of any such holder; each such effect MUST be treated as uncertain until the person or a report from that holder resolves it, and a late report MUST NOT be dropped.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
+spec[transfer.forced-served-entry]
+After a forced move, the new holder MUST ask the person whether to apply or skip a carried answer or mailbox entry that the relay served to any earlier holder during its lease, when stepping it would start an outside effect or reach a child, unless that holder parked cleanly at the fenced carry's revision; otherwise it MUST apply the entry without asking.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core, mac, ios, tui
+- evidence: test, model
+- critical: yes
+
+spec[transfer.forced-every-claim]
+A forced import MUST read the intents of every claim from the fenced carry's claim through the forced claim, and an imported unknown effect MUST be resolved by its intent's result reported under any of those claims.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core
+- evidence: test, model
+
+spec[transfer.clean-park-own-tenure]
+A park that reports no unsynced intents MUST be taken to speak only for the parked host's own tenure, so a carried planned effect stays planned only when every holder since the fenced carry parked that way.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core
+- evidence: model
+
+spec[transfer.import-rekey]
+Every carried planned effect MUST be keyed to the importing host's claim at import, so that no imported effect ever starts under an earlier holder's key.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
+spec[transfer.late-batch]
+A displaced holder MUST send its late result and intent reports for the mission as one batch whose item set is fixed when it is built, including a record of every step that consumed a result, and the new holder MUST NOT resolve a row from, or step on, any item of that batch until the whole batch has arrived and been applied at once; the consumption record MUST be what stops a dependent step from being planned twice.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
+spec[transfer.late-batch.result-update]
+After its batch is complete, a displaced holder MAY give each item it sent without a result that result once, under the same claim and from the same device, and the relay MUST refuse any second update for that item, any update for an item that carried a result, and any update from another device or claim.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core
+- evidence: test, model
+
+spec[transfer.forced-outside-result]
+After a forced move, a step on a result that did not come in a displaced holder's batch MUST wait, if it would start an outside effect or reach a child, until every holder displaced since the fenced carry has parked cleanly or delivered its complete batch, or until the person is asked, one hour after the force or at once when an outstanding holder's device is removed; a step that changes only the mission's own state MAY proceed.
+- status: proposed
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core, mac, ios, tui
+- evidence: test, model
+- critical: yes
