@@ -7,6 +7,7 @@
     "files",
     "helper",
     "identity",
+    "library",
     "limits",
     "list",
     "markdown",
@@ -8495,6 +8496,251 @@
       "source": "decisions/1401-signed-releases-and-idle-restarts.md",
       "status": "proposed",
       "text": "A new signing key MUST ship in the key ring of a release before any release manifest is signed with it, and a key MUST stay in the key ring until every supported release carries its successor.",
+      "version": 1,
+      "was": []
+    },
+    "library.capture.no-side-effects": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/library.md",
+      "hash": "sha256:5cd2b5aaf5f12128c378d42e7b5d34c0ac4547edd0ef84a4c567fdf5ec17e100",
+      "line": 57,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2300-saved-addresses-and-reading-material.md",
+      "status": "proposed",
+      "text": "Automatic capture MUST skip links that perform an action, such as confirming an invitation or unsubscribing. Explicitly saving such a link MUST leave fetching it for a separate action by the person.",
+      "version": 1,
+      "was": []
+    },
+    "library.capture.not-code-or-logs": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/library.md",
+      "hash": "sha256:0078b917378140aef6ccd348413ed7bc6d418030ccb5ad32d4f8555bc116322b",
+      "line": 42,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2300-saved-addresses-and-reading-material.md",
+      "status": "proposed",
+      "text": "Automatic capture MUST skip addresses inside code blocks, inline code, and pasted log lines.",
+      "version": 1,
+      "was": []
+    },
+    "library.capture.not-forge-objects": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/library.md",
+      "hash": "sha256:c624974009e147a6048fd919fcc99828726c5b5bcf22d9ecb983c1e27dfe7306",
+      "line": 65,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2300-saved-addresses-and-reading-material.md",
+      "status": "proposed",
+      "text": "Automatic capture MUST skip pull requests, issues, commits, and other forge objects tracked as work references. A repository home page or a release page MAY qualify as reading material.",
+      "version": 1,
+      "was": []
+    },
+    "library.capture.not-private": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/library.md",
+      "hash": "sha256:5431f97aaa92847799b9b55cdacb03685d10d4f3ab4d132eae693b7c9fa56e08",
+      "line": 49,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2300-saved-addresses-and-reading-material.md",
+      "status": "proposed",
+      "text": "Automatic capture MUST skip private-network destinations, sign-in pages and addresses for managing a site login, and addresses containing credentials, access keys, or token-like segments. It MUST apply these checks before removing any information to form the item key.",
+      "version": 1,
+      "was": []
+    },
+    "library.capture.per-writing-limit": {
+      "applies": [
+        "core",
+        "mac",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/library.md",
+      "hash": "sha256:b4de568afcff8739a01a9a85601d20b97b735d9397c6e3d860c18e270cc8ea97",
+      "line": 72,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2300-saved-addresses-and-reading-material.md",
+      "status": "proposed",
+      "text": "Vapor MUST count distinct eligible items once per writing. If there are more than five, it MUST save none automatically and MUST offer the person a choice.",
+      "version": 1,
+      "was": []
+    },
+    "library.capture.persons-writing-only": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/library.md",
+      "hash": "sha256:2731091357f1e64f9bea1498b1547981812d7bc8a7073c9fac61fbd4672b6ce7",
+      "line": 34,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2300-saved-addresses-and-reading-material.md",
+      "status": "proposed",
+      "text": "Automatic capture MUST consider only prompts and notes written by the person. A prompt injected by a mission, trigger, another session, or an unattributed command MUST stay out of automatic capture.",
+      "version": 1,
+      "was": []
+    },
+    "library.capture.prompt-links": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/library.md",
+      "hash": "sha256:8495fe35c780979a56fe96007244079d3376bf2a207fc3ed95fb24ea2ff8b0eb",
+      "line": 27,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-08",
+      "status": "accepted",
+      "text": "When automatic saving is enabled, Vapor MUST save eligible links in a prompt the person wrote. The person MUST be able to turn automatic saving off.",
+      "version": 1,
+      "was": []
+    },
+    "library.item.alias-authority": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/library.md",
+      "hash": "sha256:21bc268d7a5e3754edc620c58ba6dcf4065ee57d9558b87fd92611f6e01f6711",
+      "line": 19,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2300-saved-addresses-and-reading-material.md",
+      "status": "proposed",
+      "text": "A redirect MAY add an alias while preserving the saved key. A page-supplied canonical link MUST stay within the final address’s registrable domain to become an alias. A provider claim MUST have the provider’s own host as its source. A DOI claim MUST come from a save that began at the DOI resolver.",
+      "version": 1,
+      "was": []
+    },
+    "library.item.canonical-key": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/library.md",
+      "hash": "sha256:ac3a98796d3fb41325f117a9d545b128cb38d93050a9def376ef243b6275f180",
+      "line": 5,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2300-saved-addresses-and-reading-material.md",
+      "status": "proposed",
+      "text": "A web address key MUST omit user information, tracking query fields, and ordinary fragments. It MUST preserve the order of the remaining query fields and keep application routes introduced by a slash or an exclamation mark immediately after the fragment marker.",
+      "version": 1,
+      "was": []
+    },
+    "library.item.provider-id": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/library.md",
+      "hash": "sha256:3e5491e2e2cefd83712c323c3ddc8c56f6495e60b7a47b3f6e86c80c50ea6236",
+      "line": 12,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2300-saved-addresses-and-reading-material.md",
+      "status": "proposed",
+      "text": "A saved address that identifies a work on its provider’s host MUST use that provider’s work id as its primary key. Other address forms for the same work MUST resolve to the same key.",
+      "version": 1,
+      "was": []
+    },
+    "library.search.chunks-structured": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/library.md",
+      "hash": "sha256:6bedca97eaf002e7fe4a9f0a060e0c1f6f17cb67a8fa03355742ff70605406e1",
+      "line": 79,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2300-saved-addresses-and-reading-material.md",
+      "status": "proposed",
+      "text": "Markdown for the library search index MUST be split at headings and block boundaries. Each code block, table, and math block MUST remain intact, and a chunk MUST stay within a single PDF page.",
+      "version": 1,
+      "was": []
+    },
+    "library.search.heading-path": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/library.md",
+      "hash": "sha256:817fe4d33bfa38daaa9186214868877e6dcabc46c001283a043c39e89488d55d",
+      "line": 86,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2300-saved-addresses-and-reading-material.md",
+      "status": "proposed",
+      "text": "Each library search chunk MUST carry the item title and heading path in its index text and in the result.",
       "version": 1,
       "was": []
     },
