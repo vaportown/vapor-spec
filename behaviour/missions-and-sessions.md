@@ -130,20 +130,29 @@ A keep, move, or split requested from inside a session MUST become a decision fo
 - applies: core
 - evidence: test
 
-spec[mission.move.events-in-order]
-When a session moves, its old mission MUST receive every earlier event about the session before it is told the session left.
+spec[mission.move.events-in-order+2]
+When a session moves, its entries still waiting in the old mission MUST move with it to the new mission in log order in the same act, and the old mission MUST receive only the notice that the session left.
 - status: proposed
-- source: decisions/1603-keep-move-and-split.md
+- source: decisions/1611-a-move-carries-the-sessions-waiting-entries.md
 - applies: core
 - evidence: test, model
 
 spec[mission.move.busy]
 Vapor MUST refuse to move a session between missions until the old mission has received every earlier event about that session, so that the receiving mission never shows a session that has ended as running. A move refused for this reason MUST change nothing, MUST tell whoever asked for it that it may try again shortly, and MUST leave an approved request from an agent open.
-- status: proposed
+- status: retired
 - source: decisions/1610-settle-entries-before-ending-starting-or-moving.md
 - applies: core, mac, ios, tui
 - evidence: test, model
 - note: This covers both sides of the rule: the kernel's refusal and what the person, a rule, or a program sees.
+- replaced-by: mission.move.carries-entries
+- note: Retired because the rule was insufficient: an event the old mission had received but not yet acted on, such as the session's exit, still reached the old mission, and refusing a move for those events too could keep a busy session from ever moving (decision 1611).
+
+spec[mission.move.carries-entries]
+A move MUST carry with the child, in log order, every event about it that the old mission has not yet acted on, so that the mission that now holds the child acts on it, and Vapor MUST NOT refuse a move because such events are outstanding. The receiving mission MUST NOT show a session that has ended as running, and the old mission MUST be told only that the child left.
+- status: proposed
+- source: decisions/1611-a-move-carries-the-sessions-waiting-entries.md
+- applies: core, mac, ios, tui
+- evidence: test, model
 
 spec[mission.move.old-effects-fail]
 A move MUST fail every effect the old mission planned on the session and had not started.
