@@ -74,7 +74,7 @@ Once a program reaches any limit, Vapor MUST decide that run's outcome from the 
 - evidence: test
 
 spec[program.charge.operand-length]
-The program language MUST charge each built-in whose work grows with an operand's length for that work, so that a call too long for what a step has left ends at the step limit before the built-in does the work.
+The program language MUST charge each built-in whose work grows with an operand's length for that work, so that a call too long for what a step has left ends at the step limit before the built-in does the work, or, where only its result shows the work, just after it.
 - status: proposed
 - source: decisions/1706-charge-built-ins-by-operand-length.md
 - applies: core
@@ -82,14 +82,14 @@ The program language MUST charge each built-in whose work grows with an operand'
 - critical: yes
 
 spec[program.no-big-integers]
-The program language MUST NOT offer arbitrary-precision integers.
+The program language's globals MUST hold no constructor for arbitrary-precision integers and no typed array of them.
 - status: proposed
 - source: decisions/1706-charge-built-ins-by-operand-length.md
 - applies: core
 - evidence: test
 
 spec[program.save.big-integer-refused]
-Vapor MUST refuse to save a program whose source holds an arbitrary-precision integer literal.
+A program MUST NOT use arbitrary-precision integers: Vapor MUST refuse to save a program whose source holds such a literal.
 - status: proposed
 - source: decisions/1706-charge-built-ins-by-operand-length.md
 - applies: core

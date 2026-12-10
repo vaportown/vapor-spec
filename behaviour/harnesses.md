@@ -160,7 +160,7 @@ Vapor MUST join a typed prompt's lines into one line before typing it, counting 
 - critical: yes
 
 spec[typed-prompt.refuse-control]
-Vapor MUST refuse a typed prompt as a whole, typing none of it, when it holds a control character other than a tab, a character that changes how text is laid out or shown, or a line or paragraph separator.
+Vapor MUST refuse a typed prompt as a whole, typing none of it, when it holds a control character other than a tab, a character that reorders, reshapes, or hides a span of text (a bidirectional embedding, override, or isolate, a deprecated format control, or an interlinear annotation), or a line or paragraph separator.
 - status: proposed
 - source: decisions/1613-typed-prompts-refuse-what-is-not-text.md
 - applies: core

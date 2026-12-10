@@ -11,8 +11,9 @@ Vapor types text into a running harness's terminal as if the person typed it: a 
 ## Decision
 
 - A typed prompt is joined into one line first, and a carriage return alone counts as a line break, so no line break reaches the harness as the key that submits a turn.
-- A prompt that still holds a control character other than a tab, a character that changes layout or display, or a line or paragraph separator is refused as a whole, and nothing of it is typed. Vapor refuses rather than strips, so a caller that forgets to clean text fails visibly instead of typing something else.
+- A prompt that still holds a control character other than a tab, a character that reorders, reshapes, or hides a span of text (a bidirectional embedding, override, or isolate, a deprecated format control, or an interlinear annotation), or a line or paragraph separator is refused as a whole, and nothing of it is typed. Vapor refuses rather than strips, so a caller that forgets to clean text fails visibly instead of typing something else.
 - A tab is typed as one space outside a bracketed paste, where a harness would read it as the Tab key.
+- Single directional marks, the soft hyphen, zero-width joiners, variation selectors, and the byte order mark are allowed, because ordinary text in several scripts needs them.
 - Tag characters are invisible, so they are allowed only in the three subdivision flags that Unicode recommends for general use.
 - A typed line has a fixed length limit.
 - Text copied from a screen goes into a prompt only inside a quoted block that marks it as data. Inside that block, zero-width characters and tag characters outside the three flags are replaced. Text the person or Vapor wrote keeps its zero-width characters, which several scripts and emoji sequences need.
