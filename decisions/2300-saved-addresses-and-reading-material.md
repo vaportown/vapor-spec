@@ -22,4 +22,4 @@ Keeping every tracking parameter would give each campaign its own copy of a page
 
 ## Consequences
 
-Two ways of linking to the same work can produce one item. Some links that the person intends to keep will require an explicit save. Network checks, authorization to fetch, and the final connection still need to be handled by the fetcher.
+Two ways of linking to the same work can produce one item. Some links that the person intends to keep will require an explicit save. Explicitly saving a link that grants access or performs an action leaves fetching for a separate gesture. Keep an agent's pending items isolated until the person keeps them. Network checks, authorization to fetch, and the final connection still need to be handled by the fetcher.

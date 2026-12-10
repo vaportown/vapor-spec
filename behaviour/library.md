@@ -17,7 +17,15 @@ A saved address that identifies a work on its provider’s host MUST use that pr
 - evidence: test
 
 spec[library.item.alias-authority]
-A redirect MAY add an alias while preserving the saved key. A page-supplied canonical link MUST stay within the final address’s registrable domain to become an alias. A provider claim MUST have the provider’s own host as its source. A DOI claim MUST come from a save that began at the DOI resolver.
+A redirect MAY add an alias while preserving the saved key. A page-supplied canonical link MUST stay within the final address’s registrable domain to become an alias. A provider claim MUST be verified from the actual final fetched host belonging to that provider. For a DOI, the original saved address and the first request of the redirect chain MUST name the DOI resolver.
+- status: proposed
+- source: decisions/2300-saved-addresses-and-reading-material.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[library.item.unkept-agent-save]
+Until the person keeps an agent’s item, the save MUST NOT attach an alias to another item, merge items, or change the other item’s timestamps or visibility.
 - status: proposed
 - source: decisions/2300-saved-addresses-and-reading-material.md
 - applies: core
@@ -55,7 +63,7 @@ Automatic capture MUST skip private-network destinations, sign-in pages and addr
 - critical: yes
 
 spec[library.capture.no-side-effects]
-Automatic capture MUST skip links that perform an action, such as confirming an invitation or unsubscribing. Explicitly saving such a link MUST leave fetching it for a separate action by the person.
+Automatic capture MUST skip links that perform an action, such as confirming an invitation or unsubscribing. Explicitly saving an action link or a link that grants access to its holder MUST leave fetching it for a separate action by the person.
 - status: proposed
 - source: decisions/2300-saved-addresses-and-reading-material.md
 - applies: core
