@@ -1,6 +1,6 @@
 # Sync of session records
 
-What a session record carries when it leaves its device through sync, what a host keeps of its own records, and what released apps still read. These rules cover sync only. A title a person pinned is sent as written, session facets are sent as they are, including the one that names the repository, and the link that lets a person's own devices reach each other through the relay still carries session records in transit.
+What a session record carries when it leaves its device through sync, what a host keeps of its own records, and what released apps still read. These rules cover sync only. A title a person pinned is sent as written, session facets leave by an allow-list (below), and the link that lets a person's own devices reach each other through the relay still carries session records in transit.
 
 ## What leaves the device
 
@@ -13,7 +13,7 @@ When a session record leaves its device through sync, its prompt, folder, projec
 - applies: core
 - evidence: test
 - critical: yes
-- note: This holds for sync only. A title a person pinned is sent as written, session facets are sent as they are, including the one that names the repository, and the link between a person's own devices through the relay still carries session records in transit.
+- note: This holds for sync only. A title a person pinned is sent as written, session facets leave by the allow-list in `sync.facets.readable-blank` and `sync.facets.allow-list`, and the link between a person's own devices through the relay still carries session records in transit.
 
 spec[sync.compat.released-apps]
 A session record sent through sync MUST keep every field a released app reads, and the title of a session no person pinned MUST be sent as one constant neutral title.
@@ -34,3 +34,55 @@ A host MUST keep the prompt, folder, project, headline, attention, terminal name
 - evidence: test
 - critical: yes
 - note: The rest of the merge applies to a host's own record as before, so a state written elsewhere still reaches it.
+
+## Session facets
+
+Until session records are sealed end to end, the facets of a session leave a device by an allow-list, whether they travel inside the session record or as session facet rows. A synced session record still carries, readable: a title a person pinned; the provider, model, and tier; the provider login's id; the state and the kind of attention; its times; the host, session, and task ids and its origin; the native conversation id and the provider's own id for the login; mission ids, run ids, and the work class; the routing class; the settings hash and which layer set each key; the session art's icon digest, fallback glyph, accent colour, and icon image; and the landing's number, phase, check counts, and merge flags. No prompt text is among them.
+
+spec[sync.facets.readable-blank]
+Until session records are sealed end to end, a session's landing facet MUST leave its device through sync with its repository, link, and detail blank, and every facet a plugin wrote MUST leave blank, while ids, counters, and session art MAY leave as they are.
+- status: accepted
+- source: owner 2026-12-09
+- applies: core
+- evidence: test
+- critical: yes
+- note: A synced session record still carries, readable: a title a person pinned; the provider, model, and tier; the provider login's id; the state and the kind of attention; its times; the host, session, and task ids and its origin; the native conversation id and the provider's own id for the login; mission ids, run ids, and the work class; the routing class; the settings hash and which layer set each key; the session art's icon digest, fallback glyph, accent colour, and icon image; and the landing's number, phase, check counts, and merge flags. No prompt text is among them.
+- note: This holds for sync only: the link between a person's own devices through the relay still carries whole session records in transit.
+
+spec[sync.facets.allow-list]
+A session facet MUST leave its device as it is only when its namespace is on a built-in allow-list of namespaces whose values are ids, counters, states, times, a class, a version, a colour, a glyph, or a digest; every other namespace MUST leave as an empty value with its key kept, in the session record and in each session facet row.
+- status: proposed
+- source: decisions/1612-session-facets-leave-by-an-allow-list.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[sync.facets.typed-fields]
+The landing facet MUST leave its device with only its number, phase, check counts, and merge flags, and session art with only its icon digest, a short fallback glyph, and its accent colour, each only when it has its known type; a field that is unknown or has the wrong type MUST be dropped.
+- status: proposed
+- source: decisions/1612-session-facets-leave-by-an-allow-list.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[sync.facets.relay-same]
+The relay MUST apply the same facet allow-list to every session record and session facet row it receives, and the client and the relay MUST each be tested against one shared set of cases.
+- status: proposed
+- source: decisions/1612-session-facets-leave-by-an-allow-list.md
+- applies: core, web
+- evidence: test
+- critical: yes
+
+spec[sync.facets.origin-keeps]
+On the host that ran a session, a landing facet for the same pull request that arrives with a blank repository, link, or detail MUST NOT replace that host's own values, whatever its stamp.
+- status: proposed
+- source: decisions/1612-session-facets-leave-by-an-allow-list.md
+- applies: core
+- evidence: test
+
+spec[sync.facets.queued-rewritten]
+Session records and session facet rows that an older build queued readable MUST be rewritten by the facet allow-list once, when the store opens, before any of them is sent.
+- status: proposed
+- source: decisions/1612-session-facets-leave-by-an-allow-list.md
+- applies: core
+- evidence: test

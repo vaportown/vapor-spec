@@ -6,9 +6,9 @@ vapor-spec gives each concept in the Vapor projects one name, states the behavio
 
 The Vapor products share words such as harness, session, trail, and fuel. They have to agree on what each word means and on how each feature behaves, and this repository is where both are written down.
 
-- **One name per concept.** [`glossary.md`](glossary.md) defines 126 terms. When a concept is renamed, its entry records the old name, and the tool counts every use that is left in each repository until the count is zero.
-- **Behaviour as short statements.** [`behaviour/`](behaviour) holds 1,109 statements in 30 files. Each has a stable id such as `mission.fuel.stop`, one or two sentences that say what MUST, MUST NOT, or MAY happen, and the components it applies to.
-- **Reasons beside the rules.** [`decisions/`](decisions) holds 190 decision records. Each explains why a term or a statement reads as it does and which alternatives were set aside.
+- **One name per concept.** [`glossary.md`](glossary.md) defines 128 terms. When a concept is renamed, its entry records the old name, and the tool counts every use that is left in each repository until the count is zero.
+- **Behaviour as short statements.** [`behaviour/`](behaviour) holds 1,136 statements in 31 files. Each has a stable id such as `mission.fuel.stop`, one or two sentences that say what MUST, MUST NOT, or MAY happen, and the components it applies to.
+- **Reasons beside the rules.** [`decisions/`](decisions) holds 194 decision records. Each explains why a term or a statement reads as it does and which alternatives were set aside.
 - **A check that uses no model.** The `vapor-spec` tool builds `index.json` from these files. A product repository pins a copy, cites statements from its code and tests, and runs `vapor-spec check` in CI. The tool uses no network and no model, and needs only Python 3.9 or later.
 
 [`components.json`](components.json) maps each of the 13 components to the repositories that implement it. [`FORMAT.md`](FORMAT.md) defines the exact syntax the tool accepts.
@@ -45,15 +45,15 @@ Every entry says who decided it. A status tells you how far to rely on an entry.
 
 | Entry | Status | Meaning | Count |
 | --- | --- | --- | --- |
-| Term | `ruled` | The owner chose the name. A name it replaced is counted in every repository until none is left. | 18 |
-| Term | `proposed` | An agent chose the name, and the owner has not ruled on it. | 108 |
-| Statement | `accepted` | The owner stated or approved the behaviour. The source reads `owner` and a date. | 211 |
-| Statement | `proposed` | A design choice that waits for the owner. The source is the decision record that explains it. | 890 |
+| Term | `ruled` | The owner chose the name. A name it replaced is counted in every repository until none is left. | 19 |
+| Term | `proposed` | An agent chose the name, and the owner has not ruled on it. | 109 |
+| Statement | `accepted` | The owner stated or approved the behaviour. The source reads `owner` and a date. | 220 |
+| Statement | `proposed` | A design choice that waits for the owner. The source is the decision record that explains it. | 908 |
 | Statement | `retired` | The behaviour is not required. The entry stays in its file, so its id is never used again. | 8 |
 
 Build against an accepted statement as a requirement. Treat a proposed statement as the current design: it says what an implementation should do, and the owner may change it.
 
-262 accepted or proposed statements also carry `critical: yes`; with the two retired statements that keep the mark, the index holds 264. Their authors marked them as the ones whose failure costs the most, such as session content that leaves the host or a released app that stops working.
+274 accepted or proposed statements also carry `critical: yes`; with the two retired statements that keep the mark, the index holds 276. Their authors marked them as the ones whose failure costs the most, such as session content that leaves the host or a released app that stops working.
 
 Two more states exist, and nobody writes them by hand. A statement is *implemented* in a component when that component's repository cites it with an `impl` marker, and *verified* when a `verify` marker cites it and its evidence resolves.
 
@@ -71,9 +71,9 @@ Eight statements are retired, six in `missions.md`, one in `missions-and-session
 | [`decisions-and-grants.md`](behaviour/decisions-and-grants.md) | The Decision, approval requests as Decisions, and grants | 4 | 20 |
 | [`definitions.md`](behaviour/definitions.md) | Definitions, settings over scopes, self-change, rules, and describe | 7 | 22 |
 | [`missions-and-sessions.md`](behaviour/missions-and-sessions.md) | Missions and sessions as one model: ephemeral missions, keep, move, and split, the row state, related sessions, the one list, and sync | 8 | 33 |
-| [`programs.md`](behaviour/programs.md) | Programs: the language, limits, confinement, determinism, and what confinement leaves open | 0 | 25 |
+| [`programs.md`](behaviour/programs.md) | Programs: the language, limits, operand-length charges, confinement, determinism, and what confinement leaves open | 0 | 31 |
 | [`placement.md`](behaviour/placement.md) | Mission placement: requirements and host facts, who moves a mission, one running host, and transfer | 0 | 61 |
-| [`harnesses.md`](behaviour/harnesses.md) | Harnesses and provider logins, switching a session by hand, and rotation at a usage limit | 5 | 16 |
+| [`harnesses.md`](behaviour/harnesses.md) | Harnesses and provider logins, switching a session by hand, text Vapor types into a session, and rotation at a usage limit | 5 | 23 |
 | [`approval-requests.md`](behaviour/approval-requests.md) | When Vapor answers an approval request through a judge, the fixed floor, what goes to the person, and what the trail and the timeline keep | 7 | 10 |
 | [`routing.md`](behaviour/routing.md) | The router, its three grades, rules and model sets, plan notes, stored routing decisions, launch plans, and configuration | 10 | 25 |
 | [`ultra-mode.md`](behaviour/ultra-mode.md) | Turning ultra mode on, the models it uses, and its limits | 7 | 9 |
@@ -92,8 +92,9 @@ Eight statements are retired, six in `missions.md`, one in `missions-and-session
 | [`updates.md`](behaviour/updates.md) | The update check, the signed release manifest and key ring, installing a release, how the apps update, and restarting the daemon | 5 | 13 |
 | [`vapor-town-account.md`](behaviour/vapor-town-account.md) | The vapor.town account and Vapor Pro: what needs a sign-in, plans and the trial, device tokens, deletion, and the iOS app | 13 | 5 |
 | [`spec.md`](behaviour/spec.md) | This repository: the spec pin, the check, and how Vapor describes itself | 2 | 9 |
-| [`sync.md`](behaviour/sync.md) | Sync of session records: what leaves the device, what a host keeps of its own records, and what released apps read | 0 | 3 |
-| Total | | 211 | 890 |
+| [`cryptography.md`](behaviour/cryptography.md) | Post-quantum cryptography: remote transport, device-group sealing, algorithm-agile signing, and symmetric and platform boundaries | 8 | 0 |
+| [`sync.md`](behaviour/sync.md) | Sync of session records: what leaves the device, what a host keeps of its own records, what released apps read, and the session facet allow-list | 1 | 8 |
+| Total | | 220 | 908 |
 
 A statement lives in one file, and other files cite its id. An id starts with a glossary term or an area, so `fuel.session.shown` sits with session rendering in `vapor-trail-ui.md` while `fuel.session.every` sits in `trail.md`. `show` and `find` locate an id wherever it lives.
 
@@ -210,7 +211,7 @@ python3 -m unittest discover -s tests
 
 The tool checks names and citations. It cannot tell whether a current name is used with the wrong meaning, whether a test would catch a broken behaviour, or whether evidence passes; the CI that runs the tests decides that. It reads text line by line and parses no programming language, so an `ignore` pattern or an exception settles any case the word splitter gets wrong.
 
-Most of the specification is proposed. 890 of 1,109 statements and 108 of 126 terms wait for the owner, and each of them can change.
+Most of the specification is proposed. 908 of 1,136 statements and 109 of 128 terms wait for the owner, and each of them can change.
 
 ## License
 

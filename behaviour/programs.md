@@ -73,6 +73,50 @@ Once a program reaches any limit, Vapor MUST decide that run's outcome from the 
 - applies: core
 - evidence: test
 
+spec[program.charge.operand-length]
+The program language MUST charge each built-in whose work grows with an operand's length for that work, so that a call too long for what a step has left ends at the step limit before the built-in does the work.
+- status: proposed
+- source: decisions/1706-charge-built-ins-by-operand-length.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[program.no-big-integers]
+The program language MUST NOT offer arbitrary-precision integers.
+- status: proposed
+- source: decisions/1706-charge-built-ins-by-operand-length.md
+- applies: core
+- evidence: test
+
+spec[program.save.big-integer-refused]
+Vapor MUST refuse to save a program whose source holds an arbitrary-precision integer literal.
+- status: proposed
+- source: decisions/1706-charge-built-ins-by-operand-length.md
+- applies: core
+- evidence: test
+
+spec[program.json.replacer-names-refused]
+The program language MUST refuse an array of property names as the replacer of its JSON writer.
+- status: proposed
+- source: decisions/1706-charge-built-ins-by-operand-length.md
+- applies: core
+- evidence: test
+
+spec[program.language.one-id]
+Vapor MUST accept only the current program language id, and MUST check it when a program is saved, when it is loaded, and when a step is replayed.
+- status: proposed
+- source: decisions/1706-charge-built-ins-by-operand-length.md
+- applies: core
+- evidence: test
+
+spec[program.backstop.retried]
+A step that the worker's wall-clock bound ends MUST be recorded as ended by that bound, MUST be retried at most a fixed number of times, and then its mission MUST pause with a Decision for the person.
+- status: proposed
+- source: decisions/1706-charge-built-ins-by-operand-length.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
 spec[program.output.refused]
 Vapor MUST refuse a program's output that plain JSON cannot carry exactly, and MUST NOT silently convert, drop, or rewrite any part of it.
 - status: proposed
