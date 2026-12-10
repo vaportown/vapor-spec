@@ -8714,13 +8714,13 @@
         "test"
       ],
       "file": "behaviour/library.md",
-      "hash": "sha256:77dd6cd660be546c810d2611a6a3ddbca9fbf7f1d485891890a760863ebd9313",
+      "hash": "sha256:dc20524e08840689b8a135780a31bfda8640e362e924e220b187d45604aba36c",
       "line": 27,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2300-saved-addresses-and-reading-material.md",
       "status": "proposed",
-      "text": "Until the person keeps an agent’s item, the save MUST NOT attach an alias to another item, merge items, or change the other item’s timestamps or visibility.",
+      "text": "Until the person keeps an agent’s item, the save MUST NOT create any alias, merge items, or change another item’s timestamps or visibility.",
       "version": 1,
       "was": []
     },

@@ -25,7 +25,7 @@ A redirect MAY add an alias while preserving the saved key. A page-supplied cano
 - critical: yes
 
 spec[library.item.unkept-agent-save]
-Until the person keeps an agent’s item, the save MUST NOT attach an alias to another item, merge items, or change the other item’s timestamps or visibility.
+Until the person keeps an agent’s item, the save MUST NOT create any alias, merge items, or change another item’s timestamps or visibility.
 - status: proposed
 - source: decisions/2300-saved-addresses-and-reading-material.md
 - applies: core
