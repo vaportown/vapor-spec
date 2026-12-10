@@ -4936,6 +4936,50 @@
       "version": 1,
       "was": []
     },
+    "files.compose.system-pickers": {
+      "applies": [
+        "ui",
+        "ios",
+        "mac"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "journey"
+      ],
+      "file": "behaviour/files.md",
+      "hash": "sha256:94172a369ce42c2539fda91bc51e6416b9fb2528e23029ac864c0bf0969a69d3",
+      "line": 138,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "On iOS and Android, the attachment menu MUST offer the photo library first, then the camera, then the system file picker. Desktop apps MUST offer the system file picker.",
+      "version": 1,
+      "was": []
+    },
+    "files.compose.system-share": {
+      "applies": [
+        "ui",
+        "ios",
+        "mac"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "journey"
+      ],
+      "file": "behaviour/files.md",
+      "hash": "sha256:a1527d60cf190937da0f71d34540334e4b03419893c22bd13ee27c01a9438d14",
+      "line": 145,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "Vapor MUST accept text, links, images and files from the platform's share interface into the prompt draft on mobile and desktop.",
+      "version": 1,
+      "was": []
+    },
     "files.definition.explicit-act": {
       "applies": [
         "core",
@@ -5174,6 +5218,78 @@
       "source": "decisions/2100-local-files-and-trash.md",
       "status": "proposed",
       "text": "The person MUST be able to see and change where each kind of file is kept. The choices are every desktop, on open, or only on the device that made the file.",
+      "version": 1,
+      "was": []
+    },
+    "files.preview.from-paired-host": {
+      "applies": [
+        "core",
+        "ui",
+        "ios",
+        "mac"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/files.md",
+      "hash": "sha256:91a8e0535c3db6c01db0b6cc089b51b60445df078a360e78b28b72323fa0732a",
+      "line": 161,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "A person on a paired device MUST be able to open a read-only preview of a file referenced by a session on their other host.",
+      "version": 1,
+      "was": []
+    },
+    "files.preview.host-reference": {
+      "applies": [
+        "core",
+        "ui",
+        "ios",
+        "mac"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/files.md",
+      "hash": "sha256:328ded5447245b7b9e4e939368160b46a165dee44fbec2257bc3d865c55d71af",
+      "line": 168,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2101-attach-share-and-preview.md",
+      "status": "proposed",
+      "text": "The host MUST issue a preview reference only for a file the person selected or allowed that session to read. It MUST check the pairing, session and reference before serving bytes.",
+      "version": 1,
+      "was": []
+    },
+    "files.preview.read-only-sheet": {
+      "applies": [
+        "ui",
+        "ios",
+        "mac",
+        "trail-ui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/files.md",
+      "hash": "sha256:e60be2d9a122b4eb15f71131084851897993de42a197677423511a68e4a4a488",
+      "line": 154,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "A session MUST show a file reference as a chip with its name and type. Opening a supported file MUST show a read-only preview in a sheet.",
       "version": 1,
       "was": []
     },
