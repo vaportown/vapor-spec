@@ -2885,7 +2885,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:51956d21b61d5f7cc339bf2410e934e5dbaa1c03bf397263fbc9a4e99936fe2c",
-      "line": 403,
+      "line": 448,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -2905,7 +2905,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:fb6188b1e573a5d31aa68efe8ebd3e1debb750fa359ffe6aedff8c3ec7273937",
-      "line": 410,
+      "line": 455,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -2926,7 +2926,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:0ca97622b6d204ad7678f033cc3896ec1e756358faf1c2f9698cef7943af1b90",
-      "line": 567,
+      "line": 612,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -2947,7 +2947,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:9537fe3956d633de4190f1f49e345689670a393dc07fbc27aef2b5e46e406e10",
-      "line": 551,
+      "line": 596,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -2968,7 +2968,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:25580f82ccb76c0fece09ecdb2ef7ab65eaebe0a8221cea9a80496ea2d2ad7c8",
-      "line": 559,
+      "line": 604,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -2988,7 +2988,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:0aae24e36d915cfe760604a26d8f4fd55a93b88bae6614362d847a9eecb559d1",
-      "line": 544,
+      "line": 589,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -3009,7 +3009,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:952cb907d8f63544e8a38b729c04416959a4c00ecc50f63617b11e4448b9b597",
-      "line": 582,
+      "line": 627,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -3030,7 +3030,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:34e33c764f924ba63e285940522242f104e8f195d4d81d09f897e7690c1ca0f1",
-      "line": 574,
+      "line": 619,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -3050,7 +3050,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:b6c8ce5962d6c471c99dd95ff4ed5d705fbe18b3b0cf96cd1d51bc570ee2cc75",
-      "line": 589,
+      "line": 634,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -3071,7 +3071,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:83866f85a4ceaf58db3f3bc244d7f009713fbb914049e86448ace84d705f75a1",
-      "line": 537,
+      "line": 582,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -6978,12 +6978,182 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:3b04b622ffb1d8256dcd61f6d0a082dab9253a537d92d449dfe43aa0c26f0735",
-      "line": 219,
+      "line": 233,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0608-one-session-summary-and-row.md",
       "status": "proposed",
       "text": "When Vapor could not price part of a session, a surface MUST mark the session's fuel as partial.",
+      "version": 1,
+      "was": []
+    },
+    "fuel.estimate.evidence": {
+      "applies": [
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:71b889b05e4b4c48f5e695ffe12f29ff9d424ffc091631bb1d0b7bfaa3d23522",
+      "line": 69,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "A Fuel forecast for planned work MUST identify comparable past work, its typical Fuel use, and the spread of that usage.",
+      "version": 1,
+      "was": []
+    },
+    "fuel.estimate.quality": {
+      "applies": [
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:d0ac6f49b6f37d0ed6eb74fe8b765e8304e90ebb8e2a11e2849601be79bace72",
+      "line": 83,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2400-personal-work-systems-and-fuel.md",
+      "status": "proposed",
+      "text": "Vapor MUST distinguish an observed check result, an explicit acceptance, and a sampled model judgment when reporting the quality of completed work.",
+      "version": 1,
+      "was": []
+    },
+    "fuel.estimate.validation": {
+      "applies": [
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:e34de518e8a411d5f60f0cb40b60404d29d397899ca00594e965403f6c805e83",
+      "line": 76,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2400-personal-work-systems-and-fuel.md",
+      "status": "proposed",
+      "text": "Before presenting a forecast as predictive, Vapor MUST evaluate it on later work using only facts available when each forecast would have been made.",
+      "version": 1,
+      "was": []
+    },
+    "fuel.gauge.budget": {
+      "applies": [
+        "core",
+        "trail-ui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:f3a5ce03662217fbcccec8f862ec713a291ba08113fbeebebd73943f164d2aa4",
+      "line": 60,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2400-personal-work-systems-and-fuel.md",
+      "status": "proposed",
+      "text": "When a mission has a Fuel limit, Vapor MUST label its charged amount and limit separately from its historical percentile.",
+      "version": 1,
+      "was": []
+    },
+    "fuel.gauge.granularity": {
+      "applies": [
+        "trail",
+        "trail-ui",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:35b4d11e8bfaf10f28db81005f302cb69451a08109674062c0f209386b0b8a4a",
+      "line": 32,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "When showing usage for a turn, chapter, session, or mission, Vapor MUST show how that usage compares with observations at the same level.",
+      "version": 1,
+      "was": []
+    },
+    "fuel.gauge.meaning": {
+      "applies": [
+        "ui",
+        "trail-ui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:909541199352bad19750c90cabc229688eb5f56f0c3436090e010f5ac5469f0e",
+      "line": 46,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2400-personal-work-systems-and-fuel.md",
+      "status": "proposed",
+      "text": "The accessible description of relative Fuel MUST give the absolute amount, comparison group, sample count, and percentile when available.",
+      "version": 1,
+      "was": []
+    },
+    "fuel.gauge.shape": {
+      "applies": [
+        "ui",
+        "trail-ui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "journey"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:8b1869129fa78fc61fb8b06b60c6cd641ced541da03ef0bd63d861bdf30625ef",
+      "line": 39,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "A summary row showing relative Fuel MUST place a bottom-open ring in its leading margin with a muted track and a brighter arc for usage.",
+      "version": 1,
+      "was": []
+    },
+    "fuel.gauge.unknown": {
+      "applies": [
+        "trail",
+        "trail-ui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:65ecbecf789262c503a4e606238e0a901546b0f0103a23469e31f9d745afb1c1",
+      "line": 53,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2400-personal-work-systems-and-fuel.md",
+      "status": "proposed",
+      "text": "A gauge with incomplete pricing or too little history for a comparison MUST identify the missing information and omit the relative fill.",
       "version": 1,
       "was": []
     },
@@ -7322,7 +7492,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:19b2147d1871376addeb291369ef4317faa240a1c54d0533bc938bc20fbeb5ac",
-      "line": 211,
+      "line": 225,
       "note": [
         "Owner: \"fuel is exposed directly in the vapor ui, and cli.\" The CLI's fuel statements sit with the trail's."
       ],
@@ -7346,14 +7516,14 @@
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:215e1c7624baf310f82d94e97482dc01f02bccbb6afcf91e55b6c8c9a86df857",
+      "hash": "sha256:002d5846e96425ecc65ea21d18c44e0180935b2b54785a0693db35755fda536a",
       "line": 159,
       "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-08",
+      "source": "owner 2026-12-10",
       "status": "accepted",
-      "text": "Each turn MUST show its fuel as a bar scaled to the largest turn of the session, with the count to its right.",
-      "version": 1,
+      "text": "Each turn MUST show its measured Fuel beside a gauge that compares its usage with the distribution for turns.",
+      "version": 2,
       "was": []
     },
     "fuel.turn.lanes": {
@@ -7812,7 +7982,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:289744cb37a0c21e3a9748f99f8b9098a7335fc857aad6725c018c3dac9a1139",
-      "line": 505,
+      "line": 550,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -7832,7 +8002,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:470474cdcbb4be06dccaaf9970bdf7bba050d6003958a0f97db8aa9978731152",
-      "line": 463,
+      "line": 508,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -7852,7 +8022,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:f4831d388953bc055f9649a6550f9fb2a0ab829daf776531a9b3ca61fd567377",
-      "line": 470,
+      "line": 515,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -7872,7 +8042,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:878f90614f166f0c8657f458342c13442befb144c2d5fae6252051fc471bde7f",
-      "line": 491,
+      "line": 536,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -7893,7 +8063,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:5200e763d0f43a90dc76ef96383e7f3310307a02c31b196521c86a8c54375839",
-      "line": 484,
+      "line": 529,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -7914,7 +8084,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:3de03b53c540da771d76433b4d9b2a7ddafa49371640da9f8e4d88dce3c4c2c7",
-      "line": 442,
+      "line": 487,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0909-helper-metered-from-result.md",
@@ -7934,7 +8104,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:f79c4dacd7220bf18f40a1fc70f21c60d15ede94a35312620ec9486fb23b3f5c",
-      "line": 512,
+      "line": 557,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -7954,7 +8124,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:0e79ce10acb2b53fc0b8e827a60ff3e1cb985d0cca862b0091b125ab0a997fa5",
-      "line": 427,
+      "line": 472,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0908-helper-claude-tool-free.md",
@@ -7975,7 +8145,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:c6f523925702651e4cee0481cb84146ce5b4070664695f12ce2688e3b2b92eb5",
-      "line": 419,
+      "line": 464,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -7996,7 +8166,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:e5666138f2c9ae8c4d29ff0328d9335c3b8dc605c2966fd4a83a3a627e0ccda9",
-      "line": 498,
+      "line": 543,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -8017,7 +8187,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:cd2733e2bce5dd1b3a38660ba225c7214a929a097638488ac4d08ef73cfe44b7",
-      "line": 449,
+      "line": 494,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1013-overhead-outside-session-fuel.md",
@@ -8037,7 +8207,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:3582493533b0ba8af252c3a1196414c0c812f1ded533d63efef3a55dd0ae8fd4",
-      "line": 519,
+      "line": 564,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -8057,7 +8227,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:448269df5608e5041d3322baa9a80ee9a372ac6aecdd7f07746e32e3cd0e56e7",
-      "line": 435,
+      "line": 480,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -8077,7 +8247,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:ca351a4743653c461590ae340ea5440a5b0df17130bc958af0d91aefc74f37ad",
-      "line": 456,
+      "line": 501,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -8097,7 +8267,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:d76ce6fe46af7a351e2c8d2ede9c6fa36bd9077ab094e804acbd0e6558fc9bc5",
-      "line": 477,
+      "line": 522,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -8117,7 +8287,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:ceb74653948cab94c62c5326dc90dcd1c65296701cb2dbe81476a486558db4bb",
-      "line": 527,
+      "line": 572,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -11867,6 +12037,73 @@
       "version": 1,
       "was": []
     },
+    "mission.system.diagram": {
+      "applies": [
+        "core",
+        "web",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:f5568bf3f5b1b400d712da38d30fd9dcb5cabb4b30efc48a6d25a81dce413517",
+      "line": 21,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2400-personal-work-systems-and-fuel.md",
+      "status": "proposed",
+      "text": "Every renderer of a system diagram MUST preserve the identities of its steps, the direction of its edges, and the conditions for branches and joins in both graphical and text form.",
+      "version": 1,
+      "was": []
+    },
+    "mission.system.example": {
+      "applies": [
+        "core",
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:ff291da89b5e718f853d055ea741db689b42b0a2882ea8d31b908f7dfb7622b8",
+      "line": 14,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2400-personal-work-systems-and-fuel.md",
+      "status": "proposed",
+      "text": "A library entry presented as runnable MUST identify the released host command that runs it and a fixture with an observable result.",
+      "version": 1,
+      "was": []
+    },
+    "mission.system.library": {
+      "applies": [
+        "core",
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/work-systems.md",
+      "hash": "sha256:7475008bf45ae2c5f7f173e65f4dd91247fc69f126c9b5f1b12cad9ce95ec4eb",
+      "line": 7,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "The work systems library MUST pair each reusable example with its definition or program and a diagram of the work.",
+      "version": 1,
+      "was": []
+    },
     "mission.ultra.guard-in-turn": {
       "applies": [
         "core"
@@ -13278,7 +13515,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:39f62f9787041700db7000d26fabb60f220d8b8670074031c9703157a9b60ed6",
-      "line": 295,
+      "line": 340,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0906-answers-go-as-prompts.md",
@@ -13299,7 +13536,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:c4430f2ff0983e38300642c552b07a4484d14729100e10840d1fa1f15b4f6f7d",
-      "line": 302,
+      "line": 347,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -13319,7 +13556,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:1eea369dfcefdab729552c5c912167794894b991b359248b6c98f11b4e2aa631",
-      "line": 316,
+      "line": 361,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0904-detected-items-are-notifications.md",
@@ -13342,7 +13579,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:316c3d0c6df5c8bbc92203f2144f53c004e397169ebdb6f34b638cee4f0215b1",
-      "line": 288,
+      "line": 333,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0905-followups-are-passive.md",
@@ -13362,7 +13599,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:9f16e47825b3a48462742b6115e5a7405c4cd9d4b12334dbf763a50e1cea76e3",
-      "line": 281,
+      "line": 326,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0904-detected-items-are-notifications.md",
@@ -13383,7 +13620,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:8f931de5a1940cec48021e2941163adbee45cfe99e3b21b7079892839a9dc298",
-      "line": 323,
+      "line": 368,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0904-detected-items-are-notifications.md",
@@ -13403,7 +13640,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:5e938cfdbfa5ed21f474c1bd4b8366ccec8e87857e202757fe0268423eda50da",
-      "line": 309,
+      "line": 354,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0904-detected-items-are-notifications.md",
@@ -13423,7 +13660,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:8f5cf88ef8a9a8410bfcfd756aedb69aaf5f7008c73aee567f4ebb7108a484f5",
-      "line": 330,
+      "line": 375,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0904-detected-items-are-notifications.md",
@@ -13443,7 +13680,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:75ab03823488d478ea44aa2cc409fd1fdb2a5c425f2b3510f99d473ca065d6f0",
-      "line": 344,
+      "line": 389,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0906-answers-go-as-prompts.md",
@@ -13463,7 +13700,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:d1a0b96e07eac58504e3c1fb96396b01f23cd96364cbe121ecc21a412c854231",
-      "line": 337,
+      "line": 382,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0904-detected-items-are-notifications.md",
@@ -18301,7 +18538,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:0f5b7aa26fd2331f3f5d7e8118424b0f70c2e5ac680a425dc3fde268426de4cd",
-      "line": 140,
+      "line": 185,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0901-activity-line-by-rule.md",
@@ -18321,7 +18558,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:1d3b5c7423f5c636007ba0fdef9d1331ed0b50efdf6c56f9b0196deb768f20d2",
-      "line": 110,
+      "line": 155,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0901-activity-line-by-rule.md",
@@ -18341,7 +18578,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:abdcb3378b83422b6e5ec6028d81ad6a61bdb6e35ecd56ad514f011a2412583a",
-      "line": 124,
+      "line": 169,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0901-activity-line-by-rule.md",
@@ -18363,7 +18600,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:993d79b8829c92a1b9d32c8ae485081279c50cf79bc5a99323017fc52537a6bf",
-      "line": 103,
+      "line": 148,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0901-activity-line-by-rule.md",
@@ -18383,7 +18620,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:c130b346b1b2096e8080e0ebe8cf14ca3a9cc5bf81a3c5a5e140e4e57643bf53",
-      "line": 132,
+      "line": 177,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0901-activity-line-by-rule.md",
@@ -18404,7 +18641,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:81a4c1f9bb75802b7ab04ad2d78119ea8b6a483711e666647476287a25fc43c4",
-      "line": 147,
+      "line": 192,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0901-activity-line-by-rule.md",
@@ -18424,7 +18661,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:857aeb197b44591b7297c03c46f4b045cda1fd179eaa9347a5abe60cd6d8ec3b",
-      "line": 96,
+      "line": 141,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -18447,7 +18684,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:ffcc2d326963f210d257fb4cd127013ea60c1f895f4fd02c65db859aa2767d35",
-      "line": 82,
+      "line": 127,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -18470,7 +18707,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:dd24fa24dae8b6765b225eed1fe84c37932992d23c6bd6130d36ba14ffce927c",
-      "line": 89,
+      "line": 134,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -18490,7 +18727,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:b7b3004b6999d799d2ede34e573df96c19979648356ef5e90189a2ec444c16ea",
-      "line": 117,
+      "line": 162,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0901-activity-line-by-rule.md",
@@ -18650,7 +18887,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:b9639a816d79c8bb72c70cca0ab4ef52aef0378bf1f2df8c85faeaed7abc435f",
-      "line": 150,
+      "line": 164,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0603-agent-output-is-untrusted.md",
@@ -18693,7 +18930,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:2912f64a6518a60ceef474fe759c13ee1093986993c58a028a698ce89856b214",
-      "line": 126,
+      "line": 140,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0606-content-through-trail-reads.md",
@@ -18719,7 +18956,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:5202d2a3d2a7b1b5921c118afbcfa43648f3419983211c8641f5e819c9c78f68",
-      "line": 133,
+      "line": 147,
       "note": [
         "One statement for the trail's reads and the timeline's reads. The relayed form of the session list is defined with the v2 wire names."
       ],
@@ -18745,7 +18982,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:b24ace29782accac76df57233b9a59e357807385dff86afd63f4f4e0c9038121",
-      "line": 109,
+      "line": 123,
       "note": [
         "vapor-trail-ui never opens a client's file or a path named inside a trail event."
       ],
@@ -18772,7 +19009,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:c6aacd93e70aa75e25b8e735fcd798d74bf097d6ed23d654b252c02638b3d050",
-      "line": 45,
+      "line": 59,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0604-timeline-is-a-projection.md",
@@ -18793,7 +19030,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:456dba6aa4d16c5408c05fab59d75e54c7d5b27766a2b2d671b76ec85cb2c3d5",
-      "line": 91,
+      "line": 105,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1100-session-cell.md",
@@ -18990,7 +19227,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:3f8621c6793676f53ae7662ffcd9901fbf4a1d6e3f73d4dd95b980a26cf2ae60",
-      "line": 70,
+      "line": 84,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0605-items-carry-a-fallback.md",
@@ -19013,14 +19250,14 @@
         "journey"
       ],
       "file": "behaviour/vapor-trail-ui.md",
-      "hash": "sha256:dead470cd8521963ff00a582c09e61359b0219869c6d7f7b444e7521dde4a02e",
-      "line": 52,
+      "hash": "sha256:2f33401ef226518956a6787125bb00f838eeab827d02b6e34b23f127f22cdc27",
+      "line": 66,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0604-timeline-is-a-projection.md",
+      "source": "decisions/0913-turns-form-chapters.md",
       "status": "proposed",
-      "text": "A link to a session, a lane, a turn, or an item MUST open that place in Vapor.",
-      "version": 1,
+      "text": "A session or lane link MUST open that place. A turn or item link MUST open its turn summary when the reader has one.",
+      "version": 2,
       "was": []
     },
     "session.marks.order-converges": {
@@ -19900,7 +20137,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:ea3daa1424d1b231c6fa3e747c5f06e66cc68c3610170519875d910c3a81f666",
-      "line": 170,
+      "line": 184,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0607-requests-come-from-notifications.md",
@@ -19921,7 +20158,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:c89bf3841601f800b4e2a85bcf3fb3081ebea284f46b2dea35a30203cc843d1e",
-      "line": 162,
+      "line": 176,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0607-requests-come-from-notifications.md",
@@ -19944,7 +20181,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:4c8bdcb3dd6b562876e2bd6f1b7a1d1a60d39c8d487c7b491ba9a67951e6881f",
-      "line": 178,
+      "line": 192,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0607-requests-come-from-notifications.md",
@@ -20082,7 +20319,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:b3080e8566ab750595823b9e1296c5e4d33bc9a83626b5084d72579ca3e8957b",
-      "line": 186,
+      "line": 200,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0607-requests-come-from-notifications.md",
@@ -20333,7 +20570,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:18c572690b9d639eeab3412d89db04555582cc1643482e2d4d5f02d1feccc8e1",
-      "line": 389,
+      "line": 434,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0907-title-from-turn-summaries.md",
@@ -20353,7 +20590,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:35c42fe0a6b82dae35da76906ca395ceaeca5659bbcdf4a107a73c466bba6eeb",
-      "line": 396,
+      "line": 441,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0907-title-from-turn-summaries.md",
@@ -20376,7 +20613,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:52f9fd469cd532d014d56ee082965fa3954e0f83619afc4cca7e85cac0a111bd",
-      "line": 98,
+      "line": 112,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0608-one-session-summary-and-row.md",
@@ -20400,7 +20637,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:2645d603a073fe4c4a82d7ddf45a8e854fb0ab5ca2c4b6db949b42f8a7948fb8",
-      "line": 84,
+      "line": 98,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0608-one-session-summary-and-row.md",
@@ -20423,7 +20660,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:b4c97c105b56f57cd527b53a8c9c0e9cd17b67300474b216fdc5674bd1e3ca73",
-      "line": 142,
+      "line": 156,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0606-content-through-trail-reads.md",
@@ -20447,7 +20684,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:14a1c88f3fe6015103832495a99a2db3f86ba66cddb8f95b3f5e6ea43c03a205",
-      "line": 195,
+      "line": 209,
       "note": [
         "Owner: \"trail ui is how vapor app uis render rich agent chat summaries, statuses, and future uis.\""
       ],
@@ -20471,7 +20708,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:1e83fec63ff9eb4a34f2bfbd88150b734d7d2f5d422532b3f55182543aec3263",
-      "line": 203,
+      "line": 217,
       "note": [
         "Owner: \"use vapor-trail-ui to flesh out how the mac app + menu bar surfaces render sessions.\""
       ],
@@ -20723,6 +20960,29 @@
       "version": 1,
       "was": []
     },
+    "session.timeline.chapter-reader": {
+      "applies": [
+        "trail-ui",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "journey"
+      ],
+      "file": "behaviour/vapor-trail-ui.md",
+      "hash": "sha256:8f84a1a931424b36d940088507da5a090a509463ca1b6685c109610e862b0142",
+      "line": 45,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "The session reader MUST show previous chapter summaries, the current chapter summary, and the latest turn summary. A person MUST be able to expand a chapter to read its turn summaries.",
+      "version": 1,
+      "was": []
+    },
     "session.timeline.cursor-reset": {
       "applies": [
         "core",
@@ -20735,7 +20995,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:8f6701c6fa2ae92ccbfd2797fc025610c177f07c7cf068aaac1a61aba0fcf6b6",
-      "line": 59,
+      "line": 73,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0604-timeline-is-a-projection.md",
@@ -20783,7 +21043,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:1b39f600ac50b23725d278ae49f12bfc9ac7856dd8829cda02eb8187da2e57ec",
-      "line": 118,
+      "line": 132,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0606-content-through-trail-reads.md",
@@ -20818,6 +21078,28 @@
       "version": 1,
       "was": []
     },
+    "session.timeline.original": {
+      "applies": [
+        "trail-ui",
+        "mac",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "journey"
+      ],
+      "file": "behaviour/vapor-trail-ui.md",
+      "hash": "sha256:6dc8b77291122afba5d70289948fe8874ea25f97919067e1ee09d2a350b68ed8",
+      "line": 52,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "On a desktop with a reachable Rex pane, the session reader MUST offer to open the original session there.",
+      "version": 1,
+      "was": []
+    },
     "session.title.generated": {
       "applies": [
         "core"
@@ -20829,7 +21111,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:e223237e12474b667928e40fa9cc196b5d707438dbc662ec1bb86dcf29ce691b",
-      "line": 353,
+      "line": 398,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -20849,7 +21131,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:8d36f0f7b316c43ef2afcdca6d62c64f5b7c67454eacd76ec173f5459ad0aa6e",
-      "line": 374,
+      "line": 419,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0907-title-from-turn-summaries.md",
@@ -20869,7 +21151,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:afea910ba1c1659669e49de943a8c329334eedb15dbc75de6ff66112c2d65730",
-      "line": 360,
+      "line": 405,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -20889,7 +21171,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:5dc993394d1e27daef0cf710abf812df5803841074eff8ef2abc4104caecdc20",
-      "line": 381,
+      "line": 426,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0907-title-from-turn-summaries.md",
@@ -20909,7 +21191,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:8fd756ce4a5e6d2eb9b7b4ff6c0f2f409d43f01fbeeb38b9df3e1960bd37b451",
-      "line": 367,
+      "line": 412,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -20932,14 +21214,14 @@
         "journey"
       ],
       "file": "behaviour/vapor-trail-ui.md",
-      "hash": "sha256:868742058aba34d2d94b2b17c16e15a91418e33bfb1fcd3711dc0532b35b1634",
+      "hash": "sha256:30232556777f96005033ee3ac02ed47efabc855c75170764e91b7bbe089c687c",
       "line": 38,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0604-timeline-is-a-projection.md",
+      "source": "decisions/0913-turns-form-chapters.md",
       "status": "proposed",
-      "text": "When a turn finishes, its steps MUST fold into one row that shows the turn's duration, step count, model, and fuel.",
-      "version": 1,
+      "text": "A finished turn's row MUST show its short summary with its duration, step count, model, and fuel when known. The turn summary MUST be the deepest level in the session reader.",
+      "version": 2,
       "was": []
     },
     "session.turn.higher-signal-wins": {
@@ -21317,7 +21599,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:8bbd083f1e9c5b5ecfcdbbeb5065ffa9c4ef19bbcdebbe7fb05860432d7d6822",
-      "line": 77,
+      "line": 91,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0605-items-carry-a-fallback.md",
@@ -21338,7 +21620,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:ef059376d0b60c57fdcad23a4a65cb8c41e697a396ab97e819e189532a1a4125",
-      "line": 605,
+      "line": 650,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0912-local-models-internal.md",
@@ -21358,7 +21640,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:f5f84c52c6f4b8c58055912af9066dbbc1888e51ea711c37cb9acbfa586cc1d1",
-      "line": 612,
+      "line": 657,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0912-local-models-internal.md",
@@ -21379,7 +21661,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:113bcb9c79c407c0a59485bf96deb17a4f6e295df6939aea88ec24d15ad9222a",
-      "line": 598,
+      "line": 643,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -21725,6 +22007,132 @@
       "version": 1,
       "was": []
     },
+    "summary.chapter.apply-once": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/turns-and-summaries.md",
+      "hash": "sha256:ce7f0173dba47f63673efaf04f02312900cf5df9e14cbf19e48a4afad384d1f7",
+      "line": 110,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0913-turns-form-chapters.md",
+      "status": "proposed",
+      "text": "Vapor MUST apply a turn and its chapter summary together, once for each revision, against the preceding chapter revision used by the call.",
+      "version": 1,
+      "was": []
+    },
+    "summary.chapter.boundary": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/turns-and-summaries.md",
+      "hash": "sha256:edcdb3617aafd90646c352ddf97e65e5f8606676b201709ea692b8e28994f510",
+      "line": 103,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0913-turns-form-chapters.md",
+      "status": "proposed",
+      "text": "Vapor MUST group turns by the objective they advance, preserving chapter membership across a change of harness that continues the same work.",
+      "version": 1,
+      "was": []
+    },
+    "summary.chapter.context": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/turns-and-summaries.md",
+      "hash": "sha256:54d05014c2a71241680178aac36488d1b94b8be651c548159aebebdc8dcc18f7",
+      "line": 89,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "The turn summary call MUST receive the running summary of the preceding turns in the current chapter, when one exists.",
+      "version": 1,
+      "was": []
+    },
+    "summary.chapter.length": {
+      "applies": [
+        "core",
+        "trail-ui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/turns-and-summaries.md",
+      "hash": "sha256:033db6a9836c2314fa49000d5d6384487432686d7aa0513b5983f3f3743e3399",
+      "line": 96,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "A turn summary MUST stay short. A chapter summary MAY take more space to explain the work across its turns.",
+      "version": 1,
+      "was": []
+    },
+    "summary.chapter.retention": {
+      "applies": [
+        "core",
+        "trail",
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/turns-and-summaries.md",
+      "hash": "sha256:3afa73e4681aac37a217cd7ec376b1bb4205c6c9ac87f57fd68b8f44a5fa4840",
+      "line": 117,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0913-turns-form-chapters.md",
+      "status": "proposed",
+      "text": "Vapor MUST apply the turn digest's redaction, retention, deletion, and sync settings to chapter summaries, including revisions awaiting delivery.",
+      "version": 1,
+      "was": []
+    },
+    "summary.chapter.same-call": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/turns-and-summaries.md",
+      "hash": "sha256:c34f8b179869e0f6ac7c6a2b5a1c22dbb4da2e2388f086f70e1a31f0920b7bde",
+      "line": 82,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "When Vapor summarizes a finished turn, the same call MUST decide whether the turn opens a chapter and return the summary of its chapter so far.",
+      "version": 1,
+      "was": []
+    },
     "summary.eval.ci-model-free": {
       "applies": [
         "core"
@@ -21736,7 +22144,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:8b474f9e49682071954b20fe662f5a4c77bce687237db88c56e43d22edaedf60",
-      "line": 242,
+      "line": 287,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -21756,7 +22164,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:a29ae5c05c9f15aff27818eb1711782ab735d2708ac56e1d31a8fb06d5b2e6d4",
-      "line": 234,
+      "line": 279,
       "note": [
         "The pass bar and the evaluation set live with the evaluation. Labelled cases taken from a person's own sessions stay on that person's host."
       ],
@@ -21778,7 +22186,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:4cec602a1720ad633745d9440b973b19fb26288c35dd2054d140cc4ca368080c",
-      "line": 250,
+      "line": 295,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -21798,7 +22206,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:7fcbb00433e7618dd5f6b25e9e19667a46a40fa234a0f61b3b02a55c8e4c49d8",
-      "line": 257,
+      "line": 302,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -21818,7 +22226,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:c0c662b6a83de45023f2b2606822ac8fcd59b20287f1fff4f1074b56d9108a43",
-      "line": 191,
+      "line": 236,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -21838,7 +22246,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:3b748ffdd461fdcabde5346cc58105487dbf42bd9eafd7b698b48ad81689f0b4",
-      "line": 213,
+      "line": 258,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -21858,7 +22266,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:c949f4c461e1412d0beab9ea6c14c71364fb48af31ecb682bf977091c5b2a92f",
-      "line": 184,
+      "line": 229,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -21879,7 +22287,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:a41c6e88d4c1fb42b751dadba25edd37bb60d72e33312415313a179ecfca7d19",
-      "line": 227,
+      "line": 272,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -21899,7 +22307,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:680b040f0f6c2b3dffbbdca49b840ae8c7368ad9756e2fc162745a3da02d1927",
-      "line": 177,
+      "line": 222,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -21919,7 +22327,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:64d1d37eebb8547798ab18268bf8b9201c468e29aa96a0c43435afed02bc03cd",
-      "line": 206,
+      "line": 251,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -21939,7 +22347,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:37bcd59708ab428832c4faaddf4f1bea9b4c40f95c51ccd1e0b93cedcc4f8e4d",
-      "line": 220,
+      "line": 265,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -21959,7 +22367,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:72e83443c1f0dd64e6aedebeee05be4218c55f9563bb96b75b1b838d78e8ac52",
-      "line": 198,
+      "line": 243,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -21979,7 +22387,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:ed1b54a8d4f14b109f2ce2716056706290b26d97197035b2cad0c3de3fe43d65",
-      "line": 264,
+      "line": 309,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -21999,7 +22407,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:21286a7c6c5c1e08d429a57c58a2a00be3b5b14c1baf2487906c98b9129ab1ae",
-      "line": 170,
+      "line": 215,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -22020,7 +22428,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:5a4b2f6309552d6da7adff15946e2c9c19fb113d600e586c84c804cb33f98f01",
-      "line": 272,
+      "line": 317,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0901-activity-line-by-rule.md",
@@ -22041,7 +22449,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:2e8b6da683161b26e7522f2abc51e0a491c521afa8719a21441b90183a6d3aa3",
-      "line": 163,
+      "line": 208,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0902-mid-turn-by-rule.md",
@@ -22062,7 +22470,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:46331cecef6f41bc9a3793cc25567d94b5df3188e2711b143c1daae526860fac",
-      "line": 156,
+      "line": 201,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -22082,7 +22490,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:f7f58e627264e42e034a41ccb90562ba889936df38ca614462a2f9ce03a1f400",
-      "line": 623,
+      "line": 668,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1607-mission-summary-and-sync.md",
@@ -28274,7 +28682,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:6e519d1d98d05f789ca8f517267f043cda26fb95655a08305718b0d4454e1e29",
-      "line": 228,
+      "line": 242,
       "note": [
         "Serves the accepted `field.session.dig`. The owner names no widget kinds, so this list is a design choice."
       ],
@@ -28298,7 +28706,7 @@
       ],
       "file": "behaviour/vapor-trail-ui.md",
       "hash": "sha256:688575c95528186aca4101514f22ae8803c7939d62eb9c66c08c5fad46a09306",
-      "line": 236,
+      "line": 250,
       "note": [
         "The owner's statement about smooth resizing is `field.edit.smooth`. Holding the timeline widget to its own frame budget is a design choice."
       ],
@@ -28710,7 +29118,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 414,
+      "line": 420,
       "never": [],
       "note": [
         "Written with a capital letter in prose, so that it stays apart from a routing decision or a manager's choice."
@@ -28725,7 +29133,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 764,
+      "line": 770,
       "never": [
         "board"
       ],
@@ -28744,7 +29152,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 782,
+      "line": 788,
       "never": [
         "inspector"
       ],
@@ -28759,7 +29167,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 774,
+      "line": 780,
       "never": [
         "dashboard view",
         "board"
@@ -28777,7 +29185,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 690,
+      "line": 696,
       "never": [
         "board",
         "wiki"
@@ -28795,7 +29203,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 926,
+      "line": 932,
       "never": [],
       "note": [
         "The owner's name for the plan. It waits for the owner to rule on it as a term.",
@@ -28811,7 +29219,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 215,
+      "line": 221,
       "never": [
         "injected context"
       ],
@@ -28826,7 +29234,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 294,
+      "line": 300,
       "never": [
         "busy time",
         "wall time"
@@ -28842,7 +29250,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 252,
+      "line": 258,
       "never": [
         "status line"
       ],
@@ -28857,7 +29265,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 193,
+      "line": 199,
       "never": [
         "parser",
         "importer"
@@ -28875,7 +29283,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 587,
+      "line": 593,
       "never": [
         "permission prompt",
         "approval prompt"
@@ -28893,7 +29301,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 891,
+      "line": 897,
       "never": [
         "dismiss",
         "hide"
@@ -28924,7 +29332,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 532,
+      "line": 538,
       "never": [
         "snapshot",
         "export"
@@ -28940,7 +29348,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 821,
+      "line": 827,
       "never": [
         "component library",
         "design system"
@@ -28952,11 +29360,24 @@
       "text": "The set of components that vapor-ui defines, each with a contract and fixtures.",
       "was": []
     },
+    "chapter": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 162,
+      "never": [],
+      "note": [],
+      "since": "2026-12-10",
+      "source": "decisions/0913-turns-form-chapters.md",
+      "status": "proposed",
+      "text": "A sequence of turns in one session that share an objective. Its summary describes the work through its latest finished turn.",
+      "was": []
+    },
     "claim": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 512,
+      "line": 518,
       "never": [
         "lock",
         "ownership"
@@ -28972,7 +29393,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 519,
+      "line": 525,
       "never": [],
       "note": [
         "A Forum post's holder is a different thing."
@@ -29018,7 +29439,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 441,
+      "line": 447,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -29031,7 +29452,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1009,
+      "line": 1015,
       "never": [
         "legacy module",
         "shim"
@@ -29060,7 +29481,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 615,
+      "line": 621,
       "never": [
         "interceptor",
         "gate"
@@ -29078,7 +29499,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 421,
+      "line": 427,
       "never": [
         "config"
       ],
@@ -29093,7 +29514,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 570,
+      "line": 576,
       "never": [
         "banner"
       ],
@@ -29110,7 +29531,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 934,
+      "line": 940,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -29123,7 +29544,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 878,
+      "line": 884,
       "never": [
         "flavor",
         "provider syntax"
@@ -29139,7 +29560,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 259,
+      "line": 265,
       "never": [],
       "note": [
         "A recap is a deterministic rendering of a trail for another harness. A digest is model output for a person."
@@ -29154,7 +29575,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 407,
+      "line": 413,
       "never": [
         "side effect",
         "action"
@@ -29170,7 +29591,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 467,
+      "line": 473,
       "never": [
         "implicit mission",
         "scratch mission"
@@ -29186,7 +29607,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 301,
+      "line": 307,
       "never": [],
       "note": [],
       "since": "2026-12-08",
@@ -29199,7 +29620,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 541,
+      "line": 547,
       "never": [
         "signal"
       ],
@@ -29216,7 +29637,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 454,
+      "line": 460,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -29229,7 +29650,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 307,
+      "line": 313,
       "never": [],
       "note": [],
       "since": "2026-12-10",
@@ -29242,7 +29663,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 754,
+      "line": 760,
       "never": [
         "lock"
       ],
@@ -29259,7 +29680,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 556,
+      "line": 562,
       "never": [
         "execution",
         "invocation"
@@ -29275,7 +29696,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 287,
+      "line": 293,
       "never": [
         "code host",
         "git host"
@@ -29291,7 +29712,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 229,
+      "line": 235,
       "never": [
         "credits",
         "cost units",
@@ -29311,7 +29732,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 367,
+      "line": 373,
       "never": [
         "allowance",
         "fuel cap"
@@ -29329,7 +29750,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 201,
+      "line": 207,
       "never": [],
       "note": [
         "A provider login's quota counters are its \"usage meters\", a different thing."
@@ -29344,7 +29765,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 428,
+      "line": 434,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -29357,7 +29778,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 647,
+      "line": 653,
       "never": [
         "score",
         "rating"
@@ -29375,7 +29796,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 447,
+      "line": 453,
       "never": [
         "permission set",
         "role"
@@ -29391,7 +29812,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 885,
+      "line": 891,
       "never": [],
       "note": [],
       "since": "2026-12-08",
@@ -29404,7 +29825,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 486,
+      "line": 492,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -29445,7 +29866,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 266,
+      "line": 272,
       "never": [
         "background session",
         "side session"
@@ -29461,7 +29882,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 745,
+      "line": 751,
       "never": [
         "assignee",
         "claimant"
@@ -29480,7 +29901,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 623,
+      "line": 629,
       "never": [],
       "note": [
         "A decision point asks several plugins in a fixed order; a hook point asks at most one provider for advice. Plugins of the current protocol advise at hook points. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot."
@@ -29510,7 +29931,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 506,
+      "line": 512,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -29523,7 +29944,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 947,
+      "line": 953,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -29536,7 +29957,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 857,
+      "line": 863,
       "never": [],
       "note": [
         "A Forum \"work item\" is a post of the work item shape, a different thing."
@@ -29551,7 +29972,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 383,
+      "line": 389,
       "never": [
         "audit log"
       ],
@@ -29568,7 +29989,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 595,
+      "line": 601,
       "never": [
         "classifier",
         "approver"
@@ -29584,7 +30005,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 474,
+      "line": 480,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -29597,7 +30018,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 965,
+      "line": 971,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -29610,7 +30031,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 169,
+      "line": 175,
       "never": [
         "sidechain",
         "branch"
@@ -29628,7 +30049,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 672,
+      "line": 678,
       "never": [
         "coordinator",
         "orchestrator",
@@ -29648,7 +30069,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 526,
+      "line": 532,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -29661,7 +30082,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 400,
+      "line": 406,
       "never": [],
       "note": [
         "The earlier wake inbox of a mission is its mailbox, and a wake is one kind of entry."
@@ -29676,7 +30097,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 329,
+      "line": 335,
       "never": [
         "orchestrator",
         "supervisor",
@@ -29696,7 +30117,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 321,
+      "line": 327,
       "never": [
         "job",
         "workflow",
@@ -29715,7 +30136,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 393,
+      "line": 399,
       "never": [
         "tick",
         "iteration"
@@ -29731,7 +30152,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 280,
+      "line": 286,
       "never": [
         "model line",
         "model name"
@@ -29747,7 +30168,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 655,
+      "line": 661,
       "never": [
         "tier list",
         "model group",
@@ -29767,7 +30188,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1002,
+      "line": 1008,
       "never": [
         "term lint",
         "vocabulary lint"
@@ -29799,7 +30220,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 578,
+      "line": 584,
       "never": [
         "blocked",
         "waiting",
@@ -29819,7 +30240,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 563,
+      "line": 569,
       "never": [
         "alert",
         "toast"
@@ -29851,7 +30272,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 358,
+      "line": 364,
       "never": [
         "stage",
         "node"
@@ -29870,7 +30291,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 245,
+      "line": 251,
       "never": [
         "blocked",
         "stall"
@@ -29903,7 +30324,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 177,
+      "line": 183,
       "never": [
         "chunk",
         "blob"
@@ -29921,7 +30342,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 639,
+      "line": 645,
       "never": [
         "routing memo",
         "brief"
@@ -29952,7 +30373,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 721,
+      "line": 727,
       "never": [
         "entry",
         "card"
@@ -29971,7 +30392,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 238,
+      "line": 244,
       "never": [
         "rate card",
         "price version"
@@ -29987,7 +30408,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 208,
+      "line": 214,
       "never": [
         "preamble",
         "preload"
@@ -30003,7 +30424,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 460,
+      "line": 466,
       "never": [
         "script"
       ],
@@ -30018,7 +30439,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 273,
+      "line": 279,
       "never": [
         "workspace",
         "repo group"
@@ -30034,7 +30455,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 843,
+      "line": 849,
       "never": [
         "suggestion",
         "draft"
@@ -30088,7 +30509,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 222,
+      "line": 228,
       "never": [
         "handoff bundle"
       ],
@@ -30103,7 +30524,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 789,
+      "line": 795,
       "never": [],
       "note": [
         "Grammar: `reference = kind \"/\" id [ \"#\" fragment ]`. The kind runs to the first slash; an id percent-encodes any `/`, `#`, or `@`; a part or a revision of a thing goes in the fragment (`trail/<id>#<event id>`). `@<host>` is not part of a reference: a search document id appends it, always last, to name the host its row came from.",
@@ -30119,7 +30540,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 828,
+      "line": 834,
       "never": [
         "zone",
         "slot",
@@ -30138,7 +30559,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 730,
+      "line": 736,
       "never": [
         "edge",
         "association"
@@ -30156,7 +30577,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 602,
+      "line": 608,
       "never": [
         "Cloud Relay"
       ],
@@ -30171,7 +30592,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 953,
+      "line": 959,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -30184,7 +30605,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 959,
+      "line": 965,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -30197,7 +30618,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 499,
+      "line": 505,
       "never": [
         "constraint",
         "affinity"
@@ -30213,7 +30634,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 375,
+      "line": 381,
       "never": [
         "allocation",
         "escrow"
@@ -30231,7 +30652,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 632,
+      "line": 638,
       "never": [
         "dispatching",
         "scheduling"
@@ -30247,7 +30668,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 492,
+      "line": 498,
       "never": [
         "status badge"
       ],
@@ -30262,7 +30683,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 434,
+      "line": 440,
       "never": [],
       "note": [
         "A routing rule, which chooses a model set, is a different thing and keeps its qualifier."
@@ -30277,7 +30698,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 338,
+      "line": 344,
       "never": [
         "pass",
         "execution",
@@ -30299,7 +30720,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 901,
+      "line": 907,
       "never": [
         "memory",
         "knowledge base"
@@ -30315,7 +30736,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 162,
+      "line": 168,
       "never": [
         "leg",
         "hop",
@@ -30364,7 +30785,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 871,
+      "line": 877,
       "never": [
         "headline",
         "status line"
@@ -30380,7 +30801,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 738,
+      "line": 744,
       "never": [
         "post type"
       ],
@@ -30395,7 +30816,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 836,
+      "line": 842,
       "never": [
         "breakpoint",
         "form factor"
@@ -30411,7 +30832,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 713,
+      "line": 719,
       "never": [
         "channel",
         "room"
@@ -30429,7 +30850,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 993,
+      "line": 999,
       "never": [
         "vendored spec"
       ],
@@ -30447,7 +30868,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 480,
+      "line": 486,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -30460,7 +30881,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 864,
+      "line": 870,
       "never": [],
       "note": [
         "A mission step is a different thing: one commit of a mission. Statements about missions say \"step\" only for that."
@@ -30475,7 +30896,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 805,
+      "line": 811,
       "never": [
         "frontend"
       ],
@@ -30510,7 +30931,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 940,
+      "line": 946,
       "never": [
         "analytics",
         "tracking"
@@ -30526,7 +30947,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 908,
+      "line": 914,
       "never": [
         "mirror",
         "export"
@@ -30542,7 +30963,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 850,
+      "line": 856,
       "never": [
         "transcript view",
         "chat view",
@@ -30579,7 +31000,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 609,
+      "line": 615,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -30592,7 +31013,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 185,
+      "line": 191,
       "never": [
         "trail item",
         "trail record"
@@ -30610,7 +31031,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 549,
+      "line": 555,
       "never": [
         "hook",
         "automation rule"
@@ -30645,7 +31066,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 313,
+      "line": 319,
       "never": [],
       "note": [],
       "since": "2026-12-10",
@@ -30658,7 +31079,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 664,
+      "line": 670,
       "never": [
         "swarm mode",
         "parallel mode"
@@ -30676,7 +31097,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 681,
+      "line": 687,
       "never": [
         "lane limit",
         "lane cap"
@@ -30692,7 +31113,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 973,
+      "line": 979,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -30705,7 +31126,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 986,
+      "line": 992,
       "never": [
         "trail-ui",
         "chat UI"
@@ -30721,7 +31142,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 979,
+      "line": 985,
       "never": [],
       "note": [
         "Owner: vapor-ui is \"mostly intended for internal modularity\", and outside customization is \"a secondary goal\"."
@@ -30736,7 +31157,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 917,
+      "line": 923,
       "never": [],
       "note": [
         "Owner decision 2026-12-10: the spec calls this identity the \"vapor.town account\". It replaces \"Vapor ID\", which decision 1402 first used and no ruled term records.",
@@ -30769,7 +31190,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 813,
+      "line": 819,
       "never": [
         "view spec",
         "layout file",
@@ -30788,7 +31209,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 349,
+      "line": 355,
       "never": [
         "tick",
         "kick"
@@ -30807,7 +31228,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 698,
+      "line": 704,
       "never": [
         "community",
         "public board"
@@ -30823,7 +31244,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 797,
+      "line": 803,
       "never": [
         "panel",
         "card",
@@ -30842,7 +31263,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 705,
+      "line": 711,
       "never": [
         "trigger comment"
       ],

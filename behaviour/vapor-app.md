@@ -156,10 +156,10 @@ Each turn MUST show its model by family name without a version, with a bar of fi
 - applies: trail-ui, mac, ios, tui
 - evidence: test
 
-spec[fuel.turn.bar]
-Each turn MUST show its fuel as a bar scaled to the largest turn of the session, with the count to its right.
+spec[fuel.turn.bar+2]
+Each turn MUST show its measured Fuel beside a gauge that compares its usage with the distribution for turns.
 - status: accepted
-- source: owner 2026-12-08
+- source: owner 2026-12-10
 - applies: trail-ui, mac, ios, tui
 - evidence: test
 

@@ -35,12 +35,26 @@ A timeline MUST show each routing decision at the point where it applied, and MU
 - applies: trail-ui, tui, mac, ios
 - evidence: test
 
-spec[session.turn.fold]
-When a turn finishes, its steps MUST fold into one row that shows the turn's duration, step count, model, and fuel.
+spec[session.turn.fold+2]
+A finished turn's row MUST show its short summary with its duration, step count, model, and fuel when known. The turn summary MUST be the deepest level in the session reader.
 - status: proposed
-- source: decisions/0604-timeline-is-a-projection.md
+- source: decisions/0913-turns-form-chapters.md
 - applies: trail-ui, tui, mac, ios
 - evidence: test, journey
+
+spec[session.timeline.chapter-reader]
+The session reader MUST show previous chapter summaries, the current chapter summary, and the latest turn summary. A person MUST be able to expand a chapter to read its turn summaries.
+- status: accepted
+- source: owner 2026-12-10
+- applies: trail-ui, mac, ios, tui
+- evidence: journey
+
+spec[session.timeline.original]
+On a desktop with a reachable Rex pane, the session reader MUST offer to open the original session there.
+- status: accepted
+- source: owner 2026-12-10
+- applies: trail-ui, mac, tui
+- evidence: journey
 
 spec[session.context.not-prompt]
 A surface MUST draw Vapor context apart from the person's prompt and MUST NOT draw it as the person's prompt.
@@ -49,10 +63,10 @@ A surface MUST draw Vapor context apart from the person's prompt and MUST NOT dr
 - applies: trail-ui, tui, mac, ios
 - evidence: test
 
-spec[session.link.opens-place]
-A link to a session, a lane, a turn, or an item MUST open that place in Vapor.
+spec[session.link.opens-place+2]
+A session or lane link MUST open that place. A turn or item link MUST open its turn summary when the reader has one.
 - status: proposed
-- source: decisions/0604-timeline-is-a-projection.md
+- source: decisions/0913-turns-form-chapters.md
 - applies: trail-ui, tui, mac, ios, forum
 - evidence: journey
 
