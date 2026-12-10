@@ -53,12 +53,28 @@ A session cell's context menu MUST offer rename, open in Rex, and archive.
 - applies: mac
 - evidence: test, journey
 
-spec[session.archive.reversible]
-Archiving a session MUST hide it from the live grid without ending the session or deleting its record, and unarchiving MUST restore it to its place.
+spec[session.archive.reversible+2]
+Archiving a session MUST keep its record and history. Unarchiving MUST restore the session to its place in the grid.
 - status: proposed
-- source: decisions/1103-archive-is-a-flag.md
+- source: decisions/1113-stop-before-archive.md
 - applies: core, mac, ios, tui
 - evidence: test
+- critical: yes
+
+spec[session.archive.stop-before-close]
+When a person archives a working session, Vapor MUST request Stop from its provider and wait for the host to confirm that work has stopped before closing its Rex pane.
+- status: accepted
+- source: owner 2026-12-10
+- applies: core, mac, ios, tui
+- evidence: test, journey
+- critical: yes
+
+spec[session.archive.close-owned-pane]
+For a session with a Rex pane, Vapor MUST hide its cell only after the owning host confirms that the selected session's pane has closed. If ownership changes or remains uncertain, Vapor MUST leave the cell in place.
+- status: proposed
+- source: decisions/1113-stop-before-archive.md
+- applies: core, mac, ios, tui
+- evidence: test, journey
 - critical: yes
 
 spec[session.archive.list]
