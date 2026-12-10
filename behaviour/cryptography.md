@@ -1,0 +1,69 @@
+# Post-quantum cryptography
+
+How Vapor protects remote transport, sealed device-group keys, and signed updates against harvest-now-decrypt-later collection and future quantum forgery. Decision 1403 explains each choice.
+
+## Remote transport
+
+spec[crypto.tls.hybrid-pq]
+Every Rust client connecting to the relay, sync, or a TURN server over TLS MUST offer and prefer the hybrid post-quantum key exchange group `X25519MLKEM768` over TLS 1.3 while retaining classical fallback for peers that do not yet support it.
+- status: accepted
+- source: decisions/1403-post-quantum-transport-and-sealing.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[crypto.tls.min-version-apple]
+The Mac and iOS apps MUST require at least TLS 1.3 when connecting to a non-loopback relay endpoint so system `X25519MLKEM768` negotiation cannot be downgraded to TLS 1.2.
+- status: accepted
+- source: decisions/1403-post-quantum-transport-and-sealing.md
+- applies: mac, ios
+- evidence: test
+
+spec[crypto.tls.edge-pq]
+`vapor.town` and `registry.vapor.town` MUST serve TLS 1.3 with hybrid `X25519MLKEM768` key exchange enabled and strict transport security headers.
+- status: accepted
+- source: decisions/1403-post-quantum-transport-and-sealing.md
+- applies: web
+- evidence: test
+
+## Device-group sealing
+
+spec[crypto.device.hybrid-box]
+Device-group records MUST accept hybrid X-Wing (`X25519` + `ML-KEM-768`, 1,216-byte encapsulation key) box keys and sealed epoch boxes up to at least 2,048 bytes so epoch keys sealed for a person's devices resist harvest-now-decrypt-later collection.
+- status: accepted
+- source: decisions/1403-post-quantum-transport-and-sealing.md
+- applies: core
+- evidence: test
+- critical: yes
+
+## Algorithm-agile signing
+
+spec[crypto.update.signature-agility]
+Release manifests verified by `vapor-update` MUST support algorithm-tagged public keys and multi-signature verification so releases can pair classical Ed25519 with post-quantum ML-DSA-65 without breaking wire compatibility.
+- status: accepted
+- source: decisions/1403-post-quantum-transport-and-sealing.md
+- applies: core
+- evidence: test
+
+spec[crypto.registry.signature-agility]
+Plugin bundles verified by the registry publisher and native clients MUST accept algorithm-tagged post-quantum co-signatures alongside Ed25519 without rejecting valid v1 bundles during transition.
+- status: accepted
+- source: decisions/1403-post-quantum-transport-and-sealing.md
+- applies: core, web
+- evidence: test
+
+## Symmetric and platform boundaries
+
+spec[crypto.at-rest.aes256]
+Local at-rest encryption in Vapor MUST use 256-bit authenticated encryption (`AES-256-GCM`) with `HKDF-SHA-256` key derivation and explicit associated data.
+- status: accepted
+- source: decisions/1403-post-quantum-transport-and-sealing.md
+- applies: mac, ios, core
+- evidence: test
+
+spec[crypto.passkey.alg-explicit]
+Stored passkey records in Vapor Browser and `vapor.town` MUST record the explicit COSE algorithm identifier alongside the public key so post-quantum WebAuthn algorithms can be added without a breaking schema migration.
+- status: accepted
+- source: decisions/1403-post-quantum-transport-and-sealing.md
+- applies: browser, web
+- evidence: test

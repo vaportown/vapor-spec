@@ -1,5 +1,6 @@
 {
   "areas": [
+    "crypto",
     "describe",
     "evolve",
     "helper",
@@ -899,6 +900,171 @@
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
       "status": "proposed",
       "text": "A host MUST void its leases and confirm online before its next unattended act after a late tick on either clock, a sleep or wake notice, a network change, or a hypervisor resume signal.",
+      "version": 1,
+      "was": []
+    },
+    "crypto.at-rest.aes256": {
+      "applies": [
+        "mac",
+        "ios",
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/cryptography.md",
+      "hash": "sha256:b12c3deed1a32adee1ec26fbc07e2c332218f88c4e0b80065f3dfd734a8189a5",
+      "line": 57,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1403-post-quantum-transport-and-sealing.md",
+      "status": "accepted",
+      "text": "Local at-rest encryption in Vapor MUST use 256-bit authenticated encryption (`AES-256-GCM`) with `HKDF-SHA-256` key derivation and explicit associated data.",
+      "version": 1,
+      "was": []
+    },
+    "crypto.device.hybrid-box": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/cryptography.md",
+      "hash": "sha256:2bfd07bfb53b53548cb9f4f7d326d702a8e003648c3f5906fbc3aaf9bdbb4a74",
+      "line": 31,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1403-post-quantum-transport-and-sealing.md",
+      "status": "accepted",
+      "text": "Device-group records MUST accept hybrid X-Wing (`X25519` + `ML-KEM-768`, 1,216-byte encapsulation key) box keys and sealed epoch boxes up to at least 2,048 bytes so epoch keys sealed for a person's devices resist harvest-now-decrypt-later collection.",
+      "version": 1,
+      "was": []
+    },
+    "crypto.passkey.alg-explicit": {
+      "applies": [
+        "browser",
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/cryptography.md",
+      "hash": "sha256:308c053d8437c16eed09d1f2a4521fa1ef388405a6f5ef60990bf0adcd37cd4c",
+      "line": 64,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1403-post-quantum-transport-and-sealing.md",
+      "status": "accepted",
+      "text": "Stored passkey records in Vapor Browser and `vapor.town` MUST record the explicit COSE algorithm identifier alongside the public key so post-quantum WebAuthn algorithms can be added without a breaking schema migration.",
+      "version": 1,
+      "was": []
+    },
+    "crypto.registry.signature-agility": {
+      "applies": [
+        "core",
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/cryptography.md",
+      "hash": "sha256:3b8055c16f9f3805eae69186283ab335202a469e031dc9a813ef70b4fb3fccaa",
+      "line": 48,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1403-post-quantum-transport-and-sealing.md",
+      "status": "accepted",
+      "text": "Plugin bundles verified by the registry publisher and native clients MUST accept algorithm-tagged post-quantum co-signatures alongside Ed25519 without rejecting valid v1 bundles during transition.",
+      "version": 1,
+      "was": []
+    },
+    "crypto.tls.edge-pq": {
+      "applies": [
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/cryptography.md",
+      "hash": "sha256:5ce51d8edb08590eaaf0829d416427e6c3d74a9827e4410da23f51289522c376",
+      "line": 22,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1403-post-quantum-transport-and-sealing.md",
+      "status": "accepted",
+      "text": "`vapor.town` and `registry.vapor.town` MUST serve TLS 1.3 with hybrid `X25519MLKEM768` key exchange enabled and strict transport security headers.",
+      "version": 1,
+      "was": []
+    },
+    "crypto.tls.hybrid-pq": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/cryptography.md",
+      "hash": "sha256:22faf825965014623ea8641e2bff453265e7224466c544844c38707143dcaf23",
+      "line": 7,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1403-post-quantum-transport-and-sealing.md",
+      "status": "accepted",
+      "text": "Every Rust client connecting to the relay, sync, or a TURN server over TLS MUST offer and prefer the hybrid post-quantum key exchange group `X25519MLKEM768` over TLS 1.3 while retaining classical fallback for peers that do not yet support it.",
+      "version": 1,
+      "was": []
+    },
+    "crypto.tls.min-version-apple": {
+      "applies": [
+        "mac",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/cryptography.md",
+      "hash": "sha256:ddb61eef0364798b8d5858c11be66af5f4f1145d562b47c80a2a2445d75702b6",
+      "line": 15,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1403-post-quantum-transport-and-sealing.md",
+      "status": "accepted",
+      "text": "The Mac and iOS apps MUST require at least TLS 1.3 when connecting to a non-loopback relay endpoint so system `X25519MLKEM768` negotiation cannot be downgraded to TLS 1.2.",
+      "version": 1,
+      "was": []
+    },
+    "crypto.update.signature-agility": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/cryptography.md",
+      "hash": "sha256:da533beac80c6b91f681a71a0ea04d966d53e7e788aaa0165a442522a480f555",
+      "line": 41,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1403-post-quantum-transport-and-sealing.md",
+      "status": "accepted",
+      "text": "Release manifests verified by `vapor-update` MUST support algorithm-tagged public keys and multi-signature verification so releases can pair classical Ed25519 with post-quantum ML-DSA-65 without breaking wire compatibility.",
       "version": 1,
       "was": []
     },
