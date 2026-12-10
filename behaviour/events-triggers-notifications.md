@@ -397,6 +397,20 @@ Each matching event and each schedule period MUST produce at most one firing of 
 - evidence: test, model
 - critical: yes
 
+spec[trigger.fire.retry-admission]
+If the store cannot serve a scan of waiting firings, Vapor MUST schedule another scan even if no new event arrives.
+- status: proposed
+- source: decisions/0202-firing-recorded-once-effect-keyed.md
+- applies: core
+- evidence: test
+
+spec[trigger.fire.wait-for-store]
+A firing whose next action has not started MUST keep its turn while the store is busy, locked, full, read-only, or unavailable to open.
+- status: proposed
+- source: decisions/0202-firing-recorded-once-effect-keyed.md
+- applies: core
+- evidence: test
+
 spec[trigger.fire.effect-once]
 When an action starts a session, wakes a mission, or opens a notification, Vapor MUST apply it at most once for each firing.
 - status: proposed
