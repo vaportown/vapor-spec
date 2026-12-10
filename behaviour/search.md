@@ -115,8 +115,8 @@ When a query contains a forge reference, a path, a link, or an error line, docum
 
 spec[search.vector.local]
 Vapor MUST compute embeddings on the person's own devices and MUST NOT send text to an outside service to embed it.
-- status: proposed
-- source: decisions/1204-search-local-embedding.md
+- status: accepted
+- source: owner 2026-12-10
 - applies: core, mac
 - evidence: test
 - critical: yes

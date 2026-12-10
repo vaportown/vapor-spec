@@ -18778,8 +18778,8 @@
       "line": 116,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/1204-search-local-embedding.md",
-      "status": "proposed",
+      "source": "owner 2026-12-10",
+      "status": "accepted",
       "text": "Vapor MUST compute embeddings on the person's own devices and MUST NOT send text to an outside service to embed it.",
       "version": 1,
       "was": []
