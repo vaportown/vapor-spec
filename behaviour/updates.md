@@ -12,7 +12,7 @@ A Vapor program MUST ask vapor.town for the newest release on its release channe
 - evidence: test
 
 spec[update.check.anonymous]
-An update check MUST carry only the product, version, release channel, operating system, architecture, and install method, and MUST NOT carry an install id, a Vapor ID, or a cookie.
+An update check MUST carry only the product, version, release channel, operating system, architecture, and install method, and MUST NOT carry an install id, a vapor.town account's opaque id, or a cookie.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
 - applies: core, web

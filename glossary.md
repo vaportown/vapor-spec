@@ -881,38 +881,40 @@ The folder of plain-text files, one per session and one per Forum thread, that V
 - source: decisions/1208-search-text-tree.md
 - never: mirror, export
 
-## Vapor ID, telemetry, and updates
+## The vapor.town account, telemetry, and updates
 
-term[Vapor ID]
+term[vapor.town account]
 The identity a person signs in with on vapor.town and on each of their devices, keyed by an opaque id that vapor.town assigns. Features that run on one host need none.
-- status: proposed
-- since: 2026-12-09
-- source: decisions/1402-vapor-id-and-vapor-pro.md
-- note: The owner and the cross-repository contracts say "Vapor account". "Account" is a retired name for a harness, so statements use Vapor ID. The harness term's `ignore` pattern lets product repositories keep "vapor.town account".
+- status: ruled
+- since: 2026-12-10
+- source: owner 2026-12-10
+- note: Owner decision 2026-12-10: the spec calls this identity the "vapor.town account". It replaces "Vapor ID", which decision 1402 first used and no ruled term records.
+- note: The harness term keeps "account" for this sense, and its `ignore` pattern for "vapor.town account" applies in this repository as well as in product repositories.
+- note: Statement ids cannot hold the word "account" or a dot, so statements about this identity start with the `identity` area.
 
 term[Vapor Pro]
-The paid plan on vapor.town, monthly or annual, that turns on the relay, push notifications, and sync for a Vapor ID.
+The paid plan on vapor.town, monthly or annual, that turns on the relay, push notifications, and sync for a vapor.town account.
 - status: proposed
 - since: 2026-12-09
-- source: decisions/1402-vapor-id-and-vapor-pro.md
+- source: decisions/1402-hosted-identity-and-vapor-pro.md
 - note: The owner's name for the plan. It waits for the owner to rule on it as a term.
 - note: The active subscription that writing to the web Forum requires is Vapor Pro.
 
 term[device token]
-The credential vapor.town gives a device when the person pairs it with their Vapor ID. It stops working when revoked or after a long idle period.
+The credential vapor.town gives a device when the person pairs it with their vapor.town account. It stops working when revoked or after a long idle period.
 - status: proposed
 - since: 2026-12-09
-- source: decisions/1402-vapor-id-and-vapor-pro.md
+- source: decisions/1402-hosted-identity-and-vapor-pro.md
 
 term[telemetry]
-Usage events and crash reports that a Vapor program sends to vapor.town. Each event has a listed name and listed properties. Every value is enumerated, a version or build, a time, a salted hash, or an id: the install id, the Vapor ID's opaque id, or the event's own id. A crash report also carries a scrubbed message and stack frames.
+Usage events and crash reports that a Vapor program sends to vapor.town. Each event has a listed name and listed properties. Every value is enumerated, a version or build, a time, a salted hash, or an id: the install id, the vapor.town account's opaque id, or the event's own id. A crash report also carries a scrubbed message and stack frames.
 - status: proposed
 - since: 2026-12-09
 - source: decisions/1400-telemetry-on-with-a-notice.md
 - never: analytics, tracking
 
 term[install id]
-A random id that one installation of a Vapor program sends with telemetry while no Vapor ID is signed in. It is replaced when telemetry is turned back on, when it is reset, and at sign-out.
+A random id that one installation of a Vapor program sends with telemetry while no vapor.town account is signed in. It is replaced when telemetry is turned back on, when it is reset, and at sign-out.
 - status: proposed
 - since: 2026-12-09
 - source: decisions/1400-telemetry-on-with-a-notice.md

@@ -186,6 +186,17 @@ class Rules(TempDirTest):
         code, out = self.problems(behaviour=behaviour)
         self.assertEqual(code, 0, out)
 
+    def test_retired_name_inside_an_ignore_pattern_passes(self):
+        behaviour = BEHAVIOUR.replace("The site MUST use glossary terms.", "The site MUST name the provider account.")
+        extra = ("\nterm[provider account on x.example]\nA provider account at a dotted site.\n"
+                 "- status: proposed\n- since: 2026-12-10\n- source: owner 2026-12-10\n")
+        code, out = self.problems(behaviour=behaviour, glossary=GLOSSARY + extra)
+        self.assertNotIn("retired name", out)
+        self.assertNotIn("term name", out)
+        behaviour = BEHAVIOUR.replace("The site MUST use glossary terms.", "The site MUST name the provider account and each account.")
+        code, out = self.problems(behaviour=behaviour)
+        self.assertIn('retired name "account" in spec[naming.site.only]', out)
+
     def test_retired_name_in_term_text_and_never_field(self):
         glossary = GLOSSARY.replace("The state of a session that cannot continue", "The state of a task that cannot continue")
         code, out = self.problems(glossary=glossary)
