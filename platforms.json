@@ -251,6 +251,32 @@
         "windows-x64",
         "windows-arm"
       ]
+    },
+    "composer-history": {
+      "name": "Find earlier prompts while composing",
+      "requested": [
+        "mac",
+        "ios",
+        "ios-sim",
+        "linux-gnu",
+        "windows-x64",
+        "windows-arm",
+        "android",
+        "android-emu"
+      ]
+    },
+    "draft-recovery": {
+      "name": "Recover unsent prompts and undo dictation",
+      "requested": [
+        "mac",
+        "ios",
+        "ios-sim",
+        "linux-gnu",
+        "windows-x64",
+        "windows-arm",
+        "android",
+        "android-emu"
+      ]
     }
   },
   "evidence": [
@@ -908,6 +934,108 @@
       "steps": [
         "Link the emulator library and generate its own bindings",
         "Build and run the app-private session and SQLite fixture"
+      ]
+    },
+    {
+      "id": "mac-prompt-history",
+      "kind": "runtime",
+      "features": [
+        "composer-history"
+      ],
+      "platforms": [
+        "mac"
+      ],
+      "detail": "The Mac suite checks fuzzy retrieval, matching excerpts, project and date filters. The packaged renderer shows history beneath the composer with synthetic prompts. Reading imported history also requires a host that supports authenticated local lookup.",
+      "repo": "vapor-mac",
+      "sha": "d04f014eb70f50f7def01133165c5202d4aac4e1",
+      "job": 149564914212,
+      "run": 48661920332,
+      "name": "macOS build & test",
+      "runner": "macos-26",
+      "steps": [
+        "Build Vapor (warnings-as-errors) and run native tests",
+        "Render synthetic Home, Cloud, and Browser visual checkpoints"
+      ]
+    },
+    {
+      "id": "ios-prompt-history-build",
+      "kind": "compile",
+      "features": [
+        "composer-history"
+      ],
+      "platforms": [
+        "ios-sim"
+      ],
+      "detail": "The iOS companion builds the prompt history view for prompts available from the selected host. This job builds the app for Simulator.",
+      "repo": "vapor-mac",
+      "sha": "d04f014eb70f50f7def01133165c5202d4aac4e1",
+      "job": 149564914347,
+      "run": 48661920332,
+      "name": "iOS companion build",
+      "runner": "macos-26",
+      "steps": [
+        "Build iOS companion and verify APNs configuration"
+      ]
+    },
+    {
+      "id": "mac-draft-recovery",
+      "kind": "runtime",
+      "features": [
+        "draft-recovery"
+      ],
+      "platforms": [
+        "mac"
+      ],
+      "detail": "Native tests restore a saved draft and its attachments after relaunch, isolate paired editors, group partial dictation into one undo action, and preserve edits made during a send.",
+      "repo": "vapor-mac",
+      "sha": "863d6cd150a64f3b74289b62f76da58d3fef21df",
+      "job": 149564602811,
+      "run": 48661836899,
+      "name": "macOS build & test",
+      "runner": "macos-26",
+      "steps": [
+        "Build Vapor (warnings-as-errors) and run native tests"
+      ]
+    },
+    {
+      "id": "ios-draft-recovery-build",
+      "kind": "compile",
+      "features": [
+        "draft-recovery"
+      ],
+      "platforms": [
+        "ios-sim"
+      ],
+      "detail": "The companion builds the paired editor and its recovery, undo and redo controls for Simulator. Drafts belong to the device and pairing.",
+      "repo": "vapor-mac",
+      "sha": "863d6cd150a64f3b74289b62f76da58d3fef21df",
+      "job": 149564602879,
+      "run": 48661836899,
+      "name": "iOS companion build",
+      "runner": "macos-26",
+      "steps": [
+        "Build iOS companion and verify APNs configuration"
+      ]
+    },
+    {
+      "id": "mac-selected-file-preview",
+      "kind": "runtime",
+      "features": [
+        "preview"
+      ],
+      "platforms": [
+        "mac"
+      ],
+      "detail": "The Mac preview reads selected UTF-8 text and raster images from a checked file revision. Native tests cover a changed or removed selection, a truncated text preview, and literal HTML.",
+      "repo": "vapor-mac",
+      "sha": "e51b7c58477df213e0ce3ffa167686a9c323939b",
+      "job": 149582480926,
+      "run": 48666904303,
+      "name": "macOS build & test",
+      "runner": "macos-26",
+      "steps": [
+        "Build Vapor (warnings-as-errors) and run native tests",
+        "Render synthetic Home, Cloud, and Browser visual checkpoints"
       ]
     }
   ]
