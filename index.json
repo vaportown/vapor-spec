@@ -14,6 +14,7 @@
     "naming",
     "onboarding",
     "placement",
+    "platform",
     "plugin",
     "routing",
     "search",
@@ -14789,6 +14790,32 @@
       "source": "decisions/1900-requirements-and-facts-as-data.md",
       "status": "proposed",
       "text": "A host MUST evaluate a mission's hard placement requirements against fresh local facts immediately before it claims the mission, and MUST NOT claim when any fails.",
+      "version": 1,
+      "was": []
+    },
+    "platform.tier.one-table": {
+      "applies": [
+        "spec",
+        "core",
+        "tui",
+        "mac",
+        "ios",
+        "browser",
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:80f259615617c4ba5a0a3722b4025dcced7546c6993983e1126f1cd88c1b2d38",
+      "line": 3,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-10",
+      "status": "accepted",
+      "text": "Vapor MUST keep one central matrix of features and platforms, with the evidence for each qualified capability and the requested coverage that still needs a check.",
       "version": 1,
       "was": []
     },

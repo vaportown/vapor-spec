@@ -1,0 +1,821 @@
+{
+  "format": 1,
+  "platforms": {
+    "mac": "macOS Apple silicon",
+    "mac-intel": "macOS Intel",
+    "linux-gnu": "Linux x86-64 GNU",
+    "linux-musl": "Linux x86-64 musl",
+    "linux-arm": "Linux ARM64",
+    "windows": "Windows",
+    "ios": "iPhone/iPad device",
+    "ios-sim": "iOS Simulator",
+    "android": "Android device",
+    "android-emu": "Android Emulator",
+    "web": "Web",
+    "linux": "Linux (vendor, ABI unspecified)",
+    "windows-x64": "Windows x86-64",
+    "windows-arm": "Windows ARM64",
+    "wsl2": "Linux on Windows (WSL 2)"
+  },
+  "features": {
+    "host": {
+      "name": "Daemon and CLI",
+      "requested": [
+        "windows",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "wrapper": {
+      "name": "Interactive session wrapper",
+      "requested": [
+        "windows",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "terminal": {
+      "name": "Terminal UI",
+      "requested": [
+        "windows",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "trail": {
+      "name": "Trail executable",
+      "requested": []
+    },
+    "desktop": {
+      "name": "Desktop app",
+      "requested": [
+        "windows",
+        "linux-gnu",
+        "linux-musl",
+        "linux-arm",
+        "mac",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "menu": {
+      "name": "Menu bar or tray",
+      "requested": [
+        "windows",
+        "linux-gnu",
+        "mac",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "mobile": {
+      "name": "Mobile app",
+      "requested": [
+        "android",
+        "android-emu",
+        "ios",
+        "ios-sim"
+      ]
+    },
+    "browser": {
+      "name": "Vapor Browser app",
+      "requested": [
+        "windows",
+        "linux-gnu",
+        "linux-musl",
+        "linux-arm",
+        "mac",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "embedded-browser": {
+      "name": "Browser handoff from the app",
+      "requested": []
+    },
+    "engine": {
+      "name": "Native browser engine",
+      "requested": [
+        "windows",
+        "linux-gnu",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "sdk": {
+      "name": "App-core library",
+      "requested": [
+        "windows",
+        "android",
+        "android-emu",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "rex-client": {
+      "name": "Rex app (external)",
+      "requested": []
+    },
+    "rex-server": {
+      "name": "Rex server (external)",
+      "requested": []
+    },
+    "rex-dispatch": {
+      "name": "Vapor dispatch to Rex",
+      "requested": [
+        "windows",
+        "linux-gnu",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "relay": {
+      "name": "Account and relay deployment",
+      "requested": []
+    },
+    "file-store": {
+      "name": "Local file library",
+      "requested": []
+    },
+    "attachment-picker": {
+      "name": "Attach with the system file picker",
+      "requested": [
+        "windows",
+        "linux-gnu",
+        "android",
+        "android-emu",
+        "ios",
+        "ios-sim",
+        "mac",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "photos": {
+      "name": "Select a photo for a prompt",
+      "requested": [
+        "android",
+        "android-emu",
+        "ios",
+        "ios-sim"
+      ]
+    },
+    "camera": {
+      "name": "Take a photo for a prompt",
+      "requested": [
+        "android",
+        "android-emu",
+        "ios",
+        "ios-sim"
+      ]
+    },
+    "share": {
+      "name": "System share to a prompt",
+      "requested": [
+        "windows",
+        "linux-gnu",
+        "android",
+        "android-emu",
+        "ios",
+        "ios-sim",
+        "mac",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "links": {
+      "name": "Read a link through Vapor Browser",
+      "requested": [
+        "linux-gnu",
+        "mac"
+      ]
+    },
+    "preview": {
+      "name": "Inline file and media previews",
+      "requested": [
+        "windows",
+        "linux-gnu",
+        "android",
+        "android-emu",
+        "ios",
+        "ios-sim",
+        "mac",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "voice": {
+      "name": "Speech input",
+      "requested": []
+    },
+    "sessions": {
+      "name": "Session list and recovery",
+      "requested": []
+    },
+    "appearance": {
+      "name": "System, light and dark appearance",
+      "requested": [
+        "windows",
+        "linux-gnu",
+        "android",
+        "android-emu",
+        "ios",
+        "ios-sim",
+        "mac",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "service": {
+      "name": "Managed daemon service",
+      "requested": []
+    },
+    "sandbox": {
+      "name": "Plugin sandbox",
+      "requested": []
+    },
+    "shared-routing": {
+      "name": "Shared dispatch routing and safe session rotation",
+      "requested": [
+        "windows-x64",
+        "windows-arm",
+        "android",
+        "android-emu"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "runtime-aarch64-apple-darwin",
+      "kind": "release",
+      "platforms": [
+        "mac"
+      ],
+      "features": [
+        "host",
+        "wrapper",
+        "terminal"
+      ],
+      "detail": "The release contains the CLI, daemon, session wrapper and terminal UI for aarch64-apple-darwin.",
+      "repo": "vapor",
+      "tag": "v0.7.12",
+      "assets": [
+        "vapor-{tag}-aarch64-apple-darwin.tar.gz",
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "id": "trail-aarch64-apple-darwin",
+      "kind": "release",
+      "platforms": [
+        "mac"
+      ],
+      "features": [
+        "trail"
+      ],
+      "detail": "Standalone release executable for aarch64-apple-darwin.",
+      "repo": "vapor-trail",
+      "tag": "v0.3.1",
+      "assets": [
+        "trail-aarch64-apple-darwin",
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "id": "runtime-x86-64-unknown-linux-gnu",
+      "kind": "release",
+      "platforms": [
+        "linux-gnu"
+      ],
+      "features": [
+        "host",
+        "wrapper",
+        "terminal"
+      ],
+      "detail": "The release contains the CLI, daemon, session wrapper and terminal UI for x86_64-unknown-linux-gnu.",
+      "repo": "vapor",
+      "tag": "v0.7.12",
+      "assets": [
+        "vapor-{tag}-x86_64-unknown-linux-gnu.tar.gz",
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "id": "trail-x86-64-unknown-linux-gnu",
+      "kind": "release",
+      "platforms": [
+        "linux-gnu"
+      ],
+      "features": [
+        "trail"
+      ],
+      "detail": "Standalone release executable for x86_64-unknown-linux-gnu.",
+      "repo": "vapor-trail",
+      "tag": "v0.3.1",
+      "assets": [
+        "trail-x86_64-unknown-linux-gnu",
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "id": "runtime-x86-64-unknown-linux-musl",
+      "kind": "release",
+      "platforms": [
+        "linux-musl"
+      ],
+      "features": [
+        "host",
+        "wrapper",
+        "terminal"
+      ],
+      "detail": "The release contains the CLI, daemon, session wrapper and terminal UI for x86_64-unknown-linux-musl.",
+      "repo": "vapor",
+      "tag": "v0.7.12",
+      "assets": [
+        "vapor-{tag}-x86_64-unknown-linux-musl.tar.gz",
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "id": "trail-x86-64-unknown-linux-musl",
+      "kind": "release",
+      "platforms": [
+        "linux-musl"
+      ],
+      "features": [
+        "trail"
+      ],
+      "detail": "Standalone release executable for x86_64-unknown-linux-musl.",
+      "repo": "vapor-trail",
+      "tag": "v0.3.1",
+      "assets": [
+        "trail-x86_64-unknown-linux-musl",
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "id": "runtime-aarch64-unknown-linux-musl",
+      "kind": "release",
+      "platforms": [
+        "linux-arm"
+      ],
+      "features": [
+        "host",
+        "wrapper",
+        "terminal"
+      ],
+      "detail": "The release contains the CLI, daemon, session wrapper and terminal UI for aarch64-unknown-linux-musl.",
+      "repo": "vapor",
+      "tag": "v0.7.12",
+      "assets": [
+        "vapor-{tag}-aarch64-unknown-linux-musl.tar.gz",
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "id": "trail-aarch64-unknown-linux-musl",
+      "kind": "release",
+      "platforms": [
+        "linux-arm"
+      ],
+      "features": [
+        "trail"
+      ],
+      "detail": "Standalone release executable for aarch64-unknown-linux-musl.",
+      "repo": "vapor-trail",
+      "tag": "v0.3.1",
+      "assets": [
+        "trail-aarch64-unknown-linux-musl",
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "id": "mac-app",
+      "kind": "release",
+      "platforms": [
+        "mac"
+      ],
+      "features": [
+        "desktop",
+        "menu"
+      ],
+      "detail": "Signed Mac app distributed as a disk image.",
+      "repo": "vapor-mac",
+      "tag": "v0.14.8",
+      "assets": [
+        "Vapor-{version}-macos.dmg",
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "id": "browser-app",
+      "kind": "release",
+      "platforms": [
+        "mac"
+      ],
+      "features": [
+        "browser"
+      ],
+      "detail": "The signed macOS Vapor Browser application.",
+      "repo": "vapor-browser",
+      "tag": "v0.8.0",
+      "assets": [
+        "VaporBrowser-{version}-macos.zip",
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "id": "apple-sdk",
+      "kind": "release",
+      "platforms": [
+        "mac",
+        "mac-intel",
+        "ios",
+        "ios-sim"
+      ],
+      "features": [
+        "sdk"
+      ],
+      "detail": "Library only. The immutable archive contains macOS arm64/x86-64, iOS device arm64 and iOS Simulator arm64/x86-64. No physical-device execution is asserted.",
+      "repo": "vapor",
+      "tag": "v0.7.12",
+      "assets": [
+        "VaporAppCore.xcframework.zip",
+        "SHA256SUMS"
+      ],
+      "archive": {
+        "name": "VaporAppCore.xcframework.zip",
+        "sha256": "5ca6f934cc8a61ed7fa7c6c72a5bc28d3a1030b19cd0a8fc4e20d62ce8b0b3a7",
+        "info": "CVaporAppCore.xcframework/Info.plist",
+        "slices": {
+          "macos": [
+            "arm64",
+            "x86_64"
+          ],
+          "ios": [
+            "arm64"
+          ],
+          "ios-simulator": [
+            "arm64",
+            "x86_64"
+          ]
+        },
+        "job": 149354967656,
+        "run": 48603213659,
+        "sha": "35c266f5f6b604c68f6ef58ba058bd35f567330b",
+        "name_of_job": "Build / Build Apple app-core XCFramework",
+        "runner": "macos-latest",
+        "steps": [
+          "Run bash scripts/package-app-core-xcframework.sh dist"
+        ]
+      }
+    },
+    {
+      "id": "mac-surface",
+      "kind": "runtime",
+      "platforms": [
+        "mac"
+      ],
+      "features": [
+        "desktop",
+        "menu",
+        "sessions",
+        "embedded-browser"
+      ],
+      "detail": "The packaged menu opens on the hosted Mac. Synthetic Home, Cloud and Browser handoff checkpoints exercise recovery.",
+      "repo": "vapor-mac",
+      "run": 48608135194,
+      "job": 149373220914,
+      "sha": "04623cfa79db162fa8817df5180215c7f9cb28f4",
+      "name": "macOS build & test",
+      "runner": "macos-26",
+      "steps": [
+        "Render synthetic Home, Cloud, and Browser visual checkpoints",
+        "Open and recover the packaged Vapor menu bar panel"
+      ]
+    },
+    {
+      "id": "ios-companion",
+      "kind": "compile",
+      "platforms": [
+        "ios-sim"
+      ],
+      "features": [
+        "mobile"
+      ],
+      "detail": "Build and entitlement checks target the arm64 simulator. Physical APNs, camera and microphone require separate evidence.",
+      "repo": "vapor-mac",
+      "run": 48608135194,
+      "job": 149373221425,
+      "sha": "04623cfa79db162fa8817df5180215c7f9cb28f4",
+      "name": "iOS companion build",
+      "runner": "macos-26",
+      "steps": [
+        "Build iOS companion and verify APNs configuration"
+      ]
+    },
+    {
+      "id": "linux-host",
+      "kind": "runtime",
+      "platforms": [
+        "linux-gnu"
+      ],
+      "features": [
+        "host",
+        "wrapper",
+        "terminal",
+        "file-store"
+      ],
+      "detail": "Linux workspace tests include loopback daemon, terminal and synthetic local file cases. Rex inputs use fixtures.",
+      "repo": "vapor",
+      "run": 48608842496,
+      "job": 149375475438,
+      "sha": "56ecaa25b58f15e07545c867d106f3257b2cfd1f",
+      "name": "Fast (Linux fmt + clippy + unit + PBT + DST + budgets)",
+      "runner": "ubuntu-latest",
+      "steps": [
+        "Run workspace tests & enforce performance budgets"
+      ]
+    },
+    {
+      "id": "rex-desktop",
+      "kind": "vendor",
+      "platforms": [
+        "mac",
+        "windows",
+        "ios"
+      ],
+      "features": [
+        "rex-client"
+      ],
+      "detail": "The vendor lists Mac, Windows and iPhone/iPad apps. Its page does not qualify Vapor integration or specific Windows architectures.",
+      "url": "https://www.superlogical.com/rex"
+    },
+    {
+      "id": "rex-linux",
+      "kind": "vendor",
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "features": [
+        "rex-server"
+      ],
+      "detail": "The vendor lists Linux and Windows servers without specifying a Linux ABI or architecture. Verify the distribution on the target before installation.",
+      "url": "https://www.superlogical.com/rex"
+    },
+    {
+      "id": "webview2",
+      "kind": "vendor",
+      "platforms": [
+        "windows"
+      ],
+      "features": [
+        "engine"
+      ],
+      "detail": "Microsoft documents WebView2 embedding on Windows.",
+      "url": "https://learn.microsoft.com/en-us/microsoft-edge/webview2/"
+    },
+    {
+      "id": "webkitgtk",
+      "kind": "vendor",
+      "platforms": [
+        "linux-gnu"
+      ],
+      "features": [
+        "engine"
+      ],
+      "detail": "WebKitGTK supplies a native WebKit embedding API on Linux desktops.",
+      "url": "https://webkitgtk.org/"
+    },
+    {
+      "id": "android-webview",
+      "kind": "vendor",
+      "platforms": [
+        "android",
+        "android-emu"
+      ],
+      "features": [
+        "engine"
+      ],
+      "detail": "Android supplies a system WebView for app embedding.",
+      "url": "https://developer.android.com/develop/ui/views/layout/webapps/webview"
+    },
+    {
+      "id": "apple-webview",
+      "kind": "vendor",
+      "platforms": [
+        "mac",
+        "ios",
+        "ios-sim"
+      ],
+      "features": [
+        "engine"
+      ],
+      "detail": "Apple supplies WKWebView for native apps.",
+      "url": "https://developer.apple.com/documentation/webkit/wkwebview"
+    },
+    {
+      "id": "site-deployment",
+      "kind": "deployment",
+      "platforms": [
+        "web"
+      ],
+      "features": [
+        "relay"
+      ],
+      "detail": "The named production deploy completed; it establishes web deployment only.",
+      "repo": "vaportown",
+      "run": 48577250712,
+      "job": 149261093709,
+      "sha": "258d3da13f396a23bb788f448f12980b55008450",
+      "name": "Deploy to vapor.town",
+      "runner": "ubuntu-24.04",
+      "steps": [
+        "Apply additive migrations, deploy and verify health"
+      ]
+    },
+    {
+      "id": "webview2-host",
+      "kind": "runtime",
+      "platforms": [
+        "windows-x64"
+      ],
+      "features": [
+        "engine"
+      ],
+      "detail": "Windows Server 2025 ran a local DOM event and title assertion in the real WebView2 runtime using a disposable profile.",
+      "repo": "vapor-browser",
+      "run": 48615641468,
+      "job": 149399638690,
+      "sha": "e5d49e20e7d2e998d6ab68e0b26f7259ddfae2d7",
+      "name": "Local HTML in Microsoft Edge WebView2",
+      "runner": "windows-2025",
+      "steps": [
+        "Run the shared page in an isolated native view"
+      ]
+    },
+    {
+      "id": "webkitgtk-6-compile",
+      "kind": "compile",
+      "platforms": [
+        "linux-gnu"
+      ],
+      "features": [
+        "engine"
+      ],
+      "detail": "Ubuntu 24.04 compiled the WebKitGTK 6 adapter. The stock hosted policy refused nested process sandbox startup.",
+      "repo": "vapor-browser",
+      "run": 48615641468,
+      "job": 149399638725,
+      "sha": "e5d49e20e7d2e998d6ab68e0b26f7259ddfae2d7",
+      "name": "WebKitGTK webkitgtk-6.0 (compile)",
+      "runner": "ubuntu-24.04",
+      "steps": [
+        "Build the native embedding probe"
+      ]
+    },
+    {
+      "id": "mac-files-panel",
+      "kind": "source",
+      "platforms": [
+        "mac"
+      ],
+      "features": [
+        "attachment-picker"
+      ],
+      "detail": "Dispatch opens the native file picker.",
+      "repo": "vapor-mac",
+      "sha": "3896a6500b9ae795f325dd29ce56012f7c4db0e0",
+      "path": "Sources/VaporApp/DispatchBar.swift",
+      "symbol": "NSOpenPanel()"
+    },
+    {
+      "id": "mac-appearance",
+      "kind": "source",
+      "platforms": [
+        "mac"
+      ],
+      "features": [
+        "appearance"
+      ],
+      "detail": "The app derives the selected appearance from its theme model.",
+      "repo": "vapor-mac",
+      "sha": "3896a6500b9ae795f325dd29ce56012f7c4db0e0",
+      "path": "Sources/VaporUI/VaporAppearanceModel.swift",
+      "symbol": "VaporAppearanceModel"
+    },
+    {
+      "id": "webkitgtk-sandboxed",
+      "kind": "runtime",
+      "platforms": [
+        "linux-gnu"
+      ],
+      "features": [
+        "engine"
+      ],
+      "detail": "An ephemeral WebKitGTK 2.50.4 (4.1 API) view ran a DOM event under Xvfb with its process sandbox enabled on Ubuntu 22.04 x86-64.",
+      "repo": "vapor-browser",
+      "run": 48615641468,
+      "job": 149399637963,
+      "sha": "e5d49e20e7d2e998d6ab68e0b26f7259ddfae2d7",
+      "name": "WebKitGTK webkit2gtk-4.1 (runtime)",
+      "runner": "ubuntu-22.04",
+      "steps": [
+        "Run the shared page with the process sandbox enabled"
+      ]
+    },
+    {
+      "id": "android-core",
+      "kind": "emulator",
+      "features": [
+        "shared-routing"
+      ],
+      "platforms": [
+        "android-emu"
+      ],
+      "detail": "Two Rust routing and session-rotation tests ran inside the Android 35 x86-64 emulator. This covers shared behavior only.",
+      "repo": "vapor",
+      "sha": "4b030d25ba967befe8be79c080b9ee513bb53047",
+      "job": 149415807568,
+      "run": 48620129576,
+      "name": "Shared routing on the Android 35 emulator",
+      "runner": "ubuntu-24.04",
+      "steps": [
+        "Build and execute the existing Rust behaviors on Android"
+      ]
+    },
+    {
+      "id": "local-file-import",
+      "kind": "runtime",
+      "features": [
+        "file-store"
+      ],
+      "platforms": [
+        "linux-gnu"
+      ],
+      "detail": "A one-GiB synthetic file was imported and read back on Linux x86-64. This is a local-store qualification.",
+      "repo": "vapor",
+      "sha": "8c2dbaab9419a29fc341acb49ec9829808c5859e",
+      "job": 149399717174,
+      "run": 48615609919,
+      "name": "Qualify local file import",
+      "runner": "ubuntu-latest",
+      "steps": [
+        "Ingest and read back a one-GiB import"
+      ]
+    },
+    {
+      "id": "launchagent",
+      "kind": "source",
+      "features": [
+        "service"
+      ],
+      "platforms": [
+        "mac"
+      ],
+      "detail": "The Mac CLI source renders the user LaunchAgent. Service installation on a particular machine requires its own check.",
+      "repo": "vapor",
+      "sha": "9202fc9f94c6edafdaccc030fd316a4d54a8eeae",
+      "path": "crates/vapor/src/daemon.rs",
+      "symbol": "pub fn render_launch_agent_plist"
+    },
+    {
+      "id": "windows-core",
+      "kind": "runtime",
+      "features": [
+        "shared-routing"
+      ],
+      "platforms": [
+        "windows-x64"
+      ],
+      "detail": "245 routing and runtime library tests and nine wire-format tests ran on the native Windows x86-64 runner. This covers the shared crates.",
+      "repo": "vapor",
+      "sha": "4b030d25ba967befe8be79c080b9ee513bb53047",
+      "job": 149415808120,
+      "run": 48620129576,
+      "name": "Shared Rust behaviors on Windows x86-64",
+      "runner": "windows-2025",
+      "steps": [
+        "Test the production routing and wire crates"
+      ]
+    },
+    {
+      "id": "systemd",
+      "kind": "source",
+      "features": [
+        "service"
+      ],
+      "platforms": [
+        "linux-gnu",
+        "linux-musl",
+        "linux-arm"
+      ],
+      "detail": "The Linux CLI renders and installs a systemd user unit. This record verifies the implementation in source.",
+      "repo": "vapor",
+      "sha": "9202fc9f94c6edafdaccc030fd316a4d54a8eeae",
+      "path": "crates/vapor/src/systemd.rs",
+      "symbol": "pub fn render_unit"
+    }
+  ]
+}

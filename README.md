@@ -2,6 +2,19 @@
 
 vapor-spec gives each concept in the Vapor projects one name, states the behaviour every product must show, and checks each repository against both. [`FIELD.md`](FIELD.md) states the belief the products are built on.
 
+## Platform coverage
+
+The [feature and platform inventory](platforms.json) covers the daemon, terminal, app, mobile surfaces, Browser and Rex. Print a feature or a target with the spec tool.
+
+```sh
+python3 tool/vapor_spec platforms --table --platform windows-x64
+python3 tool/vapor_spec platforms --feature mobile
+```
+
+**Released** names a published artifact or deployment. **Built and tested** names the environment that exercised the feature. **Seam kept** records a successful compile. Source and vendor references identify available implementations or APIs. **Requested** marks a feature awaiting product evidence. **Unverified** leaves coverage open. Each link identifies the release, source or exact CI job behind the cell. A simulator build, emulator execution, and physical-device run are separate results.
+
+The matrix check reads `platforms.json` offline. CI separately verifies the recorded job, commit, runner and successful steps, the named assets in the pinned and latest stable release, and referenced symbols in pinned and current product source. The [core platform ledger](https://github.com/vaportown/vapor/blob/main/scripts/platform-ledger.json) measures platform conditionals in Rust and remains the source for that code check.
+
 ## What the specification holds
 
 The Vapor products share words such as harness, session, trail, and fuel. They have to agree on what each word means and on how each feature behaves, and this repository is where both are written down.
