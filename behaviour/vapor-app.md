@@ -62,7 +62,7 @@ Archiving a session MUST keep its record and history. Unarchiving MUST restore t
 - critical: yes
 
 spec[session.archive.stop-before-close]
-When a person archives a working session, Vapor MUST request Stop from its provider and wait for the host to confirm that work has stopped before closing its Rex pane.
+An Archive request for a working session MUST leave it visible and offer Stop or Stop and Archive. After the person chooses to stop, Vapor MUST wait for the owning host to confirm that work has stopped before closing its Rex pane.
 - status: accepted
 - source: owner 2026-12-10
 - applies: core, mac, ios, tui

@@ -10,7 +10,9 @@ A person can archive a session from another device. Between selecting the cell a
 
 ## Decision
 
-The owning host requests the provider's Stop action for a working session. It waits for the provider to report that work has stopped before closing the selected session's Rex pane. Sending Stop alone leaves the cell visible.
+Archive alone leaves a working session visible and offers Stop or Stop and Archive. A session that resumed work since the person selected it gets the same treatment.
+
+Stop interrupts the provider and leaves the session open. Stop and Archive requests Stop and waits for the owning host to confirm that work has stopped. Only then can the host close the selected session's Rex pane.
 
 The host checks which session owns the pane when it acts. A delayed reply about the old pane cannot close or archive its successor. If the host is unavailable, the stop fails, or the pane has another owner, the app keeps the cell visible.
 

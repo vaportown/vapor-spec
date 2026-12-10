@@ -18333,13 +18333,13 @@
         "journey"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:de3f0b6a3d9d89609afce8fed94d2546cbf3f53c4f818c700a2d431ffefc8a5e",
+      "hash": "sha256:adec74579184c581373359f459835de6ef356d5e7fd7c67a0ed28cae7df60c37",
       "line": 64,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-10",
       "status": "accepted",
-      "text": "When a person archives a working session, Vapor MUST request Stop from its provider and wait for the host to confirm that work has stopped before closing its Rex pane.",
+      "text": "An Archive request for a working session MUST leave it visible and offer Stop or Stop and Archive. After the person chooses to stop, Vapor MUST wait for the owning host to confirm that work has stopped before closing its Rex pane.",
       "version": 1,
       "was": []
     },
