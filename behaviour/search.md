@@ -354,3 +354,41 @@ The committed evaluation corpus MUST be synthetic and MUST NOT contain text from
 - applies: core, spec
 - evidence: test
 - critical: yes
+
+## Finding past work in the composer
+
+spec[search.composer.recent]
+A fresh composer MUST show available submitted prompts by recency with their project and time. Its separate search field MUST search permitted prompts, turn summaries and chapter summaries, support project and date filters, and show an excerpt around the match.
+- status: proposed
+- source: decisions/1210-search-while-composing.md
+- applies: mac, ios, core
+- evidence: test, journey
+
+spec[search.composer.preserve-draft]
+Opening a result, changing filters or clearing a search MUST preserve the draft and any active dictation. Reusing text MUST be an explicit undoable edit.
+- status: proposed
+- source: decisions/1210-search-while-composing.md
+- applies: mac, ios
+- evidence: test, journey
+
+spec[search.content.prompt-import]
+An explicit prompt-history import MUST honor the selected origin host, sources, time range, and existing exclusions. It MUST admit only human prompt content and MUST leave answer retention and training permissions independent.
+- status: proposed
+- source: decisions/1210-search-while-composing.md
+- applies: core, trail
+- evidence: test
+- critical: yes
+
+spec[search.index.reconcile-prompt]
+A repeated import MUST reconcile stable host and exchange references without duplication. Revoked permission, verified removal or exclusion MUST purge the affected content and vectors. Temporarily unavailable sources MUST retain their previous state and appear in the import's coverage.
+- status: proposed
+- source: decisions/1210-search-while-composing.md
+- applies: core, trail
+- evidence: test
+
+spec[search.index.embedding-identity]
+An index MUST compare vectors only when both use the index generation’s model revision, tokenizer, dimensions and quantization, and each uses its designated query or document format. A model replacement MUST preserve lexical search and keep the previous vector generation available until a verified switch.
+- status: proposed
+- source: decisions/1210-search-while-composing.md
+- applies: core, mac
+- evidence: test
