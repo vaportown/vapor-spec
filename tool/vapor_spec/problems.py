@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """Problems the tool reports, and how they print."""
 
 from __future__ import annotations

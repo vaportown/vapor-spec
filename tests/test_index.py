@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """build: the index, its hashes, and the spec repository's rules."""
 
 import json

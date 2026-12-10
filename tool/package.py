@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """Write dist/vapor-spec.pyz, a single-file zipapp of the tool.
 
 The archive is reproducible: entries are sorted, every timestamp is

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """Gates for a product repository, the ledger, and sync."""
 
 from __future__ import annotations

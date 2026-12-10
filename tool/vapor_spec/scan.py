@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """List a repository's text files and find markers, retired names, and refused synonyms.
 
 Which files are read:

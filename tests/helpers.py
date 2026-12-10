@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """Shared fixtures: a small spec repository and a product repository in temporary directories."""
 
 import io

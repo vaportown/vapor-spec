@@ -1,3 +1,6 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
 """Entry point for `python3 -m vapor_spec` and `python3 tool/vapor_spec`."""
 
 import os
