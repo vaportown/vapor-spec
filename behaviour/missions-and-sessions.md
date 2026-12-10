@@ -137,6 +137,14 @@ When a session moves, its old mission MUST receive every earlier event about the
 - applies: core
 - evidence: test, model
 
+spec[mission.move.busy]
+Vapor MUST refuse to move a session between missions until the old mission has received every earlier event about that session, so that the receiving mission never shows a session that has ended as running. A move refused for this reason MUST change nothing, MUST tell whoever asked for it that it may try again shortly, and MUST leave an approved request from an agent open.
+- status: proposed
+- source: decisions/1610-settle-entries-before-ending-starting-or-moving.md
+- applies: core, mac, ios, tui
+- evidence: test, model
+- note: This covers both sides of the rule: the kernel's refusal and what the person, a rule, or a program sees.
+
 spec[mission.move.old-effects-fail]
 A move MUST fail every effect the old mission planned on the session and had not started.
 - status: proposed
