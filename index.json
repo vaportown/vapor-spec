@@ -401,7 +401,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:0fd0b422a60c268583166d9d05aaa4a22d4a8b52dc6fecd7e6a48513081312a5",
-      "line": 318,
+      "line": 354,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -421,7 +421,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:e7fee2a7f6ae0427e4560c0ad5288b739622da46b3ed1e339af6ce81a339e7d4",
-      "line": 269,
+      "line": 305,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -441,12 +441,33 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:adc12c9dd623d529fe15683e1b22b28e322cd24c974ba8f51fe194a4a1c76839",
-      "line": 276,
+      "line": 312,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
       "status": "proposed",
       "text": "The person's own acts on a host MUST NOT be blocked by a claim that is not live, and MUST be reported to the person if the claim turns out to have moved.",
+      "version": 1,
+      "was": []
+    },
+    "claim.authority-at-use": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:ae503ac393c3762dff7c81e7511f4ea96e3b9b92ce76a023f738df219acb647b",
+      "line": 389,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "A claim version, a move request, and a force MUST be honoured only if their signer is, when the relay appends them or the holder uses them, an active member holding the capability the act needs, so that a capability revoked or a device removed or replaced after signing makes the act refused.",
       "version": 1,
       "was": []
     },
@@ -462,7 +483,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:b8e814e954eeb60a3596d7730938909faac6698f732036bc1c6110dcd7a900eb",
-      "line": 192,
+      "line": 228,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -483,7 +504,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:99f9068c7cf124a41b37ff1dd33e3660477b6ab8deef42da4cac7aaaca1bc56d",
-      "line": 206,
+      "line": 242,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -504,7 +525,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:27145653522ca26aad44d90a70d7773708b7d69f9ab46fa85506137e0ca25443",
-      "line": 339,
+      "line": 375,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -525,12 +546,53 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:bb295d22d3fc136c702935ac83edd5cbc183eacc6d749961c3826133373445ff",
-      "line": 199,
+      "line": 235,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
       "status": "proposed",
       "text": "A claim version's number MUST be exactly one more than its parent's, and the claim holder's fencing number MUST be the number of the version that made it claim holder.",
+      "version": 1,
+      "was": []
+    },
+    "claim.forced-away-served-nothing": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:45440bc8b0786cecd1e62d2a36ca9f0c8281ff72612584bb8c9a74b41a51e1c4",
+      "line": 405,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "After a force, the relay MUST serve a displaced holder nothing of that mission on any route except the notice that it was forced away, MUST accept from it only its one late batch, and MUST order every serve of the mission's rows against the force.",
+      "version": 1,
+      "was": []
+    },
+    "claim.holder-by-rule": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "model"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:2b78a57836dd3ab6b32b17379c0d7f5541a92b1a23c83703bbbfac4323ef3ba8",
+      "line": 397,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "Every holder of a mission's claim after the first MUST be the target or the releaser of a release, or the target of a force signed with the app's keys, and the relay MUST accept a mission's rows only from the current holder at the current claim number.",
       "version": 1,
       "was": []
     },
@@ -545,7 +607,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:8c1d49d0d44009a92836216075bead7aa856c615ebbd5a09f76c545d8b8199a0",
-      "line": 357,
+      "line": 417,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1904-what-the-claim-cannot-fence.md",
@@ -566,7 +628,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:05b682d704839d1dbe04ba627c29e475d9317ce158556c9542aee9d04602501e",
-      "line": 241,
+      "line": 277,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -586,7 +648,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:dfa0ca85344a1e9c34ea876995deb19cada6515e1b485277cad533775d793d00",
-      "line": 262,
+      "line": 298,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -607,7 +669,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:829c6c10656b65498d3c5aeb11227dd66260973514ed50c3a795735bf8c70461",
-      "line": 311,
+      "line": 347,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -628,7 +690,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:1400c1deafdbb56970025b409a49da73913673987caf0b4bc7c8a1086152d264",
-      "line": 213,
+      "line": 249,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -649,7 +711,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:cc261936af430a682a1c3c131f9fb1dab4293e69b012de811c987054b7148127",
-      "line": 227,
+      "line": 263,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -669,7 +731,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:4533e4bb29f792b2e0d1891c39dfcb338f445853ca2214efe7953764c91ad81c",
-      "line": 332,
+      "line": 368,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -689,7 +751,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:c4c763a131fb1054986ed12b9d4546e2ba0d2513d38f69e0cb0b5035554ecd03",
-      "line": 325,
+      "line": 361,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -710,7 +772,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:7436b93b47a50ca3c80dde508715fb2af044797140eb878955c4835af59e68a6",
-      "line": 248,
+      "line": 284,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -731,7 +793,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:84c83a5514af5c3c0319cd4e26207f9eb1ceb17f75843a1ab83ba93b4ab68e9c",
-      "line": 220,
+      "line": 256,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -752,7 +814,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:a6f54d3e316590320a006d7114bd5d7e0d5dfaae74c99a5716ef6c57c31eaadc",
-      "line": 283,
+      "line": 319,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -772,7 +834,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:4953ca927bad18144d98d330a8a3521af373de718b8453855fb39964fcab53b3",
-      "line": 364,
+      "line": 424,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1904-what-the-claim-cannot-fence.md",
@@ -793,7 +855,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:69d29e88b93ef49194759b9abdfac9049feb26d164956cea7e10c6f43fee9dcf",
-      "line": 346,
+      "line": 382,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -814,7 +876,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:913740ab3a9bac3496847b8d718f56d2ba15a321bddefed0abe2615450691942",
-      "line": 290,
+      "line": 326,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -834,7 +896,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:c90a9c703b925793ddb4eb1944995822fd76b44a91ddf09d58377a5511e58c44",
-      "line": 234,
+      "line": 270,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -855,7 +917,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:f30fbe20b09d6085e2b2125db018b2432db08de22e0e72d78dc6d791bb4fc975",
-      "line": 255,
+      "line": 291,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -875,7 +937,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:eec16a4aed7c25794f541baf397550825321e1af10081af61343599766c57cfa",
-      "line": 297,
+      "line": 333,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
@@ -895,12 +957,1023 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:3d9a5882734021ba586bf40c19573c5886608cbe37fdfe16db8ef6a0b7d24796",
-      "line": 304,
+      "line": 340,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1902-one-claim-chain-and-a-lease.md",
       "status": "proposed",
       "text": "A host MUST void its leases and confirm online before its next unattended act after a late tick on either clock, a sleep or wake notice, a network change, or a hypervisor resume signal.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.admission-idempotent": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:2106a1b426fea4e54b6d2f6f1d78b13fa30a4cd1af48414bd010700e5f3bba24",
+      "line": 110,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "Sending the same command with the same request id from the same issuer MUST be admitted at most once and MUST return the first answer, and a reuse with different arguments MUST be refused.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.allow-list": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:a69abec7e29f449e6ae3c9e6de750362f6c9252683e739b4e8b95b4768debb44",
+      "line": 23,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "Vapor MUST refuse every command from a client program that is not on the closed allow-list for client programs, when the grant is given and when the command is admitted.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.cursor-no-silent-skip": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:e50b42d29cc1a33bec7e937590821bf32a43293e413082566c8de48ed4335f0c",
+      "line": 124,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "An event subscription MUST resume from its cursor after either side restarts, and MUST report a gap or a new log instead of skipping it.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.death-no-effect": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:98a48ba8271fb8adeb92c1c8d63f6844c1ed2ec6151a56ef38e5f0df15bb0aee",
+      "line": 139,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "A client program that stops MUST leave its missions and sessions running under the daemon's supervision.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.fuel-per-client": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:f9317151d523d56de81b4bfe634b3ec1243a2501163a9bc156a76a76c12d353c",
+      "line": 94,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "Fuel MUST be counted per client program, across all its missions.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.generated-from-catalogue": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:6caf3d4597abb69d883d21dbb772d907a57cc8038aab6f3846ab41115c37d86a",
+      "line": 163,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "The client library's command and event types MUST be generated from fixtures that the kernel's own tests check against its catalogue, and a test MUST fail when they differ.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.grant-by-person": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:842089548e4a34716475d653f2d771ec1a5f160da1e175203a408f096d1377be",
+      "line": 55,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "A client program's grant MUST come only from a command the person types on that computer.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.local-only": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:6ff38f1ed39c89803bea33927176a478d183547d9e75d04c4c281236d435c383",
+      "line": 155,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "The client library MUST connect only to a daemon on the same computer and MUST NOT open a listener.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.mcp-same-grant": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:703ba8533f5193f2e29f0c55fa26f89bf0ce07290ca7fb7a923f49eacb5bec18",
+      "line": 177,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "The MCP surface MUST be generated from the command catalogue, MUST act under the same grant as the client program it is registered as, and MUST NOT offer a tool outside that grant.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.mcp-session": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:1a64ae33cb0b0cbd0abcfb20a8f7a80b0189e95680c7b65b4864927ae9e8b107",
+      "line": 185,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "When the MCP surface runs inside a session, it MUST act as that session, under that session's grant.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.never-blocks-daemon": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:94f30ce271da75166b4ea51e8ce3a11d714af56d3bcb26a36c3daee96da66072",
+      "line": 131,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "A step, a session, or a wrapper report MUST NOT wait on a client program.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.no-ambient-authority": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:d3edb0db53ad21c83c6e05c2ef1bba8acbfc4188bb0f5f1659e16779821c72a2",
+      "line": 15,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "Vapor MUST attribute every request that carries a client program's token to that client program and MUST check it against that client program's grant, never the person's.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.no-steer": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:42d5fdf4bf46db5582118c5458476cbe8ff0910a4eed2d0c8da1fb62b2b77f19",
+      "line": 47,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "A client program MUST NOT steer or interrupt a running session; its prompts MUST wait for the end of the session's turn.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.not-in-daemon": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:53dc50d438b4fa4cd3911cba53ca35e5ac5a949c7ebb06aee2bc686839fd715e",
+      "line": 170,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "The client library MUST NOT be linked into any program Vapor ships.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.one-shot-result": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:faf0b58bcb11a64591cb01de46eca48b5fafd9c5514f48afd602f798ea103713",
+      "line": 146,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "One-shot work a client program starts MUST be an ephemeral mission with one session, and its result MUST stay readable to that client program after the mission ends.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.permissions-within-grant": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:72424470c64b78c3e794d1cd31702c998607ed3dcafe15be7cc0c654831ecfea",
+      "line": 39,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "Vapor MUST refuse a session start from a client program whose permission mode is wider than the client program's grant or wider than reviewed.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.person-only-refused": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:7120fd0cfa7a849f402d8864fdf3d2495599a4a2ce21c2778e657062aea1956f",
+      "line": 31,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "Vapor MUST refuse every act the command catalogue marks person-only when a client program sends it.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.prompt-within-reviewed": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:302df3ab534a06437a85151ae4132cb4fe7317cca75bbb1abd297211fc5480aa",
+      "line": 79,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "A client program MUST prompt or continue only a session whose recorded permission mode is no wider than reviewed, with an unknown mode counted as the widest.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.revocable": {
+      "applies": [
+        "core",
+        "mac",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:6178388dfd7fe98e5ace349cbd9fc458a9e0a63cac3bcfcbf9ce068f8d8da575",
+      "line": 101,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "The person MUST be able to see and revoke each client program, and after revocation Vapor MUST NOT start any command that client program sent.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.secret-hashed": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:52d7cb2013e18f61a89d56e7e43ac614b3521bdc865b3ec095184962f3a2a6f7",
+      "line": 63,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "Vapor MUST show a client program's secret once and MUST store only a hash of it, and requests MUST carry a short-lived token instead of the secret.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.start-ask": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:c654521024f1034c7edb0bc09f54156d38df7e06be9f39bca7ad4167cb6db61b",
+      "line": 87,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "A session a client program starts MUST default to the ask mode.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.token-exchange": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:2a186334986c08bd0a78aae85583600003bf194476ed4dbcbd7c8bc1f5a68851",
+      "line": 71,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "A client program MUST get each short-lived token by exchanging its secret with the daemon on the same computer.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.typed-library": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:658ce2246f014b0468b2918f124ada5567cd6a9b154ea8d24aa9b89ac26b7591",
+      "line": 7,
+      "note": [
+        "Its name, where it lives, and its licence wait on the owner."
+      ],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "Vapor MUST offer a typed client library through which a person's own program drives missions.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.unknown-not-retried": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:45da2e04cb266d7a7473213dca8606534126e8c9ee469310dbaa8adf99aab483",
+      "line": 117,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "The client library MUST NOT send again, by itself, a command whose outcome is unknown.",
+      "version": 1,
+      "was": []
+    },
+    "connection.add.person-at-host": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:b2d2437665abdf5e93b449433a5ba340bc9b93edfe3572c6524730d5f72d6fce",
+      "line": 31,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Only the person, at the computer that holds a connection, MUST be able to add, edit, rotate, or remove it; Vapor MUST refuse these from inside a session and from another device.",
+      "version": 1,
+      "was": []
+    },
+    "connection.ask.first-use": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:05f0dacc5b2246d756dd8b2a691b0cac40376447ef6c7b618357ce9f6112c61c",
+      "line": 101,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "When a session runs in the ask mode, Vapor MUST ask the person before that session's first use of each connection.",
+      "version": 1,
+      "was": []
+    },
+    "connection.client-program.through-session": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:9d45a6fcf26463828898f7756a9a318299d7520bc913aee32251e82654426a0d",
+      "line": 86,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "A client program MUST use a connection only through a session it runs, and MUST NOT add a connection or widen a grant.",
+      "version": 1,
+      "was": []
+    },
+    "connection.destination.protected": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:ba40e0779ec975134fc80fe5fb583e78739485651ede443bb6bc5ec53c288781",
+      "line": 23,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Where a connection may be sent and how it authenticates MUST be stored with its value in the protected store, and MUST change only when the person supplies the value again.",
+      "version": 1,
+      "was": []
+    },
+    "connection.exposed.named": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:6b1b16c78e4c0d0f8fdeca769447185f813f7212b38fcfd40c137bc89a456584",
+      "line": 200,
+      "note": [
+        "Whether Vapor offers this way of use at all is an open question for the owner. Until it is answered, it is built last and is off for every connection until the person turns it on."
+      ],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Vapor MUST put a connection's value into a session's environment only when the person chose that way of use for that connection and that grant, and MUST tell the person that the session can read it.",
+      "version": 1,
+      "was": []
+    },
+    "connection.fact.name-only": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:86d678f70f97cfdddca5480722ca321466690807eabff28a78d9e4555971b760",
+      "line": 39,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "A host MUST publish at most a connection's name, kind, and ways of use, and nothing for a connection marked private.",
+      "version": 1,
+      "was": []
+    },
+    "connection.helper.replaces": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:c12c3d84475af59e93cbe2a37d437fcf6c7c082627e80f05adb0a5fc37ea4801",
+      "line": 162,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Vapor MUST offer a tool's credential helper for a connection only where the session's launch replaces that tool's list of helpers, so that no other helper answers or stores the credential.",
+      "version": 1,
+      "was": []
+    },
+    "connection.honest": {
+      "applies": [
+        "core",
+        "guides"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:f7075c93b7db14021414d3353435cb472bdc812c028453b0efd4772286b93c45",
+      "line": 53,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Vapor's public text MUST state that a connection keeps a credential out of the agent's view and Vapor's records, and that it does not stop a program the agent runs from reading the person's store where the platform allows it.",
+      "version": 1,
+      "was": []
+    },
+    "connection.inherit.unattended-removed": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:ea11c235cfd8cbe6b2ec5e9fe211f81cf2a1677eb6e13f69ba9ed15e8d5ea9f2",
+      "line": 209,
+      "note": [
+        "This waits on the owner: it changes what launches the person did not start themselves receive, including today's triggers, whose permission mode otherwise stays as it is.",
+        "Files the person keeps, such as a tool's own credential file, are not touched and stay readable by a session."
+      ],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Once the person adds a value to a connection, a launch the person did not start themselves MUST NOT carry any environment variable that holds that value in any encoding Vapor redacts, and Vapor MUST show at that moment which launches lose it.",
+      "version": 1,
+      "was": []
+    },
+    "connection.methods.read-default": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:73f72ea56305d11c94edf5597f76a658d6757987493d50b0c65b32e441479aff",
+      "line": 94,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "A grant to use a connection MUST name its HTTP methods, and Vapor MUST offer only GET and HEAD unless the person adds others.",
+      "version": 1,
+      "was": []
+    },
+    "connection.record.content-free": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:1958a5166e0571012571647e8b22b5d8fd5798f0ba92dedf56bfbce667bfa7fa",
+      "line": 188,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "A record of a connection's use MUST NOT contain the value, the path, headers, or bodies.",
+      "version": 1,
+      "was": []
+    },
+    "connection.redact.daemon-only": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:1f0411831afeb996a38b05fd717c49ccccc921f81dee137c3d15ee4eba2b2835",
+      "line": 180,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "No process but the Vapor daemon MUST hold a connection's plaintext value for redaction.",
+      "version": 1,
+      "was": []
+    },
+    "connection.redact.known-value": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:a916201f232dd994545699a11a4e753a66b355af2ef38174d25d9a91893b8576",
+      "line": 172,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Vapor MUST replace a connection's value and its common encodings in everything it writes, summarises, or syncs, and in what it returns to a session.",
+      "version": 1,
+      "was": []
+    },
+    "connection.request.broker-sets-route": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:12038a0d234e9a0e9a7d435502c87cc3ca05aefcd618b6448201e892f0abddee",
+      "line": 146,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Vapor MUST set a brokered request's host and every header that carries a credential itself, and MUST accept from a session only headers on a closed list.",
+      "version": 1,
+      "was": []
+    },
+    "connection.request.exact-hosts": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:105bc57e1bea8e906d2d08ffc77315ff45f6eec5c1318ecf256d04383112a90c",
+      "line": 154,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Vapor MUST send a connection's credential only to exact hosts within both the connection and the grant, MUST NOT follow a redirect to another host with it, and MUST NOT send it through a proxy taken from the environment.",
+      "version": 1,
+      "was": []
+    },
+    "connection.request.no-retry": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:610aa146b795266ec90a53522256ffbb756fd15f01010d0478f1efb6b2477106",
+      "line": 139,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Vapor MUST NOT send a brokered request again after an unknown outcome unless the person chooses to.",
+      "version": 1,
+      "was": []
+    },
+    "connection.request.outside-effect": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:86df722ca99415f23c2188530268a7dba5d2f69d520f136a8a56a798a7f9c2c8",
+      "line": 132,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "A brokered request MUST be recorded as an outside effect whose outcome is a response, a known failure, or unknown.",
+      "version": 1,
+      "was": []
+    },
+    "connection.reviewer.no-value": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:5b0755a390e2e17aa3f53a73447babe1def1185dd7546420e62918d056068d52",
+      "line": 115,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "What a harness's reviewer or Vapor's approvals judge sees of a connection's use MUST name the connection and its destination and MUST NOT contain its value.",
+      "version": 1,
+      "was": []
+    },
+    "connection.revoke.next-check": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:900106a2852d7119b84b0dbb7900c5667903ee94fe5cb8fa7efcd738577a620a",
+      "line": 123,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "A revoked or narrowed grant MUST take effect at the next use, including in a session already running.",
+      "version": 1,
+      "was": []
+    },
+    "connection.sensitive.per-use": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:27d255f9fb82bbc5a99ca8597357f5b91160ee09ff15b6b46b2a546a2543b81b",
+      "line": 108,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Vapor MUST ask the person before each use of a connection the person marked sensitive, in every permission mode.",
+      "version": 1,
+      "was": []
+    },
+    "connection.test.no-real-store": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:21fc01ff9a0ae4b9ac7f2c1eed746aec6dbda41c5647d3a82bbd41c9e8785641",
+      "line": 46,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Vapor's tests MUST select their secret store at run time and MUST NOT be able to reach a real platform store.",
+      "version": 1,
+      "was": []
+    },
+    "connection.use.bound-grant": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:6c91d6acd3aac636a265a818a7537b71ba0cf5cca51dc69bf9bd670d200c1d21",
+      "line": 62,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Vapor MUST use a connection only within a grant that the person bound to that computer's connection, naming the hosts, methods, and way of use.",
+      "version": 1,
+      "was": []
+    },
+    "connection.use.no-self-grant": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:ad83154471e5a2f36fa9aaec65981de8b049133f51eb6982293fc7c62f354fb2",
+      "line": 78,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "A mission MUST NOT add or widen its own grant to use a connection without the person's answer.",
+      "version": 1,
+      "was": []
+    },
+    "connection.use.none-by-default": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:c20acdd08659bb0a3a47c85fc66cb592418b7a8b1fc5e294f8b7e7d4eb39794d",
+      "line": 70,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "No definition, the global one included, MUST hold a grant to use a connection that the person did not write.",
+      "version": 1,
+      "was": []
+    },
+    "connection.value.local": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:bf92b432bcadd42e15e307ea3949189640427a2eae597421ac0d180122253378",
+      "line": 15,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "A connection's value and fingerprint MUST NOT leave the computer that holds it, and its hosts MUST NOT appear in any placement fact or any field the relay can read.",
+      "version": 1,
+      "was": []
+    },
+    "connection.value.never-shown": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/connections.md",
+      "hash": "sha256:f42c2c431991543b23702e8ecf6bbe38d881bc7983de733f8ab6d37bac36d955",
+      "line": 7,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "Vapor MUST NOT print, return, or display a connection's value through any command, route, screen, log, or error after it is added.",
       "version": 1,
       "was": []
     },
@@ -9062,7 +10135,7 @@
       ],
       "file": "behaviour/missions-and-sessions.md",
       "hash": "sha256:08fcfd4fcdf761208747f6e89c71866a42affd64fd1f569217c43763a9d9637a",
-      "line": 318,
+      "line": 531,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1600-every-session-in-a-mission.md",
@@ -9082,7 +10155,7 @@
       ],
       "file": "behaviour/missions-and-sessions.md",
       "hash": "sha256:a57ea77e7fdd12ae246f978de06b21bfc3d5ee621b495d9e7c90ddd9a1036d77",
-      "line": 325,
+      "line": 538,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1600-every-session-in-a-mission.md",
@@ -10021,6 +11094,214 @@
       "source": "decisions/0307-reserve-and-fuel-stop.md",
       "status": "proposed",
       "text": "While a session in ultra mode runs under a fuel budget, Vapor MUST interrupt its turn when the projected spend of the session and its lanes reaches the session's reserve.",
+      "version": 1,
+      "was": []
+    },
+    "mission.until-check.blocked": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:0f9f63b22213298d11e8016d7ef2b46a35abaed37a389f47b101d8e61f0bbe3f",
+      "line": 484,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A session's own report MUST be able to give the verdict blocked.",
+      "version": 1,
+      "was": []
+    },
+    "mission.until-check.blocked-asks": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:c6cb15559eeee49d9838f35f338c2642375958f29bdab62e5646fa65859b776a",
+      "line": 498,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1615-work-until-a-check-passes.md",
+      "status": "proposed",
+      "text": "When a session reports that it is blocked, Vapor MUST ask the person, who MAY tell the same attempt to continue or count it as failed.",
+      "version": 1,
+      "was": []
+    },
+    "mission.until-check.declared": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:9960c229dbd9e936e1923bdbfd237993a8c28316fb0641f4f43a860812739206",
+      "line": 454,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A mission that works until a check passes MUST declare its check in its definition.",
+      "version": 1,
+      "was": []
+    },
+    "mission.until-check.no-host-command": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:405bbb509acef283836d994f21bb22cfbafbc66515bca0138298d451052dacc5",
+      "line": 519,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1615-work-until-a-check-passes.md",
+      "status": "proposed",
+      "text": "Vapor MUST NOT run a check command itself; a command check MUST run in a session under that session's permission mode.",
+      "version": 1,
+      "was": []
+    },
+    "mission.until-check.one-attempt": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:dde06386da4807ba154c04b3f0ec0b1bc62327df6ad615d0c9612f4158d95139",
+      "line": 477,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1615-work-until-a-check-passes.md",
+      "status": "proposed",
+      "text": "Such a mission MUST NOT start an attempt while another is in flight or while the outcome of the last one's start is unknown.",
+      "version": 1,
+      "was": []
+    },
+    "mission.until-check.person-passes": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:259cddb16ff078ee4c6f4a6b1250a3b35809ee35822e749385d1ca3fb8e11f69",
+      "line": 512,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1615-work-until-a-check-passes.md",
+      "status": "proposed",
+      "text": "Only the person MUST be able to count an attempt as passed when its check could not be judged, or to raise the limit of attempts.",
+      "version": 1,
+      "was": []
+    },
+    "mission.until-check.person-sets": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:f0569564ff754c3a3ba2747d9acc3774a843d98830daf4b8dcb49d3478b00e58",
+      "line": 461,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1615-work-until-a-check-passes.md",
+      "status": "proposed",
+      "text": "Only the person MUST be able to set or change such a mission's check, and a client program MUST NOT create such a mission.",
+      "version": 1,
+      "was": []
+    },
+    "mission.until-check.prompt-not-failure": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:3084f8154a78be82ba049eeac4f23ed9d58386d94b9dbc25737082ed09ac88f9",
+      "line": 505,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1615-work-until-a-check-passes.md",
+      "status": "proposed",
+      "text": "An attempt waiting on a permission prompt, or reporting that it is blocked, MUST NOT count as a failed attempt.",
+      "version": 1,
+      "was": []
+    },
+    "mission.until-check.reviewed": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:3530ad7630a833473573e900c3a1ebc308bb6b3d1279ad0d10b4e44d3974e153",
+      "line": 469,
+      "note": [
+        "Where the harness does not offer the reviewed mode, the templates' list, reviewed then ask, starts the session in ask under `session.permissions.list-narrows`."
+      ],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "The built-in definition that works until a check passes MUST start its sessions in the reviewed mode rather than the ask mode.",
+      "version": 1,
+      "was": []
+    },
+    "mission.until-check.verdicts": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:45c5cdbc9b6ee9ff24c23da3eb13b1883e7736ad98fc1cb45a9899eaaea02e99",
+      "line": 491,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1615-work-until-a-check-passes.md",
+      "status": "proposed",
+      "text": "A session working toward a mission's check MUST be able to report that it passed, failed, is done, or is blocked.",
       "version": 1,
       "was": []
     },
@@ -11433,7 +12714,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ad6bcf756e7bb6966d9ae2d6e757c341f5b0aeb14e143e56762415a4fe57b587",
-      "line": 678,
+      "line": 823,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11453,7 +12734,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:cd06e9b67415e945d487223757925bc9b56b5ada70d5d1360dab5ea464431324",
-      "line": 701,
+      "line": 846,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0205-local-requests-need-a-token-and-no-page.md",
@@ -11475,7 +12756,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:240a576b6d95b1c18030306c80469874101a128a04f4c1531776986efcd9a897",
-      "line": 694,
+      "line": 839,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -11501,7 +12782,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:8e2bff45da84f807ad86742f1563066602290b27d768fd0aa4e8a8c5607d74f7",
-      "line": 671,
+      "line": 816,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11524,7 +12805,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:12759d8525f2b192a5f9fd655f908c336004598d61da32b52a7593d63305de33",
-      "line": 686,
+      "line": 831,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11545,7 +12826,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:a4a47d38d66b2c914f3a537b0af1afba7c07b96986e7196f1ac353afece580ca",
-      "line": 661,
+      "line": 806,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11569,7 +12850,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:3b59d6244199dc536373603a6d29eda0e0a2f19907e6d0d708ecd1304f850cc6",
-      "line": 591,
+      "line": 736,
       "note": [
         "Until Decisions are built, the Decisions part is the open needs-you notification records with the same subjects (decision 1604)."
       ],
@@ -11597,7 +12878,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:da11937809c2a755155675c16b6079f5fa78f799f448520d47da6618e0fe9c15",
-      "line": 645,
+      "line": 790,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11619,7 +12900,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:dd44a9c932311435f049a4594869784120cbeb7ba85a2fb176b82c8e4c1fd078",
-      "line": 638,
+      "line": 783,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11639,7 +12920,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:8dfabf777d0919022c94f4ce06aaccc36bbf4e26a589265e196a949e61efc1bb",
-      "line": 653,
+      "line": 798,
       "note": [
         "A mission converted from the earlier version meets this only after a person gives it a manager."
       ],
@@ -11661,7 +12942,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ea70ec853bbf9467c4b9a174f3e3fc49433342c79d45adaa67712c62cc9a3956",
-      "line": 713,
+      "line": 858,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -11684,7 +12965,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:5cc7c11dda59b0b02dbfa0016134480db4a29ac91b6c96ecff144fcd14ff6b55",
-      "line": 616,
+      "line": 761,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -11705,7 +12986,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:bb3abe13eefec577bbc0a9827cbf30a68ed2999528723a75b41dbc1149f6167a",
-      "line": 609,
+      "line": 754,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -11725,7 +13006,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:8eca05fb5a8e058bef4815652448ee550987c6ea7ef073eb83cf1afb41054fde",
-      "line": 623,
+      "line": 768,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11769,7 +13050,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:923382fec78d7483f9bb738c2640824b9d26ae4f92ca5a5de7f1d5810744942f",
-      "line": 630,
+      "line": 775,
       "note": [
         "Owner: \"triggers should also be how we model 'needs you'\". Decision 0206 makes the notification the record and models every interruption as a built-in trigger: `notification.interrupt.built-in-trigger`. Whether that meets the owner's intent waits on the owner."
       ],
@@ -11816,7 +13097,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:e4913acfa0d969490c63697aa85bc1ffc05fe9d59eacab54b1c22c0759a1971a",
-      "line": 599,
+      "line": 744,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11842,7 +13123,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:ba98fedc1c06194bfa0da3a8f88519b74e9e6d43801810a223210f6d49b1be34",
-      "line": 577,
+      "line": 722,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -11862,7 +13143,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:0a204d691480fd8528179ee11f58b22f89d0a97b72d3b793cfa226901978e0a0",
-      "line": 584,
+      "line": 729,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0206-notification-is-the-record.md",
@@ -11886,7 +13167,7 @@
       ],
       "file": "behaviour/events-triggers-notifications.md",
       "hash": "sha256:f503c2d9dcddbeb11a218529cb25adfd45ed05ec4df76854c20f9ee007aaafd0",
-      "line": 570,
+      "line": 715,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -12106,6 +13387,66 @@
       "version": 1,
       "was": []
     },
+    "placement.facts.argument-allow-list": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:5ab79eeaed1568961c05badcc8495d6206ace6ed13d7e7f0102a81c2403a625a",
+      "line": 170,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "A permission mode MUST count as offered only where Vapor's adapter passes nothing but arguments on that harness's closed allow-list, and a launch that is not the person's own MUST refuse any other argument and any flag the adapter does not know.",
+      "version": 1,
+      "was": []
+    },
+    "placement.facts.capability-derived": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:6b343f1bc7f74f6c560c9444bc4b9bac5a3ba502ac9d44f0e7cda29ed46647c7",
+      "line": 156,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "The list of harness capabilities MUST be closed, and each capability MUST be `yes`, `no`, or `unknown`, derived from the product's table of qualified versions and a read-only help-text probe, with the more limiting value winning, and `unknown` MUST never be taken as `yes` or `no`.",
+      "version": 1,
+      "was": []
+    },
+    "placement.facts.harness-capabilities": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:b5774e05a942ffa3376ddc652ec4aae14844b14fdf6b5016a667cf892cc5e286",
+      "line": 149,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A host MUST describe each installed harness by a list of capabilities, so that a mission's requirement on a capability refuses a host before any session starts there.",
+      "version": 1,
+      "was": []
+    },
     "placement.facts.kinds": {
       "applies": [
         "core"
@@ -12123,6 +13464,26 @@
       "source": "decisions/1900-requirements-and-facts-as-data.md",
       "status": "proposed",
       "text": "Every fact kind, its fields, how it is probed, how long it stays fresh, and what of it leaves the host MUST be listed by `vapor describe fact`.",
+      "version": 1,
+      "was": []
+    },
+    "placement.facts.mode-order": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:e85384b3d1fc84133425912be4693f5e65f8c635ff9d0b246eba093d0ec8ff03",
+      "line": 163,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "A host MUST list the permission modes it can start each harness in, ordered ask, reviewed, full auto, and a harness flag that removes every check MUST NOT count as full auto.",
       "version": 1,
       "was": []
     },
@@ -12238,7 +13599,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:0dfce4b7b31c355b511075e35db21f07bea9c16470109f9b8d7f30f39bcd564d",
-      "line": 153,
+      "line": 189,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1901-only-the-person-moves-a-mission.md",
@@ -12349,6 +13710,30 @@
       "version": 1,
       "was": []
     },
+    "placement.requires.capability-named": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:85faff93af68a50bba1cfa92b1eafb5f0726223a10147b17e73cb3139b06df0c",
+      "line": 178,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "A mission's requirement on a capability MUST refuse a host, or a child session's start before it is planned, with the missing capability named in plain words.",
+      "version": 1,
+      "was": []
+    },
     "placement.requires.data": {
       "applies": [
         "core"
@@ -12440,7 +13825,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:ecd6563d5553326a84d2977d6ceb52ff79234e97ee115ffe253c683c6b2200c2",
-      "line": 174,
+      "line": 210,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1901-only-the-person-moves-a-mission.md",
@@ -12460,7 +13845,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:6a30b5b37b763c07b2e7aacfee0351aa134427bb1527b49a05d50817ae863d28",
-      "line": 167,
+      "line": 203,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1901-only-the-person-moves-a-mission.md",
@@ -12480,7 +13865,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:1eb794d89f0312b97b4fbe25ad494727f961154e01ca571de05387de33c2e24b",
-      "line": 160,
+      "line": 196,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1901-only-the-person-moves-a-mission.md",
@@ -12501,7 +13886,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:7a6deac7b261c5f7034ecfd6a63985dd483f5819e418fc5da35b53928545b60b",
-      "line": 181,
+      "line": 217,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1901-only-the-person-moves-a-mission.md",
@@ -14709,6 +16094,209 @@
       "version": 1,
       "was": []
     },
+    "rule.deliver.data-channel": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:49147075bf512716d08a79ef73b7c79f9e698fe2aa49e30df82ee3d2ec736a81",
+      "line": 697,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "Vapor MUST deliver a rule's input that steers or interrupts a running session as data with control characters removed, never as keystrokes that could act on the session.",
+      "version": 1,
+      "was": []
+    },
+    "rule.deliver.event-by-reference": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:5b09cdfbf7d8c8dd4c0945d11e07c8060df106fffbe920d5014da58872b73f75",
+      "line": 705,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "A rule's input to a session MUST carry no text from the triggering event, only its id, kind, and source name; the session MUST read the content, if it wants it, through the read command under its own grant.",
+      "version": 1,
+      "was": []
+    },
+    "rule.deliver.idle-default": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:663d6a5121575c189d6f0431cb259cf94dd19257b15ad7aea81e7ca64843eae6",
+      "line": 674,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "A rule's input to a running session MUST wait for the session to be idle unless the person chose otherwise for that rule.",
+      "version": 1,
+      "was": []
+    },
+    "rule.deliver.not-over-prompt": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:9a2177f059fc775d91dc2e45a1464c7ed301848a3bc7a55886b770fb70c20ac6",
+      "line": 689,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "Vapor MUST NOT steer or interrupt a session while it shows a permission prompt or a menu.",
+      "version": 1,
+      "was": []
+    },
+    "rule.deliver.steer-person": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:3ce1a8235fc5e834e572bc6aebc48a358c6c5149c5cd15e5424e1eee3f76dd33",
+      "line": 681,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "Only the person MUST be able to choose that a rule steers or interrupts a running session, and never by default.",
+      "version": 1,
+      "was": []
+    },
+    "rule.expire.catch-up-fresh": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:b25eba0e08c45536cf5d49dcdfd41a11758583ed2676be4d31efdafcdf5d4f14",
+      "line": 667,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "A catch-up firing's age MUST be counted from when it was made.",
+      "version": 1,
+      "was": []
+    },
+    "rule.expire.default-day": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:a0f3082d32ddb206567f3a5bcafc76aef7ace6b1f28c3b3fb2bf6ca1471fc683",
+      "line": 645,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "Each rule MUST have its own age limit, 24 hours by default.",
+      "version": 1,
+      "was": []
+    },
+    "rule.expire.recorded": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:8a7406e86ea163f10ffec80fdf2339d5161786417a8afd4446829034ee41b979",
+      "line": 660,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "Vapor MUST record each expired firing with its count and times.",
+      "version": 1,
+      "was": []
+    },
+    "rule.expire.rule-firings-only": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:7106d77db6a4c0f91b38607f28de6d8a65756672b0c24384a4ef14937e36f25c",
+      "line": 652,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "Only rule firings MUST expire; results, Decisions, kernel entries, and commands from the person or a client program MUST NOT be dropped by age.",
+      "version": 1,
+      "was": []
+    },
+    "rule.expire.undelivered": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:dc1ae5c135bc1dcb841dca86441914c48aa39455fa0350033a46bcb0ad837601",
+      "line": 637,
+      "note": [
+        "The owner approved undelivered events expiring. Only a rule's own firings expire (`rule.expire.rule-firings-only`)."
+      ],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A rule firing that waits undelivered past its age limit MUST expire and MUST NOT act.",
+      "version": 1,
+      "was": []
+    },
     "rule.migrate.kept": {
       "applies": [
         "core"
@@ -14726,6 +16314,194 @@
       "source": "decisions/1800-triggers-become-rules.md",
       "status": "proposed",
       "text": "When Vapor moves stored triggers into the global definition, it MUST keep the stored triggers readable by the version it replaced for one release.",
+      "version": 1,
+      "was": []
+    },
+    "rule.notice.count": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:66a2006072999b96711619e50c9f038ebfec241bfa0f086afb076d7367c1f286",
+      "line": 630,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "Each failure notice MUST give the number of failures since the last notice, by reason.",
+      "version": 1,
+      "was": []
+    },
+    "rule.notice.hourly": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:063f2edfb27079a6d3886656eb44eb7e6ac3cd0fefbae821d5a810da548d4d1d",
+      "line": 623,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "Vapor MUST send at most one failure notice per rule per hour.",
+      "version": 1,
+      "was": []
+    },
+    "rule.pause.counted-reasons": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:d341a41645ecf3fed6e7f262d8503c36e1f544975fb059e4106b61a8393cad70",
+      "line": 586,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "Only failures that show the rule itself is broken, whatever event comes next, MUST count toward a pause; a failure of the work a rule started, a failure caused by the event's content, and a permission mode that was not entered MUST NOT.",
+      "version": 1,
+      "was": []
+    },
+    "rule.pause.keeps-definition": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:3742bffcc188d5a28a65ccc8ac9a91763c5fa63e2b680708367c4a5228a86a7d",
+      "line": 594,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "Pausing a rule MUST NOT change its definition, and every firing of a paused rule MUST be recorded as skipped with its reason.",
+      "version": 1,
+      "was": []
+    },
+    "rule.pause.repeated-failure": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:42a45b0713e22df6868474c33ac17c605f143225ebcefb1409ef7cf5d5f1c16b",
+      "line": 579,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "Vapor MUST pause a rule after three counted failures in a row with the same reason within seven days, or twelve counted failures within an hour.",
+      "version": 1,
+      "was": []
+    },
+    "rule.pause.same-kind": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:8d186c610b60097550b9828c6e2836e8f39bf4797c98adbba27196a7ef462f22",
+      "line": 572,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A rule that keeps failing for the same reason MUST be paused.",
+      "version": 1,
+      "was": []
+    },
+    "rule.pause.told-once": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:45311adc781e7057d6bd92a84bd45fe61e7410c68b57b77a73eca4387254f5ef",
+      "line": 601,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "Vapor MUST tell the person once when a rule pauses, and MUST show the pause wherever the rule is listed.",
+      "version": 1,
+      "was": []
+    },
+    "rule.resume.not-self": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:dcd6cf3c37f3f42f1a890afdfdb54114b6d3e1ee3f7207015187ec3c0cb99ea7",
+      "line": 615,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "A mission MUST NOT resume its own paused rule without the person, and approving an unrelated change MUST NOT resume it.",
+      "version": 1,
+      "was": []
+    },
+    "rule.resume.person-or-cleared": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/events-triggers-notifications.md",
+      "hash": "sha256:f296b9707a337c29c9a3076fc029661f2158746e950ffdfad049b60724828507",
+      "line": 608,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1807-rules-that-keep-failing-pause.md",
+      "status": "proposed",
+      "text": "A paused rule MUST resume only by the person, or automatically when the observed cause of its pause clears.",
       "version": 1,
       "was": []
     },
@@ -16655,6 +18431,322 @@
       "version": 1,
       "was": []
     },
+    "session.permissions.ask-explicit": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:e6652457c2614039b0b2a3346eda4b5db6ee51324efb6114f40bdf5b2026c847",
+      "line": 421,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "Vapor's ask mode MUST pass the harness's explicit asking setting wherever the harness has one, and a reviewed start that the harness does not enter MUST be caught before its first prompt is sent, refused for a single mode, and recorded as the next mode with a notice under a list.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.closed-list": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:f34116684a392be45bed9ae40668162b90dc5137fd9a1cfd9471cb892b558a7c",
+      "line": 325,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "A child-session template's permission mode MUST be one of Vapor's closed list, ask, reviewed, or full auto, or an ordered list of them that only narrows.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.explicit": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:954204ba8c430f53569ec1b7d710b6b6fa43ca90f76694230b5faea302027b46",
+      "line": 318,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "Every child-session template MUST state a permission mode.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.keep-choice": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:e18e38fcad8ca12f80bbd175eee6b4b1068c53b8d1a6787f921750652703493b",
+      "line": 406,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "Keeping a session as a mission MUST offer a permission mode for the sessions it will start, preselected to ask, and MUST NOT offer one wider than the kept session's own.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.list-narrows": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:2934ec7a5cbe4b0bfcd358dda02ed525dd6b75086539d177ce74575fab6dd22f",
+      "line": 378,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "A preference list of permission modes MUST only narrow from left to right, MUST start a session in the first listed mode its harness offers within the grant, and MUST record and show the mode used.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.may-wait": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:93b063d1d1ca7c3ccd926f137100a26ca95bb7f7128d0c72814a5a6835a280aa",
+      "line": 399,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "Saving a trigger, and starting a session from another device, MUST say when the mode in force can stop and wait for the person at the computer.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.no-self-widen": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:f3094e1881b25d8bdd6c3ed5c7b39118b228c1acadb7092bf73b959d157b235d",
+      "line": 347,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "A mission's change to itself MUST NOT widen any child's permission mode without the person's approval.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.no-skip-builtin": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:6f8afc98e5f0e3cf1e80400ec2d32d67f7b1cd592c22d364e2d1f9527e3b8c49",
+      "line": 370,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "A Vapor permission mode MUST NOT map to a harness flag that removes every check; such a flag MUST be reachable only through the person's own harness settings.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.no-substitute": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:834911155c9091de227a857cc11cccd78bd5634466cc7eea2665a1aa1e18a9d0",
+      "line": 355,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "A permission mode the harness does not offer, or does not enter, MUST be refused, never replaced by a narrower or wider one outside the template's own list.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.person-default": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:218a6870370f24db5b96f2a6c1a02fcb0747adec8501dda584892368ffe7d839",
+      "line": 332,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "A session a person starts themselves MUST keep the harness's own permission settings, with no permission flag added by Vapor.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.relaunch-keeps": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:e492147def95857c87e705fb54435e9c49a05e885ae3b66ca81a8fd8f00e7d62",
+      "line": 385,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "A relaunched session MUST keep the permission mode recorded at its first launch, MUST NOT run wider, and MAY run narrower only by its template's own list and with a notice.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.relaunch-within-grant": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:2a15f6c8df7c13baef9031de088707feccb4be2dda25694f58d01a639636f55c",
+      "line": 392,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "A session relaunched by its mission MUST NOT run in a wider permission mode than the mission's current grant allows.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.requested-capped": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:c7fcd6eeebc7c096d6aa48b5f77903f4fffb65de78154946e152dd9d8053b15d",
+      "line": 413,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "A session started at another session's request MUST NOT run in a wider permission mode than its asker's recorded mode or than reviewed, and MUST start in ask when the asker's mode is not known exactly.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.reviewed": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:adf58a22036dce9bba37cf479007a00c9e707f41d5fdf4819d1716f9db8aa94c",
+      "line": 362,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "A session in the reviewed mode MUST be decided by its harness's own automatic reviewer within its configured limits, with any sandbox setting pinned to its workspace, and MUST NOT run with permission checks skipped.",
+      "version": 1,
+      "was": []
+    },
+    "session.permissions.within-grant": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:5f25e4665d3ca67b25ef0d6a6af0505ba6f3bdf480cac084d7e7cbbe8bc30edc",
+      "line": 339,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "A permission mode wider than the mission's grants allow MUST be refused when the definition is saved and when the session is started.",
+      "version": 1,
+      "was": []
+    },
     "session.primer.environment": {
       "applies": [
         "core"
@@ -16858,6 +18950,71 @@
       "source": "decisions/1004-project-id-from-remote-joined-by-history.md",
       "status": "proposed",
       "text": "A folder with no commit and no forge remote MUST get a provisional project id, and that id MUST join the project's lasting id when a commit or remote appears in the same folder.",
+      "version": 1,
+      "was": []
+    },
+    "session.prompt.maybe-waiting": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:1396efe489767f6da14f773d3bc6de1032466356f3f7adaf9c58434433f5610a",
+      "line": 443,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "When a harness gives no signal, Vapor MUST tell the person that a session may be waiting on a prompt once it has been quiet in the middle of a turn for a set time.",
+      "version": 1,
+      "was": []
+    },
+    "session.prompt.never-auto-approved": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:4abf6ed2015ed2b37e0b5349ea0138a944d6677dd0eec7d1a4c6b3c92406e5ac",
+      "line": 435,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1614-every-started-session-has-a-permission-mode.md",
+      "status": "proposed",
+      "text": "A permission prompt MUST NOT be denied silently, nor approved by a default, a deadline, or any automatic answer the person has not granted, and where approvals are automatic, which is the default, Vapor MUST say that its approvals judge answers what it can.",
+      "version": 1,
+      "was": []
+    },
+    "session.prompt.to-person": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/missions-and-sessions.md",
+      "hash": "sha256:ad0988418d16709b448d77ed4d469a0d3ae60efaa6f3ac7976ad7d57cb0d5a90",
+      "line": 428,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-09",
+      "status": "accepted",
+      "text": "A permission prompt in a session that no person is answering MUST become a question to the person, and MUST NOT be left waiting unseen.",
       "version": 1,
       "was": []
     },
@@ -21235,7 +23392,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:56262447d58fa8a24126bd8b20d647a8974e78ae91d5617ccf9f53ead1a00cf9",
-      "line": 389,
+      "line": 449,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1903-transfer-by-a-sealed-carry.md",
@@ -21255,12 +23412,32 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:b11ea8997fc1b3f1747daf7e433e2dc157147655be9603779d0fe444beeb6818",
-      "line": 382,
+      "line": 442,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1903-transfer-by-a-sealed-carry.md",
       "status": "proposed",
       "text": "A transfer MUST move the mission's deciding state as one sealed document named by its hash, and the new claim holder MUST verify the hash before claiming.",
+      "version": 1,
+      "was": []
+    },
+    "transfer.clean-park-own-tenure": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "model"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:7c587a9b48b6252904c2b3023e4e47364ff43be0534ea9f37a47228cc4a5bf55",
+      "line": 539,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "A park that reports no unsynced intents MUST be taken to speak only for the parked host's own tenure, so a carried planned effect stays planned only when every holder since the fenced carry parked that way.",
       "version": 1,
       "was": []
     },
@@ -21276,12 +23453,102 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:25e94335153a7529f8cbb9f2cc4d0f0e22862cd17f525db6fbb412cc66900135",
-      "line": 403,
+      "line": 463,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1903-transfer-by-a-sealed-carry.md",
       "status": "proposed",
       "text": "A mission's child missions MUST be fenced by its claim and MUST move with it in the same transfer.",
+      "version": 1,
+      "was": []
+    },
+    "transfer.forced-every-claim": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:1519c326bdac94d18b42e583ba8e817ef7951fa8e5d63c45a717f24f729d66c1",
+      "line": 532,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "A forced import MUST read the intents of every claim from the fenced carry's claim through the forced claim, and an imported unknown effect MUST be resolved by its intent's result reported under any of those claims.",
+      "version": 1,
+      "was": []
+    },
+    "transfer.forced-no-auto-duplicate": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:094a8110f7bb1ed6ea2844f528d0a1211cb47118f4d626eeb3f9186816975af7",
+      "line": 516,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "After a forced move, the new holder MUST NOT carry out automatically any outside effect that an earlier holder since the fenced carry may have started, including one recorded only on that holder, planned before the last carry, or left in flight, or a timer due before the latest lease end of any such holder; each such effect MUST be treated as uncertain until the person or a report from that holder resolves it, and a late report MUST NOT be dropped.",
+      "version": 1,
+      "was": []
+    },
+    "transfer.forced-outside-result": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:3ffa64843d9851cb748bfc2ebeb67196261aed94a6f8eb79885c4949c4028cdd",
+      "line": 569,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "After a forced move, a step on a result that did not come in a displaced holder's batch MUST wait, if it would start an outside effect or reach a child, until every holder displaced since the fenced carry has parked cleanly or delivered its complete batch, or until the person is asked, one hour after the force or at once when an outstanding holder's device is removed; a step that changes only the mission's own state MAY proceed.",
+      "version": 1,
+      "was": []
+    },
+    "transfer.forced-served-entry": {
+      "applies": [
+        "core",
+        "mac",
+        "ios",
+        "tui"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:39c7e79182bb1e4aa9c479a7890464bfa6fdc0e763e3a836449c52dd6b3ed4da",
+      "line": 524,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "After a forced move, the new holder MUST ask the person whether to apply or skip a carried answer or mailbox entry that the relay served to any earlier holder during its lease, when stepping it would start an outside effect or reach a child, unless that holder parked cleanly at the fenced carry's revision; otherwise it MUST apply the entry without asking.",
       "version": 1,
       "was": []
     },
@@ -21297,12 +23564,33 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:d3febf5aebe4c6cef78c038a1fa00fd56d8a78f014caf4a0434d3e7162247ab7",
-      "line": 396,
+      "line": 456,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1903-transfer-by-a-sealed-carry.md",
       "status": "proposed",
       "text": "A new claim holder MUST import a transfer at most once, even across a crash.",
+      "version": 1,
+      "was": []
+    },
+    "transfer.import-rekey": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:e61fef8679fbe4af832da4ac044f68070a577cfc60adeeb2f636250910dcf1d2",
+      "line": 546,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "Every carried planned effect MUST be keyed to the importing host's claim at import, so that no imported effect ever starts under an earlier holder's key.",
       "version": 1,
       "was": []
     },
@@ -21317,12 +23605,54 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:56ff326b7240167394318faedffdd0836da102b3b83339b672ea07d710c93cf1",
-      "line": 438,
+      "line": 498,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1903-transfer-by-a-sealed-carry.md",
       "status": "proposed",
       "text": "Each host MUST keep the journal of its own tenure of a mission; a transfer MUST NOT copy the journal beyond the parts that decide future behaviour.",
+      "version": 1,
+      "was": []
+    },
+    "transfer.late-batch": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:e6a9c64f6cf327f68adf86edb2bd561f32362d0749bb6c11c09d16f5e2ed71c9",
+      "line": 554,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "A displaced holder MUST send its late result and intent reports for the mission as one batch whose item set is fixed when it is built, including a record of every step that consumed a result, and the new holder MUST NOT resolve a row from, or step on, any item of that batch until the whole batch has arrived and been applied at once; the consumption record MUST be what stops a dependent step from being planned twice.",
+      "version": 1,
+      "was": []
+    },
+    "transfer.late-batch.result-update": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:423b3349dbca20b3a3500d76dffa334c74d78fd0d23f8ce09ebee070fe591a04",
+      "line": 562,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1905-a-forced-move-holds-outside-steps.md",
+      "status": "proposed",
+      "text": "After its batch is complete, a displaced holder MAY give each item it sent without a result that result once, under the same claim and from the same device, and the relay MUST refuse any second update for that item, any update for an item that carried a result, and any update from another device or claim.",
       "version": 1,
       "was": []
     },
@@ -21337,7 +23667,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:9287ec3481f2a7ff76201dd0fe1e4c0d9fcd978d79505086abf269f8d85adcaa",
-      "line": 431,
+      "line": 491,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1903-transfer-by-a-sealed-carry.md",
@@ -21357,7 +23687,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:66c7745589fc80f49e1b038eba18a077032b457fd9a4740f6d4847b716e45492",
-      "line": 424,
+      "line": 484,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1903-transfer-by-a-sealed-carry.md",
@@ -21378,7 +23708,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:3a50f4c8646eb98a55068960abe6aa7fcf108778477fabd13233b151b1c0f8c1",
-      "line": 375,
+      "line": 435,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1903-transfer-by-a-sealed-carry.md",
@@ -21399,7 +23729,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:61b76b5cc234b26736b80bfa3a992dc45cfe433eb6d25af918fb9ac626dcd2eb",
-      "line": 445,
+      "line": 505,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1903-transfer-by-a-sealed-carry.md",
@@ -21420,7 +23750,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:b43ce7d4817c008a4a33535fe9e0ebeb07088474afaed4cf0b3b7362ed60fa19",
-      "line": 417,
+      "line": 477,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1903-transfer-by-a-sealed-carry.md",
@@ -21441,7 +23771,7 @@
       ],
       "file": "behaviour/placement.md",
       "hash": "sha256:f6e2e015abb28ede53ce62b255d4fd30c8d946051e054ad358d37a36c3cf6090",
-      "line": 410,
+      "line": 470,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1903-transfer-by-a-sealed-carry.md",
@@ -24601,7 +26931,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 395,
+      "line": 414,
       "never": [],
       "note": [
         "Written with a capital letter in prose, so that it stays apart from a routing decision or a manager's choice."
@@ -24616,7 +26946,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 745,
+      "line": 764,
       "never": [
         "board"
       ],
@@ -24635,7 +26965,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 763,
+      "line": 782,
       "never": [
         "inspector"
       ],
@@ -24650,7 +26980,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 755,
+      "line": 774,
       "never": [
         "dashboard view",
         "board"
@@ -24668,7 +26998,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 671,
+      "line": 690,
       "never": [
         "board",
         "wiki"
@@ -24686,7 +27016,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 907,
+      "line": 926,
       "never": [],
       "note": [
         "The owner's name for the plan. It waits for the owner to rule on it as a term.",
@@ -24702,7 +27032,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 196,
+      "line": 215,
       "never": [
         "injected context"
       ],
@@ -24717,7 +27047,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 275,
+      "line": 294,
       "never": [
         "busy time",
         "wall time"
@@ -24733,7 +27063,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 233,
+      "line": 252,
       "never": [
         "status line"
       ],
@@ -24748,7 +27078,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 174,
+      "line": 193,
       "never": [
         "parser",
         "importer"
@@ -24766,7 +27096,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 568,
+      "line": 587,
       "never": [
         "permission prompt",
         "approval prompt"
@@ -24784,7 +27114,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 872,
+      "line": 891,
       "never": [
         "dismiss",
         "hide"
@@ -24798,11 +27128,24 @@
       "text": "A person's choice to hide a session or a mission from the live grid without ending or deleting it. Unarchive returns it.",
       "was": []
     },
+    "brokered request": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 100,
+      "never": [],
+      "note": [],
+      "since": "2026-12-10",
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "An HTTP request that Vapor builds and sends with a connection on a session's behalf, returning only the response to the session.",
+      "was": []
+    },
     "carry": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 513,
+      "line": 532,
       "never": [
         "snapshot",
         "export"
@@ -24818,7 +27161,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 802,
+      "line": 821,
       "never": [
         "component library",
         "design system"
@@ -24834,7 +27177,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 493,
+      "line": 512,
       "never": [
         "lock",
         "ownership"
@@ -24850,7 +27193,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 500,
+      "line": 519,
       "never": [],
       "note": [
         "A Forum post's holder is a different thing."
@@ -24877,11 +27220,26 @@
       "text": "The agent program a harness runs: Claude Code, the Codex CLI, or the Antigravity CLI. Today each provider has one client. A later harness may pair a provider's subscription with another client.",
       "was": []
     },
+    "client program": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 87,
+      "never": [],
+      "note": [
+        "A client alone is the agent program a harness runs. A client program is never that."
+      ],
+      "since": "2026-12-10",
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "A person's own program that drives Vapor on the same computer through the typed client library or the MCP surface, under one grant the person gave it.",
+      "was": []
+    },
     "command rule": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 422,
+      "line": 441,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24894,7 +27252,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 990,
+      "line": 1009,
       "never": [
         "legacy module",
         "shim"
@@ -24906,11 +27264,24 @@
       "text": "The one place in a repository where Vapor's own retired names may appear, because a frozen wire format, stored format, command alias, or plugin name needs them.",
       "was": []
     },
+    "connection": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 94,
+      "never": [],
+      "note": [],
+      "since": "2026-12-10",
+      "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
+      "status": "proposed",
+      "text": "A credential the person stores on one computer, with the hosts it may be sent to and how it authenticates, written by the person and never shown again.",
+      "was": []
+    },
     "decision point": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 596,
+      "line": 615,
       "never": [
         "interceptor",
         "gate"
@@ -24928,7 +27299,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 402,
+      "line": 421,
       "never": [
         "config"
       ],
@@ -24943,7 +27314,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 551,
+      "line": 570,
       "never": [
         "banner"
       ],
@@ -24960,7 +27331,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 915,
+      "line": 934,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -24973,7 +27344,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 859,
+      "line": 878,
       "never": [
         "flavor",
         "provider syntax"
@@ -24989,7 +27360,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 240,
+      "line": 259,
       "never": [],
       "note": [
         "A recap is a deterministic rendering of a trail for another harness. A digest is model output for a person."
@@ -25004,7 +27375,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 388,
+      "line": 407,
       "never": [
         "side effect",
         "action"
@@ -25020,7 +27391,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 448,
+      "line": 467,
       "never": [
         "implicit mission",
         "scratch mission"
@@ -25036,7 +27407,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 282,
+      "line": 301,
       "never": [],
       "note": [],
       "since": "2026-12-08",
@@ -25049,7 +27420,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 522,
+      "line": 541,
       "never": [
         "signal"
       ],
@@ -25066,7 +27437,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 435,
+      "line": 454,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25079,7 +27450,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 288,
+      "line": 307,
       "never": [],
       "note": [],
       "since": "2026-12-10",
@@ -25092,7 +27463,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 735,
+      "line": 754,
       "never": [
         "lock"
       ],
@@ -25109,7 +27480,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 537,
+      "line": 556,
       "never": [
         "execution",
         "invocation"
@@ -25125,7 +27496,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 268,
+      "line": 287,
       "never": [
         "code host",
         "git host"
@@ -25141,7 +27512,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 210,
+      "line": 229,
       "never": [
         "credits",
         "cost units",
@@ -25161,7 +27532,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 348,
+      "line": 367,
       "never": [
         "allowance",
         "fuel cap"
@@ -25179,7 +27550,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 182,
+      "line": 201,
       "never": [],
       "note": [
         "A provider login's quota counters are its \"usage meters\", a different thing."
@@ -25194,7 +27565,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 409,
+      "line": 428,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25207,7 +27578,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 628,
+      "line": 647,
       "never": [
         "score",
         "rating"
@@ -25225,7 +27596,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 428,
+      "line": 447,
       "never": [
         "permission set",
         "role"
@@ -25241,7 +27612,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 866,
+      "line": 885,
       "never": [],
       "note": [],
       "since": "2026-12-08",
@@ -25254,7 +27625,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 467,
+      "line": 486,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25295,7 +27666,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 247,
+      "line": 266,
       "never": [
         "background session",
         "side session"
@@ -25311,7 +27682,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 726,
+      "line": 745,
       "never": [
         "assignee",
         "claimant"
@@ -25330,7 +27701,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 604,
+      "line": 623,
       "never": [],
       "note": [
         "A decision point asks several plugins in a fixed order; a hook point asks at most one provider for advice. Plugins of the current protocol advise at hook points. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot."
@@ -25360,7 +27731,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 487,
+      "line": 506,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25373,7 +27744,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 928,
+      "line": 947,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25386,7 +27757,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 838,
+      "line": 857,
       "never": [],
       "note": [
         "A Forum \"work item\" is a post of the work item shape, a different thing."
@@ -25401,7 +27772,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 364,
+      "line": 383,
       "never": [
         "audit log"
       ],
@@ -25418,7 +27789,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 576,
+      "line": 595,
       "never": [
         "classifier",
         "approver"
@@ -25434,7 +27805,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 455,
+      "line": 474,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25447,7 +27818,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 946,
+      "line": 965,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25460,7 +27831,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 150,
+      "line": 169,
       "never": [
         "sidechain",
         "branch"
@@ -25478,7 +27849,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 653,
+      "line": 672,
       "never": [
         "coordinator",
         "orchestrator",
@@ -25498,7 +27869,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 507,
+      "line": 526,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -25511,7 +27882,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 381,
+      "line": 400,
       "never": [],
       "note": [
         "The earlier wake inbox of a mission is its mailbox, and a wake is one kind of entry."
@@ -25526,7 +27897,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 310,
+      "line": 329,
       "never": [
         "orchestrator",
         "supervisor",
@@ -25546,7 +27917,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 302,
+      "line": 321,
       "never": [
         "job",
         "workflow",
@@ -25565,7 +27936,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 374,
+      "line": 393,
       "never": [
         "tick",
         "iteration"
@@ -25581,7 +27952,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 261,
+      "line": 280,
       "never": [
         "model line",
         "model name"
@@ -25597,7 +27968,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 636,
+      "line": 655,
       "never": [
         "tier list",
         "model group",
@@ -25617,7 +27988,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 983,
+      "line": 1002,
       "never": [
         "term lint",
         "vocabulary lint"
@@ -25633,7 +28004,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 109,
+      "line": 128,
       "never": [
         "provider session",
         "client session"
@@ -25649,7 +28020,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 559,
+      "line": 578,
       "never": [
         "blocked",
         "waiting",
@@ -25669,7 +28040,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 544,
+      "line": 563,
       "never": [
         "alert",
         "toast"
@@ -25701,7 +28072,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 339,
+      "line": 358,
       "never": [
         "stage",
         "node"
@@ -25720,7 +28091,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 226,
+      "line": 245,
       "never": [
         "blocked",
         "stall"
@@ -25753,7 +28124,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 158,
+      "line": 177,
       "never": [
         "chunk",
         "blob"
@@ -25771,7 +28142,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 620,
+      "line": 639,
       "never": [
         "routing memo",
         "brief"
@@ -25802,7 +28173,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 702,
+      "line": 721,
       "never": [
         "entry",
         "card"
@@ -25821,7 +28192,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 219,
+      "line": 238,
       "never": [
         "rate card",
         "price version"
@@ -25837,7 +28208,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 189,
+      "line": 208,
       "never": [
         "preamble",
         "preload"
@@ -25853,7 +28224,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 441,
+      "line": 460,
       "never": [
         "script"
       ],
@@ -25868,7 +28239,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 254,
+      "line": 273,
       "never": [
         "workspace",
         "repo group"
@@ -25884,7 +28255,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 824,
+      "line": 843,
       "never": [
         "suggestion",
         "draft"
@@ -25938,7 +28309,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 203,
+      "line": 222,
       "never": [
         "handoff bundle"
       ],
@@ -25953,7 +28324,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 770,
+      "line": 789,
       "never": [],
       "note": [
         "Grammar: `reference = kind \"/\" id [ \"#\" fragment ]`. The kind runs to the first slash; an id percent-encodes any `/`, `#`, or `@`; a part or a revision of a thing goes in the fragment (`trail/<id>#<event id>`). `@<host>` is not part of a reference: a search document id appends it, always last, to name the host its row came from.",
@@ -25969,7 +28340,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 809,
+      "line": 828,
       "never": [
         "zone",
         "slot",
@@ -25988,7 +28359,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 711,
+      "line": 730,
       "never": [
         "edge",
         "association"
@@ -26006,7 +28377,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 583,
+      "line": 602,
       "never": [
         "Cloud Relay"
       ],
@@ -26021,7 +28392,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 934,
+      "line": 953,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -26034,7 +28405,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 940,
+      "line": 959,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -26047,7 +28418,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 480,
+      "line": 499,
       "never": [
         "constraint",
         "affinity"
@@ -26063,7 +28434,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 356,
+      "line": 375,
       "never": [
         "allocation",
         "escrow"
@@ -26081,7 +28452,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 613,
+      "line": 632,
       "never": [
         "dispatching",
         "scheduling"
@@ -26097,7 +28468,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 473,
+      "line": 492,
       "never": [
         "status badge"
       ],
@@ -26112,7 +28483,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 415,
+      "line": 434,
       "never": [],
       "note": [
         "A routing rule, which chooses a model set, is a different thing and keeps its qualifier."
@@ -26127,7 +28498,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 319,
+      "line": 338,
       "never": [
         "pass",
         "execution",
@@ -26149,7 +28520,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 882,
+      "line": 901,
       "never": [
         "memory",
         "knowledge base"
@@ -26165,7 +28536,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 143,
+      "line": 162,
       "never": [
         "leg",
         "hop",
@@ -26192,7 +28563,7 @@
         "(?i)\\btask[- ]list[- ]items?\\b|\\bmd-task\\w*"
       ],
       "kept": "\"Task\" stays correct for a unit of work a person or agent takes on in Vapor Forum, and for the language features named Task.",
-      "line": 89,
+      "line": 108,
       "never": [
         "conversation",
         "chat",
@@ -26214,7 +28585,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 852,
+      "line": 871,
       "never": [
         "headline",
         "status line"
@@ -26230,7 +28601,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 719,
+      "line": 738,
       "never": [
         "post type"
       ],
@@ -26245,7 +28616,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 817,
+      "line": 836,
       "never": [
         "breakpoint",
         "form factor"
@@ -26261,7 +28632,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 694,
+      "line": 713,
       "never": [
         "channel",
         "room"
@@ -26279,7 +28650,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 974,
+      "line": 993,
       "never": [
         "vendored spec"
       ],
@@ -26297,7 +28668,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 461,
+      "line": 480,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -26310,7 +28681,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 845,
+      "line": 864,
       "never": [],
       "note": [
         "A mission step is a different thing: one commit of a mission. Statements about missions say \"step\" only for that."
@@ -26325,7 +28696,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 786,
+      "line": 805,
       "never": [
         "frontend"
       ],
@@ -26342,7 +28713,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 116,
+      "line": 135,
       "never": [
         "swap"
       ],
@@ -26360,7 +28731,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 921,
+      "line": 940,
       "never": [
         "analytics",
         "tracking"
@@ -26376,7 +28747,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 889,
+      "line": 908,
       "never": [
         "mirror",
         "export"
@@ -26392,7 +28763,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 831,
+      "line": 850,
       "never": [
         "transcript view",
         "chat view",
@@ -26409,7 +28780,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 125,
+      "line": 144,
       "never": [
         "transcript",
         "history",
@@ -26429,7 +28800,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 590,
+      "line": 609,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -26442,7 +28813,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 166,
+      "line": 185,
       "never": [
         "trail item",
         "trail record"
@@ -26460,7 +28831,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 530,
+      "line": 549,
       "never": [
         "hook",
         "automation rule"
@@ -26476,7 +28847,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 134,
+      "line": 153,
       "never": [
         "exchange",
         "round"
@@ -26495,7 +28866,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 294,
+      "line": 313,
       "never": [],
       "note": [],
       "since": "2026-12-10",
@@ -26508,7 +28879,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 645,
+      "line": 664,
       "never": [
         "swarm mode",
         "parallel mode"
@@ -26526,7 +28897,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 662,
+      "line": 681,
       "never": [
         "lane limit",
         "lane cap"
@@ -26542,7 +28913,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 954,
+      "line": 973,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -26555,7 +28926,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 967,
+      "line": 986,
       "never": [
         "trail-ui",
         "chat UI"
@@ -26571,7 +28942,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 960,
+      "line": 979,
       "never": [],
       "note": [
         "Owner: vapor-ui is \"mostly intended for internal modularity\", and outside customization is \"a secondary goal\"."
@@ -26586,7 +28957,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 898,
+      "line": 917,
       "never": [],
       "note": [
         "Owner decision 2026-12-10: the spec calls this identity the \"vapor.town account\". It replaces \"Vapor ID\", which decision 1402 first used and no ruled term records.",
@@ -26619,7 +28990,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 794,
+      "line": 813,
       "never": [
         "view spec",
         "layout file",
@@ -26638,7 +29009,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 330,
+      "line": 349,
       "never": [
         "tick",
         "kick"
@@ -26657,7 +29028,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 679,
+      "line": 698,
       "never": [
         "community",
         "public board"
@@ -26673,7 +29044,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 778,
+      "line": 797,
       "never": [
         "panel",
         "card",
@@ -26692,7 +29063,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 686,
+      "line": 705,
       "never": [
         "trigger comment"
       ],

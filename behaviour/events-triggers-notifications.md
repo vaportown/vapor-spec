@@ -565,6 +565,151 @@ The relay MUST NOT hold a webhook listener's signing secret or be able to read a
 - evidence: test
 - critical: yes
 
+## Rules that keep failing, and input to a running session
+
+A rule that keeps failing in the same way pauses instead of failing forever, and the person hears about failures at most once an hour. A rule's firing that waits too long is dropped. Input a rule sends to a running session waits for the session to be idle unless the person chose otherwise, and carries no text from the event that fired it. Vapor does not offer this yet; the statements below are the design.
+
+spec[rule.pause.same-kind]
+A rule that keeps failing for the same reason MUST be paused.
+- status: accepted
+- source: owner 2026-12-09
+- applies: core
+- evidence: test
+
+spec[rule.pause.repeated-failure]
+Vapor MUST pause a rule after three counted failures in a row with the same reason within seven days, or twelve counted failures within an hour.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test, model
+
+spec[rule.pause.counted-reasons]
+Only failures that show the rule itself is broken, whatever event comes next, MUST count toward a pause; a failure of the work a rule started, a failure caused by the event's content, and a permission mode that was not entered MUST NOT.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
+spec[rule.pause.keeps-definition]
+Pausing a rule MUST NOT change its definition, and every firing of a paused rule MUST be recorded as skipped with its reason.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test
+
+spec[rule.pause.told-once]
+Vapor MUST tell the person once when a rule pauses, and MUST show the pause wherever the rule is listed.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core, mac, ios, tui
+- evidence: test, journey
+
+spec[rule.resume.person-or-cleared]
+A paused rule MUST resume only by the person, or automatically when the observed cause of its pause clears.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test, model
+
+spec[rule.resume.not-self]
+A mission MUST NOT resume its own paused rule without the person, and approving an unrelated change MUST NOT resume it.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
+spec[rule.notice.hourly]
+Vapor MUST send at most one failure notice per rule per hour.
+- status: accepted
+- source: owner 2026-12-09
+- applies: core
+- evidence: test
+
+spec[rule.notice.count]
+Each failure notice MUST give the number of failures since the last notice, by reason.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test
+
+spec[rule.expire.undelivered]
+A rule firing that waits undelivered past its age limit MUST expire and MUST NOT act.
+- status: accepted
+- source: owner 2026-12-09
+- applies: core
+- evidence: test
+- note: The owner approved undelivered events expiring. Only a rule's own firings expire (`rule.expire.rule-firings-only`).
+
+spec[rule.expire.default-day]
+Each rule MUST have its own age limit, 24 hours by default.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test
+
+spec[rule.expire.rule-firings-only]
+Only rule firings MUST expire; results, Decisions, kernel entries, and commands from the person or a client program MUST NOT be dropped by age.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
+spec[rule.expire.recorded]
+Vapor MUST record each expired firing with its count and times.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test
+
+spec[rule.expire.catch-up-fresh]
+A catch-up firing's age MUST be counted from when it was made.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test
+
+spec[rule.deliver.idle-default]
+A rule's input to a running session MUST wait for the session to be idle unless the person chose otherwise for that rule.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test
+
+spec[rule.deliver.steer-person]
+Only the person MUST be able to choose that a rule steers or interrupts a running session, and never by default.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[rule.deliver.not-over-prompt]
+Vapor MUST NOT steer or interrupt a session while it shows a permission prompt or a menu.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[rule.deliver.data-channel]
+Vapor MUST deliver a rule's input that steers or interrupts a running session as data with control characters removed, never as keystrokes that could act on the session.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[rule.deliver.event-by-reference]
+A rule's input to a session MUST carry no text from the triggering event, only its id, kind, and source name; the session MUST read the content, if it wants it, through the read command under its own grant.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test
+- critical: yes
+
 ## Notifications
 
 spec[notification.system.single]

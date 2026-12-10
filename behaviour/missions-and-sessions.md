@@ -311,6 +311,219 @@ A definition change written on another device MUST be applied by the host only w
 - applies: core, mac, ios
 - evidence: test, model
 
+## Permission modes
+
+A permission mode says how a session's harness asks before it acts. Vapor's closed list, from narrowest to widest, is ask, reviewed, and full auto. In ask, the harness asks and Vapor's approvals answer. In reviewed, the harness's own automatic reviewer decides each action within its configured limits. In full auto, the harness does not ask within its own limits. A session the person starts themselves keeps the harness's own settings. Vapor does not offer this yet; the statements below are the design.
+
+spec[session.permissions.explicit]
+Every child-session template MUST state a permission mode.
+- status: accepted
+- source: owner 2026-12-09
+- applies: core
+- evidence: test
+
+spec[session.permissions.closed-list]
+A child-session template's permission mode MUST be one of Vapor's closed list, ask, reviewed, or full auto, or an ordered list of them that only narrows.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core
+- evidence: test
+
+spec[session.permissions.person-default]
+A session a person starts themselves MUST keep the harness's own permission settings, with no permission flag added by Vapor.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core
+- evidence: test
+
+spec[session.permissions.within-grant]
+A permission mode wider than the mission's grants allow MUST be refused when the definition is saved and when the session is started.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[session.permissions.no-self-widen]
+A mission's change to itself MUST NOT widen any child's permission mode without the person's approval.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
+spec[session.permissions.no-substitute]
+A permission mode the harness does not offer, or does not enter, MUST be refused, never replaced by a narrower or wider one outside the template's own list.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core
+- evidence: test
+
+spec[session.permissions.reviewed]
+A session in the reviewed mode MUST be decided by its harness's own automatic reviewer within its configured limits, with any sandbox setting pinned to its workspace, and MUST NOT run with permission checks skipped.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[session.permissions.no-skip-builtin]
+A Vapor permission mode MUST NOT map to a harness flag that removes every check; such a flag MUST be reachable only through the person's own harness settings.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[session.permissions.list-narrows]
+A preference list of permission modes MUST only narrow from left to right, MUST start a session in the first listed mode its harness offers within the grant, and MUST record and show the mode used.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core, mac, ios, tui
+- evidence: test, model
+
+spec[session.permissions.relaunch-keeps]
+A relaunched session MUST keep the permission mode recorded at its first launch, MUST NOT run wider, and MAY run narrower only by its template's own list and with a notice.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core
+- evidence: test, model
+
+spec[session.permissions.relaunch-within-grant]
+A session relaunched by its mission MUST NOT run in a wider permission mode than the mission's current grant allows.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core
+- evidence: test, model
+
+spec[session.permissions.may-wait]
+Saving a trigger, and starting a session from another device, MUST say when the mode in force can stop and wait for the person at the computer.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core, mac, ios, tui
+- evidence: test, journey
+
+spec[session.permissions.keep-choice]
+Keeping a session as a mission MUST offer a permission mode for the sessions it will start, preselected to ask, and MUST NOT offer one wider than the kept session's own.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core, mac, ios, tui
+- evidence: test, journey
+
+spec[session.permissions.requested-capped]
+A session started at another session's request MUST NOT run in a wider permission mode than its asker's recorded mode or than reviewed, and MUST start in ask when the asker's mode is not known exactly.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
+spec[session.permissions.ask-explicit]
+Vapor's ask mode MUST pass the harness's explicit asking setting wherever the harness has one, and a reviewed start that the harness does not enter MUST be caught before its first prompt is sent, refused for a single mode, and recorded as the next mode with a notice under a list.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core
+- evidence: test
+
+spec[session.prompt.to-person]
+A permission prompt in a session that no person is answering MUST become a question to the person, and MUST NOT be left waiting unseen.
+- status: accepted
+- source: owner 2026-12-09
+- applies: core, mac, ios, tui
+- evidence: test, journey
+
+spec[session.prompt.never-auto-approved]
+A permission prompt MUST NOT be denied silently, nor approved by a default, a deadline, or any automatic answer the person has not granted, and where approvals are automatic, which is the default, Vapor MUST say that its approvals judge answers what it can.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
+spec[session.prompt.maybe-waiting]
+When a harness gives no signal, Vapor MUST tell the person that a session may be waiting on a prompt once it has been quiet in the middle of a turn for a set time.
+- status: proposed
+- source: decisions/1614-every-started-session-has-a-permission-mode.md
+- applies: core
+- evidence: test
+
+## Work until a check passes
+
+A built-in definition starts a working session, judges each attempt by a check the mission declares, and starts another attempt until the check passes or the attempts run out. The check is a pull request's checks, a session's own report with an optional checking session, or the person's answer.
+
+spec[mission.until-check.declared]
+A mission that works until a check passes MUST declare its check in its definition.
+- status: accepted
+- source: owner 2026-12-09
+- applies: core
+- evidence: test
+
+spec[mission.until-check.person-sets]
+Only the person MUST be able to set or change such a mission's check, and a client program MUST NOT create such a mission.
+- status: proposed
+- source: decisions/1615-work-until-a-check-passes.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[mission.until-check.reviewed]
+The built-in definition that works until a check passes MUST start its sessions in the reviewed mode rather than the ask mode.
+- status: accepted
+- source: owner 2026-12-09
+- applies: core
+- evidence: test
+- note: Where the harness does not offer the reviewed mode, the templates' list, reviewed then ask, starts the session in ask under `session.permissions.list-narrows`.
+
+spec[mission.until-check.one-attempt]
+Such a mission MUST NOT start an attempt while another is in flight or while the outcome of the last one's start is unknown.
+- status: proposed
+- source: decisions/1615-work-until-a-check-passes.md
+- applies: core
+- evidence: test, model
+
+spec[mission.until-check.blocked]
+A session's own report MUST be able to give the verdict blocked.
+- status: accepted
+- source: owner 2026-12-09
+- applies: core
+- evidence: test
+
+spec[mission.until-check.verdicts]
+A session working toward a mission's check MUST be able to report that it passed, failed, is done, or is blocked.
+- status: proposed
+- source: decisions/1615-work-until-a-check-passes.md
+- applies: core
+- evidence: test
+
+spec[mission.until-check.blocked-asks]
+When a session reports that it is blocked, Vapor MUST ask the person, who MAY tell the same attempt to continue or count it as failed.
+- status: proposed
+- source: decisions/1615-work-until-a-check-passes.md
+- applies: core, mac, ios, tui
+- evidence: test, journey
+
+spec[mission.until-check.prompt-not-failure]
+An attempt waiting on a permission prompt, or reporting that it is blocked, MUST NOT count as a failed attempt.
+- status: proposed
+- source: decisions/1615-work-until-a-check-passes.md
+- applies: core
+- evidence: test, model
+
+spec[mission.until-check.person-passes]
+Only the person MUST be able to count an attempt as passed when its check could not be judged, or to raise the limit of attempts.
+- status: proposed
+- source: decisions/1615-work-until-a-check-passes.md
+- applies: core
+- evidence: test
+
+spec[mission.until-check.no-host-command]
+Vapor MUST NOT run a check command itself; a command check MUST run in a session under that session's permission mode.
+- status: proposed
+- source: decisions/1615-work-until-a-check-passes.md
+- applies: core
+- evidence: test
+- critical: yes
+
 ## Migration
 
 The move to one model happens in stages with no flag day.
