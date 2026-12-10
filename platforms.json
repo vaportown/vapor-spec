@@ -848,6 +848,67 @@
       "sha": "9202fc9f94c6edafdaccc030fd316a4d54a8eeae",
       "path": "crates/vapor/src/systemd.rs",
       "symbol": "pub fn render_unit"
+    },
+    {
+      "id": "windows-terminal",
+      "kind": "runtime",
+      "features": [
+        "terminal"
+      ],
+      "detail": "The Windows Server 2025 MSVC build ran ten headless terminal session journeys. Interactive ConPTY and Rex pane dispatch have separate qualification.",
+      "steps": [
+        "Render the terminal session journeys on Windows"
+      ],
+      "platforms": [
+        "windows-x64"
+      ],
+      "repo": "vapor",
+      "sha": "887c826a6db2ea61b468b712d988acc4eaa26ed2",
+      "job": 149449958142,
+      "run": 48629702868,
+      "name": "Shared Rust behaviors on Windows x86-64",
+      "runner": "windows-2025"
+    },
+    {
+      "id": "windows-host-binaries",
+      "kind": "compile",
+      "features": [
+        "host"
+      ],
+      "detail": "The Windows Server 2025 MSVC job linked both executables with bundled SQLite and invoked each version command. Both reported 0.7.12. Daemon service operation and an installer remain unverified.",
+      "steps": [
+        "Build and start the Windows CLI and daemon version commands"
+      ],
+      "platforms": [
+        "windows-x64"
+      ],
+      "repo": "vapor",
+      "sha": "887c826a6db2ea61b468b712d988acc4eaa26ed2",
+      "job": 149449958142,
+      "run": 48629702868,
+      "name": "Shared Rust behaviors on Windows x86-64",
+      "runner": "windows-2025"
+    },
+    {
+      "id": "android-sdk-app-process",
+      "kind": "emulator",
+      "features": [
+        "sdk"
+      ],
+      "platforms": [
+        "android-emu"
+      ],
+      "detail": "An Android 35 x86-64 instrumentation app called the generated Kotlin API. It rendered a synthetic session, received a typed input error, verified unpaired Forum refusal and read back the persisted generation after two independent replica opens. The APK declared no permissions.",
+      "repo": "vapor",
+      "sha": "286889dcfb11723a5be4df5f4be0c89bc2adcf91",
+      "job": 149457991048,
+      "run": 48631965640,
+      "name": "Compile the ARM64 surface and exercise its Kotlin API in an Android x86-64 app",
+      "runner": "ubuntu-24.04",
+      "steps": [
+        "Link the emulator library and generate its own bindings",
+        "Build and run the app-private session and SQLite fixture"
+      ]
     }
   ]
 }
