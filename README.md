@@ -7,8 +7,8 @@ vapor-spec gives each concept in the Vapor projects one name, states the behavio
 The Vapor products share words such as harness, session, trail, and fuel. They have to agree on what each word means and on how each feature behaves, and this repository is where both are written down.
 
 - **One name per concept.** [`glossary.md`](glossary.md) defines 126 terms. When a concept is renamed, its entry records the old name, and the tool counts every use that is left in each repository until the count is zero.
-- **Behaviour as short statements.** [`behaviour/`](behaviour) holds 1,108 statements in 30 files. Each has a stable id such as `mission.fuel.stop`, one or two sentences that say what MUST, MUST NOT, or MAY happen, and the components it applies to.
-- **Reasons beside the rules.** [`decisions/`](decisions) holds 189 decision records. Each explains why a term or a statement reads as it does and which alternatives were set aside.
+- **Behaviour as short statements.** [`behaviour/`](behaviour) holds 1,109 statements in 30 files. Each has a stable id such as `mission.fuel.stop`, one or two sentences that say what MUST, MUST NOT, or MAY happen, and the components it applies to.
+- **Reasons beside the rules.** [`decisions/`](decisions) holds 190 decision records. Each explains why a term or a statement reads as it does and which alternatives were set aside.
 - **A check that uses no model.** The `vapor-spec` tool builds `index.json` from these files. A product repository pins a copy, cites statements from its code and tests, and runs `vapor-spec check` in CI. The tool uses no network and no model, and needs only Python 3.9 or later.
 
 [`components.json`](components.json) maps each of the 13 components to the repositories that implement it. [`FORMAT.md`](FORMAT.md) defines the exact syntax the tool accepts.
@@ -49,7 +49,7 @@ Every entry says who decided it. A status tells you how far to rely on an entry.
 | Term | `proposed` | An agent chose the name, and the owner has not ruled on it. | 108 |
 | Statement | `accepted` | The owner stated or approved the behaviour. The source reads `owner` and a date. | 211 |
 | Statement | `proposed` | A design choice that waits for the owner. The source is the decision record that explains it. | 890 |
-| Statement | `retired` | The behaviour is not required. The entry stays in its file, so its id is never used again. | 7 |
+| Statement | `retired` | The behaviour is not required. The entry stays in its file, so its id is never used again. | 8 |
 
 Build against an accepted statement as a requirement. Treat a proposed statement as the current design: it says what an implementation should do, and the owner may change it.
 
@@ -59,7 +59,7 @@ Two more states exist, and nobody writes them by hand. A statement is *implement
 
 ## What the behaviour files cover
 
-Seven statements are retired, six in `missions.md` and one in `vapor-ui.md`; the table counts only accepted and proposed ones.
+Eight statements are retired, six in `missions.md`, one in `missions-and-sessions.md`, and one in `vapor-ui.md`; the table counts only accepted and proposed ones.
 
 | File | Covers | Accepted | Proposed |
 | --- | --- | --- | --- |
@@ -210,7 +210,7 @@ python3 -m unittest discover -s tests
 
 The tool checks names and citations. It cannot tell whether a current name is used with the wrong meaning, whether a test would catch a broken behaviour, or whether evidence passes; the CI that runs the tests decides that. It reads text line by line and parses no programming language, so an `ignore` pattern or an exception settles any case the word splitter gets wrong.
 
-Most of the specification is proposed. 890 of 1,108 statements and 108 of 126 terms wait for the owner, and each of them can change.
+Most of the specification is proposed. 890 of 1,109 statements and 108 of 126 terms wait for the owner, and each of them can change.
 
 ## License
 
