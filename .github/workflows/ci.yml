@@ -12,6 +12,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   check:
@@ -43,6 +44,13 @@ jobs:
           else
             python3 tool/vapor_spec check
           fi
+      - name: Check the central feature and platform inventory
+        run: python3 tool/vapor_spec platforms --check
+      - name: Verify current release assets and exact qualification jobs
+        if: matrix.python == '3.14'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/check-platform-evidence.py
       - name: The single-file tool is reproducible and runs alone
         run: |
           python3 tool/package.py

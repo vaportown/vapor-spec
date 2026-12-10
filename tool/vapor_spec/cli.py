@@ -13,7 +13,7 @@ import sys
 import traceback
 from typing import List, Optional
 
-from . import __version__
+from . import __version__, platforms
 from .check import (
     INDEX,
     check_product,
@@ -306,6 +306,20 @@ def _show_statement(sid, stmt, out):
     out.write("defined at %s:%d\n" % (stmt["file"], stmt["line"]))
 
 
+def cmd_platforms(args, cwd, out) -> int:
+    root, _ = need("spec", cwd)
+    data = platforms.read(root)
+    for value, key in ((args.feature, "features"), (args.platform, "platforms")):
+        if value and value not in data[key]:
+            raise usage("unknown " + key + ": " + value, "select an id in platforms.json")
+    if args.check:
+        out.write("Checked %d features, %d platforms and %d evidence records.\n" %
+                  (len(data["features"]), len(data["platforms"]), len(data["evidence"])))
+    else:
+        out.write(platforms.table(data, args.feature, args.platform))
+    return 0
+
+
 def cmd_show(args, cwd, out) -> int:
     root, kind = need("", cwd)
     index = current_index(root, kind)
@@ -489,6 +503,13 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("index", metavar="INDEX_JSON")
     s.add_argument("--commit", required=True, metavar="SHA")
     s.set_defaults(func=cmd_sync)
+    s = sub.add_parser("platforms", help="show feature availability and its evidence")
+    mode = s.add_mutually_exclusive_group()
+    mode.add_argument("--table", action="store_true", help="print the Markdown table (default)")
+    mode.add_argument("--check", action="store_true", help="verify evidence types, features and platforms")
+    s.add_argument("--feature", help="show one feature")
+    s.add_argument("--platform", help="show one platform")
+    s.set_defaults(func=cmd_platforms)
     s = sub.add_parser("uses", help="list the files that hold counted uses of retired names")
     s.add_argument("name", metavar="NAME", nargs="?", help="one retired name; every retired name when left out")
     s.add_argument("--lines", action="store_true", help="list each use with its line and identifier")

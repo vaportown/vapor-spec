@@ -1,0 +1,102 @@
+# Copyright (c) 2026 XTE Industries LLC
+# SPDX-License-Identifier: MIT
+
+import copy
+import importlib.util
+import json
+import hashlib
+import plistlib
+import tempfile
+import zipfile
+import unittest
+from pathlib import Path
+
+from helpers import ROOT, run
+from vapor_spec import platforms
+
+script = importlib.util.spec_from_file_location("evidence", Path(ROOT) / "scripts/check-platform-evidence.py")
+audit = importlib.util.module_from_spec(script)
+script.loader.exec_module(audit)
+
+
+class PlatformTests(unittest.TestCase):
+    def setUp(self):
+        self.matrix = json.loads((Path(ROOT) / "platforms.json").read_text())
+
+    def test_supplier_engine_and_source_do_not_mark_a_surface_shipped(self):
+        code, table = run(["platforms", "--feature", "browser", "--platform", "windows-x64"], ROOT)
+        self.assertEqual(code, 0)
+        self.assertIn("Requested", table)
+        self.assertNotIn("Released", table)
+        self.assertEqual(platforms.tier([{"kind": "vendor"}, {"kind": "source"}]), "Unqualified")
+        self.assertIn("[Published]", platforms.table(self.matrix, "host", "linux-musl"))
+
+    def test_malformed_scope_and_simulator_substitution_are_refused(self):
+        for transform in [
+            lambda p: p.update(platforms=["ios"]),
+            lambda p: p.update(platforms=["android-emu"]),
+            lambda p: p.update(features=["unknown"]),
+            lambda p: p.update(steps=[]),
+            lambda p: p.update(sha="main"),
+        ]:
+            matrix = copy.deepcopy(self.matrix)
+            proof = next(p for p in matrix["evidence"] if p["id"] == "mac-surface")
+            transform(proof)
+            with self.assertRaises(ValueError):
+                platforms.validate(matrix)
+
+    def test_runtime_cannot_move_between_cpu_architectures(self):
+        for ident, target in (("mac-surface", "mac-intel"), ("webview2-host", "windows-arm"),
+                              ("webkitgtk-sandboxed", "linux-arm")):
+            matrix = copy.deepcopy(self.matrix)
+            proof = next(p for p in matrix["evidence"] if p["id"] == ident)
+            proof["platforms"] = [target]
+            with self.assertRaisesRegex(ValueError, "architecture"):
+                platforms.validate(matrix)
+
+    def test_sdk_claim_requires_the_correct_abi_job_and_actual_slices(self):
+        self.assertIn("Library only.", platforms.table(self.matrix, "sdk", "ios"))
+        for change in ("archive", "intel", "job"):
+            matrix = copy.deepcopy(self.matrix)
+            proof = next(p for p in matrix["evidence"] if p["id"] == "apple-sdk")
+            if change == "archive":
+                del proof["archive"]
+            elif change == "intel":
+                proof["archive"]["slices"]["macos"] = ["arm64"]
+            else:
+                del proof["archive"]["sha"]
+            with self.assertRaises(ValueError):
+                platforms.validate(matrix)
+        with tempfile.TemporaryDirectory() as temp:
+            zip_path = Path(temp, "sdk.zip")
+            info = "Example.xcframework/Info.plist"
+            item = {"SupportedPlatform": "macos", "SupportedArchitectures": ["arm64"],
+                    "LibraryIdentifier": "macos-arm64", "LibraryPath": "libexample.a"}
+            with zipfile.ZipFile(zip_path, "w") as package:
+                package.writestr(info, plistlib.dumps({"AvailableLibraries": [item]}))
+                package.writestr("Example.xcframework/macos-arm64/libexample.a", b"example")
+            archive = {"info": info, "sha256": hashlib.sha256(zip_path.read_bytes()).hexdigest(),
+                       "slices": {"macos": ["arm64"]}}
+            audit.check_archive(zip_path, archive)
+            archive["slices"]["macos"].append("x86_64")
+            with self.assertRaisesRegex(ValueError, "architecture"):
+                audit.check_archive(zip_path, archive)
+
+    def test_latest_release_must_retain_checked_assets_and_immutability(self):
+        release = {"immutable": True, "tag_name": "v8.1", "draft": False, "prerelease": False,
+                   "assets": [{"name": "app-8.1.zip", "size": 150, "state": "uploaded"}]}
+        audit.check_release(release, "example", ["app-{version}.zip"])
+        for changes in [{"immutable": False}, {"assets": []}, {"draft": True}, {"prerelease": True}]:
+            with self.assertRaises(ValueError):
+                audit.check_release(dict(release, **changes), "example", ["app-{version}.zip"])
+
+    def test_skipped_step_wrong_host_or_wrong_commit_cannot_verify_runtime(self):
+        proof = next(p for p in self.matrix["evidence"] if p["id"] == "mac-surface")
+        job = {"id": proof["job"], "run_id": proof["run"], "name": proof["name"],
+               "head_sha": proof["sha"], "status": "completed", "conclusion": "success",
+               "labels": [proof["runner"]], "steps": [{"name": s, "conclusion": "success"} for s in proof["steps"]]}
+        audit.check_job(job, proof)
+        for changes in [{"head_sha": "0" * 40}, {"labels": ["windows-2025"]},
+                        {"steps": [{"name": s, "conclusion": "skipped"} for s in proof["steps"]]}]:
+            with self.assertRaises(ValueError):
+                audit.check_job(dict(job, **changes), proof)
