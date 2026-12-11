@@ -355,3 +355,17 @@ Only the person MUST be able to remove a record's mission scope or move it to an
 - source: decisions/1805-mission-scoped-records.md
 - applies: core
 - evidence: test
+
+## Find passages saved from a session
+
+A saved Forum passage can record which session's Field was open when the person selected it. On a direct local host advertising `local-forum-quotes-origin-session-v1` in `GET /v2/meta`, the person can search those passages by passing `origin_session_id` to `POST /v1/field/forum-quotes/search`. Run the command from the person's local client, using the host, project, and session IDs from the open Field.
+
+```sh
+jq -n --arg host "$host_id" --arg project "$project" --arg session "$session_id" \
+  '{host_id:$host, project:$project, origin_session_id:$session, q:"design"}' |
+  vapor field quotes search --stdin
+```
+
+The host matches the captured host, project, and session ID byte for byte. A mission with the same ID and a passage without a recorded session are excluded. Omitting `origin_session_id` searches the whole project. A lookup by `request_id` is a separate exact lookup. Clients offer the session filter only on hosts advertising it. If it becomes unavailable while selected, the person can switch back to the project.
+
+The optional `q` matches the selected text or its comment, ignoring case. The host considers up to 16 saved passages from that session per page and returns only passages whose sources it can still read. An empty page can still have a `next_before` cursor. Pass that cursor as `before` with the same search. Start a new page when the origin or search text changes. A replaced source withdraws its saved passages, even when the replacement has identical text. Capture provenance gives no grant to read a session, deliver to an agent, or send the passage to another host. [Selection source and access rules](../decisions/0510-personal-view-updates-and-selection-sources.md)
