@@ -67,6 +67,9 @@ class FixtureLedger:
         else:
             return "denied", None
         intent = {k: op[k] for k in ("ref", "expected", "effective", "reported", "body")}
+        # A source alias can resolve to a new occurrence between commit and retry.
+        # Bind the admitted lineage as part of the operation's original meaning.
+        intent["body"] = payload
         digest = hashlib.sha256(canonical(intent).encode()).hexdigest()
         key = (project, actor, op["operation_id"])
         with self.db:

@@ -91,6 +91,11 @@ class FieldMemory(unittest.TestCase):
         op = self.fixture["operations"][2]
         self.assertEqual(self.writer.write(op, 60), ("denied", None))
 
+    def test_lost_ack_after_source_replacement(self):
+        op = self.fixture["operations"][0]
+        self.fixture["sources"]["linux-run"]["revision"] = "new-revision"
+        self.assertEqual(self.writer.write(op, 60), ("operation_conflict", None))
+
     def test_current_writer_access(self):
         op = copy.deepcopy(self.fixture["operations"][4])
         op["context"]["read_sources"].remove("linux-run")
