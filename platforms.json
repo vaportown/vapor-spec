@@ -1069,6 +1069,47 @@
         "Build Vapor (warnings-as-errors) and run native tests",
         "Render synthetic Home, Cloud, and Browser visual checkpoints"
       ]
+    },
+    {
+      "id": "ios-share-internal-beta",
+      "kind": "testflight",
+      "features": [
+        "share"
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "detail": "Apple processed 0.14.17 (60) for the internal Team group. Both the app and its share extension passed signed IPA verification before upload. Physical-device use has separate coverage.",
+      "repo": "vapor-mac",
+      "sha": "edd79558a5c45fa0214014f78ab23e2c0d01641d",
+      "run": 48719877787,
+      "job": 149770662496,
+      "upload_job": 149763419664,
+      "name": "Wait for Apple to process the build",
+      "runner": "ubuntu-24.04",
+      "steps": [
+        "Wait, then add the build to the internal group"
+      ]
+    },
+    {
+      "id": "ios-share-simulator-build",
+      "kind": "compile",
+      "features": [
+        "share"
+      ],
+      "platforms": [
+        "ios-sim"
+      ],
+      "detail": "The companion and share extension compiled for iOS Simulator. The job checked the extension bundle and its privacy manifest.",
+      "repo": "vapor-mac",
+      "sha": "fa5dd0d32b669585f5afc8bae5634d8d29543c6b",
+      "run": 48717445328,
+      "job": 149755446143,
+      "name": "iOS companion build",
+      "runner": "macos-26",
+      "steps": [
+        "Build iOS companion and verify APNs configuration"
+      ]
     }
   ]
 }

@@ -93,6 +93,32 @@ class PlatformTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "architecture"):
                 audit.check_archive(zip_path, archive)
 
+    def test_internal_beta_requires_the_same_successful_upload_and_group_run(self):
+        proof = next(p for p in self.matrix["evidence"] if p["id"] == "ios-share-internal-beta")
+        self.assertEqual(platforms.tier([proof]), "Beta delivered")
+        self.assertIn("Internal TestFlight", platforms.table(self.matrix, "share", "ios"))
+        self.assertNotIn("Device run", platforms.table(self.matrix, "share", "ios"))
+        processing = {"id": proof["job"], "run_id": proof["run"], "head_sha": proof["sha"],
+                      "name": proof["name"], "status": "completed", "conclusion": "success",
+                      "labels": [proof["runner"]],
+                      "steps": [{"name": n, "conclusion": "success"} for n in proof["steps"]]}
+        upload = dict(processing, id=proof["upload_job"], name="Archive and upload", labels=["macos-26"],
+                      steps=[{"name": n, "conclusion": "success"} for n in
+                             ["Verify the signed IPA", "Upload the verified IPA to TestFlight"]])
+        run = {"id": proof["run"], "head_sha": proof["sha"], "path": ".github/workflows/ios-testflight.yml",
+               "status": "completed", "conclusion": "success"}
+        audit.check_testflight(processing, upload, run, proof)
+        for values in [(dict(processing, steps=[]), upload, run),
+                       (processing, dict(upload, run_id=1), run), (processing, dict(upload, steps=[]), run),
+                       (processing, upload, dict(run, path=".github/workflows/build.yml")),
+                       (processing, upload, dict(run, conclusion="cancelled"))]:
+            with self.assertRaises(ValueError):
+                audit.check_testflight(*values, proof)
+        changed = copy.deepcopy(self.matrix)
+        next(p for p in changed["evidence"] if p["id"] == proof["id"])["platforms"] = ["ios-sim"]
+        with self.assertRaises(ValueError):
+            platforms.validate(changed)
+
     def test_latest_release_must_retain_checked_assets_and_immutability(self):
         release = {"immutable": True, "tag_name": "v8.1", "draft": False, "prerelease": False,
                    "assets": [{"name": "app-8.1.zip", "size": 150, "state": "uploaded"}]}

@@ -79,6 +79,9 @@ def check_job(body, proof):
 
 def endpoint(proof):
     repo = "repos/vaportown/" + proof.get("repo", "")
+    if proof["kind"] == "testflight":
+        return [repo + "/actions/jobs/" + str(proof["job"]), repo + "/actions/jobs/" + str(proof["upload_job"]),
+                repo + "/actions/runs/" + str(proof["run"])]
     if proof["kind"] in JOB_TYPES:
         return [repo + "/actions/jobs/" + str(proof["job"])]
     if proof["kind"] == "release":
@@ -87,6 +90,16 @@ def endpoint(proof):
         path = repo + "/contents/" + quote(proof["path"], safe="/")
         return [path + "?ref=" + proof["sha"], path]
     return []
+
+
+def check_testflight(processing, upload, run, proof):
+    if (run.get("head_sha") != proof["sha"] or run.get("id") != proof["run"]
+            or run.get("path") != ".github/workflows/ios-testflight.yml"
+            or run.get("status") != "completed" or run.get("conclusion") != "success"):
+        raise ValueError(proof["id"] + ": the product TestFlight workflow must succeed on the pinned source")
+    check_job(processing, proof)
+    check_job(upload, dict(proof, job=proof["upload_job"], name="Archive and upload", runner="macos-26",
+                           steps=["Verify the signed IPA", "Upload the verified IPA to TestFlight"]))
 
 
 def fetch(path):
@@ -116,6 +129,10 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         results = dict(pool.map(fetch, paths))
     for proof in proofs + archive_jobs:
+        if proof["kind"] == "testflight":
+            processing, upload, run = (results[path] for path in endpoint(proof))
+            check_testflight(processing, upload, run, proof)
+            continue
         for path in endpoint(proof):
             body = results[path]
             if proof["kind"] == "release":

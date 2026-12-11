@@ -19,10 +19,11 @@ LEVELS = {
     "emulator": "Emulator run",
     "runtime": "Hosted run",
     "device": "Device run",
+    "testflight": "Internal TestFlight",
     "release": "Published",
     "deployment": "Deployed",
 }
-JOB_TYPES = {"compile", "simulator", "emulator", "runtime", "device", "deployment"}
+JOB_TYPES = {"testflight", "compile", "simulator", "emulator", "runtime", "device", "deployment"}
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 REPO = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 SHA = re.compile(r"[0-9a-f]{40}")
@@ -128,6 +129,12 @@ def validate(data):
                     "missing source symbol in " + ident)
             continue
         job_fields(proof, "name", ident)
+        if kind == "testflight":
+            require(proof["platforms"] == ["ios"] and proof["repo"] == "vapor-mac"
+                    and type(proof.get("upload_job")) is int and proof["upload_job"] > 0
+                    and proof["upload_job"] != proof["job"]
+                    and "Wait, then add the build to the internal group" in proof["steps"],
+                    "internal TestFlight delivery requires upload and group processing receipts in " + ident)
         for target in proof["platforms"]:
             if kind == "runtime":
                 require(target in HOSTED_TARGETS.get(proof["runner"], set()),
@@ -140,7 +147,7 @@ def validate(data):
             if kind == "emulator":
                 require(target == "android-emu", "emulator evidence cannot cover " + target)
             if target in {"ios", "android"}:
-                require(kind == "device", "a build or hosted run cannot establish device execution in " + ident)
+                require(kind in {"device", "testflight"}, "a build or hosted run cannot establish device execution in " + ident)
     return data
 
 
@@ -168,6 +175,8 @@ def tier(proofs):
         return "Released"
     if kinds & {"runtime", "simulator", "emulator", "device"}:
         return "Built and tested"
+    if "testflight" in kinds:
+        return "Beta delivered"
     if "compile" in kinds:
         return "Seam kept"
     return "Unqualified"
