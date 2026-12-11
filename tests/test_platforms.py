@@ -1,6 +1,7 @@
 # Copyright (c) 2026 XTE Industries LLC
 # SPDX-License-Identifier: MIT
 
+import base64
 import copy
 import importlib.util
 import json
@@ -104,20 +105,41 @@ class PlatformTests(unittest.TestCase):
                       "steps": [{"name": n, "conclusion": "success"} for n in proof["steps"]]}
         upload = dict(processing, id=proof["upload_job"], name="Archive and upload", labels=["macos-26"],
                       steps=[{"name": n, "conclusion": "success"} for n in
-                             ["Verify the signed IPA", "Upload the verified IPA to TestFlight"]])
+                             ["Check out the release tag", "Version", "Verify the signed IPA", "Upload the verified IPA to TestFlight"]])
         run = {"id": proof["run"], "head_sha": proof["sha"], "path": ".github/workflows/ios-testflight.yml",
-               "status": "completed", "conclusion": "success"}
-        audit.check_testflight(processing, upload, run, proof)
+               "status": "completed", "conclusion": "success", "event": "workflow_dispatch", "head_branch": "main"}
+        product = proof["product"]
+        ref = {"ref": "refs/tags/" + product["tag"], "object": {"type": "commit", "sha": product["sha"]}}
+        project = ('    MARKETING_VERSION: "0.14.17"\n    CURRENT_PROJECT_VERSION: "60"\n'
+                   '        PRODUCT_BUNDLE_IDENTIFIER: town.vapor.ios\n'
+                   '        PRODUCT_BUNDLE_IDENTIFIER: town.vapor.ios.share\n')
+        def manifest(source):
+            return {"path": "ios/project.yml", "encoding": "base64", "content": base64.b64encode(source.encode())}
+        audit.check_testflight(processing, upload, run, ref, manifest(project), proof)
+        # A later workflow commit may legitimately dispatch this exact older product.
+        later = "b" * 40
+        audit.check_testflight(dict(processing, head_sha=later), dict(upload, head_sha=later), dict(run, head_sha=later),
+                               ref, manifest(project), dict(proof, sha=later))
+        for source, product_ref in [(project, dict(ref, object={"type": "commit", "sha": later})),
+                                    (project.replace('"60"', '"59"'), ref),
+                                    (project.replace("town.vapor.ios.share", "town.vapor.historical"), ref)]:
+            with self.assertRaises(ValueError):
+                audit.check_testflight(processing, upload, run, product_ref, manifest(source), proof)
         for values in [(dict(processing, steps=[]), upload, run),
                        (processing, dict(upload, run_id=1), run), (processing, dict(upload, steps=[]), run),
                        (processing, upload, dict(run, path=".github/workflows/build.yml")),
                        (processing, upload, dict(run, conclusion="cancelled"))]:
             with self.assertRaises(ValueError):
-                audit.check_testflight(*values, proof)
-        changed = copy.deepcopy(self.matrix)
-        next(p for p in changed["evidence"] if p["id"] == proof["id"])["platforms"] = ["ios-sim"]
-        with self.assertRaises(ValueError):
-            platforms.validate(changed)
+                audit.check_testflight(*values, ref, manifest(project), proof)
+        for change in (lambda p: p.update(platforms=["ios-sim"]),
+                       lambda p: p["observed"].update(signed_bundles=["town.vapor.ios"]),
+                       lambda p: p["observed"].update(team_build_row=["0.14.16 (59)", "Testing"]),
+                       lambda p: p["observed"].update(team_assignment="unknown"),
+                       lambda p: p["product"].update(sha="main")):
+            changed = copy.deepcopy(self.matrix)
+            change(next(p for p in changed["evidence"] if p["id"] == proof["id"]))
+            with self.assertRaises(ValueError):
+                platforms.validate(changed)
 
     def test_latest_release_must_retain_checked_assets_and_immutability(self):
         release = {"immutable": True, "tag_name": "v8.1", "draft": False, "prerelease": False,

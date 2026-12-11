@@ -1089,7 +1089,25 @@
       "runner": "ubuntu-24.04",
       "steps": [
         "Wait, then add the build to the internal group"
-      ]
+      ],
+      "product": {
+        "tag": "v0.14.17",
+        "sha": "edd79558a5c45fa0214014f78ab23e2c0d01641d",
+        "build": 60
+      },
+      "observed": {
+        "signer_serial": "55D3C9107D6C5B3EF603BA8228432BCC",
+        "signed_bundles": [
+          "town.vapor.ios",
+          "town.vapor.ios.share"
+        ],
+        "processing": "VALID",
+        "team_assignment": "all-builds",
+        "team_build_row": [
+          "0.14.17 (60)",
+          "Testing"
+        ]
+      }
     },
     {
       "id": "ios-share-simulator-build",

@@ -81,7 +81,9 @@ def endpoint(proof):
     repo = "repos/vaportown/" + proof.get("repo", "")
     if proof["kind"] == "testflight":
         return [repo + "/actions/jobs/" + str(proof["job"]), repo + "/actions/jobs/" + str(proof["upload_job"]),
-                repo + "/actions/runs/" + str(proof["run"])]
+                repo + "/actions/runs/" + str(proof["run"]),
+                repo + "/git/ref/tags/" + proof["product"]["tag"],
+                repo + "/contents/ios/project.yml?ref=" + proof["product"]["sha"]]
     if proof["kind"] in JOB_TYPES:
         return [repo + "/actions/jobs/" + str(proof["job"])]
     if proof["kind"] == "release":
@@ -92,14 +94,49 @@ def endpoint(proof):
     return []
 
 
-def check_testflight(processing, upload, run, proof):
+def check_testflight(processing, upload, run, ref, manifest, proof):
     if (run.get("head_sha") != proof["sha"] or run.get("id") != proof["run"]
             or run.get("path") != ".github/workflows/ios-testflight.yml"
+            or run.get("event") != "workflow_dispatch" or run.get("head_branch") != "main"
             or run.get("status") != "completed" or run.get("conclusion") != "success"):
         raise ValueError(proof["id"] + ": the product TestFlight workflow must succeed on the pinned source")
+    product = proof["product"]
+    if (ref.get("ref") != "refs/tags/" + product["tag"] or ref.get("object", {}).get("type") != "commit"
+            or ref["object"].get("sha") != product["sha"]):
+        raise ValueError(proof["id"] + ": the checked-out product tag must point at the recorded release source")
+    if manifest.get("path") != "ios/project.yml" or manifest.get("encoding") != "base64":
+        raise ValueError(proof["id"] + ": missing pinned iOS project manifest")
+    lines = base64.b64decode(manifest["content"]).decode("utf-8").splitlines()
+    settings = [f'    MARKETING_VERSION: "{product["tag"][1:]}"', f'    CURRENT_PROJECT_VERSION: "{product["build"]}"']
+    targets = ["        PRODUCT_BUNDLE_IDENTIFIER: " + bundle for bundle in proof["observed"]["signed_bundles"]]
+    if any(line not in lines for line in settings + targets):
+        raise ValueError(proof["id"] + ": pinned release manifest differs from observed build or signed targets")
     check_job(processing, proof)
     check_job(upload, dict(proof, job=proof["upload_job"], name="Archive and upload", runner="macos-26",
-                           steps=["Verify the signed IPA", "Upload the verified IPA to TestFlight"]))
+                           steps=["Check out the release tag", "Version", "Verify the signed IPA", "Upload the verified IPA to TestFlight"]))
+
+
+def recheck_testflight_logs(proof):
+    """Recheck only the public receipt fields while GitHub retains the two job logs."""
+    product, observed = proof["product"], proof["observed"]
+    upload = ["TAG: " + product["tag"], "Uploading Vapor for iOS " + observed["team_build_row"][0], "UPLOAD SUCCEEDED"]
+    upload += [f"Verified {bundle} distribution profile, signed entitlements and signer serial {observed['signer_serial']}"
+               for bundle in observed["signed_bundles"]]
+    assignment = "Team: receives every build." if observed["team_assignment"] == "all-builds" else "Team: build added."
+    processing = [f"build {product['build']}: VALID", assignment]
+    for job, required in ((proof["upload_job"], upload), (proof["job"], processing)):
+        path = f"repos/vaportown/{proof['repo']}/actions/jobs/{job}/logs"
+        with subprocess.Popen(["gh", "api", path], stdout=subprocess.PIPE) as stream:
+            pending = {excerpt.encode() for excerpt in required}
+            for line in stream.stdout:
+                # The uploader wraps its success marker in a banner. All identifying
+                # values must end their line to distinguish a full tag or certificate.
+                line = line.rstrip()
+                if b"UPLOAD SUCCEEDED" in line:
+                    pending.discard(b"UPLOAD SUCCEEDED")
+                pending = {excerpt for excerpt in pending if not line.endswith(excerpt)}
+        if stream.returncode != 0 or pending:
+            raise ValueError(proof["id"] + ": the retained log must contain every recorded public receipt field")
 
 
 def fetch(path):
@@ -110,6 +147,8 @@ def fetch(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--sdk-archive", type=Path, help="also verify the bytes of the published SDK locally")
+    parser.add_argument("--recheck-testflight-logs", action="store_true",
+                        help="also match the saved observations against GitHub's time-limited logs")
     args = parser.parse_args()
     matrix = read(ROOT)
     proofs = matrix["evidence"]
@@ -130,8 +169,9 @@ def main():
         results = dict(pool.map(fetch, paths))
     for proof in proofs + archive_jobs:
         if proof["kind"] == "testflight":
-            processing, upload, run = (results[path] for path in endpoint(proof))
-            check_testflight(processing, upload, run, proof)
+            check_testflight(*(results[path] for path in endpoint(proof)), proof)
+            if args.recheck_testflight_logs:
+                recheck_testflight_logs(proof)
             continue
         for path in endpoint(proof):
             body = results[path]
