@@ -14805,6 +14805,129 @@
       "version": 1,
       "was": []
     },
+    "placement.capability.discover": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:47deff46eac986cb36a2b5d25eb973bc8897fdce66861d636468022d415d5881",
+      "line": 595,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1906-host-capabilities-as-fresh-facts.md",
+      "status": "proposed",
+      "text": "A host MUST disclose only the capability fields permitted for the reader and MUST return the same public result for absent and undiscoverable resources.",
+      "version": 1,
+      "was": []
+    },
+    "placement.capability.extension": {
+      "applies": [
+        "core",
+        "plugins"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:fb4e7ff375e9259ba231fbe23d57666f2105144a4deec718a4c91b8ea05f5b1c",
+      "line": 588,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1906-host-capabilities-as-fresh-facts.md",
+      "status": "proposed",
+      "text": "An extension MUST contribute only kinds in its authorized namespace and MUST stay within the size, age and field bounds published for the kind.",
+      "version": 1,
+      "was": []
+    },
+    "placement.capability.history": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:afa47a5f9fe73ea717373305a2d29389e1f322a842c81b812ed5d9b06df6a204",
+      "line": 616,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1906-host-capabilities-as-fresh-facts.md",
+      "status": "proposed",
+      "text": "A historical capability observation saved to Field or a placement receipt retained by Trail MUST carry no authority to use that capability.",
+      "version": 1,
+      "was": []
+    },
+    "placement.capability.revision": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:049661021c5d9c583bd62f011b9a163fc08c7fc0e995eb57b8bfc106bb4efcd1",
+      "line": 602,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1906-host-capabilities-as-fresh-facts.md",
+      "status": "proposed",
+      "text": "A replica MUST retain the highest authenticated revision for each offer across restarts and MUST ignore older revisions after revocation.",
+      "version": 1,
+      "was": []
+    },
+    "placement.capability.scope": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:f4944851ce5131281875a1bf36bce87ed0d286ca9ef22fdc8126b2adc0db1dc2",
+      "line": 581,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1906-host-capabilities-as-fresh-facts.md",
+      "status": "proposed",
+      "text": "A host capability MUST bind each offer to its issuing host, issuer, kind, opaque resource, operation, audience, revision and expiry.",
+      "version": 1,
+      "was": []
+    },
+    "placement.capability.use": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/placement.md",
+      "hash": "sha256:409e070cb7a90dd47011aaa8ab60cf4050815604d608159a479c1706faaeb318",
+      "line": 609,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1906-host-capabilities-as-fresh-facts.md",
+      "status": "proposed",
+      "text": "Before a capability is used, the owning host MUST recheck the current caller's grant and fresh evidence for that resource and operation.",
+      "version": 1,
+      "was": []
+    },
     "placement.facts.argument-allow-list": {
       "applies": [
         "core"

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "subject": ["host-a", "browser", "browser.connected-service", "resource-7", "use", "project-a"],
+  "records": {
+    "first": {"revision": 1, "observed": 5, "expires": 15, "schema": 1, "status": "available"},
+    "revoked": {"revision": 2, "observed": 7, "expires": 15, "schema": 1, "status": "withdrawn"},
+    "next": {"revision": 3, "observed": 9, "expires": 22, "schema": 1, "status": "available"},
+    "future": {"revision": 4, "observed": 10, "expires": 20, "schema": 2, "status": "available"}
+  },
+  "cases": [
+    {"name":"discovery and use separate","steps":[["receive","first"],["inspect",6,true,"available"],["inspect",6,false,"hidden"],["use",6,false,true,false],["use",6,true,false,false],["use",6,true,true,true]]},
+    {"name":"declared clock window","steps":[["receive","first"],["inspect",4,true,"unknown"],["inspect",14,true,"available"],["inspect",15,true,"unknown"],["use",15,true,true,false]]},
+    {"name":"restart after withdrawal","steps":[["receive","first"],["receive","revoked"],["restart"],["receive","first"],["inspect",11,true,"hidden"],["use",11,true,true,false],["receive","next"],["inspect",12,true,"available"]]},
+    {"name":"newer unknown schema","steps":[["receive","first"],["receive","future"],["restart"],["receive","next"],["inspect",12,true,"unknown"],["use",12,true,true,false]]},
+    {"name":"untrusted transport","steps":[["receive_as","first","host-b","browser","project-a"],["receive_as","first","host-a","extension","project-a"],["receive_as","first","host-a","browser","project-b"],["inspect",6,true,"hidden"],["use",6,true,true,false]]},
+    {"name":"private and absent match","steps":[["inspect",9,false,"hidden"],["inspect",9,true,"hidden"],["receive","first"],["inspect",9,false,"hidden"]]},
+    {"name":"paired cache cannot perform an effect","steps":[["receive","first"],["inspect",8,true,"available"],["use",8,true,false,false],["receive","revoked"],["use",8,true,true,false]]}
+  ]
+}

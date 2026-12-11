@@ -573,3 +573,49 @@ After a forced move, a step on a result that did not come in a displaced holder'
 - applies: core, mac, ios, tui
 - evidence: test, model
 - critical: yes
+
+## Host capabilities
+
+A capability offered by a host describes an operation it may be able to perform now. The host publishes a placement fact for it. A mission grant separately defines who can use that operation.
+
+spec[placement.capability.scope]
+A host capability MUST bind each offer to its issuing host, issuer, kind, opaque resource, operation, audience, revision and expiry.
+- status: proposed
+- source: decisions/1906-host-capabilities-as-fresh-facts.md
+- applies: core
+- evidence: test
+
+spec[placement.capability.extension]
+An extension MUST contribute only kinds in its authorized namespace and MUST stay within the size, age and field bounds published for the kind.
+- status: proposed
+- source: decisions/1906-host-capabilities-as-fresh-facts.md
+- applies: core, plugins
+- evidence: test
+
+spec[placement.capability.discover]
+A host MUST disclose only the capability fields permitted for the reader and MUST return the same public result for absent and undiscoverable resources.
+- status: proposed
+- source: decisions/1906-host-capabilities-as-fresh-facts.md
+- applies: core
+- evidence: test
+
+spec[placement.capability.revision]
+A replica MUST retain the highest authenticated revision for each offer across restarts and MUST ignore older revisions after revocation.
+- status: proposed
+- source: decisions/1906-host-capabilities-as-fresh-facts.md
+- applies: core
+- evidence: test, model
+
+spec[placement.capability.use]
+Before a capability is used, the owning host MUST recheck the current caller's grant and fresh evidence for that resource and operation.
+- status: proposed
+- source: decisions/1906-host-capabilities-as-fresh-facts.md
+- applies: core
+- evidence: test
+
+spec[placement.capability.history]
+A historical capability observation saved to Field or a placement receipt retained by Trail MUST carry no authority to use that capability.
+- status: proposed
+- source: decisions/1906-host-capabilities-as-fresh-facts.md
+- applies: core, trail
+- evidence: test
