@@ -426,7 +426,7 @@ If a personal edit conflicts with a shipped change, Vapor MUST keep the last wor
 - evidence: test, journey
 
 spec[ui.selection.exact-source]
-Opening a saved selection MUST resolve the captured personal view, source records and data revision under the viewer's current access. If the source is unavailable, Vapor MUST show that state.
+Opening a saved selection MUST resolve the captured personal view, source records and data revision under the viewer's current access. A hidden source MUST appear identical to an unknown source to an agent or plugin.
 - status: proposed
 - source: decisions/0510-personal-view-updates-and-selection-sources.md
 - applies: core, ui

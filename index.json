@@ -28225,13 +28225,13 @@
         "journey"
       ],
       "file": "behaviour/vapor-ui.md",
-      "hash": "sha256:2866a8626fc8e79f0f2fb1a3858f40a26e1b556a5398b2de1db034c46463ccc3",
+      "hash": "sha256:709d7274bf46b2f666026bd622a6f5b2a48559fc4c45d6f4ea467891f8e79ef9",
       "line": 428,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0510-personal-view-updates-and-selection-sources.md",
       "status": "proposed",
-      "text": "Opening a saved selection MUST resolve the captured personal view, source records and data revision under the viewer's current access. If the source is unavailable, Vapor MUST show that state.",
+      "text": "Opening a saved selection MUST resolve the captured personal view, source records and data revision under the viewer's current access. A hidden source MUST appear identical to an unknown source to an agent or plugin.",
       "version": 1,
       "was": []
     },
