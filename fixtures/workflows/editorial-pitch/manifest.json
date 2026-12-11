@@ -1,0 +1,24 @@
+{
+  "format": "vapor-workflow/1",
+  "id": "vapor-examples/editorial-pitch",
+  "adoption": "case",
+  "definition": {
+    "path": "definition.toml",
+    "sha256": "febe1925e0dd15a5c7d6c2ac00002579d5c5d12c212c2fbde0f2166033110e01"
+  },
+  "dependencies": [
+    {
+      "path": "license.txt",
+      "sha256": "233186cc7cdaaac5bd0033cf838d179a262d30075f21ee4d56742d8a507c9986",
+      "origin": {
+        "repository": "https://github.com/vaportown/vapor-spec",
+        "revision": "6369962833475e065308b9a18b44af720abd1f9d",
+        "path": "LICENSE"
+      }
+    }
+  ],
+  "examples": {
+    "path": "examples.json",
+    "sha256": "8f7c096aee9f6fa9ea8e2db154fa4b729af42a89878ee14ff50829ca5c11489f"
+  }
+}

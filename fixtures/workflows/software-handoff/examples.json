@@ -1,0 +1,46 @@
+[
+  {
+    "name": "both-checks-pass",
+    "inputs": {},
+    "observations": [
+      {
+        "step": "build",
+        "status": "ok",
+        "outputs": {}
+      },
+      {
+        "step": "review",
+        "status": "ok",
+        "outputs": {}
+      },
+      {
+        "step": "tests",
+        "status": "ok",
+        "outputs": {}
+      }
+    ],
+    "outcomes": {
+      "summarize": "ready"
+    }
+  },
+  {
+    "name": "test-fails",
+    "inputs": {},
+    "observations": [
+      {
+        "step": "build",
+        "status": "ok",
+        "outputs": {}
+      },
+      {
+        "step": "tests",
+        "status": "failed",
+        "outputs": {}
+      }
+    ],
+    "outcomes": {
+      "review": "ready",
+      "summarize": "skipped"
+    }
+  }
+]

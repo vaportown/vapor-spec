@@ -1,0 +1,62 @@
+[
+  {
+    "name": "two-reviews",
+    "inputs": {
+      "source.pitch.title": "The neighborhood sundial",
+      "source.pitch.claim": "Its shadow changes through the day."
+    },
+    "observations": [
+      {
+        "step": "receive",
+        "status": "ok",
+        "outputs": {}
+      },
+      {
+        "step": "verify",
+        "status": "ok",
+        "outputs": {
+          "report": "Observed in the sample."
+        }
+      },
+      {
+        "step": "read",
+        "status": "ok",
+        "outputs": {
+          "notes": "Explain local noon."
+        }
+      }
+    ],
+    "outcomes": {
+      "decide": "ready"
+    }
+  },
+  {
+    "name": "reviewer-unavailable",
+    "inputs": {
+      "source.pitch.title": "The neighborhood sundial",
+      "source.pitch.claim": "Its shadow changes through the day."
+    },
+    "observations": [
+      {
+        "step": "receive",
+        "status": "ok",
+        "outputs": {}
+      },
+      {
+        "step": "verify",
+        "status": "failed",
+        "outputs": {}
+      },
+      {
+        "step": "read",
+        "status": "ok",
+        "outputs": {
+          "notes": "Explain local noon."
+        }
+      }
+    ],
+    "outcomes": {
+      "decide": "paused"
+    }
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "exercise-passed",
+    "inputs": {
+      "source.release.id": "release-7",
+      "source.guide.exercise": "Open the example."
+    },
+    "observations": [
+      {
+        "step": "release",
+        "status": "ok",
+        "outputs": {}
+      },
+      {
+        "step": "check",
+        "status": "ok",
+        "outputs": {
+          "needs-decision": false
+        }
+      }
+    ],
+    "outcomes": {
+      "wait": "ready",
+      "ask": "excluded"
+    }
+  },
+  {
+    "name": "needs-a-decision",
+    "inputs": {
+      "source.release.id": "release-8",
+      "source.guide.exercise": "Choose a sample."
+    },
+    "observations": [
+      {
+        "step": "release",
+        "status": "ok",
+        "outputs": {}
+      },
+      {
+        "step": "check",
+        "status": "ok",
+        "outputs": {
+          "needs-decision": true
+        }
+      }
+    ],
+    "outcomes": {
+      "wait": "excluded",
+      "ask": "ready"
+    }
+  }
+]
