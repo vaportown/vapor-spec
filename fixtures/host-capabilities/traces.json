@@ -1,0 +1,602 @@
+{
+  "format": 1,
+  "subject": {
+    "host": "host-a",
+    "issuer": "browser",
+    "kind": "browser.connected-service",
+    "resource": "resource-7",
+    "operation": "use",
+    "audience": "project-a"
+  },
+  "records": {
+    "first": {
+      "revision": 1,
+      "observed": 5,
+      "expires": 15,
+      "schema": 1,
+      "status": "available",
+      "subject": "profile"
+    },
+    "revoked": {
+      "revision": 2,
+      "observed": 7,
+      "expires": 15,
+      "schema": 1,
+      "status": "withdrawn",
+      "subject": "profile"
+    },
+    "contradiction": {
+      "revision": 1,
+      "observed": 5,
+      "expires": 15,
+      "schema": 1,
+      "status": "withdrawn",
+      "subject": "profile"
+    },
+    "next": {
+      "revision": 3,
+      "observed": 9,
+      "expires": 22,
+      "schema": 1,
+      "status": "available",
+      "subject": "profile"
+    },
+    "future": {
+      "revision": 4,
+      "observed": 10,
+      "expires": 20,
+      "schema": 2,
+      "status": "available",
+      "subject": "profile"
+    },
+    "tooOld": {
+      "subject": "profile",
+      "revision": 5,
+      "observed": 5,
+      "expires": 100,
+      "schema": 1,
+      "status": "available"
+    },
+    "sensor": {
+      "subject": "extension",
+      "revision": 1,
+      "observed": 5,
+      "expires": 9,
+      "schema": 1,
+      "status": "available"
+    },
+    "spoof": {
+      "subject": "outsideNamespace",
+      "revision": 1,
+      "observed": 5,
+      "expires": 9,
+      "schema": 1,
+      "status": "available"
+    }
+  },
+  "cases": [
+    {
+      "name": "discovery and use separate",
+      "steps": [
+        [
+          "receive",
+          "first"
+        ],
+        [
+          "inspect",
+          6,
+          true,
+          "available"
+        ],
+        [
+          "inspect",
+          6,
+          false,
+          "hidden"
+        ],
+        [
+          "use",
+          6,
+          null,
+          "first",
+          false
+        ],
+        [
+          "use",
+          6,
+          "connected",
+          null,
+          false
+        ],
+        [
+          "use",
+          6,
+          "connected",
+          "first",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "declared clock window",
+      "steps": [
+        [
+          "receive",
+          "first"
+        ],
+        [
+          "inspect",
+          4,
+          true,
+          "unknown"
+        ],
+        [
+          "inspect",
+          14,
+          true,
+          "available"
+        ],
+        [
+          "inspect",
+          15,
+          true,
+          "unknown"
+        ],
+        [
+          "use",
+          15,
+          "connected",
+          "first",
+          false
+        ]
+      ]
+    },
+    {
+      "name": "restart after withdrawal",
+      "steps": [
+        [
+          "receive",
+          "first"
+        ],
+        [
+          "receive",
+          "revoked"
+        ],
+        [
+          "restart"
+        ],
+        [
+          "receive",
+          "first"
+        ],
+        [
+          "inspect",
+          11,
+          true,
+          "hidden"
+        ],
+        [
+          "use",
+          11,
+          "connected",
+          "revoked",
+          false
+        ],
+        [
+          "receive",
+          "next"
+        ],
+        [
+          "inspect",
+          12,
+          true,
+          "available"
+        ]
+      ]
+    },
+    {
+      "name": "newer unknown schema",
+      "steps": [
+        [
+          "receive",
+          "first"
+        ],
+        [
+          "receive",
+          "future"
+        ],
+        [
+          "restart"
+        ],
+        [
+          "receive",
+          "next"
+        ],
+        [
+          "inspect",
+          12,
+          true,
+          "unknown"
+        ],
+        [
+          "use",
+          12,
+          "connected",
+          "future",
+          false
+        ]
+      ]
+    },
+    {
+      "name": "untrusted transport",
+      "steps": [
+        [
+          "receive_as",
+          "first",
+          "host-b",
+          "browser",
+          "project-a"
+        ],
+        [
+          "receive_as",
+          "first",
+          "host-a",
+          "extension",
+          "project-a"
+        ],
+        [
+          "receive_as",
+          "first",
+          "host-a",
+          "browser",
+          "project-b"
+        ],
+        [
+          "inspect",
+          6,
+          true,
+          "hidden"
+        ],
+        [
+          "use",
+          6,
+          "connected",
+          null,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "different resource or operation",
+      "steps": [
+        [
+          "receive_for",
+          "first",
+          "otherResource"
+        ],
+        [
+          "receive_for",
+          "first",
+          "otherOperation"
+        ],
+        [
+          "inspect",
+          8,
+          true,
+          "hidden"
+        ]
+      ]
+    },
+    {
+      "name": "same revision contradiction fails closed",
+      "steps": [
+        [
+          "receive",
+          "first"
+        ],
+        [
+          "receive",
+          "contradiction"
+        ],
+        [
+          "restart"
+        ],
+        [
+          "receive",
+          "first"
+        ],
+        [
+          "inspect",
+          6,
+          true,
+          "unknown"
+        ],
+        [
+          "use",
+          6,
+          "connected",
+          null,
+          false
+        ],
+        [
+          "receive",
+          "next"
+        ],
+        [
+          "inspect",
+          10,
+          true,
+          "available"
+        ]
+      ]
+    },
+    {
+      "name": "private and absent match",
+      "steps": [
+        [
+          "inspect",
+          9,
+          false,
+          "hidden"
+        ],
+        [
+          "inspect",
+          9,
+          true,
+          "hidden"
+        ],
+        [
+          "receive",
+          "first"
+        ],
+        [
+          "inspect",
+          9,
+          false,
+          "hidden"
+        ]
+      ]
+    },
+    {
+      "name": "paired cache cannot perform an effect",
+      "steps": [
+        [
+          "receive",
+          "first"
+        ],
+        [
+          "inspect",
+          8,
+          true,
+          "available"
+        ],
+        [
+          "use",
+          8,
+          "connected",
+          null,
+          false
+        ],
+        [
+          "receive",
+          "revoked"
+        ],
+        [
+          "use",
+          8,
+          "connected",
+          "revoked",
+          false
+        ]
+      ]
+    },
+    {
+      "name": "host checks operation and caller at use time",
+      "steps": [
+        [
+          "receive",
+          "first"
+        ],
+        [
+          "use",
+          6,
+          "otherResource",
+          "first",
+          false
+        ],
+        [
+          "use",
+          6,
+          "otherOperation",
+          "first",
+          false
+        ],
+        [
+          "use",
+          6,
+          "otherCaller",
+          "first",
+          false
+        ],
+        [
+          "use",
+          6,
+          "connected",
+          "revoked",
+          false
+        ],
+        [
+          "use",
+          6,
+          "connected",
+          "sensor",
+          false
+        ],
+        [
+          "use",
+          6,
+          "connected",
+          "first",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "new scope-valid record exceeds kind lifetime",
+      "steps": [
+        [
+          "receive",
+          "first"
+        ],
+        [
+          "receive",
+          "tooOld"
+        ],
+        [
+          "receive",
+          "first"
+        ],
+        [
+          "inspect",
+          8,
+          true,
+          "unknown"
+        ],
+        [
+          "use",
+          8,
+          "connected",
+          "tooOld",
+          false
+        ]
+      ]
+    },
+    {
+      "name": "extension can publish only its own kind",
+      "steps": [
+        [
+          "receive_as",
+          "sensor",
+          "host-a",
+          "extension",
+          "project-a"
+        ],
+        [
+          "inspect_subject",
+          "extension",
+          6,
+          true,
+          "available"
+        ],
+        [
+          "receive_as",
+          "spoof",
+          "host-a",
+          "extension",
+          "project-a"
+        ],
+        [
+          "inspect_subject",
+          "outsideNamespace",
+          6,
+          true,
+          "hidden"
+        ]
+      ]
+    },
+    {
+      "name": "fresh local evidence can advance before peer sync",
+      "steps": [
+        [
+          "receive",
+          "revoked"
+        ],
+        [
+          "inspect",
+          10,
+          true,
+          "hidden"
+        ],
+        [
+          "use",
+          10,
+          "connected",
+          "next",
+          true
+        ]
+      ]
+    }
+  ],
+  "subjects": {
+    "profile": {
+      "host": "host-a",
+      "issuer": "browser",
+      "kind": "browser.connected-service",
+      "resource": "resource-7",
+      "operation": "use",
+      "audience": "project-a"
+    },
+    "otherResource": {
+      "host": "host-a",
+      "issuer": "browser",
+      "kind": "browser.connected-service",
+      "resource": "resource-8",
+      "operation": "use",
+      "audience": "project-a"
+    },
+    "otherOperation": {
+      "host": "host-a",
+      "issuer": "browser",
+      "kind": "browser.connected-service",
+      "resource": "resource-7",
+      "operation": "edit",
+      "audience": "project-a"
+    },
+    "extension": {
+      "host": "host-a",
+      "issuer": "extension",
+      "kind": "extension.health",
+      "resource": "sensor-4",
+      "operation": "use",
+      "audience": "project-a"
+    },
+    "outsideNamespace": {
+      "host": "host-a",
+      "issuer": "extension",
+      "kind": "browser.connected-service",
+      "resource": "sensor-4",
+      "operation": "use",
+      "audience": "project-a"
+    }
+  },
+  "kinds": {
+    "browser.connected-service": {
+      "issuer": "browser",
+      "schema": 1,
+      "maxAge": 20
+    },
+    "extension.health": {
+      "issuer": "extension",
+      "schema": 1,
+      "maxAge": 5
+    }
+  },
+  "grants": {
+    "connected": {
+      "caller": "session-a",
+      "subject": "profile"
+    },
+    "otherResource": {
+      "caller": "session-a",
+      "subject": "otherResource"
+    },
+    "otherOperation": {
+      "caller": "session-a",
+      "subject": "otherOperation"
+    },
+    "otherCaller": {
+      "caller": "session-b",
+      "subject": "profile"
+    }
+  }
+}
