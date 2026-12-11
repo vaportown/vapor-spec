@@ -86,7 +86,13 @@ export function diagram(folder, pin) {
       bindings[key] = { unknown: "discovered_during_run" };
     }
   }
-  const mission = { bindings, task_plan: Object.keys(tasks).length ? {kind: "plan", body: {tasks}} : null };
+  const hasPlan = Object.keys(tasks).length > 0;
+  const program = hasPlan ? {
+    sha256: "5eae506887137aa127ca0b7782d86da5f83d2d9d48e795f881310355d29036ac",
+    concurrency: 2,
+    possible_effects: {ready_task: "session.start@1", all_tasks_terminal: "notify@1", cyclic_input: "decision.ask@1"},
+  } : null;
+  const mission = { bindings, task_plan: hasPlan ? {kind: "plan", body: {tasks}} : null, program };
   return {
     package: manifest.id, revision: pin, adoption: manifest.adoption,
     roles: definition.roles, sources: definition.sources, grants: definition.grants, steps, edges, mission,

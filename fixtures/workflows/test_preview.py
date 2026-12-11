@@ -71,6 +71,9 @@ class WorkflowFixtures(unittest.TestCase):
         graph = preview.load(ROOT / "software-handoff", PINS["software-handoff"])
         plan = {"build": [], "tests": ["build"], "review": ["build"], "summarize": ["tests", "review"]}
         self.assertEqual(graph["mission"]["task_plan"], {"kind": "plan", "body": {"tasks": plan}})
+        program = graph["mission"]["program"]
+        self.assertEqual(program["possible_effects"], {"ready_task":"session.start@1", "all_tasks_terminal":"notify@1", "cyclic_input":"decision.ask@1"})
+        self.assertEqual(program["concurrency"], 2)
         self.assertTrue(all(step["on_failure"] == "skip" and step["join"] == "all" for step in graph["steps"]))
 
     def test_six_pinned_traces_cover_success_and_recovery(self):
@@ -162,6 +165,7 @@ class WorkflowFixtures(unittest.TestCase):
             (lambda d: d["steps"][2]["after"][0]["guard"].update(equals=0), "steps/2/after/0/guard/equals"),
             (lambda d: d["steps"][0]["after"].append({"step":"ask","guard":{"status":"ok"}}), "steps/0/after/0/step"),
             (lambda d: d["steps"].extend([d["steps"][0]] * 61), "steps"),
+            (lambda d: d["steps"][2]["effects"].clear(), "steps/2/effects"),
             (lambda d: d["steps"][2]["effects"].update(send="send.arbitrary"), "steps/2/effects/send"),
         ]
         for mutate, suffix in cases:

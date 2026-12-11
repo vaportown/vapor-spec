@@ -252,13 +252,21 @@ def mission_templates(graph, dependencies, path):
     # Bind only the scheduler adapter whose exact source and plan grammar are known.
     scheduler = "5eae506887137aa127ca0b7782d86da5f83d2d9d48e795f881310355d29036ac"
     known_scheduler = any(member["sha256"] == scheduler for member in dependencies)
-    result = {"bindings": {}, "task_plan": None}
+    result = {"bindings": {}, "task_plan": None, "program": None}
     tasks = {}
     for index, node in enumerate(graph["steps"]):
         where = path + f"#/steps/{index}"
         key = node["id"]
         primitive = node["primitive"]
         wait = node["wait"]
+        projected = [effect["operation"] for effect in node["effects"]]
+        operations = {
+            "mailbox.entry": [], "mission.pass": [], "dynamic": [],
+            "mission.decision": ["decision.ask@1"], "program.task": ["session.start@1"],
+            "mission.checkpoint": (["forum.ask", "mission.checkpoint"] if wait.get("kind") == "forum_answer"
+                                   else ["mission.checkpoint"]),
+        }
+        check(sorted(projected) == operations[primitive], where + "/effects", "unsupported_effects")
         if primitive == "program.task":
             parents = [edge for edge in graph["edges"] if edge["to"] == key]
             check(known_scheduler and all(edge["from"] in tasks and edge["guard"] == {"status": "ok"} for edge in parents)
@@ -283,6 +291,9 @@ def mission_templates(graph, dependencies, path):
         result["bindings"][key] = binding
     if tasks:
         result["task_plan"] = {"kind": "plan", "body": {"tasks": tasks}}
+        result["program"] = {"sha256": scheduler, "concurrency": 2,
+                             "possible_effects": {"ready_task": "session.start@1", "all_tasks_terminal": "notify@1",
+                                                  "cyclic_input": "decision.ask@1"}}
     return result
 
 
