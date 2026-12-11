@@ -1,0 +1,971 @@
+{
+  "version": 1,
+  "sources": {
+    "linux-run": {
+      "ref": "trail/linux-run",
+      "revision": "894c5729b0911b9e06ca8a0a34a22c2502027ee08a9372c85fbc9c147564c97a",
+      "locator": "exit",
+      "mode": "measured",
+      "project": "guide"
+    },
+    "linux-summary": {
+      "ref": "trail/linux-summary",
+      "revision": "3a14a62896b4b14137da39eac0c0f747ecbdefb4efb6a1a348c67562d81a7d00",
+      "locator": "summary",
+      "mode": "extracted",
+      "parent": "linux-run",
+      "project": "guide"
+    },
+    "mac-run": {
+      "ref": "trail/mac-run",
+      "revision": "ec65efb7987dabb3e80afb95cc56ec7d2583677ea5370500b3ff6546a9551102",
+      "locator": "exit",
+      "mode": "measured",
+      "project": "guide"
+    },
+    "mac-correction": {
+      "ref": "trail/mac-correction",
+      "revision": "6eba802b8eef4c2c0a47e5264a0931bcb3c745c589f7c5c882fb69661f193b45",
+      "locator": "release",
+      "mode": "quoted",
+      "project": "guide"
+    },
+    "other-project-run": {
+      "ref": "trail/other-project-run",
+      "revision": "62904fdff7b4e9072786174b6f0ea0b03825bb1ca981dbe913137c99e1ebc4bc",
+      "locator": "exit",
+      "mode": "measured",
+      "project": "unrelated"
+    }
+  },
+  "operations": [
+    {
+      "context": {
+        "actor": "linux-reviewer",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": "mission/check-guide#pass-linux-reviewer",
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "linux",
+      "ref": "observation/linux",
+      "expected": 0,
+      "effective": 10,
+      "reported": 12,
+      "body": {
+        "platform": "linux",
+        "source": "linux-run"
+      },
+      "result": "committed",
+      "receipt_seq": 1
+    },
+    {
+      "context": {
+        "actor": "linux-reviewer",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": "mission/check-guide#pass-linux-reviewer",
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "linux",
+      "ref": "observation/linux",
+      "expected": 0,
+      "effective": 10,
+      "reported": 12,
+      "body": {
+        "platform": "linux",
+        "source": "linux-run"
+      },
+      "result": "replayed",
+      "receipt_seq": 1
+    },
+    {
+      "context": {
+        "actor": "summary-agent",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": "mission/check-guide#pass-summary-agent",
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "summary",
+      "ref": "observation/summarized",
+      "expected": 0,
+      "effective": 10,
+      "reported": 12,
+      "body": {
+        "platform": "linux",
+        "source": "linux-summary"
+      },
+      "result": "committed",
+      "receipt_seq": 2
+    },
+    {
+      "context": {
+        "actor": "mac-tester",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": "mission/check-guide#pass-mac-tester",
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "mac",
+      "ref": "observation/mac",
+      "expected": 0,
+      "effective": 10,
+      "reported": 12,
+      "body": {
+        "platform": "mac",
+        "source": "mac-run"
+      },
+      "result": "committed",
+      "receipt_seq": 3
+    },
+    {
+      "context": {
+        "actor": "owner",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": null,
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "desktop",
+      "ref": "claim/linux",
+      "expected": 0,
+      "effective": 10,
+      "reported": 12,
+      "body": {
+        "platform": "all",
+        "proposition": "guide.first-example",
+        "stance": "works",
+        "evidence": [
+          {
+            "ref": "observation/linux#r1",
+            "relation": "supports"
+          },
+          {
+            "ref": "observation/summarized#r1",
+            "relation": "supports"
+          }
+        ],
+        "state": "proposed"
+      },
+      "result": "committed",
+      "receipt_seq": 4
+    },
+    {
+      "context": {
+        "actor": "editor",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": "mission/check-guide#pass-editor",
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "first-mac",
+      "ref": "claim/mac",
+      "expected": 0,
+      "effective": 10,
+      "reported": 12,
+      "body": {
+        "platform": "mac",
+        "proposition": "guide.first-example",
+        "stance": "fails",
+        "evidence": [
+          {
+            "ref": "observation/mac#r1",
+            "relation": "supports"
+          }
+        ],
+        "state": "proposed"
+      },
+      "result": "committed",
+      "receipt_seq": 5
+    },
+    {
+      "context": {
+        "actor": "guide-maintainer",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": "mission/check-guide#pass-guide-maintainer",
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "new-log",
+      "ref": "observation/erratum",
+      "expected": 0,
+      "effective": 10,
+      "reported": 27,
+      "body": {
+        "platform": "mac",
+        "source": "mac-correction"
+      },
+      "result": "committed",
+      "receipt_seq": 6
+    },
+    {
+      "context": {
+        "actor": "editor",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": "mission/check-guide#pass-editor",
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "update",
+      "ref": "claim/mac",
+      "expected": 1,
+      "effective": 10,
+      "reported": 28,
+      "body": {
+        "platform": "mac",
+        "proposition": "guide.first-example",
+        "stance": "works",
+        "evidence": [
+          {
+            "ref": "observation/erratum#r1",
+            "relation": "supports"
+          },
+          {
+            "ref": "observation/mac#r1",
+            "relation": "challenges"
+          }
+        ],
+        "state": "proposed"
+      },
+      "result": "committed",
+      "receipt_seq": 7
+    },
+    {
+      "context": {
+        "actor": "editor",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": "mission/check-guide#pass-editor",
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "stale",
+      "ref": "claim/mac",
+      "expected": 1,
+      "effective": 10,
+      "reported": 29,
+      "body": {
+        "platform": "mac",
+        "proposition": "guide.first-example",
+        "stance": "fails",
+        "evidence": [
+          {
+            "ref": "observation/mac#r1",
+            "relation": "supports"
+          }
+        ],
+        "state": "proposed"
+      },
+      "result": "conflict",
+      "receipt_seq": null,
+      "current": "claim/mac#r2"
+    },
+    {
+      "context": {
+        "actor": "tester",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": "mission/check-guide#pass-tester",
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "other",
+      "ref": "claim/other",
+      "expected": 0,
+      "effective": 10,
+      "reported": 31,
+      "body": {
+        "platform": "mac",
+        "proposition": "guide.first-example",
+        "stance": "fails",
+        "evidence": [
+          {
+            "ref": "observation/mac#r1",
+            "relation": "supports"
+          }
+        ],
+        "state": "proposed"
+      },
+      "result": "committed",
+      "receipt_seq": 8
+    },
+    {
+      "context": {
+        "actor": "tester",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": "mission/check-guide#pass-tester",
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "withdraw",
+      "ref": "claim/other",
+      "expected": 1,
+      "effective": 16,
+      "reported": 32,
+      "body": {
+        "platform": "mac",
+        "proposition": "guide.first-example",
+        "stance": "fails",
+        "evidence": [
+          {
+            "ref": "observation/mac#r1",
+            "relation": "supports"
+          }
+        ],
+        "state": "withdrawn"
+      },
+      "result": "committed",
+      "receipt_seq": 9
+    },
+    {
+      "context": {
+        "actor": "checker",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": "mission/check-guide#pass-checker",
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "foreign",
+      "ref": "observation/foreign",
+      "expected": 0,
+      "effective": 10,
+      "reported": 12,
+      "body": {
+        "platform": "linux",
+        "source": "other-project-run"
+      },
+      "result": "denied",
+      "receipt_seq": null
+    },
+    {
+      "context": {
+        "actor": "linux-reviewer",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": "mission/check-guide#pass-linux-reviewer",
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "undated",
+      "ref": "observation/undated",
+      "expected": 0,
+      "effective": null,
+      "reported": null,
+      "body": {
+        "platform": "linux",
+        "source": "linux-run"
+      },
+      "result": "committed",
+      "receipt_seq": 10
+    },
+    {
+      "context": {
+        "actor": "owner",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": null,
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "narrow",
+      "ref": "claim/linux",
+      "expected": 1,
+      "effective": 10,
+      "reported": 34,
+      "body": {
+        "platform": "linux",
+        "proposition": "guide.first-example",
+        "stance": "works",
+        "evidence": [
+          {
+            "ref": "observation/linux#r1",
+            "relation": "supports"
+          },
+          {
+            "ref": "observation/summarized#r1",
+            "relation": "supports"
+          }
+        ],
+        "state": "proposed"
+      },
+      "result": "committed",
+      "receipt_seq": 11
+    },
+    {
+      "context": {
+        "actor": "linux-reviewer",
+        "project": "guide",
+        "grant_until": 90,
+        "producing_pass": "mission/check-guide#pass-linux-reviewer",
+        "read_sources": [
+          "linux-run",
+          "linux-summary",
+          "mac-run",
+          "mac-correction"
+        ]
+      },
+      "operation_id": "unavailable-source",
+      "ref": "observation/absent",
+      "expected": 0,
+      "effective": 10,
+      "reported": 12,
+      "body": {
+        "platform": "linux",
+        "source": "missing"
+      },
+      "result": "denied",
+      "receipt_seq": null
+    }
+  ],
+  "profiles": {
+    "owner": {
+      "projects": [
+        "guide"
+      ],
+      "claims": [
+        "claim/linux#r1",
+        "claim/linux#r2",
+        "claim/mac#r1",
+        "claim/mac#r2",
+        "claim/other#r1",
+        "claim/other#r2"
+      ],
+      "read": [
+        "linux-run",
+        "linux-summary",
+        "mac-run",
+        "mac-correction"
+      ],
+      "expires": {},
+      "send": [
+        {
+          "field": "assertion",
+          "recipient": "editor-model",
+          "purpose": "guide check",
+          "revision": "894c5729b0911b9e06ca8a0a34a22c2502027ee08a9372c85fbc9c147564c97a",
+          "until": 60,
+          "project": "guide",
+          "ref": "trail/linux-run",
+          "locator": "exit"
+        },
+        {
+          "field": "assertion",
+          "recipient": "editor-model",
+          "purpose": "guide check",
+          "revision": "3a14a62896b4b14137da39eac0c0f747ecbdefb4efb6a1a348c67562d81a7d00",
+          "until": 60,
+          "project": "guide",
+          "ref": "trail/linux-summary",
+          "locator": "summary"
+        }
+      ],
+      "assertionGrants": [
+        {
+          "project": "guide",
+          "ref": "claim/linux#r2",
+          "field": "assertion",
+          "recipient": "editor-model",
+          "purpose": "guide check",
+          "until": 60
+        }
+      ]
+    },
+    "phone": {
+      "projects": [
+        "guide"
+      ],
+      "claims": [
+        "claim/linux#r1",
+        "claim/linux#r2",
+        "claim/mac#r1",
+        "claim/mac#r2",
+        "claim/other#r1",
+        "claim/other#r2"
+      ],
+      "read": [
+        "linux-run",
+        "linux-summary",
+        "mac-run",
+        "mac-correction"
+      ],
+      "expires": {
+        "mac-run": 49
+      }
+    },
+    "reader": {
+      "projects": [
+        "guide"
+      ],
+      "claims": [
+        "claim/linux#r1",
+        "claim/linux#r2",
+        "claim/mac#r1",
+        "claim/mac#r2",
+        "claim/other#r1",
+        "claim/other#r2"
+      ],
+      "read": [
+        "linux-summary"
+      ],
+      "expires": {}
+    }
+  },
+  "cases": [
+    {
+      "label": "Before the update a broad claim and a platform-specific challenge coexist",
+      "query": {
+        "project": "guide",
+        "reader": "owner",
+        "platform": "mac",
+        "proposition": "guide.first-example",
+        "known": 5,
+        "effective": 20,
+        "now": 40
+      },
+      "expected": {
+        "state": "attributed",
+        "assertions": [
+          {
+            "ref": "claim/linux#r1",
+            "actor": "owner",
+            "stance": "works",
+            "originals": 1,
+            "state": "proposed",
+            "witnesses": [
+              {
+                "pin": [
+                  "trail/linux-run",
+                  "894c5729b0911b9e06ca8a0a34a22c2502027ee08a9372c85fbc9c147564c97a",
+                  "exit"
+                ],
+                "relations": [
+                  "supports"
+                ]
+              }
+            ]
+          },
+          {
+            "ref": "claim/mac#r1",
+            "actor": "editor",
+            "stance": "fails",
+            "originals": 1,
+            "state": "proposed",
+            "witnesses": [
+              {
+                "pin": [
+                  "trail/mac-run",
+                  "ec65efb7987dabb3e80afb95cc56ec7d2583677ea5370500b3ff6546a9551102",
+                  "exit"
+                ],
+                "relations": [
+                  "supports"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "The later recorded mac correction is effective for the original release",
+      "query": {
+        "project": "guide",
+        "reader": "owner",
+        "platform": "mac",
+        "proposition": "guide.first-example",
+        "known": 11,
+        "effective": 20,
+        "now": 40
+      },
+      "expected": {
+        "state": "attributed",
+        "assertions": [
+          {
+            "ref": "claim/mac#r2",
+            "actor": "editor",
+            "stance": "works",
+            "originals": 2,
+            "state": "proposed",
+            "witnesses": [
+              {
+                "pin": [
+                  "trail/mac-correction",
+                  "6eba802b8eef4c2c0a47e5264a0931bcb3c745c589f7c5c882fb69661f193b45",
+                  "release"
+                ],
+                "relations": [
+                  "supports"
+                ]
+              },
+              {
+                "pin": [
+                  "trail/mac-run",
+                  "ec65efb7987dabb3e80afb95cc56ec7d2583677ea5370500b3ff6546a9551102",
+                  "exit"
+                ],
+                "relations": [
+                  "challenges"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "The scoped Linux report and its derivative share one original witness",
+      "query": {
+        "project": "guide",
+        "reader": "owner",
+        "platform": "linux",
+        "proposition": "guide.first-example",
+        "known": 11,
+        "effective": 20,
+        "now": 40
+      },
+      "expected": {
+        "state": "attributed",
+        "assertions": [
+          {
+            "ref": "claim/linux#r2",
+            "actor": "owner",
+            "stance": "works",
+            "originals": 1,
+            "state": "proposed",
+            "witnesses": [
+              {
+                "pin": [
+                  "trail/linux-run",
+                  "894c5729b0911b9e06ca8a0a34a22c2502027ee08a9372c85fbc9c147564c97a",
+                  "exit"
+                ],
+                "relations": [
+                  "supports"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "A retraction effective on day sixteen preserves what was asserted on day fifteen",
+      "query": {
+        "project": "guide",
+        "reader": "owner",
+        "platform": "mac",
+        "proposition": "guide.first-example",
+        "known": 11,
+        "effective": 15,
+        "now": 40
+      },
+      "expected": {
+        "state": "attributed",
+        "assertions": [
+          {
+            "ref": "claim/mac#r2",
+            "actor": "editor",
+            "stance": "works",
+            "originals": 2,
+            "state": "proposed",
+            "witnesses": [
+              {
+                "pin": [
+                  "trail/mac-correction",
+                  "6eba802b8eef4c2c0a47e5264a0931bcb3c745c589f7c5c882fb69661f193b45",
+                  "release"
+                ],
+                "relations": [
+                  "supports"
+                ]
+              },
+              {
+                "pin": [
+                  "trail/mac-run",
+                  "ec65efb7987dabb3e80afb95cc56ec7d2583677ea5370500b3ff6546a9551102",
+                  "exit"
+                ],
+                "relations": [
+                  "challenges"
+                ]
+              }
+            ]
+          },
+          {
+            "ref": "claim/other#r1",
+            "actor": "tester",
+            "stance": "fails",
+            "originals": 1,
+            "state": "proposed",
+            "witnesses": [
+              {
+                "pin": [
+                  "trail/mac-run",
+                  "ec65efb7987dabb3e80afb95cc56ec7d2583677ea5370500b3ff6546a9551102",
+                  "exit"
+                ],
+                "relations": [
+                  "supports"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "A read predating the release returns unknown",
+      "query": {
+        "project": "guide",
+        "reader": "owner",
+        "platform": "mac",
+        "proposition": "guide.first-example",
+        "known": 11,
+        "effective": 9,
+        "now": 40
+      },
+      "expected": {
+        "state": "unknown",
+        "assertions": []
+      }
+    },
+    {
+      "label": "Offline phone before expiry can see the two opposing source relations",
+      "query": {
+        "project": "guide",
+        "reader": "phone",
+        "platform": "mac",
+        "proposition": "guide.first-example",
+        "known": 11,
+        "effective": 20,
+        "now": 45
+      },
+      "expected": {
+        "state": "attributed",
+        "assertions": [
+          {
+            "ref": "claim/mac#r2",
+            "actor": "editor",
+            "stance": "works",
+            "originals": 2,
+            "state": "proposed",
+            "witnesses": [
+              {
+                "pin": [
+                  "trail/mac-correction",
+                  "6eba802b8eef4c2c0a47e5264a0931bcb3c745c589f7c5c882fb69661f193b45",
+                  "release"
+                ],
+                "relations": [
+                  "supports"
+                ]
+              },
+              {
+                "pin": [
+                  "trail/mac-run",
+                  "ec65efb7987dabb3e80afb95cc56ec7d2583677ea5370500b3ff6546a9551102",
+                  "exit"
+                ],
+                "relations": [
+                  "challenges"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "Offline phone refreshing after expiry cannot use the old authorization",
+      "query": {
+        "project": "guide",
+        "reader": "phone",
+        "platform": "mac",
+        "proposition": "guide.first-example",
+        "known": 11,
+        "effective": 20,
+        "now": 50
+      },
+      "expected": {
+        "state": "unknown",
+        "assertions": []
+      }
+    },
+    {
+      "label": "Access to only a summary cannot expose its root",
+      "query": {
+        "project": "guide",
+        "reader": "reader",
+        "platform": "linux",
+        "proposition": "guide.first-example",
+        "known": 11,
+        "effective": 20,
+        "now": 40
+      },
+      "expected": {
+        "state": "unknown",
+        "assertions": []
+      }
+    },
+    {
+      "label": "Similar content in another project is not evidence",
+      "query": {
+        "project": "unrelated",
+        "reader": "owner",
+        "platform": "mac",
+        "proposition": "guide.first-example",
+        "known": 11,
+        "effective": 20,
+        "now": 40
+      },
+      "expected": {
+        "state": "unknown",
+        "assertions": []
+      }
+    },
+    {
+      "label": "Read alone cannot send to a different recipient",
+      "query": {
+        "project": "guide",
+        "reader": "owner",
+        "platform": "linux",
+        "proposition": "guide.first-example",
+        "known": 11,
+        "effective": 20,
+        "now": 40,
+        "sendTo": "other-model",
+        "purpose": "guide check"
+      },
+      "expected": {
+        "state": "unknown",
+        "assertions": []
+      }
+    },
+    {
+      "label": "Explicit both claim and source grants can send the selected assertion",
+      "query": {
+        "project": "guide",
+        "reader": "owner",
+        "platform": "linux",
+        "proposition": "guide.first-example",
+        "known": 11,
+        "effective": 20,
+        "now": 40,
+        "sendTo": "editor-model",
+        "purpose": "guide check"
+      },
+      "expected": {
+        "state": "attributed",
+        "assertions": [
+          {
+            "ref": "claim/linux#r2",
+            "stance": "works"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Expired disclosure clears a historical selection",
+      "query": {
+        "project": "guide",
+        "reader": "owner",
+        "platform": "linux",
+        "proposition": "guide.first-example",
+        "known": 11,
+        "effective": 20,
+        "now": 60,
+        "sendTo": "editor-model",
+        "purpose": "guide check"
+      },
+      "expected": {
+        "state": "unknown",
+        "assertions": []
+      }
+    },
+    {
+      "label": "A different purpose requires its own authority",
+      "query": {
+        "project": "guide",
+        "reader": "owner",
+        "platform": "linux",
+        "proposition": "guide.first-example",
+        "known": 11,
+        "effective": 20,
+        "now": 40,
+        "sendTo": "editor-model",
+        "purpose": "training"
+      },
+      "expected": {
+        "state": "unknown",
+        "assertions": []
+      }
+    }
+  ]
+}
