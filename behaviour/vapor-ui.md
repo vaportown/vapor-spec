@@ -408,3 +408,33 @@ The project palette MUST start with a colour distinct from status and provider c
 - source: owner 2026-12-10
 - applies: ui, mac, ios, tui, web
 - evidence: test
+
+## Personal updates and saved selections
+
+spec[ui.copy.replay-independent]
+When a shipped view changes, Vapor SHOULD preserve compatible personal edits to components whose identity and binding still agree.
+- status: proposed
+- source: decisions/0510-personal-view-updates-and-selection-sources.md
+- applies: core, ui
+- evidence: test
+
+spec[ui.copy.conflict-keeps-revision]
+If a personal edit conflicts with a shipped change, Vapor MUST keep the last working personal layout until the person resolves the conflict. Its data and actions remain subject to current grants.
+- status: proposed
+- source: decisions/0510-personal-view-updates-and-selection-sources.md
+- applies: core, ui
+- evidence: test, journey
+
+spec[ui.selection.exact-source]
+Opening a saved selection MUST resolve the captured personal view, source records and data revision under the viewer's current access. A hidden source MUST appear identical to an unknown source to an agent or plugin.
+- status: proposed
+- source: decisions/0510-personal-view-updates-and-selection-sources.md
+- applies: core, ui
+- evidence: test, journey
+
+spec[ui.selection.semantic-targets]
+A saved selection of several view elements MUST identify the selected elements and their records across changes of viewport or row order.
+- status: proposed
+- source: decisions/0510-personal-view-updates-and-selection-sources.md
+- applies: ui, mac, ios, tui, web
+- evidence: test, journey
