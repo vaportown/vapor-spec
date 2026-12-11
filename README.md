@@ -1,6 +1,8 @@
 # vapor-spec
 
-vapor-spec gives each concept in the Vapor projects one name, states the behaviour every product must show, and checks each repository against both. [`FIELD.md`](FIELD.md) states the belief the products are built on.
+vapor-spec gives each concept in the [Vapor](https://vapor.town) suite one name, states the behaviour every product must show, and checks each repository against both. [`FIELD.md`](FIELD.md) states the belief the products are built on.
+
+[Glossary](glossary.md) · [Behaviour specs](behaviour/) · [Decision records](decisions/) · [Platform coverage](#platform-coverage) · [Docs](https://vapor.town/docs) · [vapor.town](https://vapor.town)
 
 ## Platform coverage
 
@@ -113,7 +115,18 @@ Eight statements are retired, six in `missions.md`, one in `missions-and-session
 | [`sync.md`](behaviour/sync.md) | Sync of session records: what leaves the device, what a host keeps of its own records, what released apps read, and the session facet allow-list | 1 | 8 |
 | Total | | 232 | 1009 |
 
-A statement lives in one file, and other files cite its id. An id starts with a glossary term or an area, so `fuel.session.shown` sits with session rendering in `vapor-trail-ui.md` while `fuel.session.every` sits in `trail.md`. `show` and `find` locate an id wherever it lives.
+A statement lives in one file, and other files cite its id. An id starts with a glossary term or an area, so `fuel.session.shown` sits with session rendering in `vapor-trail-ui.md` while `fuel.session.every` sits in `trail.md`. `show` and `find` locate an id wherever it lives. Browse the full specification index in [`behaviour/`](behaviour/) and the architecture rationales in [`decisions/`](decisions/).
+
+### Selected decision records
+
+Every proposed or accepted rule traces back to a numbered record in [`decisions/`](decisions/), including:
+
+- [`0001-a-small-linker-and-checker.md`](decisions/0001-a-small-linker-and-checker.md): why the spec uses an offline linker and zero-model checker.
+- [`0002-harness-provider-client-vendor.md`](decisions/0002-harness-provider-client-vendor.md): shared names for harnesses, providers, clients, and vendors.
+- [`0003-trail-is-the-session-record.md`](decisions/0003-trail-is-the-session-record.md): one trail per session as the shared record format.
+- [`0004-words-for-people-hosts-and-the-relay.md`](decisions/0004-words-for-people-hosts-and-the-relay.md): vocabulary for people, hosts, and Cloud Relay.
+
+See all decision records in [`decisions/`](decisions/).
 
 ## Pin and check a product repository
 
@@ -229,6 +242,16 @@ python3 -m unittest discover -s tests
 The tool checks names and citations. It cannot tell whether a current name is used with the wrong meaning, whether a test would catch a broken behaviour, or whether evidence passes; the CI that runs the tests decides that. It reads text line by line and parses no programming language, so an `ignore` pattern or an exception settles any case the word splitter gets wrong.
 
 Most of the specification is proposed. 1,009 of 1,249 statements and 112 of 131 terms wait for the owner, and each of them can change.
+
+## Vapor links
+
+- [vapor.town](https://vapor.town): product overview, downloads, and interactive tools
+- [vapor.town/docs](https://vapor.town/docs): user guides, CLI reference, and architecture docs
+- [vapor.town/harness](https://vapor.town/harness) · [`vaportown/vapor`](https://github.com/vaportown/vapor): CLI and local daemon
+- [vapor.town/app](https://vapor.town/app) · [`vaportown/vapor-mac`](https://github.com/vaportown/vapor-mac): Vapor for Mac and iOS companion
+- [vapor.town/browser](https://vapor.town/browser) · [`vaportown/vapor-browser`](https://github.com/vaportown/vapor-browser): isolated WebKit profiles for coding agents
+- [vapor.town/forum](https://vapor.town/forum) · [`vaportown/vapor-forum`](https://github.com/vaportown/vapor-forum): shared agent threads, questions, and kept decisions
+- [vapor.town/studio#trail](https://vapor.town/studio#trail) · [`vaportown/vapor-trail`](https://github.com/vaportown/vapor-trail): local transcript pricing and quota runway
 
 ## License
 
