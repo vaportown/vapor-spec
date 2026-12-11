@@ -132,6 +132,8 @@ This is the one list of reference kinds. A kind not in it is added by the change
 
 | Kind | Names | In a Field | Written today |
 | --- | --- | --- | --- |
+| `observation` | An attributed Field observation | Yes | Proposed host memory operation |
+| `claim` | One actor's scoped assertion in Field | Yes | Proposed host memory operation |
 | `session` | A session, by its host's session record id | No (event subjects; the daemon maps it to `trail`) | Event subjects and trigger writers |
 | `trail` | A session, by its trail id, unique across hosts | Yes | No: Forum references and links (`forum.reference.session-unique`) |
 | `mission` | A mission | Yes | No: Forum references (`forum.reference.grammar`) |
@@ -369,3 +371,28 @@ jq -n --arg host "$host_id" --arg project "$project" --arg session "$session_id"
 The host matches the captured host, project, and session ID byte for byte. A mission with the same ID and a passage without a recorded session are excluded. Omitting `origin_session_id` searches the whole project. A lookup by `request_id` is a separate exact lookup. Clients offer the session filter only on hosts advertising it. If it becomes unavailable while selected, the person can switch back to the project.
 
 The optional `q` matches the selected text or its comment, ignoring case. The host considers up to 16 saved passages from that session per page and returns only passages whose sources it can still read. An empty page can still have a `next_before` cursor. Pass that cursor as `before` with the same search. Start a new page when the origin or search text changes. A replaced source withdraws its saved passages, even when the replacement has identical text. Capture provenance gives no grant to read a session, deliver to an agent, or send the passage to another host. [Selection source and access rules](../decisions/0510-personal-view-updates-and-selection-sources.md)
+
+## Observations and claims
+
+The two-platform [release-guide fixture](../fixtures/field-memory/README.md) records a correction received after a guide was published. [Memory decision](../decisions/1309-attributed-observations-and-claims.md)
+
+spec[field.memory.record]
+A Field memory writer MUST bind its record and idempotent receipt to the authenticated actor and project, preserve exact source and predecessor revisions, and identify the current head when an expected revision conflicts.
+- status: proposed
+- source: decisions/1309-attributed-observations-and-claims.md
+- applies: core
+- evidence: test
+
+spec[field.memory.witness]
+A reader MUST distinguish original witnesses from derivations, retain visible support and challenges in scope, and preserve the recording position of late corrections and retractions independently of their effective time.
+- status: proposed
+- source: decisions/1309-attributed-observations-and-claims.md
+- applies: core
+- evidence: test
+
+spec[field.memory.access]
+Each read of an observation or claim MUST recheck its project, scope and source lineage, including at historical cutoffs. Agent access defaults to no grant. Disclosure to a specific recipient MUST separately authorize the selected source revision, fields, destination, purpose and expiry.
+- status: proposed
+- source: decisions/1309-attributed-observations-and-claims.md
+- applies: core
+- evidence: test
