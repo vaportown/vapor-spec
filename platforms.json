@@ -948,6 +948,27 @@
       "runner": "windows-2025"
     },
     {
+      "id": "windows-session-cli",
+      "kind": "runtime",
+      "features": [
+        "host"
+      ],
+      "platforms": [
+        "windows-x64"
+      ],
+      "detail": "On Windows Server 2025 x86-64, the compiled Vapor CLI and its adjacent network helper listed a synthetic session through the daemon’s loopback HTTP server. The correct bearer returned the session ID. Requests with a missing or incorrect bearer each received HTTP 401.",
+      "repo": "vapor",
+      "sha": "ad589275fefc7fe3b6062199a4b5e04d97f28dc7",
+      "job": 149813223542,
+      "run": 48734912486,
+      "name": "windows / Shared Rust behaviors on Windows x86-64",
+      "runner": "windows-2025",
+      "steps": [
+        "Build and start the Windows CLI and daemon version commands",
+        "Read an authenticated session with the Windows CLI and daemon HTTP server"
+      ]
+    },
+    {
       "id": "android-sdk-app-process",
       "kind": "emulator",
       "features": [
