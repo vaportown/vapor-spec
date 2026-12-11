@@ -277,6 +277,32 @@
         "android",
         "android-emu"
       ]
+    },
+    "chapter-reader": {
+      "name": "Read session chapters and turn summaries",
+      "requested": [
+        "mac",
+        "ios",
+        "ios-sim",
+        "linux-gnu",
+        "windows-x64",
+        "windows-arm",
+        "android",
+        "android-emu"
+      ]
+    },
+    "semantic-history": {
+      "name": "Find prompt history by meaning on an authorized host",
+      "requested": [
+        "mac",
+        "ios",
+        "ios-sim",
+        "linux-gnu",
+        "windows-x64",
+        "windows-arm",
+        "android",
+        "android-emu"
+      ]
     }
   },
   "evidence": [
@@ -432,13 +458,19 @@
       ],
       "features": [
         "desktop",
-        "menu"
+        "menu",
+        "composer-history",
+        "draft-recovery",
+        "preview",
+        "chapter-reader",
+        "semantic-history"
       ],
-      "detail": "Signed Mac app distributed as a disk image.",
+      "detail": "The signed Apple silicon app ships recoverable drafts, selected local media and text previews, and prompt history. Chapters require a direct local host advertising history-chapters-v1. Optional semantic search requires history-hybrid-v1 and a separately installed, verified on-device model. Vapor 0.7.14 provides both host capabilities.",
       "repo": "vapor-mac",
-      "tag": "v0.14.8",
+      "tag": "v0.14.13",
       "assets": [
         "Vapor-{version}-macos.dmg",
+        "Vapor-{version}-macos.zip",
         "SHA256SUMS"
       ]
     },
