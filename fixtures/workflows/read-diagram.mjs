@@ -1,6 +1,6 @@
 // Independent consumer of the admitted fixture corpus. It never imports a package member as code.
 import { createHash } from "node:crypto";
-import { lstatSync, readFileSync } from "node:fs";
+import { closeSync, constants, fstatSync, lstatSync, openSync, readSync } from "node:fs";
 import { join } from "node:path";
 import { deepStrictEqual, ok } from "node:assert";
 
@@ -9,21 +9,43 @@ const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 function pinned(folder, name, expected) {
   ok(/^[a-z][a-z0-9-]{0,47}\.(?:toml|json|js|txt)$/.test(name));
   const path = join(folder, name);
-  const info = lstatSync(path);
-  ok(info.isFile() && info.size <= 32768);
-  const bytes = readFileSync(path);
-  deepStrictEqual(sha256(bytes), expected);
-  return bytes;
+  const fd = openSync(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+  try {
+    const info = fstatSync(fd);
+    ok(info.isFile() && info.size <= 32768);
+    const buffer = Buffer.alloc(32769);
+    let offset = 0;
+    while (offset < buffer.length) {
+      const count = readSync(fd, buffer, offset, buffer.length - offset, null);
+      if (count === 0) break;
+      offset += count;
+    }
+    ok(offset <= 32768);
+    const bytes = buffer.subarray(0, offset);
+    deepStrictEqual(sha256(bytes), expected);
+    return bytes;
+  } finally {
+    closeSync(fd);
+  }
 }
 
 export function diagram(folder, pin) {
-  const manifest = JSON.parse(pinned(folder, "manifest.json", pin));
+  ok(lstatSync(folder).isDirectory());
+  const rawManifest = pinned(folder, "manifest.json", pin);
+  const manifest = JSON.parse(rawManifest);
+  let totalBytes = rawManifest.length;
+  const memberBytes = (entry) => {
+    const bytes = pinned(folder, entry.path, entry.sha256);
+    totalBytes += bytes.length;
+    ok(totalBytes <= 98304);
+    return bytes;
+  };
   deepStrictEqual(manifest.format, "vapor-workflow/1");
   ok(manifest.dependencies.length <= 4);
-  pinned(folder, manifest.examples.path, manifest.examples.sha256);
-  for (const member of manifest.dependencies) pinned(folder, member.path, member.sha256);
+  memberBytes(manifest.examples);
+  for (const member of manifest.dependencies) memberBytes(member);
   const member = manifest.definition;
-  const source = new TextDecoder("utf-8", { fatal: true }).decode(pinned(folder, member.path, member.sha256));
+  const source = new TextDecoder("utf-8", { fatal: true }).decode(memberBytes(member));
   const definition = member.path.endsWith(".toml") ? Bun.TOML.parse(source) : JSON.parse(source);
   ok(definition.steps.length <= 64);
   const edges = [];

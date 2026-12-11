@@ -178,6 +178,14 @@ class WorkflowFixtures(unittest.TestCase):
         member.unlink()
         member.symlink_to(ROOT / "release-guide/diagram.json")
         self.check_reason(lambda: preview.load(folder, PINS["release-guide"]), "member_unavailable", "diagram.json")
+        command = ["bun", str(ROOT / "read-diagram.mjs"), str(folder), PINS["release-guide"]]
+        self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
+        member.unlink()
+        member.write_bytes(b"x" * 32769)
+        self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
+        root_link = self.temp / "root-link"
+        root_link.symlink_to(ROOT / "release-guide", target_is_directory=True)
+        self.assertNotEqual(subprocess.run([*command[:2], str(root_link), command[-1]], capture_output=True).returncode, 0)
         meta = folder / "manifest.json"
         manifest = json.loads(meta.read_bytes())
         manifest["dependencies"][0]["path"] = "../release-guide/diagram.json"

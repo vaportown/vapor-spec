@@ -49,10 +49,10 @@ A `dynamic` leaf marks work whose next steps can be discovered only during a run
 
 ## Conformance
 
-Python 3.11 or later runs the validating reader. Bun runs a separate diagram consumer for the admitted local corpus, including TOML. Neither imports the vendored scheduler. From the repository root, run the fixture tests.
+Python 3.11 or later runs the validating reader. Bun runs a separate diagram consumer for the admitted local corpus, including TOML. Run this comparison in a caller-owned directory whose path and parent directories remain stable. The consumer opens each regular file once, rejects symlinks, and bounds its descriptor read. Neither imports the vendored scheduler. From the repository root, run the fixture tests.
 
 ```sh
 python3 -B -m unittest discover -s fixtures/workflows -v
 ```
 
-The tests compare both complete outputs and all six pinned example traces. They check a localized source edit, a stale reference, a missing disclosure, a changed digest, malformed input, an oversized graph, an opaque branch, and a symlinked member. These are reference fixtures for package authors and renderer implementers. Host isolation, authenticating a publisher, registry discovery, installing a project seed, and running an adopted Mission have separate product qualification.
+The standard repository test discovery includes this suite on Python 3.11 or later. The protected Python 3.14 job provisions Bun 1.3.14. The tests compare both complete outputs and all six pinned example traces. They check a localized source edit, a stale reference, a missing disclosure, a changed digest, malformed input, an oversized graph, an opaque branch, and a symlinked member. These are reference fixtures for package authors and renderer implementers. Host isolation, authenticating a publisher, registry discovery, installing a project seed, and running an adopted Mission have separate product qualification.
