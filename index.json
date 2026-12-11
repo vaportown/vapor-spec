@@ -27328,6 +27328,28 @@
       "version": 1,
       "was": []
     },
+    "ui.copy.conflict-keeps-revision": {
+      "applies": [
+        "core",
+        "ui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/vapor-ui.md",
+      "hash": "sha256:2a4d72f84eaad974a215734aa09608ad18af2b71fb31a326d78ee3b2e52837a6",
+      "line": 421,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0510-personal-view-updates-and-selection-sources.md",
+      "status": "proposed",
+      "text": "If a personal edit conflicts with a shipped change, Vapor MUST keep the last working personal layout until the person resolves the conflict. Its data and actions remain subject to current grants.",
+      "version": 1,
+      "was": []
+    },
     "ui.copy.own": {
       "applies": [
         "core",
@@ -27346,6 +27368,27 @@
       "source": "decisions/0504-fixed-shell-and-composed-regions.md",
       "status": "proposed",
       "text": "Editing a shipped region or page MUST make the person's own copy, and a later release MUST NOT overwrite that copy.",
+      "version": 1,
+      "was": []
+    },
+    "ui.copy.replay-independent": {
+      "applies": [
+        "core",
+        "ui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-ui.md",
+      "hash": "sha256:b10b2cfe2dd26f794cf3b16fab403cb3e19e65f3caee978e480b3e6824de9c1a",
+      "line": 414,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0510-personal-view-updates-and-selection-sources.md",
+      "status": "proposed",
+      "text": "When a shipped view changes, Vapor SHOULD preserve compatible personal edits to components whose identity and binding still agree.",
       "version": 1,
       "was": []
     },
@@ -28167,6 +28210,53 @@
       "source": "decisions/1206-search-agent-output.md",
       "status": "proposed",
       "text": "The Vapor app MUST offer a search screen over sessions, turns, and Forum posts that opens a hit beside the grid and shows how much of the index its results cover.",
+      "version": 1,
+      "was": []
+    },
+    "ui.selection.exact-source": {
+      "applies": [
+        "core",
+        "ui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/vapor-ui.md",
+      "hash": "sha256:2866a8626fc8e79f0f2fb1a3858f40a26e1b556a5398b2de1db034c46463ccc3",
+      "line": 428,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0510-personal-view-updates-and-selection-sources.md",
+      "status": "proposed",
+      "text": "Opening a saved selection MUST resolve the captured personal view, source records and data revision under the viewer's current access. If the source is unavailable, Vapor MUST show that state.",
+      "version": 1,
+      "was": []
+    },
+    "ui.selection.semantic-targets": {
+      "applies": [
+        "ui",
+        "mac",
+        "ios",
+        "tui",
+        "web"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/vapor-ui.md",
+      "hash": "sha256:b3e3dd3f1694612f50ba2d192762b17911760baf471980a117dd61da0814d2de",
+      "line": 435,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0510-personal-view-updates-and-selection-sources.md",
+      "status": "proposed",
+      "text": "A saved selection of several view elements MUST identify the selected elements and their records across changes of viewport or row order.",
       "version": 1,
       "was": []
     },
