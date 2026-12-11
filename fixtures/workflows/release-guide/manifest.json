@@ -1,0 +1,33 @@
+{
+  "format": "vapor-workflow/1",
+  "id": "vapor-examples/release-guide",
+  "adoption": "standing",
+  "definition": {
+    "path": "definition.json",
+    "sha256": "91cdd736c2bc5728ff13e74d7f79bd90874ba9ceb9667740f6d47c972d33255e"
+  },
+  "dependencies": [
+    {
+      "path": "diagram.json",
+      "sha256": "75ce8334dc614afedbf5b846d02e16a34e554df189404c2dbf1be17f208fb80d",
+      "origin": {
+        "repository": "https://github.com/vaportown/vapor-diagrams",
+        "revision": "fc2dfebcc6308a9178d0d678798b729f803c483b",
+        "path": "examples/systems/release-guide.json"
+      }
+    },
+    {
+      "path": "license.txt",
+      "sha256": "233186cc7cdaaac5bd0033cf838d179a262d30075f21ee4d56742d8a507c9986",
+      "origin": {
+        "repository": "https://github.com/vaportown/vapor-diagrams",
+        "revision": "fc2dfebcc6308a9178d0d678798b729f803c483b",
+        "path": "LICENSE"
+      }
+    }
+  ],
+  "examples": {
+    "path": "examples.json",
+    "sha256": "224f5f56b3dd89be513b241c63db86a11193eaa02ca42a12599c41fd45009bb1"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "vapor-workflow/1",
+  "id": "vapor-examples/software-handoff",
+  "adoption": "case",
+  "definition": {
+    "path": "definition.json",
+    "sha256": "4432724b167d6f4419a387a9943288adf50c7afd2379e185d5b5fb1da4960f2f"
+  },
+  "dependencies": [
+    {
+      "path": "diagram.json",
+      "sha256": "7a47731b89299f9b6ec0ffbe2302d7e75d1a151d5ae9b51019d14d41b8c19c02",
+      "origin": {
+        "repository": "https://github.com/vaportown/vapor-diagrams",
+        "revision": "fc2dfebcc6308a9178d0d678798b729f803c483b",
+        "path": "examples/systems/dependency-gate.json"
+      }
+    },
+    {
+      "path": "scheduler.js",
+      "sha256": "5eae506887137aa127ca0b7782d86da5f83d2d9d48e795f881310355d29036ac",
+      "origin": {
+        "repository": "https://github.com/vaportown/vapor",
+        "revision": "95c5588dc48d8db1c47018914e1b52029649c55a",
+        "path": "crates/vapor-program/tests/programs/tasks/t12_scheduler.js"
+      }
+    },
+    {
+      "path": "license.txt",
+      "sha256": "233186cc7cdaaac5bd0033cf838d179a262d30075f21ee4d56742d8a507c9986",
+      "origin": {
+        "repository": "https://github.com/vaportown/vapor-diagrams",
+        "revision": "fc2dfebcc6308a9178d0d678798b729f803c483b",
+        "path": "LICENSE"
+      }
+    },
+    {
+      "path": "scheduler-license.txt",
+      "sha256": "e3a1742fc2518a630d859fb37d94d02554055440cdbef3452fb7dd735eaa4eb0",
+      "origin": {
+        "repository": "https://github.com/vaportown/vapor",
+        "revision": "95c5588dc48d8db1c47018914e1b52029649c55a",
+        "path": "LICENSE"
+      }
+    }
+  ],
+  "examples": {
+    "path": "examples.json",
+    "sha256": "20c788d0c851b30d46f91d60a80882d9ccf25b59241ef1e40c7eddf459d7190c"
+  }
+}

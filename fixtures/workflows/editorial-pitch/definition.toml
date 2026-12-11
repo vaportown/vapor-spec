@@ -1,0 +1,69 @@
+# The editor decides after both reviews. Titles can change without changing step IDs.
+
+[roles]
+desk = "host"
+fact-checker = "agent"
+reader = "agent"
+editor = "person"
+
+[sources]
+pitch = {title = "text", claim = "text"}
+
+[grants]
+title-to-reader = {kind = "disclose", subject = "source.pitch.title", recipient = "reader"}
+claim-to-checker = {kind = "disclose", subject = "source.pitch.claim", recipient = "fact-checker"}
+ask-editor = {kind = "effect", subject = "decision.ask@1", recipient = "editor"}
+report-to-editor = {kind = "read", subject = "step.verify.report", recipient = "editor"}
+notes-to-editor = {kind = "read", subject = "step.read.notes", recipient = "editor"}
+
+[[steps]]
+id = "receive"
+label = "Receive a pitch"
+role = "desk"
+primitive = "mailbox.entry"
+inputs = []
+outputs = {}
+after = []
+on_failure = "pause"
+wait = {kind = "event", key = "pitch.received"}
+grants = []
+effects = {}
+
+[[steps]]
+id = "verify"
+label = "Check the claim"
+role = "fact-checker"
+primitive = "mission.pass"
+inputs = ["source.pitch.claim"]
+outputs = {report = "text"}
+after = [{step = "receive", guard = {status = "ok"}}]
+on_failure = "pause"
+wait = {}
+grants = ["claim-to-checker"]
+effects = {}
+
+[[steps]]
+id = "read"
+label = "Read the title"
+role = "reader"
+primitive = "mission.pass"
+inputs = ["source.pitch.title"]
+outputs = {notes = "text"}
+after = [{step = "receive", guard = {status = "ok"}}]
+on_failure = "pause"
+wait = {}
+grants = ["title-to-reader"]
+effects = {}
+
+[[steps]]
+id = "decide"
+label = "Ask the editor"
+role = "editor"
+primitive = "mission.decision"
+inputs = ["step.verify.report", "step.read.notes"]
+outputs = {choice = "text"}
+after = [{step = "verify", guard = {status = "ok"}}, {step = "read", guard = {status = "ok"}}]
+on_failure = "pause"
+wait = {kind = "decision", key = "editor-choice"}
+grants = ["report-to-editor", "notes-to-editor", "ask-editor"]
+effects = {ask = "decision.ask@1"}

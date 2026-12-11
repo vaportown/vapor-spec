@@ -1,0 +1,122 @@
+{
+  "roles": {
+    "worker": "agent"
+  },
+  "sources": {},
+  "grants": {
+    "start-task": {
+      "kind": "effect",
+      "subject": "session.start@1",
+      "recipient": "worker"
+    }
+  },
+  "steps": [
+    {
+      "id": "build",
+      "label": "Build",
+      "role": "worker",
+      "primitive": "program.task",
+      "inputs": [],
+      "outputs": {},
+      "after": [],
+      "on_failure": "skip",
+      "wait": {
+        "kind": "program_entry",
+        "key": "task.done"
+      },
+      "grants": [
+        "start-task"
+      ],
+      "effects": {
+        "start": "session.start@1"
+      }
+    },
+    {
+      "id": "tests",
+      "label": "Test",
+      "role": "worker",
+      "primitive": "program.task",
+      "inputs": [],
+      "outputs": {},
+      "after": [
+        {
+          "step": "build",
+          "guard": {
+            "status": "ok"
+          }
+        }
+      ],
+      "on_failure": "skip",
+      "wait": {
+        "kind": "program_entry",
+        "key": "task.done"
+      },
+      "grants": [
+        "start-task"
+      ],
+      "effects": {
+        "start": "session.start@1"
+      }
+    },
+    {
+      "id": "review",
+      "label": "Review",
+      "role": "worker",
+      "primitive": "program.task",
+      "inputs": [],
+      "outputs": {},
+      "after": [
+        {
+          "step": "build",
+          "guard": {
+            "status": "ok"
+          }
+        }
+      ],
+      "on_failure": "skip",
+      "wait": {
+        "kind": "program_entry",
+        "key": "task.done"
+      },
+      "grants": [
+        "start-task"
+      ],
+      "effects": {
+        "start": "session.start@1"
+      }
+    },
+    {
+      "id": "summarize",
+      "label": "Summarize",
+      "role": "worker",
+      "primitive": "program.task",
+      "inputs": [],
+      "outputs": {},
+      "after": [
+        {
+          "step": "tests",
+          "guard": {
+            "status": "ok"
+          }
+        },
+        {
+          "step": "review",
+          "guard": {
+            "status": "ok"
+          }
+        }
+      ],
+      "on_failure": "skip",
+      "wait": {
+        "kind": "program_entry",
+        "key": "task.done"
+      },
+      "grants": [
+        "start-task"
+      ],
+      "effects": {
+        "start": "session.start@1"
+      }
+    }
+  ]
+}
