@@ -134,7 +134,7 @@ class WorkflowFixtures(unittest.TestCase):
         (dest / "diagram.json").write_bytes(b"different")
         self.check_reason(lambda: preview.load(dest, pin), "digest", "manifest.json#/dependencies/0")
         shutil.copyfile(ROOT / "release-guide/diagram.json", dest / "diagram.json")
-        for raw_case, why in [(b"{", "syntax"), (b'{"roles":1,"ro\\u006ces":2}', "duplicate"), (b" " * 32769, "size")]:
+        for raw_case, why in [(b"{", "syntax"), (b'{"roles":1,"ro\\u006ces":2}', "duplicate"), (b" " * 32769, "size"), (b"9" * 4500, "unsupported_number"), (b"1e9999", "unsupported_number")]:
             with self.subTest(why=why):
                 new = self.repin(dest, raw_case)
                 self.check_reason(lambda: preview.load(dest, new), why, "definition.json")
@@ -156,6 +156,7 @@ class WorkflowFixtures(unittest.TestCase):
         folder = self.copied()
         original = json.loads((folder / "definition.json").read_bytes())
         cases = [
+            (lambda d: d["steps"][1].update(label=chr(0xD800)), "steps/1/label"),
             (lambda d: d["steps"][1]["grants"].remove("guide-text"), "steps/1/inputs/1"),
             (lambda d: d["grants"]["guide-text"].update(kind="read"), "steps/1/inputs/1"),
             (lambda d: d["steps"][2]["after"][0]["guard"].update(equals=0), "steps/2/after/0/guard/equals"),

@@ -63,8 +63,7 @@ def names(obj, cap, loc):
 
 
 def text(value, loc, limit=160):
-    check(type(value) is str and 0 < len(value.encode("utf8")) <= limit
-          and all(ch >= " " and ch != "\x7f" for ch in value), loc)
+    check(type(value) is str and value.isprintable() and 0 < len(value.encode("utf8")) <= limit, loc)
 
 
 def read_document(raw, path):
@@ -81,9 +80,17 @@ def read_document(raw, path):
         content = raw.decode("utf8")
         if path.endswith(".toml"):
             return tomllib.loads(content)
-        def reject_constant(_):
-            raise Diagnostic("invalid", path)
-        return json.loads(content, object_pairs_hook=unique, parse_constant=reject_constant)
+        def reject_number(_):
+            raise Diagnostic("unsupported_number", path)
+
+        def integer(token):
+            check(len(token.lstrip("-")) <= 16, path, "unsupported_number")
+            number = int(token)
+            check(abs(number) <= 2**53 - 1, path, "unsupported_number")
+            return number
+
+        return json.loads(content, object_pairs_hook=unique, parse_int=integer,
+                          parse_float=reject_number, parse_constant=reject_number)
     except (UnicodeError, json.JSONDecodeError, tomllib.TOMLDecodeError, RecursionError) as error:
         raise Diagnostic("syntax", path) from error
 
