@@ -19,10 +19,11 @@ LEVELS = {
     "emulator": "Emulator run",
     "runtime": "Hosted run",
     "device": "Device run",
+    "testflight": "Internal TestFlight",
     "release": "Published",
     "deployment": "Deployed",
 }
-JOB_TYPES = {"compile", "simulator", "emulator", "runtime", "device", "deployment"}
+JOB_TYPES = {"testflight", "compile", "simulator", "emulator", "runtime", "device", "deployment"}
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 REPO = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 SHA = re.compile(r"[0-9a-f]{40}")
@@ -128,6 +129,26 @@ def validate(data):
                     "missing source symbol in " + ident)
             continue
         job_fields(proof, "name", ident)
+        if kind == "testflight":
+            product, observed = proof.get("product"), proof.get("observed")
+            require(isinstance(product, dict) and isinstance(product.get("tag"), str)
+                    and re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", product["tag"])
+                    and isinstance(product.get("sha"), str) and SHA.fullmatch(product["sha"])
+                    and type(product.get("build")) is int and product["build"] > 0,
+                    "internal TestFlight delivery requires the checked-out product tag, SHA and build in " + ident)
+            bundle_ids = ["town.vapor.ios", "town.vapor.ios.share"] if "share" in proof["features"] else ["town.vapor.ios"]
+            version_build = f"{product['tag'][1:]} ({product['build']})"
+            require(isinstance(observed, dict) and isinstance(observed.get("signer_serial"), str)
+                    and re.fullmatch(r"[0-9A-F]{2,40}", observed["signer_serial"])
+                    and observed.get("signed_bundles") == bundle_ids and observed.get("processing") == "VALID"
+                    and observed.get("team_assignment") in {"all-builds", "added"}
+                    and observed.get("team_build_row") == [version_build, "Testing"],
+                    "missing observed signed targets or processed internal Team build row in " + ident)
+            require(proof["platforms"] == ["ios"] and proof["repo"] == "vapor-mac"
+                    and type(proof.get("upload_job")) is int and proof["upload_job"] > 0
+                    and proof["upload_job"] != proof["job"]
+                    and "Wait, then add the build to the internal group" in proof["steps"],
+                    "internal TestFlight delivery requires upload and group processing receipts in " + ident)
         for target in proof["platforms"]:
             if kind == "runtime":
                 require(target in HOSTED_TARGETS.get(proof["runner"], set()),
@@ -140,7 +161,7 @@ def validate(data):
             if kind == "emulator":
                 require(target == "android-emu", "emulator evidence cannot cover " + target)
             if target in {"ios", "android"}:
-                require(kind == "device", "a build or hosted run cannot establish device execution in " + ident)
+                require(kind in {"device", "testflight"}, "a build or hosted run cannot establish device execution in " + ident)
     return data
 
 
@@ -168,6 +189,8 @@ def tier(proofs):
         return "Released"
     if kinds & {"runtime", "simulator", "emulator", "device"}:
         return "Built and tested"
+    if "testflight" in kinds:
+        return "Beta delivered"
     if "compile" in kinds:
         return "Seam kept"
     return "Unqualified"

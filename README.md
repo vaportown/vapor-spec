@@ -11,9 +11,11 @@ python3 tool/vapor_spec platforms --table --platform windows-x64
 python3 tool/vapor_spec platforms --feature mobile
 ```
 
-**Released** names a published artifact or deployment. **Built and tested** names the environment that exercised the feature. **Seam kept** records a successful compile. Source and vendor references identify available implementations or APIs. **Requested** marks a feature awaiting product evidence. **Unverified** leaves coverage open. Each link identifies the release, source or exact CI job behind the cell. A simulator build, emulator execution, and physical-device run are separate results.
+**Released** names a published artifact or deployment. **Beta delivered** records a signed upload accepted into an internal testing group. **Built and tested** names the environment that exercised the feature. **Seam kept** records a successful compile. Source and vendor references identify available implementations or APIs. **Requested** marks a feature awaiting product evidence. **Unverified** leaves coverage open. Each link identifies the release, source or exact CI job behind the cell. A simulator build, emulator execution, and physical-device run are separate results.
 
-The matrix check reads `platforms.json` offline. CI separately verifies the recorded job, commit, runner and successful steps, the named assets in the pinned and latest stable release, and referenced symbols in pinned and current product source. The [core platform ledger](https://github.com/vaportown/vapor/blob/main/scripts/platform-ledger.json) measures platform conditionals in Rust and remains the source for that code check.
+The matrix check reads `platforms.json` offline. CI separately verifies the recorded job, commit, runner and successful steps, the named assets in the pinned and latest stable release, and referenced symbols in pinned and current product source. For TestFlight, the job SHA identifies the workflow on main. The separate product tag and SHA identify the app that the workflow checked out. The inventory retains the observed app version, build, signed bundle IDs, public signer serial, processing result, and Team build row. CI verifies the tag and its project manifest after job logs expire. While the logs are available, rerun the receipt check with `python3 scripts/check-platform-evidence.py --recheck-testflight-logs`.
+
+The [core platform ledger](https://github.com/vaportown/vapor/blob/main/scripts/platform-ledger.json) measures platform conditionals in Rust and remains the source for that code check.
 
 ## What the specification holds
 
