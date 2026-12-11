@@ -12,16 +12,22 @@ class Replica:
         self.subject = subject
         self.record = record
 
-    def receive(self, record, host, issuer, audience):
+    def receive(self, record, host, issuer, audience, subject=None):
         if (host, issuer, audience) != (self.subject[0], self.subject[1], self.subject[-1]):
+            return
+        if subject is not None and subject != self.subject:
             return
         if self.record is None or record["revision"] > self.record["revision"]:
             self.record = record.copy()
+        elif self.record["revision"] == record["revision"] and self.record != record:
+            self.record = {"revision": record["revision"], "status": "conflict"}
 
     def inspect(self, now, may_discover):
         record = self.record
         if not may_discover or record is None or record["status"] == "withdrawn":
             return "hidden"
+        if record["status"] == "conflict":
+            return "unknown"
         if record["schema"] != 1 or not record["observed"] <= now < record["expires"]:
             return "unknown"
         return record["status"]
@@ -43,6 +49,9 @@ class HostCapabilityTests(unittest.TestCase):
                     if op in ("receive", "receive_as"):
                         key, *sender = args
                         replica.receive(self.pack["records"][key], *(sender or auth))
+                    elif op == "receive_for":
+                        key, other_subject = args
+                        replica.receive(self.pack["records"][key], *auth, subject=other_subject)
                     elif op == "restart":
                         replica = Replica(subject, json.loads(json.dumps(replica.record)))
                     elif op == "inspect":
