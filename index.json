@@ -20511,6 +20511,90 @@
       "version": 1,
       "was": []
     },
+    "session.progress.coverage": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/session-facts.md",
+      "hash": "sha256:a6600a590a8b248138279ab1736b4aa444f26b7938a1c634f2b8d98cfdca8db6",
+      "line": 241,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1015-observe-an-outstanding-action.md",
+      "status": "proposed",
+      "text": "Vapor MUST count known runnable time, overdue runnable time, expected person and external waits, and unknown coverage separately, scoped to the same action and monotonic clock epoch.",
+      "version": 1,
+      "was": []
+    },
+    "session.progress.due-witness": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/session-facts.md",
+      "hash": "sha256:8b58b8b5821c4956239ea2264d384326b430ed615ac051a3c48d2be4cb218c36",
+      "line": 234,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1015-observe-an-outstanding-action.md",
+      "status": "proposed",
+      "text": "Vapor MUST identify the outstanding action, attempt, expected result, applicable deadline, and source of evidence before classifying its runnable time as overdue.",
+      "version": 1,
+      "was": []
+    },
+    "session.progress.no-effect": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/session-facts.md",
+      "hash": "sha256:b135725a7b2d30d2409d86a41be82641bcffb795be848641b51307928509b5ec",
+      "line": 255,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1015-observe-an-outstanding-action.md",
+      "status": "proposed",
+      "text": "Observing an overdue action MUST NOT itself authorize an answer, another model call, a retry, or a change to session permissions.",
+      "version": 1,
+      "was": []
+    },
+    "session.progress.reconnect": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/session-facts.md",
+      "hash": "sha256:22a10c88b6dca80620404719b6ec643c52ba56aaf7509642c30517f1ac0b8363",
+      "line": 248,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1015-observe-an-outstanding-action.md",
+      "status": "proposed",
+      "text": "A reader MUST use a current observation to resume after a gap, preserve uncertainty about the missing interval, and count a repeated observation at most once.",
+      "version": 1,
+      "was": []
+    },
     "session.project.all-kept": {
       "applies": [
         "trail"

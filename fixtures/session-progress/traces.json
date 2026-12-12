@@ -1,0 +1,13 @@
+[
+  {"name":"advance exactly at deadline","class":"folder_choice","events":[[2,"admit",5],[7,"result","client_advanced"]],"expect":["completed",[5,0,0,0,0]]},
+  {"name":"written key does not advance client","class":"folder_choice","events":[[1,"admit",4],[3,"result","input_written"],[9,"watermark"],[11,"result","client_advanced"]],"expect":["completed",[4,6,0,0,0]]},
+  {"name":"authorized person wait pauses remaining allowance","class":"follow_up","events":[[2,"admit",5],[5,"wait_person"],[25,"resume"],[29,"result","turn_started"]],"expect":["completed",[5,2,20,0,0]]},
+  {"name":"external wait ends on time","class":"tool_call","events":[[0,"admit",8],[2,"wait_external",50],[30,"resume"],[33,"result","tool_returned"]],"expect":["completed",[5,0,0,28,0]]},
+  {"name":"past external deadline responsibility is unknown","class":"tool_call","events":[[0,"admit",8],[2,"wait_external",9],[15,"watermark"],[21,"snapshot_runnable",4],[29,"result","tool_returned"]],"expect":["completed",[6,4,0,7,12]]},
+  {"name":"disconnected across the actionable deadline","class":"follow_up","events":[[0,"admit",10],[5,"watermark"],[25,"gap"],[30,"snapshot_runnable",3],[35,"result","turn_started"]],"expect":["completed",[8,2,0,0,25]]},
+  {"name":"partial capture ends while overdue","class":"tool_call","events":[[0,"admit",10],[18,"watermark"]],"expect":["runnable",[10,8,0,0,0]]},
+  {"name":"silent compiler without a progress obligation","class":"tool_call","events":[[0,"other_signal"],[24000,"other_signal"]],"expect":["unobserved",[0,0,0,0,0]]},
+  {"name":"person wait remains expected through retirement","class":"folder_choice","events":[[3,"admit",4],[3,"wait_person"],[26,"retire"],[99,"watermark"]],"expect":["retired",[0,0,23,0,0]]},
+  {"name":"missing progress is never inferred after retirement","class":"follow_up","events":[[4,"admit",4],[5,"retire"],[6,"result","turn_started"]],"expect":["retired",[1,0,0,0,0]]},
+  {"name":"fresh person and external snapshots restore local coverage","class":"tool_call","events":[[0,"admit",6],[1,"gap"],[4,"snapshot_person",2],[7,"gap"],[9,"snapshot_external",[11,2]],[11,"resume"],[13,"result","tool_returned"]],"expect":["completed",[2,0,0,2,9]]}
+]

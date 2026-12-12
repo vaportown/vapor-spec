@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "witness": {"folder_choice": "client_advanced", "tool_call": "tool_returned", "follow_up": "turn_started"},
+  "transitions": {
+    "unobserved": {"epoch_end": "epoch_ended", "admit": "runnable"},
+    "runnable": {"epoch_end": "epoch_ended", "wait_person": "person", "wait_external": "external", "gap": "unknown", "result": "completed", "retire": "retired"},
+    "person": {"epoch_end": "epoch_ended", "resume": "runnable", "gap": "unknown", "result": "completed", "retire": "retired"},
+    "external": {"epoch_end": "epoch_ended", "resume": "runnable", "deadline_elapsed": "unknown", "gap": "unknown", "result": "completed", "retire": "retired"},
+    "unknown": {"epoch_end": "epoch_ended", "snapshot_runnable": "runnable", "snapshot_person": "person", "snapshot_external": "external", "result": "completed", "retire": "retired"},
+    "epoch_ended": {},
+    "completed": {},
+    "retired": {}
+  }
+}
