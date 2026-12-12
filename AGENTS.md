@@ -29,6 +29,12 @@ scripts/verify-repo.sh
 
 After changing the tool, also run the tests under the oldest supported Python and build the single-file tool twice to confirm the two files are identical.
 
+## Review the tool examples
+
+Install [Cumulus](https://github.com/vaportown/cumulus) to run the documentation check locally. Run `cumulus affected --since origin/main` when changing the tool or index. Use `cumulus explain cli.show.trail` to see how the lookup example follows one indexed statement. Search for unmarked references with `cumulus candidates`.
+
+Verify each affected example against the command output. Keep [the selectors](cumulus.json) and examples together, then run `cumulus check --summary`. The specification defines behaviour. Cumulus only links the examples to their sources.
+
 ## Changing the specification
 
 - Put a behaviour in `behaviour/` as a `spec[...]` entry, one idea per statement, in glossary words.
