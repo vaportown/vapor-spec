@@ -303,6 +303,39 @@
         "android",
         "android-emu"
       ]
+    },
+    "keep-awake": {
+      "name": "Keep the local computer awake while Vapor is open",
+      "requested": [
+        "mac",
+        "linux-gnu",
+        "linux-musl",
+        "linux-arm",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "host-health": {
+      "name": "Read local power, CPU, memory, disk and network measurements",
+      "requested": [
+        "mac",
+        "linux-gnu",
+        "linux-musl",
+        "linux-arm",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "setup-status": {
+      "name": "Show host setup and harness readiness during onboarding",
+      "requested": [
+        "mac",
+        "linux-gnu",
+        "linux-musl",
+        "linux-arm",
+        "windows-x64",
+        "windows-arm"
+      ]
     }
   },
   "evidence": [
@@ -615,8 +648,8 @@
       "features": [
         "rex-client"
       ],
-      "detail": "The vendor lists Mac, Windows and iPhone/iPad apps. Its page does not qualify Vapor integration or specific Windows architectures.",
-      "url": "https://www.superlogical.com/rex"
+      "detail": "The vendor offers Mac and iPhone/iPad clients. The Windows client is an alpha for enrolled testers. The Linux desktop client is in development.",
+      "url": "https://www.superlogical.com/rex/docs/installation"
     },
     {
       "id": "rex-linux",
@@ -628,8 +661,8 @@
       "features": [
         "rex-server"
       ],
-      "detail": "The vendor lists Linux and Windows servers without specifying a Linux ABI or architecture. Verify the distribution on the target before installation.",
-      "url": "https://www.superlogical.com/rex"
+      "detail": "Rex documents server installation on Linux and Windows. The server runs panes that another client can attach to. Vendor availability does not qualify a Vapor dispatch on a specific target.",
+      "url": "https://www.superlogical.com/rex/docs/installation"
     },
     {
       "id": "webview2",
@@ -1148,6 +1181,105 @@
       "runner": "macos-26",
       "steps": [
         "Build iOS companion and verify APNs configuration"
+      ]
+    },
+    {
+      "id": "mac-awake-and-setup",
+      "kind": "release",
+      "platforms": [
+        "mac"
+      ],
+      "features": [
+        "keep-awake",
+        "setup-status"
+      ],
+      "detail": "The signed Apple silicon app starts with Keep awake enabled in the menu footer. Welcome and Home show the same local setup and harness readiness. The switch controls idle system sleep while this app is open.",
+      "repo": "vapor-mac",
+      "tag": "v0.14.22",
+      "assets": [
+        "Vapor-{version}-macos.dmg",
+        "Vapor-{version}-macos.zip",
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "id": "linux-logind-keep-awake",
+      "kind": "runtime",
+      "platforms": [
+        "linux-gnu"
+      ],
+      "features": [
+        "keep-awake"
+      ],
+      "detail": "Ubuntu observed the logind idle inhibitor while Vapor held it and its release after normal and forced process exit.",
+      "repo": "vapor",
+      "sha": "1c33ff959960da7fba20ade5def1842dc232b303",
+      "run": 48898068495,
+      "job": 150381794222,
+      "name": "Fast (Linux fmt + clippy + unit + PBT + DST + budgets)",
+      "runner": "ubuntu-latest",
+      "steps": [
+        "Observe logind idle inhibition and process-death cleanup"
+      ]
+    },
+    {
+      "id": "windows-system-keep-awake",
+      "kind": "runtime",
+      "platforms": [
+        "windows-x64"
+      ],
+      "features": [
+        "keep-awake"
+      ],
+      "detail": "Windows observed the system power request while Vapor held it and its release after normal and forced process exit.",
+      "repo": "vapor",
+      "sha": "1c33ff959960da7fba20ade5def1842dc232b303",
+      "run": 48898068495,
+      "job": 150381794642,
+      "name": "windows / Shared Rust behaviors on Windows x86-64",
+      "runner": "windows-2025",
+      "steps": [
+        "Observe and release a real Windows system power request"
+      ]
+    },
+    {
+      "id": "linux-gnu-cli-host-health",
+      "kind": "runtime",
+      "platforms": [
+        "linux-gnu"
+      ],
+      "features": [
+        "host-health"
+      ],
+      "detail": "The extracted GNU archive read Linux counters and streamed a finite recording. The test compared supported gauges with independent operating system readings.",
+      "repo": "vapor",
+      "sha": "265d689f5c7188a9f6c54a8e2b56aabcbf8d6fa4",
+      "run": 48896058759,
+      "job": 150374864279,
+      "name": "Release / Build (x86_64-unknown-linux-gnu)",
+      "runner": "ubuntu-24.04",
+      "steps": [
+        "Smoke-test the packaged native binaries"
+      ]
+    },
+    {
+      "id": "windows-cli-host-health",
+      "kind": "runtime",
+      "platforms": [
+        "windows-x64"
+      ],
+      "features": [
+        "host-health"
+      ],
+      "detail": "The Windows x86-64 CLI read system measurements and checked them against independent Windows queries. Battery-only fields can be unavailable on a hosted computer.",
+      "repo": "vapor",
+      "sha": "265d689f5c7188a9f6c54a8e2b56aabcbf8d6fa4",
+      "run": 48896058759,
+      "job": 150374864218,
+      "name": "windows / Shared Rust behaviors on Windows x86-64",
+      "runner": "windows-2025",
+      "steps": [
+        "Read local host health with the Windows CLI"
       ]
     }
   ]
