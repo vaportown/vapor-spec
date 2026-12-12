@@ -1,6 +1,6 @@
 # vapor-spec
 
-vapor-spec gives each concept in the [Vapor](https://vapor.town) suite one name, states the behaviour every product must show, and checks each repository against both. [`FIELD.md`](FIELD.md) states the belief the products are built on.
+vapor-spec checks each [Vapor](https://vapor.town) repository against a shared glossary and behaviour rules. [`FIELD.md`](FIELD.md) explains the design behind the suite.
 
 [Glossary](glossary.md) · [Behaviour specs](behaviour/) · [Decision records](decisions/) · [Platform coverage](#platform-coverage) · [Docs](https://vapor.town/docs) · [vapor.town](https://vapor.town)
 
@@ -43,11 +43,18 @@ The Vapor products share words such as harness, session, trail, and fuel. They h
 - **Reasons beside the rules.** [`decisions/`](decisions) holds the decision records. Each explains why a term or a statement reads as it does and which alternatives were set aside.
 - **A check that uses no model.** The `vapor-spec` tool builds `index.json` from these files. A product repository pins a copy, cites statements from its code and tests, and runs `vapor-spec check` in CI. The tool uses no network and no model, and needs only Python 3.9 or later.
 
-[`components.json`](components.json) maps each of the 13 components to the repositories that implement it. [`FORMAT.md`](FORMAT.md) defines the exact syntax the tool accepts.
+[`components.json`](components.json) maps each component to the repositories that implement it. [`FORMAT.md`](FORMAT.md) defines the syntax the tool accepts.
+
+<!-- claim[cli.totals] -->
+Verify the index and print the term and statement totals from the spec repository root.
+
+```sh
+python3 tool/vapor_spec build --check
+```
 
 ## Look up a term or a statement
 
-Run the tool in this repository, or in any product repository that has a `.spec` directory:
+From the spec repository root, look up the rule that connects a session to its trail.
 
 ```sh
 python3 tool/vapor_spec show trail.identity.one-per-session
@@ -61,7 +68,7 @@ evidence: test
 defined at behaviour/trail.md:9
 ```
 
-`show` takes a term, a statement id, a former id, or a retired name, and prints the current entry. Three more commands search the spec:
+`show` accepts a term, a statement id, a former id, or a retired name. You can also search the spec by keyword or status.
 
 ```sh
 python3 tool/vapor_spec terms
@@ -69,7 +76,7 @@ python3 tool/vapor_spec find plan note
 python3 tool/vapor_spec status --proposed
 ```
 
-`terms` lists each term with its retired names and the synonyms it refuses. `find` searches terms and statements. `status --proposed` lists every term and statement that waits for the owner.
+`terms` lists each term with its retired names and the synonyms it refuses. `find` searches terms and statements. `status --proposed` lists the terms and statements awaiting an owner decision.
 
 ## Read the statuses
 
@@ -79,7 +86,7 @@ Every entry says who decided it. A status tells you how far to rely on an entry.
 | --- | --- | --- |
 | Term | `ruled` | The owner chose the name. A name it replaced is counted in every repository until none is left. |
 | Term | `proposed` | An agent chose the name, and the owner has not ruled on it. |
-| Statement | `accepted` | The owner stated or approved the behaviour. The source reads `owner` and a date. |
+| Statement | `accepted` | The owner stated or approved the behaviour. The source gives the owner’s decision date or links a decision record. |
 | Statement | `proposed` | A design choice that waits for the owner. The source is the decision record that explains it. |
 | Statement | `retired` | The behaviour is not required. The entry stays in its file, so its id is never used again. |
 
@@ -138,7 +145,7 @@ A statement lives in one file, and other files cite its id. An id starts with a 
 
 ### Selected decision records
 
-Every proposed or accepted rule traces back to a numbered record in [`decisions/`](decisions/), including:
+These [decision records](decisions/) explain key choices in the glossary and the tool.
 
 - [`0001-a-small-linker-and-checker.md`](decisions/0001-a-small-linker-and-checker.md): why the spec uses an offline linker and zero-model checker.
 - [`0002-harness-provider-client-vendor.md`](decisions/0002-harness-provider-client-vendor.md): shared names for harnesses, providers, clients, and vendors.
@@ -215,7 +222,8 @@ To see where the counted uses of a retired name are, run `uses`. It lists files 
 python3 vapor-spec.pyz uses
 ```
 
-`check --json` prints one object with `ok`, `exit`, `mode`, `errors`, and `report`. Each error holds its file, its line, a message, a fix, and the number of the check that failed. In a product repository the object also holds `summary`, with `pinned`, `files`, and `names`.
+<!-- claim[cli.report] -->
+`check --json` prints one object with `ok`, `exit`, `mode`, `errors`, and `report`. Each error includes `file`, `line`, `message`, `fix`, and `malformed`. When available, `detail` gives more context and `gate` identifies the failed check. A report with `mode` set to `product` also includes `summary` with `pinned`, `files`, and `names`.
 
 ## How a rename works
 
@@ -255,6 +263,8 @@ The tool lives in `tool/vapor_spec/`. `python3 tool/vapor_spec` and `python3 -m 
 ```sh
 python3 -m unittest discover -s tests
 ```
+
+[Cumulus](https://github.com/vaportown/cumulus) connects the lookup example and report fields to their [sources](cumulus.json). Run `cumulus affected --since origin/main` to find passages to review after changing the index or tool.
 
 ## Limits
 

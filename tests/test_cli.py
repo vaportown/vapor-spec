@@ -167,6 +167,24 @@ class Speed(TempDirTest):
         self.assertLess(elapsed, 5.0, "scan took %.2f s" % elapsed)
 
 
+class Readme(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            cls.readme = f.read()
+
+    def test_statement_lookup_matches_the_cli(self):
+        code, output = run(["show", "trail.identity.one-per-session"], ROOT)
+        self.assertEqual(code, 0, output)
+        self.assertIn("```text\n" + output + "```", self.readme)
+
+    def test_every_behaviour_file_has_one_row(self):
+        with open(os.path.join(ROOT, "index.json"), encoding="utf-8") as f:
+            statements = json.load(f)["statements"]
+        links = re.findall(r"^\| \[[^\]]+\]\((behaviour/[^)]+\.md)\)", self.readme, re.MULTILINE)
+        self.assertCountEqual(links, {s["file"] for s in statements.values()})
+
+
 class HouseRules(unittest.TestCase):
     """Authored files follow the writing rules and hold no machine paths."""
 

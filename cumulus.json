@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "documents": ["README.md", "FORMAT.md"],
+  "claims": {
+    "cli.totals": {
+      "statement": "A successful build --check prints term and statement totals from the index.",
+      "sources": [
+        {"path": "tool/vapor_spec/cli.py", "contains": "index.json is current: %d terms, %d statements"}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "python3 tool/vapor_spec build --check"},
+        {"path": "FORMAT.md", "quote": "vapor-spec build [--check] [--editorial]"}
+      ],
+      "terms": ["terms and statements in", "statements in the index", "terms wait for"],
+      "review": "Run python3 tool/vapor_spec build --check. Compare both totals with the lengths of terms and statements in index.json. Keep changing counts out of prose."
+    },
+    "cli.show.trail": {
+      "statement": "The lookup example shows the accepted trail rule for the trail and core components.",
+      "sources": [
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/status", "equals": "accepted"},
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/applies", "equals": ["trail", "core"]},
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/version", "equals": 1},
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/text"},
+        {"path": "tool/vapor_spec/cli.py", "contains": "sub.add_parser(\"show\","}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "python3 tool/vapor_spec show trail.identity.one-per-session"},
+        {"path": "README.md", "quote": "spec[trail.identity.one-per-session]"}
+      ],
+      "terms": ["trail.identity.one-per-session"],
+      "review": "Run python3 tool/vapor_spec show trail.identity.one-per-session and compare every line with the README output. Check the status, component order, and version against the statement."
+    },
+    "cli.report": {
+      "statement": "A product check returns a JSON summary and describes each error with its location and fix.",
+      "sources": [
+        {"path": "tool/vapor_spec/cli.py", "contains": "data[\"summary\"] = summary"},
+        {"path": "tool/vapor_spec/problems.py", "contains": "\"malformed\": self.malformed"},
+        {"path": "tool/vapor_spec/check.py", "contains": "\"files\": state.scan.files"},
+        {"path": "tests/test_cli.py", "contains": "[\"errors\", \"exit\", \"mode\", \"ok\", \"report\", \"summary\"]"}
+      ],
+      "targets": [
+        {"path": "FORMAT.md", "quote": "`check --json` always holds every item"}
+      ],
+      "terms": ["check --json"],
+      "review": "Run python3 -m unittest discover -s tests -k test_json_envelope. Compare the product response with emit and Problem.as_json, including fields omitted when a check cannot run."
+    }
+  }
+}
