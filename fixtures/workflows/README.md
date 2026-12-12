@@ -6,6 +6,12 @@ Open a pinned workflow to see who does each step, which inputs they need, and wh
 python3 preview.py release-guide 1cad9c42b556bca1b446eb54de8f2602ef2a7e3412d56d906942e0023d375626
 ```
 
+Review the declared files and their digests before sharing a workflow. The reader takes each file from the pinned manifest and rejects linked members. It leaves local data, permissions, and run output beside the package alone.
+
+    python3 preview.py release-guide 1cad9c42b556bca1b446eb54de8f2602ef2a7e3412d56d906942e0023d375626 --contents
+
+Review the source and examples for personal material before sharing them. The file list cannot tell whether a person pasted private text into an example.
+
 | Package | What the fixture qualifies | Source |
 | --- | --- | --- |
 | Check a guide after each release | Two named next wakes, including a question whose ID is unknown until the host creates it. The published guide has a separate release-binary replay with stand-ins. | [Guide definition and replay](https://github.com/vaportown/vapor-diagrams/tree/fc2dfebcc6308a9178d0d678798b729f803c483b/examples/systems#check-a-guide-after-each-release) |

@@ -448,3 +448,40 @@ In a Forum post, a complete `vapor-view-v1` block can display a key/value card o
 On Mac, a person can preview a proposed Sessions table edit from chat or Forum and choose Apply. Field annotations on Forum passages require the local person's authority. Vapor 0.7.18 stores the comment and a UTF-8 byte range against the source revision. It rereads the passage from the post and refuses agent and plugin credentials. [Mac review](https://github.com/vaportown/vapor-mac/blob/00d7eb36fc30658aec500b10abc5b392c26991d3/Sources/VaporApp/MainWindow/SessionTableProposalReview.swift) · [Field storage](https://github.com/vaportown/vapor/blob/fd189b96092e15eec403ddcae76c188988e758a5/crates/vapor-store/src/forum_quotes.rs) · [Local person check](https://github.com/vaportown/vapor/blob/fd189b96092e15eec403ddcae76c188988e758a5/crates/vapord/src/http.rs#L78-L93)
 
 Wider acceptance still needs a host-installed personal view that survives a release update and reconciles edits from independent hosts. General view proposals and selection-based agent dispatch also need end-to-end checks. Those checks cover reopening components under current source access and reviewing the recipient and excerpt before sending. [Agent proposals](../decisions/0503-agent-edits-are-proposals.md) · [Selection and update rules](../decisions/0510-personal-view-updates-and-selection-sources.md)
+
+## Action hierarchy and recovery
+
+spec[ui.action.primary]
+Each decision region MUST emphasize at most one next action. The effect, destination, and consequences of a commitment MUST be available before it is taken.
+- status: proposed
+- source: decisions/0511-action-names-and-emphasis.md
+- applies: ui, mac, ios, tui, web, browser
+- evidence: test, journey
+
+spec[ui.button.effect]
+A control MUST use a visible action name for an ambiguous, destructive, or permission-changing effect. An icon alone MAY represent a familiar low-risk action with an accessible name and a discoverable hint.
+- status: proposed
+- source: decisions/0511-action-names-and-emphasis.md
+- applies: ui, mac, ios, tui, browser, web
+- evidence: test, journey
+
+spec[ui.action.check-before-repeat]
+Checking a previous launch MUST NOT send another prompt. Repeating a send MUST be a distinct action bound to the destination the person chose.
+- status: proposed
+- source: decisions/0511-action-names-and-emphasis.md
+- applies: core, mac, ios, tui, ui
+- evidence: test, journey
+
+spec[ui.empty.next-action]
+A surface MUST distinguish first use, no matches, missing access, and a lost connection, and offer a next action available in that state.
+- status: proposed
+- source: decisions/0511-action-names-and-emphasis.md
+- applies: ui, mac, ios, tui, web, browser
+- evidence: test, journey
+
+spec[ui.journey.evidence]
+A replay MUST identify the action and observable result of each step and report missing checks. Reusing a shared render MUST preserve each journey's checks.
+- status: proposed
+- source: decisions/0511-action-names-and-emphasis.md
+- applies: ui, mac, ios, tui, web, browser
+- evidence: test, journey

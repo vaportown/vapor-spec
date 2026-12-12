@@ -134,3 +134,30 @@ Vapor MUST run plugins of the current protocol, the commands that rules run, the
 - applies: core, plugins
 - evidence: test
 - critical: yes
+
+## Publishing apps and workflows
+
+A declaration can request capabilities. The person grants them separately on each installation.
+
+spec[plugin.package.authored]
+An app or workflow package MUST contain only declared authored inputs and MUST NOT include installation data, credentials, granted permissions, or records from the Field.
+- status: proposed
+- source: decisions/1310-work-views-and-reusable-definitions.md
+- applies: plugins, core, web
+- evidence: test
+- critical: yes
+
+spec[plugin.package.preview]
+Before publication, the publisher MUST be able to inspect the exact files, capabilities, and digest of the proposed package. A change of bytes MUST invalidate that review.
+- status: proposed
+- source: decisions/1310-work-views-and-reusable-definitions.md
+- applies: plugins, core, web
+- evidence: test
+
+spec[plugin.package.local-binding]
+Each installation MUST supply its own bindings and grants. A revision requesting broader permissions MUST wait for a new grant before exercising them.
+- status: proposed
+- source: decisions/1310-work-views-and-reusable-definitions.md
+- applies: plugins, core
+- evidence: test
+- critical: yes

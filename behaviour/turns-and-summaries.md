@@ -124,6 +124,8 @@ Vapor MUST apply the turn digest's redaction, retention, deletion, and sync sett
 
 ## Live activity
 
+In this section, thinking text means an activity label the client displays publicly while working. Private reasoning is outside the input to an activity line. When the client provides only a working signal, show the working state.
+
 spec[session.activity.thinking-first]
 While a turn is working, a surface MUST show the newest thinking text of the turn when the client wrote any, and otherwise a summary of the newest response.
 - status: accepted
@@ -395,12 +397,20 @@ The items extracted from one turn MUST share a group.
 
 ## Titles
 
-spec[session.title.generated]
-Vapor MUST generate a session's title with a harness model from the context of the whole session.
+spec[session.title.generated+2]
+Vapor MUST generate the session title as a short summary of its latest chapter.
 - status: accepted
-- source: owner 2026-12-08
+- source: owner 2026-12-12
 - applies: core
 - evidence: test
+
+spec[session.title.automatic]
+Vapor MUST generate session titles automatically and MUST NOT offer a way to edit them by hand.
+- status: accepted
+- source: owner 2026-12-12
+- applies: core, mac, ios, tui
+- evidence: test, journey
+- critical: yes
 
 spec[session.title.not-redundant]
 A generated title MUST NOT repeat the session's project name or its newest turn summary.
@@ -418,32 +428,76 @@ Vapor MUST generate a session's title again as the session goes on, and not only
 
 spec[session.title.no-flap]
 Vapor MUST NOT change a session's title back to a title it replaced within its last three title changes.
-- status: proposed
+- status: retired
 - source: decisions/0907-title-from-turn-summaries.md
 - applies: core
-- evidence: test
+- evidence: none
+- replaced-by: session.title.automatic
 
 spec[session.title.person-wins]
 Vapor MUST NOT replace a title the person set.
-- status: proposed
+- status: retired
 - source: decisions/0907-title-from-turn-summaries.md
 - applies: core
-- evidence: test
-- critical: yes
+- evidence: none
+- replaced-by: session.title.automatic
 
-spec[session.summary.generated]
-Vapor MUST keep a summary of a few sentences for each session, remade only when its title is remade.
-- status: proposed
-- source: decisions/0907-title-from-turn-summaries.md
-- applies: core
-- evidence: test
+spec[session.summary.generated+2]
+Vapor MUST display the current chapter summary above the latest turn summary when both are available.
+- status: accepted
+- source: owner 2026-12-12
+- applies: trail-ui, mac, ios, tui
+- evidence: test, journey
 
 spec[session.summary.no-flap]
 Vapor MUST NOT change a session summary back to one it replaced within its last three changes.
-- status: proposed
+- status: retired
 - source: decisions/0907-title-from-turn-summaries.md
 - applies: core
+- evidence: none
+- replaced-by: summary.chapter.latest
+
+spec[summary.chapter.title-pair]
+When a chapter opens, Vapor MUST generate a title and longer summary for it and finalize the preceding chapter's title and summary when there is one.
+- status: accepted
+- source: owner 2026-12-12
+- applies: core
 - evidence: test
+
+spec[summary.chapter.latest]
+Vapor MUST keep only the latest title and summary for each chapter, preserving the final pair when the chapter closes.
+- status: accepted
+- source: owner 2026-12-12
+- applies: core
+- evidence: test
+
+spec[summary.chapter.boundary-commit]
+Vapor MUST apply both sides of a chapter boundary together against the same validated revisions. A stale result MUST NOT replace a newer one.
+- status: proposed
+- source: decisions/0915-titles-follow-chapters.md
+- applies: core
+- evidence: test
+
+spec[summary.pending.original]
+While a summary is pending, the surface MUST keep the permitted original readable and indicate progress with a subtle shimmer when motion is supported and enabled.
+- status: accepted
+- source: owner 2026-12-12
+- applies: mac, ios, tui, trail-ui
+- evidence: test, journey
+
+spec[summary.pending.accessible]
+A summary transition MUST preserve focus, announce one result, and avoid intermediate words. Reduced motion and static surfaces MUST use a stationary status.
+- status: proposed
+- source: decisions/0915-titles-follow-chapters.md
+- applies: ui, mac, ios, tui, trail-ui
+- evidence: test, journey
+
+spec[session.grid.activity]
+The session grid MUST show the latest turn summary and a separate deterministic activity line for work in progress.
+- status: accepted
+- source: owner 2026-12-12
+- applies: ui, mac, ios, tui
+- evidence: test, journey
 
 spec[digest.backfill.bounded]
 Vapor MUST summarize sessions that ended before it began summarizing only within a daily fuel cap, and only while no live session waits for a summary.

@@ -176,6 +176,28 @@ class WorkflowFixtures(unittest.TestCase):
                 preview.load(folder, pin)
             self.assertEqual(result.exception.location, "definition.json#/" + suffix)
 
+    def test_publication_uses_only_reviewed_authored_members(self):
+        for name, pin in PINS.items():
+            folder = self.copied(name)
+            original = preview.contents(folder, pin)
+            self.assertEqual(original["revision"], pin)
+            self.assertEqual([f["path"] for f in original["files"]], sorted(p.name for p in folder.iterdir()))
+            (folder / "private.json").write_text('{"grant":true,"record":"private fixture"}')
+            (folder / "work").mkdir()
+            (folder / "work" / "reply.txt").write_text("a reply")
+            self.assertEqual(preview.contents(folder, pin), original)
+            for entry in original["files"]:
+                raw = (folder / entry["path"]).read_bytes()
+                self.assertEqual((entry["sha256"], entry["bytes"]), (digest(raw), len(raw)))
+            (folder / "examples.json").write_text("changed")
+            self.check_reason(lambda: preview.contents(folder, pin), "digest", "manifest.json#/examples")
+
+    def test_publication_rejects_a_member_linked_to_local_storage(self):
+        import os
+        folder = self.copied()
+        os.link(folder / "diagram.json", self.temp / "local-record")
+        self.check_reason(lambda: preview.contents(folder, PINS["release-guide"]), "member_unavailable", "diagram.json")
+
     def test_local_members_are_flat_regular_files(self):
         folder = self.copied()
         member = folder / "diagram.json"
