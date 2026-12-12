@@ -228,3 +228,33 @@ Vapor MUST answer one session's stats from a store of fifty thousand sessions wi
 - source: decisions/1012-stats-spread-from-sketches.md
 - applies: core
 - evidence: budget
+
+## Progress and waiting
+
+spec[session.progress.due-witness]
+Vapor MUST identify the outstanding action, attempt, expected result, applicable deadline, and source of evidence before classifying its runnable time as overdue.
+- status: proposed
+- source: decisions/1015-observe-an-outstanding-action.md
+- applies: core, trail
+- evidence: test
+
+spec[session.progress.coverage]
+Vapor MUST count known runnable time, overdue runnable time, expected person and external waits, and unknown coverage separately, scoped to the same action and monotonic clock epoch.
+- status: proposed
+- source: decisions/1015-observe-an-outstanding-action.md
+- applies: core, trail
+- evidence: test
+
+spec[session.progress.reconnect]
+A reader MUST use a current observation to resume after a gap, preserve uncertainty about the missing interval, and count a repeated observation at most once.
+- status: proposed
+- source: decisions/1015-observe-an-outstanding-action.md
+- applies: core, trail
+- evidence: test
+
+spec[session.progress.no-effect]
+Observing an overdue action MUST NOT itself authorize an answer, another model call, a retry, or a change to session permissions.
+- status: proposed
+- source: decisions/1015-observe-an-outstanding-action.md
+- applies: core, trail
+- evidence: test
