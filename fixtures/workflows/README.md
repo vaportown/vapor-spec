@@ -49,6 +49,12 @@ A `dynamic` leaf marks work whose next steps can be discovered only during a run
 
 ## Conformance
 
+To rehearse the release guide’s `check` step, run `python3 -B -m fixtures.workflows.rehearsal` from the repository root. The reader verifies the existing package pin. The example uses a synthetic recipient, source passage, model profile and host budget from `rehearsal-case.json`. The compact view retains the failed check and its original line number. The proposed Fuel reservation and the eventual measured charge have separate fields. No recipient receives the passage.
+
+The rehearsal accepts the release guide’s checker step with exactly its two declared sources. Each exercise record contains only a kind and text. The reader numbers records in source order before selecting which ones to show. Both Fuel counts must be nonnegative integers, including zero.
+
+Run `python3 -B -m unittest discover -s tests -p 'test_workflow_rehearsal.py'` to exercise a different step or input set, changed grants and recipients, an unavailable route, invalid or insufficient Fuel, an old pin, malformed evidence and a failure that cannot fit. These checks cover the reference calculation on fixed inputs. The delivered host must separately qualify current grants, reservations, route evidence and delivery receipts.
+
 Python 3.11 or later runs the validating reader. Bun runs a separate diagram consumer for the admitted local corpus, including TOML. Run this comparison in a caller-owned directory whose path and parent directories remain stable. The consumer opens each regular file once, rejects symlinks, and bounds its descriptor read. Neither imports the vendored scheduler. From the repository root, run the fixture tests.
 
 ```sh

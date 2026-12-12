@@ -1,0 +1,24 @@
+{
+  "package": "release-guide",
+  "revision": "1cad9c42b556bca1b446eb54de8f2602ef2a7e3412d56d906942e0023d375626",
+  "step": "check",
+  "bound_recipient": "synthetic-review-session",
+  "profile": {"name": "review", "revision": 3, "candidates": ["review-primary", "review-alternate"]},
+  "host": {
+    "available": ["review-alternate"],
+    "role": "checker",
+    "recipient": "synthetic-review-session",
+    "allowed_sources": ["source.release.id", "source.guide.exercise"],
+    "available_fuel": 40,
+    "estimate_fuel": 15
+  },
+  "release": "guide-8",
+  "exercise": [
+    {"kind": "context", "text": "--- a/guide.md"},
+    {"kind": "context", "text": "+++ b/guide.md"},
+    {"kind": "context", "text": "@@ -1 +1 @@"},
+    {"kind": "context", "text": "-Run the old example."},
+    {"kind": "context", "text": "+Run the new example."},
+    {"kind": "failed_check", "text": "Example on macOS: exit 1. Missing preset."}
+  ]
+}
