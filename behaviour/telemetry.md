@@ -250,3 +250,72 @@ The privacy page on vapor.town MUST say what deleting a vapor.town account leave
 - source: decisions/1400-telemetry-on-with-a-notice.md
 - applies: web
 - evidence: test
+
+## Local Health
+
+Development measurements have separate controls and storage from usage telemetry.
+
+spec[health.development.local]
+Development measurements MUST require local opt-in and MUST NOT enter product telemetry, Field sync, public packages, or paired content by default.
+- status: proposed
+- source: decisions/2500-health-from-observed-outcomes.md
+- applies: core, ui
+- evidence: test
+- critical: yes
+
+spec[health.development.revisions]
+Vapor MUST attribute development measurements to the emitting version and start a separate comparison window when that version changes.
+- status: accepted
+- source: owner 2026-12-12
+- applies: core
+- evidence: test
+
+spec[health.sample.evidence]
+Every Health measure MUST identify its scope, observation window, and available evidence. Missing evidence MUST remain distinct from zero.
+- status: proposed
+- source: decisions/2500-health-from-observed-outcomes.md
+- applies: core, ui, mac, ios, tui
+- evidence: test
+
+spec[health.review.outcomes]
+Vapor MUST count a request once and distinguish automatic resolution, intervention, withdrawal, and failure. An escalation alone MUST NOT count as a denial.
+- status: proposed
+- source: decisions/2500-health-from-observed-outcomes.md
+- applies: core
+- evidence: test
+
+spec[health.session.work]
+Vapor MUST separate observed tool time, model time, unclassified active time, and pauses without counting overlapping intervals twice.
+- status: proposed
+- source: decisions/2500-health-from-observed-outcomes.md
+- applies: core
+- evidence: test
+
+spec[health.inference.throughput]
+An inference rate MUST use the measured output token count and generation time for the same harness, model, and interval.
+- status: proposed
+- source: decisions/2500-health-from-observed-outcomes.md
+- applies: core, trail
+- evidence: test
+
+spec[health.delivery.outcomes]
+Vapor MUST distinguish a dispatch or switch attempt from its confirmed success, failure, or missing confirmation. Terminal redraws MUST NOT count as generated tokens.
+- status: proposed
+- source: decisions/2500-health-from-observed-outcomes.md
+- applies: core
+- evidence: test
+
+spec[health.fuel.purpose]
+A report of system and requested work MUST count each measured fuel debit once and distinguish an unknown purpose.
+- status: proposed
+- source: decisions/2500-health-from-observed-outcomes.md
+- applies: core, trail
+- evidence: test
+
+spec[health.measurement.content]
+Development samples MUST be bounded and MUST exclude prompts, answers, command arguments, paths, credentials, and private reasoning.
+- status: proposed
+- source: decisions/2500-health-from-observed-outcomes.md
+- applies: core
+- evidence: test
+- critical: yes

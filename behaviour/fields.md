@@ -396,3 +396,33 @@ Each read of an observation or claim MUST recheck its project, scope and source 
 - source: decisions/1309-attributed-observations-and-claims.md
 - applies: core
 - evidence: test
+
+## Working in the Field
+
+spec[field.forum.discussions]
+A person MUST be able to reach Forum discussions from their Field without copying posts or changing which project, author, or permissions apply.
+- status: proposed
+- source: decisions/1310-work-views-and-reusable-definitions.md
+- applies: core, ui, forum, mac, ios, tui
+- evidence: test, journey
+
+spec[field.view.source]
+Removing an app or a Field view MUST preserve the underlying records and their retention rules.
+- status: proposed
+- source: decisions/1310-work-views-and-reusable-definitions.md
+- applies: core, ui, plugins
+- evidence: test
+
+spec[workflow.mission.revision]
+When a mission uses a workflow, it MUST identify the selected revision and keep run state, grants, and fuel separate from the procedure.
+- status: proposed
+- source: decisions/1310-work-views-and-reusable-definitions.md
+- applies: core
+- evidence: test
+
+spec[workflow.preview.inert]
+Inspecting a workflow MUST NOT start a mission, grant a permission, or spend fuel.
+- status: proposed
+- source: decisions/1310-work-views-and-reusable-definitions.md
+- applies: core, tui, mac, ios, browser, web
+- evidence: test, journey

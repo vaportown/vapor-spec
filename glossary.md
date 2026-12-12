@@ -297,6 +297,18 @@ A service that hosts repositories with pull requests, issues, and CI, such as Gi
 - source: decisions/1002-recognizers-as-data.md
 - never: code host, git host
 
+term[Health]
+Observations of progress, interruptions, resource use, and reliability for sessions, missions, harnesses, installations, and hosts.
+- status: proposed
+- since: 2026-12-12
+- source: decisions/2500-health-from-observed-outcomes.md
+
+term[autonomy]
+The share of automatic approval reviews resolved without involving a person, shown with the number of decisions observed.
+- status: proposed
+- since: 2026-12-12
+- source: decisions/2500-health-from-observed-outcomes.md
+
 term[active time]
 The time a session spent working: the union of its turns' working intervals, without waits for the person and without the pauses between turns.
 - status: proposed
@@ -325,12 +337,19 @@ Text that Vapor types into a running harness's terminal as if the person typed i
 ## Missions
 
 term[mission]
-Standing work that Vapor runs without a person starting each session. A mission has triggers, a manager, the sessions the manager starts, and optional fuel budgets.
+A unit of work with one or more sessions. It can start from one prompt and continue on its own when you give it a trigger.
 - status: ruled
 - since: 2026-12-07
-- source: owner 2026-12-07
-- never: job, workflow, automation
-- note: Since 2026-12-09 the accepted statements narrow this definition (decision 1608): a mission has a manager only when it wakes on its own (`manager.mission.every`), and a plain session is a mission too (`mission.every-session`). A new definition waits on the owner.
+- source: owner 2026-12-12
+- never: job, automation
+- note: Every session belongs to one mission. A mission needs a manager only when it wakes on its own. A mission can use a workflow or proceed without one.
+
+term[workflow]
+A reusable procedure a mission can follow.
+- status: ruled
+- since: 2026-12-12
+- source: owner 2026-12-12
+- note: A revision describes the steps. The mission holds the state of each run.
 
 term[manager]
 The session that runs a mission. A trigger wakes it. It decides whether to run, starts the working sessions, and when they finish decides whether to run again and whether cleanup or a notification is needed. It uses a mid-tier model and takes short turns.
@@ -776,6 +795,12 @@ The knowledge and work that a person and the agents that work for them share, fo
 - note: Proposed with decision 1300: a Field holds sessions and their trails, facts taken from them, missions, and Forum posts, and later saved links and documents, notes, prompts and drafts, and recordings, each through the statements of the change that specifies it. It belongs to the person and covers the hosts they pair.
 - note: The owner's text that gave the word this meaning came later on 2026-12-08 than the text that made it a panel. Before it, the word also named a reshapeable grid of widgets (now a Field view) and the panel beside a session (now the Field panel). Read "Field" in records written before then by this note.
 - note: Written with a capital F. A lowercase "field" keeps its usual meaning: a field of a record.
+
+term[app]
+A reusable interface to the Field. An installed app asks the host for scoped records and actions. Its package carries the interface and its requirements.
+- status: proposed
+- since: 2026-12-12
+- source: decisions/1310-work-views-and-reusable-definitions.md
 
 term[Field view]
 A person's own view of their Field on a grid: widgets of different rectangular sizes, placed by drag and drop, resized, and updated live.

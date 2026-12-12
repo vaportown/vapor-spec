@@ -1,6 +1,6 @@
 # Sync of session records
 
-What a session record carries when it leaves its device through sync, what a host keeps of its own records, and what released apps still read. These rules cover sync only. A title a person pinned is sent as written, session facets leave by an allow-list (below), and the link that lets a person's own devices reach each other through the relay still carries session records in transit.
+What a session record carries when it leaves its device through sync, what a host keeps of its own records, and what released apps still read. These rules cover sync only. Every record carries a neutral title. Session facets leave by an allow-list, and the link that lets a person's own devices reach each other through the relay still carries session records in transit.
 
 ## What leaves the device
 
@@ -13,12 +13,12 @@ When a session record leaves its device through sync, its prompt, folder, projec
 - applies: core
 - evidence: test
 - critical: yes
-- note: This holds for sync only. A title a person pinned is sent as written, session facets leave by the allow-list in `sync.facets.readable-blank` and `sync.facets.allow-list`, and the link between a person's own devices through the relay still carries session records in transit.
+- note: This holds for sync only. Each session carries a neutral title. Session facets leave by the allow-list in `sync.facets.readable-blank` and `sync.facets.allow-list`, and the link between a person's own devices through the relay still carries session records in transit.
 
-spec[sync.compat.released-apps]
-A session record sent through sync MUST keep every field a released app reads, and the title of a session no person pinned MUST be sent as one constant neutral title.
+spec[sync.compat.released-apps+2]
+A synced session record MUST preserve the fields read by released apps, send one neutral title, and mark it unpinned, including on a retry of a queued change.
 - status: proposed
-- source: decisions/1609-session-records-leave-their-host-blank.md
+- source: decisions/0915-titles-follow-chapters.md
 - applies: core
 - evidence: test
 - critical: yes
@@ -26,18 +26,27 @@ A session record sent through sync MUST keep every field a released app reads, a
 
 ## What a host keeps
 
-spec[sync.own-record.kept]
-A host MUST keep the prompt, folder, project, headline, attention, terminal names, and title of its own session records against any copy that arrives through sync, whatever its stamp, and MUST take from that copy only a title a person pinned that is not the neutral title, and an unpin. A record the host ran and deleted MUST keep these values when another device writes it again.
+spec[sync.own-record.kept+2]
+A host MUST preserve its own prompt, folder, project, activity, attention, terminal names, and generated title against any synced copy, including an older title edit. The same rule MUST apply if another device writes the session again after local deletion.
 - status: proposed
-- source: decisions/1609-session-records-leave-their-host-blank.md
+- source: decisions/0915-titles-follow-chapters.md
 - applies: core
 - evidence: test
 - critical: yes
-- note: The rest of the merge applies to a host's own record as before, so a state written elsewhere still reaches it.
+- note: A change of state from another device can reach the host without transferring a title.
 
 ## Session facets
 
-Until session records are sealed end to end, the facets of a session leave a device by an allow-list, whether they travel inside the session record or as session facet rows. A synced session record still carries, readable: a title a person pinned, and whether the title is pinned; the provider, model, and tier; the provider login's id; the state, the kind of attention, and when it began; the record's times; the host, session, and task ids and its origin; the native conversation id and the login id recorded with it and with a resume; when a session was found lost; the trigger, firing, and action ids, the cause event number, and the depth of a trigger's session; mission ids, run ids, and the work class; the routing class; the settings hash and which layer set each key; the session art's icon digest, fallback glyph, accent colour, and icon image; the landing's number, phase, check counts, and merge flags; the name of every facet namespace, including one a plugin wrote, whose content leaves blank while its name does not; and each field's sync stamp, which names the device that wrote it. No prompt text is among them.
+The allow-list applies whether session facets travel in a session record or in separate rows. Until session records have end-to-end sealing, the following values are readable in sync.
+
+- A neutral title, an inactive pin flag, provider, model, tier, and the provider login id.
+- State, the kind of attention, when it began, the record's times, host and session identifiers, the origin, native session and login identifiers, resume information, and the time a session was found lost.
+- Trigger, firing, action, cause event, depth, mission and run identifiers, work and routing classes, the settings hash, and the layer for each key.
+- Session art, icon digest, fallback glyph, accent colour, and icon image.
+- Landing number, phase, check counts, and merge flags.
+- Facet namespace names, including plugins whose content is blank, and each field's sync stamp identifying the writing device.
+
+The prompt stays on the host.
 
 spec[sync.facets.readable-blank]
 Until session records are sealed end to end, a session's landing facet MUST leave its device through sync with its repository, link, and detail blank, and every facet a plugin wrote MUST leave blank, while ids, counters, and session art MAY leave as they are.
@@ -46,7 +55,7 @@ Until session records are sealed end to end, a session's landing facet MUST leav
 - applies: core
 - evidence: test
 - critical: yes
-- note: A synced session record still carries, readable: a title a person pinned, and whether the title is pinned; the provider, model, and tier; the provider login's id; the state, the kind of attention, and when it began; the record's times; the host, session, and task ids and its origin; the native conversation id and the login id recorded with it and with a resume; when a session was found lost; the trigger, firing, and action ids, the cause event number, and the depth of a trigger's session; mission ids, run ids, and the work class; the routing class; the settings hash and which layer set each key; the session art's icon digest, fallback glyph, accent colour, and icon image; the landing's number, phase, check counts, and merge flags; the name of every facet namespace, including one a plugin wrote, whose content leaves blank while its name does not; and each field's sync stamp, which names the device that wrote it. No prompt text is among them.
+- note: The list under Session facets covers the readable values, including the neutral title. Neither a generated title nor a legacy edit leaves through sync.
 - note: This holds for sync only: the link between a person's own devices through the relay still carries whole session records in transit.
 
 spec[sync.facets.allow-list]

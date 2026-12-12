@@ -1,6 +1,6 @@
 # Missions and sessions
 
-Missions and sessions are one model shown in one list. A prompt that names no mission makes an ephemeral mission with one session, and it looks and behaves as that session does today. A person can keep it as a mission, add a session to another mission, or split one out. A kept mission is a stable domain for a kind of work: new work can be prompted into it, and its routing, rules, and views apply to every session in it.
+Start a mission with one prompt. A mission with one session can look like the session itself. Keep the mission to add sessions and share settings, views, and limits. A trigger can wake a mission to continue on its own. A workflow is a reusable procedure the mission can follow. The same procedure can serve several missions, each with its own grants, results, and fuel.
 
 ## One model
 

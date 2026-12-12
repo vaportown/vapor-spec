@@ -95,12 +95,13 @@ def read_document(raw, path):
         raise Diagnostic("syntax", path) from error
 
 
-def regular(directory, path):
+def regular(directory, path, *, publishing=False):
     # A caller selects this directory. Only validated flat names can reach openat.
     try:
         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
         with os.fdopen(fd, "rb") as member:
             info = os.fstat(member.fileno())
+            check(not publishing or info.st_nlink == 1, path, "member_unavailable")
             check(stat.S_ISREG(info.st_mode) and info.st_size <= LIMIT, path, "size")
             raw = member.read(LIMIT + 1)
             check(len(raw) <= LIMIT, path, "size")
@@ -110,10 +111,22 @@ def regular(directory, path):
 
 
 def load(directory, pin):
+    return _read(directory, pin, publishing=False)[0]
+
+
+def contents(directory, pin):
+    """Review the bytes admitted by the manifest without walking local data directories."""
+    graph, members = _read(directory, pin, publishing=True)
+    return {"package": graph["package"], "revision": pin,
+            "files": [{"path": name, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+                      for name, raw in sorted(members.items())]}
+
+
+def _read(directory, pin, *, publishing):
     check(matches(HASH, pin), "manifest.json", "pin")
     root = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
-        raw = regular(root, "manifest.json")
+        raw = regular(root, "manifest.json", publishing=publishing)
         check(hashlib.sha256(raw).hexdigest() == pin, "manifest.json", "digest")
         manifest = read_document(raw, "manifest.json")
         fields(manifest, "format id adoption definition dependencies examples", "manifest.json")
@@ -122,13 +135,12 @@ def load(directory, pin):
         check(manifest["adoption"] in ("case", "seed", "standing"), "manifest.json#/adoption")
         deps = vector(manifest["dependencies"], 4, "manifest.json#/dependencies")
         total = len(raw)
-        seen = {"manifest.json"}
+        members = {"manifest.json": raw}
         for index, entry in enumerate([manifest["definition"], manifest["examples"], *deps]):
             loc = ("manifest.json#/definition", "manifest.json#/examples")[index] if index < 2 else f"manifest.json#/dependencies/{index - 2}"
             fields(entry, "path sha256 origin" if index >= 2 else "path sha256", loc)
             name = entry["path"]
-            check(matches(MEMBER, name) and name not in seen and matches(HASH, entry["sha256"]), loc)
-            seen.add(name)
+            check(matches(MEMBER, name) and name not in members and matches(HASH, entry["sha256"]), loc)
             if index >= 2:
                 origin = entry["origin"]
                 fields(origin, "repository revision path", loc + "/origin")
@@ -139,15 +151,16 @@ def load(directory, pin):
                 check(name.endswith(".json"), loc + "/path", "unsupported")
             else:
                 check(name.endswith((".json", ".toml")), loc + "/path", "unsupported")
-            content = regular(root, name)
+            content = regular(root, name, publishing=publishing)
             total += len(content)
             check(total <= 98304, loc, "size")
             check(hashlib.sha256(content).hexdigest() == entry["sha256"], loc, "digest")
+            members[name] = content
             if not index:
                 definition = (content, name)
         result = project(manifest["id"], pin, manifest["adoption"], *definition)
         result["mission"] = mission_templates(result, deps, definition[1])
-        return result
+        return result, members
     finally:
         os.close(root)
 
@@ -301,9 +314,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Read a pinned workflow as a passive Mission outline.")
     parser.add_argument("directory")
     parser.add_argument("sha256")
+    parser.add_argument("--contents", action="store_true", help="Show the exact file list and digests without executing or publishing")
     args = parser.parse_args()
     try:
-        print(json.dumps(load(args.directory, args.sha256), ensure_ascii=False, separators=(",", ":")))
+        show = contents if args.contents else load
+        print(json.dumps(show(args.directory, args.sha256), ensure_ascii=False, separators=(",", ":")))
     except (Diagnostic, OSError, UnicodeError) as problem:
         print(str(problem) if isinstance(problem, Diagnostic) else "unavailable at package", file=sys.stderr)
         sys.exit(2)
