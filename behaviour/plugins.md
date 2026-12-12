@@ -137,8 +137,10 @@ Vapor MUST run plugins of the current protocol, the commands that rules run, the
 
 ## Publishing apps and workflows
 
+A declaration can request capabilities. The person grants them separately on each installation.
+
 spec[plugin.package.authored]
-An app or workflow package MUST contain only declared authored inputs and MUST NOT include installation data, credentials, grants, or records from the Field.
+An app or workflow package MUST contain only declared authored inputs and MUST NOT include installation data, credentials, granted permissions, or records from the Field.
 - status: proposed
 - source: decisions/1310-work-views-and-reusable-definitions.md
 - applies: plugins, core, web

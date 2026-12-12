@@ -9508,14 +9508,14 @@
         "test"
       ],
       "file": "behaviour/missions-and-sessions.md",
-      "hash": "sha256:e30d27eb4a8726d9a2e286122f1518cc990d13d191364f975c6bdca5fa066d40",
+      "hash": "sha256:975d15f0abe53c2a7089fc07238b037d046a875d56506c85dc61d4f1edb2970f",
       "line": 246,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/1606-one-list-with-sections.md",
+      "source": "decisions/0915-titles-follow-chapters.md",
       "status": "proposed",
-      "text": "Pins, order, archive, and the person's title MUST be kept per mission subject, read from the session's subject while the mission is shown as that session.",
-      "version": 1,
+      "text": "Pins, order, and archive state MUST follow the mission subject, using the session subject while a mission appears as its single session. Naming a kept mission MUST NOT override a session title.",
+      "version": 2,
       "was": []
     },
     "list.one": {
@@ -15961,18 +15961,20 @@
         "web"
       ],
       "critical": true,
-      "editorial": [],
+      "editorial": [
+        "sha256:fa95152de50d416e6386cba915a8c3bcf189777a74a8ff836effe9fd892e0396"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/plugins.md",
-      "hash": "sha256:fa95152de50d416e6386cba915a8c3bcf189777a74a8ff836effe9fd892e0396",
-      "line": 140,
+      "hash": "sha256:0b5f2ed269e83cee9192758e7e5dfce9304220dceadeb579b321f62371d92c27",
+      "line": 142,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1310-work-views-and-reusable-definitions.md",
       "status": "proposed",
-      "text": "An app or workflow package MUST contain only declared authored inputs and MUST NOT include installation data, credentials, grants, or records from the Field.",
+      "text": "An app or workflow package MUST contain only declared authored inputs and MUST NOT include installation data, credentials, granted permissions, or records from the Field.",
       "version": 1,
       "was": []
     },
@@ -15988,7 +15990,7 @@
       ],
       "file": "behaviour/plugins.md",
       "hash": "sha256:3c81d153f10c3c6f3a1116254c85c654f228ecf94a94c10872be248a356fb4ca",
-      "line": 155,
+      "line": 157,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1310-work-views-and-reusable-definitions.md",
@@ -16010,7 +16012,7 @@
       ],
       "file": "behaviour/plugins.md",
       "hash": "sha256:cf4843d97bb06e957827a5afe88b33e14777bfe4ac5614de1be931bf3eef6ba0",
-      "line": 148,
+      "line": 150,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1310-work-views-and-reusable-definitions.md",
@@ -19994,14 +19996,14 @@
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:dbd3594c54608193c1c61a2045cb509dd75da0fd7be3533510169cdf5d8da36b",
+      "hash": "sha256:fb94461f13a95dac6b2fa3d0019c618b2ee1efddbf0efb03459db2a659bb0fa3",
       "line": 14,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/1100-session-cell.md",
+      "source": "decisions/0915-titles-follow-chapters.md",
       "status": "proposed",
-      "text": "A session cell MUST show the session's title, project, state, model, fuel, and either its live activity or the summary of its newest response.",
-      "version": 1,
+      "text": "A session cell MUST show its automatic title, project, state, model, fuel, and newest turn summary when available. Live activity MUST have a separate line while the session works.",
+      "version": 2,
       "was": []
     },
     "session.grid.context-menu": {
@@ -20015,14 +20017,14 @@
         "journey"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:cc5a0598af1c4a7a1cfe033bc2a4684e28150354377cb9ece55143274dabb666",
+      "hash": "sha256:404274430c858d560531730a3d21510ab3eddfa3e421616ed7f9bb10a4155966",
       "line": 49,
       "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-08",
+      "source": "owner 2026-12-12",
       "status": "accepted",
-      "text": "A session cell's context menu MUST offer rename, open in Rex, and archive.",
-      "version": 1,
+      "text": "A session cell's context menu MUST offer Open in Rex and the appropriate archive action. It MUST NOT offer to rename a session.",
+      "version": 2,
       "was": []
     },
     "session.grid.layout": {
@@ -20238,14 +20240,14 @@
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:d714e537278b9fd3086a4a2a7d259034a46ea798efedda64a2e5e857c8c5de10",
+      "hash": "sha256:95f0c8f9b66eb075219bac815f2cf4e2b3215d091152fd9933b64bbddc1c8943",
       "line": 94,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/1102-rank-by-fractional-keys.md",
+      "source": "decisions/0915-titles-follow-chapters.md",
       "status": "proposed",
-      "text": "A session's pin, order, archive state, and the person's title MUST survive a restart and be the same on every device the person syncs.",
-      "version": 1,
+      "text": "A session's pin, order, and archive state MUST survive restarts and agree across synced devices. Session marks MUST NOT carry a title override.",
+      "version": 2,
       "was": []
     },
     "session.menu-bar.last-turn": {
@@ -23837,20 +23839,22 @@
         "core"
       ],
       "critical": true,
-      "editorial": [],
+      "editorial": [
+        "sha256:0b122cf432d92c97d6d12ffc7b7745966444ed6c5cfec0d6e2d35d185f76a474"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/sync.md",
-      "hash": "sha256:0b122cf432d92c97d6d12ffc7b7745966444ed6c5cfec0d6e2d35d185f76a474",
+      "hash": "sha256:1c025ac09abce67a057862a64f4dbdef54bb4a89f061354d71d59bd76d32a322",
       "line": 29,
       "note": [
-        "A change of state from another device can reach the host without transferring a title."
+        "The activity line includes the local headline. A change of state can reach the host without transferring a title."
       ],
       "replaced-by": null,
       "source": "decisions/0915-titles-follow-chapters.md",
       "status": "proposed",
-      "text": "A host MUST preserve its own prompt, folder, project, activity, attention, terminal names, and generated title against any synced copy, including an older title edit. The same rule MUST apply if another device writes the session again after local deletion.",
+      "text": "A host MUST preserve its own prompt, folder, project, activity line, attention, terminal names, and generated title against any synced copy, including an older title edit. The same rule MUST apply if another device writes the session again after local deletion.",
       "version": 2,
       "was": []
     },

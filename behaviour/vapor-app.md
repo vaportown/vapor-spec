@@ -11,10 +11,10 @@ The Vapor app's main window MUST show sessions as a grid of cells.
 - applies: mac, ios
 - evidence: test, journey
 
-spec[session.grid.cell-content]
-A session cell MUST show the session's title, project, state, model, fuel, and either its live activity or the summary of its newest response.
+spec[session.grid.cell-content+2]
+A session cell MUST show its automatic title, project, state, model, fuel, and newest turn summary when available. Live activity MUST have a separate line while the session works.
 - status: proposed
-- source: decisions/1100-session-cell.md
+- source: decisions/0915-titles-follow-chapters.md
 - applies: mac, ios, tui, ui
 - evidence: test
 
@@ -46,10 +46,10 @@ A person MUST be able to pin a session, and pinned sessions MUST come before oth
 - applies: mac, ios, tui
 - evidence: test
 
-spec[session.grid.context-menu]
-A session cell's context menu MUST offer rename, open in Rex, and archive.
+spec[session.grid.context-menu+2]
+A session cell's context menu MUST offer Open in Rex and the appropriate archive action. It MUST NOT offer to rename a session.
 - status: accepted
-- source: owner 2026-12-08
+- source: owner 2026-12-12
 - applies: mac
 - evidence: test, journey
 
@@ -91,10 +91,10 @@ An archived session's needs-you records MUST still reach the person.
 - applies: core, mac
 - evidence: test
 
-spec[session.marks.synced]
-A session's pin, order, archive state, and the person's title MUST survive a restart and be the same on every device the person syncs.
+spec[session.marks.synced+2]
+A session's pin, order, and archive state MUST survive restarts and agree across synced devices. Session marks MUST NOT carry a title override.
 - status: proposed
-- source: decisions/1102-rank-by-fractional-keys.md
+- source: decisions/0915-titles-follow-chapters.md
 - applies: core, mac, ios, tui
 - evidence: test
 

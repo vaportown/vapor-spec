@@ -27,13 +27,13 @@ A synced session record MUST preserve the fields read by released apps, send one
 ## What a host keeps
 
 spec[sync.own-record.kept+2]
-A host MUST preserve its own prompt, folder, project, activity, attention, terminal names, and generated title against any synced copy, including an older title edit. The same rule MUST apply if another device writes the session again after local deletion.
+A host MUST preserve its own prompt, folder, project, activity line, attention, terminal names, and generated title against any synced copy, including an older title edit. The same rule MUST apply if another device writes the session again after local deletion.
 - status: proposed
 - source: decisions/0915-titles-follow-chapters.md
 - applies: core
 - evidence: test
 - critical: yes
-- note: A change of state from another device can reach the host without transferring a title.
+- note: The activity line includes the local headline. A change of state can reach the host without transferring a title.
 
 ## Session facets
 

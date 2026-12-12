@@ -243,10 +243,10 @@ The list MUST group kept missions, pinned rows, open rows, and ended rows, and a
 - applies: mac, ios, tui, core
 - evidence: test
 
-spec[list.marks-by-mission]
-Pins, order, archive, and the person's title MUST be kept per mission subject, read from the session's subject while the mission is shown as that session.
+spec[list.marks-by-mission+2]
+Pins, order, and archive state MUST follow the mission subject, using the session subject while a mission appears as its single session. Naming a kept mission MUST NOT override a session title.
 - status: proposed
-- source: decisions/1606-one-list-with-sections.md
+- source: decisions/0915-titles-follow-chapters.md
 - applies: core, mac, ios
 - evidence: test
 
