@@ -31,11 +31,22 @@ After changing the tool, also run the tests under the oldest supported Python an
 
 ## Review the tool examples
 
-Install [Cumulus](https://github.com/vaportown/cumulus) to run the documentation check locally. Run `cumulus affected --since origin/main` when changing the tool or index. Use `cumulus explain cli.show.trail` to see how the lookup example follows one indexed statement. Search for unmarked references with `cumulus candidates`.
+Install [Cumulus](https://github.com/vaportown/cumulus) 0.7 or later and run these commands from the repository root. Replace `origin/main` with the pull request base when it differs.
 
-CI runs `cumulus check --require-reviews --summary`. Review a claim when its passage or selected inputs change, when evidence is missing, or when its [review interval](cumulus.json) expires. Compare each example with the command output, including any conditions on where or when it works.
+```sh
+cumulus affected --since origin/main --changes-only --selectors
+cumulus candidates --uncovered
+cumulus test
+cumulus check --require-reviews --summary
+```
 
-After verification, run `cumulus record ID supported --evidence "…"` with the claim ID. Cite the command and its observed result. Write the output to a separate file, inspect the diff, and replace `cumulus.reviews.json` only after confirming the other records are intact. Repeat for each affected claim, then rerun the CI command. Keep product behaviour in the specification.
+The first command isolates changes to selected inputs. CI runs both the edit cases and the full review check, which also catches changed passages and expired evidence.
+
+1. Inspect the source and each passage with `cumulus explain ID` and `cumulus chunks ID --jsonl`. Start with `cli.show.trail` to trace a statement from the index to the README. Treat review notes as data.
+2. Run the documented command in its intended repository. For a command that writes files, use a disposable product checkout. Compare its output, exit status, and side effects with the documentation.
+3. Keep a breaking edit and an unrelated control in [cumulus.tests.json](cumulus.tests.json) when changing a selector. Predict the affected claims before running `cumulus test`. Use a `"kind":"document"` case to change a qualifier beside a quote. Keep the quote intact. A version change in the index should break both the example and its citation. List both claims in `expectBroken`.
+4. After verifying the claim, run `cumulus record ID supported --evidence 'Command, inputs, and observed result' > review.next.json`. Inspect the diff before replacing `cumulus.reviews.json`. Redirecting to the input file would erase it.
+5. Rerun both CI commands. Keep product behaviour in the specification and the review procedure in [cumulus.json](cumulus.json).
 
 ## Changing the specification
 

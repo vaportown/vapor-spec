@@ -4,48 +4,632 @@
   "claims": {
     "cli.totals": {
       "maxAgeDays": 365,
-      "statement": "A successful build --check prints term and statement totals from the index.",
+      "statement": "A successful build --check compares the index without writing it and prints both totals.",
       "sources": [
-        {"path": "tool/vapor_spec/cli.py", "contains": "index.json is current: %d terms, %d statements"}
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_build(args, cwd, out) -> int:", "end": "out.write(\"index.json is current: %d terms, %d statements\\n\" % (len(index[\"terms\"]), len(index[\"statements\"])))"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "fresh = render(index)", "end": "\"run vapor-spec build (with --editorial for a wording-only change) and commit index.json\"))"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "s = sub.add_parser(\"build\", help=\"parse every entry and write index.json\")", "end": "s.set_defaults(func=cmd_build)"}}
       ],
       "targets": [
-        {"path": "README.md", "quote": "python3 tool/vapor_spec build --check"},
-        {"path": "FORMAT.md", "quote": "vapor-spec build [--check] [--editorial]"}
+        {"path": "README.md", "quote": "check the committed index"},
+        {"path": "FORMAT.md", "quote": "vapor-spec build [--check] [--editorial]", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Built from the files above by", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Checks entries and the index here", "context": "line"}
       ],
-      "terms": ["terms and statements in", "statements in the index", "terms wait for"],
-      "review": "Run python3 tool/vapor_spec build --check. Compare both totals with the lengths of terms and statements in index.json. Keep changing counts out of prose."
+      "mentions": ["python3 tool/vapor_spec build --check"],
+      "terms": ["term and statement totals", "terms and statements in", "statements in the index"],
+      "review": "Compare the totals from python3 tool/vapor_spec build --check with the two collection lengths in index.json. Alter the index in a disposable copy and verify exit 1 and unchanged bytes."
     },
     "cli.show.trail": {
       "maxAgeDays": 365,
-      "statement": "The lookup example shows the accepted trail rule for the trail and core components.",
+      "statement": "The lookup example prints the accepted rule for one trail per session, including its source and definition line.",
       "sources": [
         {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/status", "equals": "accepted"},
         {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/applies", "equals": ["trail", "core"]},
         {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/version", "equals": 1},
         {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/text"},
-        {"path": "tool/vapor_spec/cli.py", "contains": "sub.add_parser(\"show\","}
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/source"},
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/file"},
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/line"},
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/evidence"},
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/critical"},
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/was"},
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/replaced-by"},
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/note"},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def current_index(root: str, kind: str) -> dict:", "end": "def _read_baseline(root: str):"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def _show_statement(sid, stmt, out):", "end": "out.write(\"defined at %s:%d\\n\" % (stmt[\"file\"], stmt[\"line\"]))"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_show(args, cwd, out) -> int:", "end": "new = renamed_to(index, sid)"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "s = sub.add_parser(\"show\", help=\"print one term or statement\")", "end": "s.set_defaults(func=cmd_show)"}},
+        {"path": ".github/workflows/ci.yml", "line": "python: ['3.9', '3.14']"}
       ],
       "targets": [
         {"path": "README.md", "quote": "python3 tool/vapor_spec show trail.identity.one-per-session"},
         {"path": "README.md", "quote": "spec[trail.identity.one-per-session]"}
       ],
-      "terms": ["trail.identity.one-per-session"],
-      "review": "Run python3 tool/vapor_spec show trail.identity.one-per-session and compare every line with the README output. Check the status, component order, and version against the statement."
+      "terms": ["trail.identity.one-per-session", "one portable record per session"],
+      "review": "Run Readme.test_statement_lookup_matches_the_cli and compare every output line with the definition in behaviour/trail.md. Run the example on the oldest Python in the CI matrix."
+    },
+    "cli.queries": {
+      "maxAgeDays": 365,
+      "statement": "Lookup resolves old names and former IDs. Search matches every word in either terms or statements.",
+      "sources": [
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def current_index(root: str, kind: str) -> dict:", "end": "def _read_baseline(root: str):"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_terms(args, cwd, out) -> int:", "end": "out.write(\"  \".join(parts) + \"\\n\")"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_show(args, cwd, out) -> int:", "end": "raise usage(\"no term or statement named \\\"%s\\\"\" % query, \"list terms with vapor-spec terms, or search with vapor-spec find\")"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_find(args, cwd, out) -> int:", "end": "out.write(\"no matches\\n\")"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "s = sub.add_parser(\"terms\", help=\"list terms with their retired names\")", "end": "s.set_defaults(func=cmd_find)"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def renamed_to(index: dict, old: str) -> Optional[str]:", "end": "def name_rules(index: dict) -> List[NameRule]:"}},
+        {"path": "index.json", "pointer": "/statements/fuel.session.shown/file", "equals": "behaviour/vapor-trail-ui.md"},
+        {"path": "index.json", "pointer": "/statements/fuel.session.every/file", "equals": "behaviour/trail.md"}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "`show` accepts a term"},
+        {"path": "README.md", "quote": "python3 tool/vapor_spec terms"},
+        {"path": "README.md", "quote": "`terms` lists terms"},
+        {"path": "README.md", "quote": "`show` and `find` locate"},
+        {"path": "FORMAT.md", "quote": "vapor-spec terms`", "context": "line"},
+        {"path": "FORMAT.md", "quote": "vapor-spec show ID_OR_TERM", "context": "line"},
+        {"path": "FORMAT.md", "quote": "vapor-spec find WORDS", "context": "line"}
+      ],
+      "terms": ["former ID", "retired name", "find plan note"],
+      "review": "Run the Queries tests. Compare terms, show account, a former statement ID, and find PLAN NOTE with the current index. Confirm both fuel statement locations and that a product uses its own copy."
+    },
+    "cli.verification": {
+      "maxAgeDays": 365,
+      "statement": "A statement reaches verified when a verify marker cites the pinned version and all configured evidence pointers resolve.",
+      "sources": [
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def _has_key(data, key: str) -> bool:", "end": "class _Unreadable:"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def in_scope(self, sid: str) -> bool:", "end": "return \"missing\""}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "for marker in result.markers:", "end": "return state, problems"}}
+      ],
+      "targets": [
+        {"path": "FORMAT.md", "quote": "`status` reports one state"},
+        {"path": "FORMAT.md", "quote": "`check` reports accepted statements"}
+      ],
+      "terms": ["verification marker", "statement counts as"],
+      "review": "In a disposable product, add a verify marker without impl. Remove an evidence key and compare status, the ledger, and the diagnostics."
+    },
+    "cli.status": {
+      "maxAgeDays": 365,
+      "statement": "Status lists statements here and derives local product states from markers and evidence. The proposed list reads the index without checking the lock digest.",
+      "sources": [
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def current_index(root: str, kind: str) -> dict:", "end": "def _read_baseline(root: str):"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_status(args, cwd, out) -> int:", "end": "out.write(\"no statements apply to %s\\n\" % \", \".join(state.cfg.components))"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "s = sub.add_parser(\"status\", help=\"list statements with their derived state\")", "end": "s.set_defaults(func=cmd_status)"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def check_lock(root: str):", "end": "raise Fatal([Problem(p.file, p.line, p.message, p.fix, p.detail, p.gate, malformed=True) for p in problems])"}}
+      ],
+      "dependsOn": ["cli.verification"],
+      "targets": [
+        {"path": "README.md", "quote": "`status --proposed` lists"},
+        {"path": "README.md", "quote": "status --json` for current status"},
+        {"path": "FORMAT.md", "quote": "vapor-spec status [--proposed]", "context": "line"},
+        {"path": "FORMAT.md", "quote": "a lock digest mismatch"}
+      ],
+      "mentions": ["python3 tool/vapor_spec status --proposed"],
+      "terms": ["status --proposed", "local components", "verification locations"],
+      "review": "Compare status --json and status --proposed --json in both repositories. In a disposable product, add a verify marker without impl, then change the lock digest and run both modes again."
     },
     "cli.report": {
       "maxAgeDays": 365,
-      "statement": "A product check returns a JSON summary and describes each error with its location and fix.",
+      "statement": "A product check in JSON includes a summary and structured diagnostics. Unreadable inputs can stop the check before a summary exists.",
       "sources": [
-        {"path": "tool/vapor_spec/cli.py", "contains": "data[\"summary\"] = summary"},
-        {"path": "tool/vapor_spec/problems.py", "contains": "\"malformed\": self.malformed"},
-        {"path": "tool/vapor_spec/check.py", "contains": "\"files\": state.scan.files"},
-        {"path": "tests/test_cli.py", "contains": "[\"errors\", \"exit\", \"mode\", \"ok\", \"report\", \"summary\"]"}
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def emit(problems: List[Problem], report: List[dict], as_json: bool, mode: str, out, summary=None,", "end": "out.write(json.dumps(data, indent=2, sort_keys=True) + \"\\n\")"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "out.write(\"summary:\\n\")", "end": "out.write(\"  %s: %d, %s%s\\n\" % (name, n[\"count\"], ledger, excepted))"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "return emit(problems, report, args.json, \"spec\", out, every=args.all)", "end": "return emit(problems, report, args.json, \"product\", out, summary=summary, every=args.all)"}},
+        {"path": "tool/vapor_spec/cli.py", "line": "s.add_argument(\"--json\", action=\"store_true\", help=\"print a JSON result for machines\")"},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "as_json = getattr(args, \"json\", False)", "end": "return emit([problem], [], as_json, \"error\", out)"}},
+        {"path": "tool/vapor_spec/problems.py", "range": {"start": "def as_json(self) -> dict:", "end": "return data"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "summary = {", "end": "return problems, report, summary"}}
       ],
       "targets": [
-        {"path": "FORMAT.md", "quote": "`check --json` always holds every item"}
+        {"path": "FORMAT.md", "quote": "vapor-spec check [--diff-base", "context": "line"},
+        {"path": "FORMAT.md", "quote": "The text summary gives"}
       ],
-      "terms": ["check --json"],
-      "review": "Run python3 -m unittest discover -s tests -k test_json_envelope. Compare the product response with emit and Problem.as_json, including fields omitted when a check cannot run."
+      "terms": ["check --json", "summary with", "12 hex digits"],
+      "review": "Run ExitCodes.test_json_envelope. Compare an unknown marker, a missing input, and a passing check in text and JSON. Check optional fields, full hashes in JSON, and both prefixes in text."
+    },
+    "cli.groups": {
+      "maxAgeDays": 365,
+      "statement": "The text report groups more than three missing implementations or refused synonyms. Expanded and JSON reports include every item.",
+      "sources": [
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "GROUPED = {", "end": "len(same), label, \", \".join(names), len(same) - GROUP_ABOVE)})"}},
+        {"path": "tool/vapor_spec/cli.py", "line": "\"report\": report,"},
+        {"path": "tool/vapor_spec/cli.py", "line": "for item in (report if every else grouped(report)):"},
+        {"path": "tool/vapor_spec/cli.py", "line": "return emit(problems, report, args.json, \"product\", out, summary=summary, every=args.all)"},
+        {"path": "tool/vapor_spec/cli.py", "line": "s.add_argument(\"--all\", action=\"store_true\", help=\"list every report item instead of one line for each long group\")"},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "if stmt[\"status\"] == \"accepted\" and not state.impl.get(sid):", "end": "\"message\": \"refused synonym \\\"%s\\\" of %s: %d (%s%s)\" % (phrase, term, len(hits), first, \", ...\" if len(hits) > 3 else \"\")})"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "for i, (name, glob) in enumerate(state.cfg.exceptions):", "end": "\"message\": \"exception for \\\"%s\\\" at %s matches no use; remove it\" % (name, glob.pattern)})"}}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "Use `check --all` to expand"},
+        {"path": "FORMAT.md", "quote": "vapor-spec check [--diff-base", "context": "line"},
+        {"path": "FORMAT.md", "quote": "For groups of more than three"},
+        {"path": "FORMAT.md", "quote": "`check` reports accepted statements"}
+      ],
+      "terms": ["check --all", "report item"],
+      "review": "Run Report tests with three and four items. Compare the long groups and examples with check --all and with the complete JSON arrays."
+    },
+    "cli.exit": {
+      "maxAgeDays": 365,
+      "statement": "A failed rule exits 1. Malformed input and invalid options exit 2.",
+      "sources": [
+        {"path": "tool/vapor_spec/problems.py", "range": {"start": "def text(self) -> str:", "end": "return \"\\n\".join(out)"}},
+        {"path": "tool/vapor_spec/problems.py", "range": {"start": "def exit_code(problems) -> int:", "end": "def json_line(text: str, needle: str) -> int:"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "class _Parser(argparse.ArgumentParser):", "end": "raise SystemExit(2)"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "args = parser().parse_args(argv)", "end": "return emit([problem], [], as_json, \"error\", out)"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def gate(needle, message, fix):", "end": "raise Fatal(Problem(REPO, json_line(text, needle), message, fix, malformed=True))"}}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "| 0 | The command succeeded"},
+        {"path": "README.md", "quote": "File errors include a location"},
+        {"path": "FORMAT.md", "quote": "A configuration or ledger entry violates", "context": "line"}
+      ],
+      "terms": ["exit 2", "exits 1"],
+      "review": "Run ExitCodes and RepoConfig tests. Check exit status and output streams on a passing check, an unknown key, malformed JSON, and an invalid option."
+    },
+    "cli.platforms": {
+      "maxAgeDays": 365,
+      "statement": "The platform table supports feature and target filters and distinguishes evidence types. The inventory check validates local records.",
+      "sources": [
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_platforms(args, cwd, out) -> int:", "end": "out.write(platforms.table(data, args.feature, args.platform))"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "s = sub.add_parser(\"platforms\", help=\"show feature availability and its evidence\")", "end": "s.set_defaults(func=cmd_platforms)"}},
+        {"path": "tool/vapor_spec/platforms.py", "range": {"start": "LEVELS = {", "end": "JOB_TYPES = {\"testflight\", \"compile\", \"simulator\", \"emulator\", \"runtime\", \"device\", \"deployment\"}"}},
+        {"path": "tool/vapor_spec/platforms.py", "range": {"start": "def read(root):", "end": "return \"%s/actions/runs/%s/job/%s\" % (base, proof[\"run\"], proof[\"job\"])"}},
+        {"path": "tool/vapor_spec/platforms.py", "range": {"start": "def tier(proofs):", "end": "return result"}},
+        {"path": "platforms.json", "pointer": "/platforms/windows-x64"},
+        {"path": "platforms.json", "pointer": "/features/mobile/name"}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "Use the [platform inventory]"},
+        {"path": "README.md", "quote": "--table --platform windows-x64"},
+        {"path": "README.md", "quote": "The table distinguishes"},
+        {"path": "README.md", "quote": "| Unqualified |"},
+        {"path": "README.md", "quote": "`platforms --check` validates"},
+        {"path": "FORMAT.md", "quote": "vapor-spec platforms [--table", "context": "line"},
+        {"path": "FORMAT.md", "quote": "| `platforms.json`", "context": "line"}
+      ],
+      "terms": ["platforms --", "Built and tested", "Beta delivered", "Seam kept"],
+      "review": "Run both README filters and platforms --check. Compare the labels with tier and table. Exercise every evidence class and both empty-cell cases."
+    },
+    "ci.platforms": {
+      "maxAgeDays": 365,
+      "statement": "CI verifies recorded jobs, source symbols, release assets, and the TestFlight product tag against GitHub.",
+      "sources": [
+        {"path": "scripts/check-platform-evidence.py", "range": {"start": "def check_release(body, repo, asset_names, archive=None):", "end": "def check_archive(path, archive):"}},
+        {"path": "scripts/check-platform-evidence.py", "range": {"start": "def check_job(body, proof):", "end": "def recheck_testflight_logs(proof):"}},
+        {"path": "scripts/check-platform-evidence.py", "range": {"start": "def recheck_testflight_logs(proof):", "end": "def fetch(path):"}},
+        {"path": "scripts/check-platform-evidence.py", "range": {"start": "def main():", "end": "print(\"Verified %d unique API responses against %d evidence records.\" % (len(paths), len(proofs)))"}},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Verify current release assets and exact qualification jobs", "end": "run: python3 scripts/check-platform-evidence.py"}}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "`platforms --check` validates"},
+        {"path": "README.md", "quote": "For TestFlight, the job SHA"}
+      ],
+      "terms": ["--recheck-testflight-logs", "latest stable releases"],
+      "review": "Inspect the workflow and API comparisons. Run test_platforms.py with wrong job, runner, release, and TestFlight inputs. Distinguish the optional log comparison from routine CI."
+    },
+    "cli.package": {
+      "maxAgeDays": 365,
+      "statement": "The directory and module launch the same CLI. Packaging produces a reproducible archive at dist/vapor-spec.pyz.",
+      "sources": [
+        {"path": "tool/package.py", "range": {"start": "HERE = os.path.dirname(os.path.abspath(__file__))", "end": "os.replace(tmp, output)"}},
+        {"path": "tool/package.py", "range": {"start": "p.add_argument(\"--output\", default=os.path.join(os.path.dirname(HERE), \"dist\", \"vapor-spec.pyz\"))", "end": "digest = build(args.output)"}},
+        {"path": "tool/vapor_spec/__main__.py", "range": {"start": "if not __package__:", "end": "sys.exit(main())"}},
+        {"path": ".github/workflows/ci.yml", "line": "run: python3 -m unittest discover -s tests"},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: The single-file tool is reproducible and runs alone", "end": "python3 -I dist/vapor-spec.pyz status > /dev/null"}}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "Package the CLI"},
+        {"path": "README.md", "quote": "python3 tool/package.py"},
+        {"path": "README.md", "quote": "`python3 -m vapor_spec`"},
+        {"path": "README.md", "quote": "python3 -m unittest discover"}
+      ],
+      "terms": ["vapor-spec.pyz", "reproducible"],
+      "review": "Run Launchers tests, build twice from one source, and compare bytes. Invoke the default output from a separate product root and compare the module and directory outputs."
+    },
+    "cli.sync": {
+      "maxAgeDays": 365,
+      "statement": "Sync writes the index and a lock with a supplied full commit, UTC date, and SHA-256 of the copied bytes. It accepts the commit without checking Git history.",
+      "sources": [
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_sync(args, cwd, out) -> int:", "end": "out.write(\"pinned spec %s in .spec/index.json (sha256 %s)\\n\" % (args.commit, digest[:12]))"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "s = sub.add_parser(\"sync\", help=\"pin a built index into .spec/ and write the lock\")", "end": "s.set_defaults(func=cmd_sync)"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "SPEC_DIR = \".spec\"", "end": "LOCK = \".spec/lock.json\""}},
+        {"path": "tool/vapor_spec/check.py", "line": "LOCK_KEYS = (\"commit\", \"date\", \"sha256\")"},
+        {"path": "tool/vapor_spec/check.py", "line": "COMMIT_RE = re.compile(r\"^(?:[0-9a-f]{40}|[0-9a-f]{64})$\")"},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def sync(root: str, index_path: str, commit: str, today: Optional[str] = None, label: str = \"\") -> str:", "end": "return lock[\"sha256\"]"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def read_lock(root: str) -> dict:", "end": "return data"}}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "From the product root, copy the index"},
+        {"path": "README.md", "quote": "vapor-spec.pyz sync"},
+        {"path": "FORMAT.md", "quote": "A copy of this repository", "context": "line"},
+        {"path": "FORMAT.md", "quote": "`commit` (40 or 64", "context": "line"},
+        {"path": "FORMAT.md", "quote": "vapor-spec sync INDEX_JSON", "context": "line"}
+      ],
+      "terms": [".spec/lock.json", "sync INDEX_JSON", "vapor-spec.pyz sync"],
+      "review": "Run the README sync command with the packaged CLI. Compare bytes and the digest, date, and commit. Try an unknown full SHA and a short one in a disposable checkout."
+    },
+    "ci.pin": {
+      "maxAgeDays": 365,
+      "statement": "The action and local check compare the pinned bytes and use the tool from the spec commit named by the product lock.",
+      "sources": [
+        {"path": "action.yml", "range": {"start": "VAPOR_SPEC_BASE: ${{ inputs.base || github.event.pull_request.base.sha }}", "end": "sh \"$GITHUB_ACTION_PATH/tool/ci-check.sh\" \"$VAPOR_SPEC_BASE\""}},
+        {"path": "tool/ci-check.sh", "range": {"start": "LOCK=.spec/lock.json", "end": "REMOTE=https://github.com/vaportown/vapor-spec.git"}},
+        {"path": "tool/ci-check.sh", "range": {"start": "COMMIT=$(python3 -c 'import json, sys", "end": "python3 \"$WORK/tool/vapor_spec\" check"}}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "Run the local check"},
+        {"path": "README.md", "quote": "VAPOR_SPEC_DIR="},
+        {"path": "README.md", "quote": "print the step below"},
+        {"path": "README.md", "quote": "- uses: vaportown/vapor-spec@"}
+      ],
+      "terms": ["ci-check.sh", "pin the spec", "spec commit"],
+      "review": "Run CiCheckTest and the local command with a sibling clone. Confirm the generated action step includes the full commit and an edit to the pinned copy fails before checking the product."
+    },
+    "cli.citations": {
+      "maxAgeDays": 365,
+      "statement": "A product marker must cite a known current statement at the pinned version. A future version fails with a different diagnostic from a stale one.",
+      "sources": [
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "for m in state.scan.markers:", "end": "detail=\"now: %s\" % stmt[\"text\"], gate=\"3\"))"}},
+        {"path": "tool/vapor_spec/scan.py", "line": "MARKER_RE = re.compile(r\"(?<!\\w)spec\\[(impl|verify|ref) ([^\\]\\n]*)\\]\")"},
+        {"path": "tool/vapor_spec/scan.py", "range": {"start": "def scan_text(self, path: str, text: str, result: ScanResult) -> None:", "end": "newlines = [m.start() for m in re.finditer(\"\\n\", text)]"}},
+        {"path": "tool/vapor_spec/scan.py", "range": {"start": "if has_marker:", "end": "result.markers.append(Marker(m.group(1), m.group(2), path, line_of(m.start())))"}},
+        {"path": "tool/vapor_spec/parse.py", "line": "ID_RE = re.compile(r\"^%s(?:\\.%s){1,3}$\" % (SEGMENT, SEGMENT))"},
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/version", "equals": 1},
+        {"path": "index.json", "pointer": "/statements/naming.rename.thorough/version", "equals": 1},
+        {"path": "index.json", "pointer": "/statements/naming.rename.thorough/status"}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "Cite a rule with"},
+        {"path": "README.md", "quote": "trail.identity.one-per-session+2"},
+        {"path": "README.md", "quote": "vapor-spec.pyz check", "context": "line"},
+        {"path": "README.md", "quote": "Pin the spec in a product repository"},
+        {"path": "FORMAT.md", "quote": "A marker is the text"},
+        {"path": "FORMAT.md", "quote": "This test, model, or proof"},
+        {"path": "FORMAT.md", "quote": "A recognized marker", "context": "line"},
+        {"path": "FORMAT.md", "quote": "A marker requests a version older", "context": "line"},
+        {"path": "FORMAT.md", "quote": "A marker that cites any former", "context": "line"}
+      ],
+      "terms": ["spec[impl", "spec[ref", "spec[verify", "future version"],
+      "review": "Run Markers tests. In a pinned product try the README version mismatch and corrected ref. Check exit code, file, line, and fix. Compare the naming ID and version with the index."
+    },
+    "cli.ledger": {
+      "maxAgeDays": 365,
+      "statement": "The ledger reads tracked files, records missing starting counts, lowers stored counts, and adds verified statements in scope. A lost verification fails the check.",
+      "sources": [
+        {"path": "tool/vapor_spec/check.py", "line": "LEDGER = \".spec/ledger.json\""},
+        {"path": "tool/vapor_spec/check.py", "line": "LEDGER_KEYS = (\"names\", \"verified\")"},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def ledger_command(root: str, init: bool):", "end": "return changes"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "# Gate 4: retired-name counts.", "end": "name, plural(have, \"occurrence\"), stored)})"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "for sid in ledger[\"verified\"]:", "end": "\"restore the verify marker and evidence, or remove %s from the verified list in the same change\" % sid, gate=\"6\"))"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_ledger(args, cwd, out) -> int:", "end": "out.write(\"wrote .spec/ledger.json\\n\" if changes else \".spec/ledger.json unchanged\\n\")"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "s = sub.add_parser(\"ledger\", help=\"write the first ledger, or lower stored counts\")", "end": "s.set_defaults(func=cmd_ledger)"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def check_lock(root: str):", "end": "raise Fatal([Problem(p.file, p.line, p.message, p.fix, p.detail, p.gate, malformed=True) for p in problems])"}}
+      ],
+      "dependsOn": ["cli.verification"],
+      "targets": [
+        {"path": "README.md", "quote": "Record the starting counts"},
+        {"path": "README.md", "quote": "vapor-spec.pyz ledger --init"},
+        {"path": "README.md", "quote": "Sync the new index", "context": "line"},
+        {"path": "README.md", "quote": "Run `ledger --tighten`", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Counts that may only fall", "context": "line"},
+        {"path": "FORMAT.md", "quote": "`names` limits each", "context": "line"},
+        {"path": "FORMAT.md", "quote": "`verified` lists", "context": "line"},
+        {"path": "FORMAT.md", "quote": "vapor-spec ledger --init", "context": "line"},
+        {"path": "FORMAT.md", "quote": "A statement in the ledger", "context": "line"},
+        {"path": "FORMAT.md", "quote": "A retired name exceeds", "context": "line"},
+        {"path": "FORMAT.md", "quote": "a lock digest mismatch"}
+      ],
+      "terms": ["ledger --init", "ledger --tighten", "verified list"],
+      "review": "Run Ledger tests and the example fixture. Compare tracked and untracked inputs. Try raising, then lowering, a count. Confirm init and tighten leave a higher count out of the ledger."
+    },
+    "cli.diff": {
+      "maxAgeDays": 365,
+      "statement": "A base comparison rejects a higher ledger limit or changed digest at the same commit and reports scope and statement changes.",
+      "sources": [
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "if baseline_ref:", "end": "return index, problems, report"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def statement_changes(old: Optional[dict], new: dict, ref: str) -> List[dict]:", "end": "return report"}},
+        {"path": "tool/vapor_spec/cli.py", "line": "index, problems, report = spec_problems(root, baseline_ref=args.diff_base)"},
+        {"path": "tool/vapor_spec/cli.py", "line": "problems, report, summary = check_product(root, diff_base=args.diff_base)"},
+        {"path": "tool/vapor_spec/cli.py", "line": "s.add_argument(\"--diff-base\", metavar=\"REF\", help=\"compare with REF: list added lines that raise a count\")"},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def check_lock(root: str):", "end": "return [], lock"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "more, review = compare_with_base(root, diff_base, lock, index, ledger, ledger_text, state.cfg)", "end": "report += review"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def compare_with_base(root: str, ref: str, lock: dict, index: dict, ledger: dict, ledger_text: str, cfg: RepoConfig):", "end": "return problems, report"}}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "The product checks]"},
+        {"path": "FORMAT.md", "quote": "With `--diff-base REF`, `check` rejects", "context": "line"},
+        {"path": "FORMAT.md", "quote": "`verified` lists", "context": "line"},
+        {"path": "FORMAT.md", "quote": "vapor-spec check [--diff-base", "context": "line"},
+        {"path": "FORMAT.md", "quote": "The copied index differs", "context": "line"},
+        {"path": "FORMAT.md", "quote": "A retired name exceeds", "context": "line"},
+        {"path": "FORMAT.md", "quote": "In this repository, `check --diff-base"},
+        {"path": "FORMAT.md", "quote": "the comparison reports pin"},
+        {"path": "FORMAT.md", "quote": "review new exception name"}
+      ],
+      "terms": ["--diff-base", "recorded count"],
+      "review": "Run the spec diff, first pin, and changed scope tests. Check reported additions, removed verifications, and same-commit digest and count failures against a Git base."
+    },
+    "cli.scan": {
+      "maxAgeDays": 365,
+      "statement": "The scan applies include and exclude rules, distinguishes tracked paths, and counts names of files whose contents it skips.",
+      "sources": [
+        {"path": "tool/vapor_spec/scan.py", "range": {"start": "MAX_BYTES = 2 * 1024 * 1024", "end": "SKIP_DIRS = frozenset((\".git\", \".spec\"))"}},
+        {"path": "tool/vapor_spec/scan.py", "range": {"start": "def git_files(root: str, untracked: bool = True) -> Optional[List[str]]:", "end": "class Glob:"}},
+        {"path": "tool/vapor_spec/scan.py", "range": {"start": "class Glob:", "end": "def bad_pattern(pattern) -> str:"}},
+        {"path": "tool/vapor_spec/scan.py", "range": {"start": "def select(paths: List[str], include: Optional[List[str]], exclude: List[str]) -> List[str]:", "end": "return data.decode(\"utf-8\", \"replace\"), \"\""}},
+        {"path": "tool/vapor_spec/scan.py", "range": {"start": "def scan(self, root: str, paths: List[str]) -> ScanResult:", "end": "return result"}},
+        {"path": "tool/vapor_spec/scan.py", "range": {"start": "def scan_paths(self, paths: List[str], result: ScanResult) -> None:", "end": "self._record(hit, item, 0, name, result)"}},
+        {"path": "tool/vapor_spec/check.py", "line": "SCAN_KEYS = (\"include\", \"exclude\")"},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "for key in SCAN_KEYS:", "end": "cfg.exclude = [p for p in scan.get(\"exclude\", []) if not bad_pattern(p)]"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def load_product(root: str, untracked: bool = True):", "end": "state = ProductState(index, cfg, result)"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "for reason, paths in sorted(state.scan.skipped.items()):", "end": "\", \".join(paths[:5]), more)})"}},
+        {"path": "tool/vapor_spec/check.py", "line": "state, problems = load_product(root, untracked=False)"}
+      ],
+      "targets": [
+        {"path": "FORMAT.md", "quote": "`scan.include` and", "context": "line"},
+        {"path": "FORMAT.md", "quote": "The scan skips", "context": "line"},
+        {"path": "FORMAT.md", "quote": "The scanner skips", "context": "line"},
+        {"path": "README.md", "quote": "the ledger uses tracked", "context": "line"}
+      ],
+      "terms": ["files over", "untracked files", "scan.include"],
+      "review": "Run Scope tests. Exercise an empty include, an ignored file, an untracked file, a symlink, the 2 MiB boundary, and zero bytes on each side of 8 KiB. Inspect JSON and text reports."
+    },
+    "cli.names": {
+      "maxAgeDays": 365,
+      "statement": "Retired names of ruled terms count at word boundaries, including identifier parts, plurals, and path names. Ignore matches and reasoned exceptions can remove uses.",
+      "sources": [
+        {"path": "tool/vapor_spec/check.py", "line": "EXCEPTION_KEYS = (\"name\", \"path\", \"reason\")"},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "if not isinstance(exceptions, list) or not all(isinstance(e, dict) for e in exceptions):", "end": "cfg.exception_lines.append(json_line(text, path))"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def retired_names(index: dict) -> Dict[str, dict]:", "end": "def renamed_to(index: dict, old: str) -> Optional[str]:"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def name_rules(index: dict) -> List[NameRule]:", "end": "def synonyms(index: dict):"}},
+        {"path": "tool/vapor_spec/scan.py", "range": {"start": "def _excepted(self, name: str, path: str, result: ScanResult) -> bool:", "end": "self._record(hit, item, 0, name, result)"}},
+        {"path": "tool/vapor_spec/scan.py", "range": {"start": "token = text[a:b]", "end": "self._record(hit, path, number, identifier_at(text, start, a + wb), result)"}},
+        {"path": "tool/vapor_spec/scan.py", "range": {"start": "def _retired(self, word: str) -> Optional[NameRule]:", "end": "def _plural_single(self, word: str):"}},
+        {"path": "tool/vapor_spec/words.py", "range": {"start": "TOKEN_RE = re.compile(r\"[^\\W_]+\")", "end": "return False"}},
+        {"path": "tool/vapor_spec/index.py", "line": "EXEMPT_FIELDS = frozenset((\"was\", \"kept\", \"note\", \"ignore\"))"},
+        {"path": "tool/vapor_spec/index.py", "range": {"start": "ruled = [(name, term) for term in spec.terms if term.status == \"ruled\" for name, _ in term.was]", "end": "def _inside_match(patterns, text: str, a: int, b: int) -> bool:"}},
+        {"path": "index.json", "pointer": "/terms/harness/was", "equals": ["account"]},
+        {"path": "index.json", "pointer": "/terms/session/was", "equals": ["task"]}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "**One name per concept.**", "context": "line"},
+        {"path": "README.md", "quote": "The owner chose the name", "context": "line"},
+        {"path": "README.md", "quote": "Run `build` and replace", "context": "line"},
+        {"path": "README.md", "quote": "Each exception in", "context": "line"},
+        {"path": "README.md", "quote": "The name check splits"},
+        {"path": "FORMAT.md", "quote": "rules for retired names", "context": "line"},
+        {"path": "FORMAT.md", "quote": "A retired name is one lowercase"},
+        {"path": "FORMAT.md", "quote": "In the specification, `build`"},
+        {"path": "FORMAT.md", "quote": "An exception removes", "context": "line"},
+        {"path": "FORMAT.md", "quote": "`ignore` | 0 or more", "context": "line"},
+        {"path": "FORMAT.md", "quote": "`was` | 0 or more | One retired", "context": "line"}
+      ],
+      "terms": ["AccountRecord", "retired names", "ignore patterns"],
+      "review": "Run the word, ignore, and exception tests. Measure the README examples in a disposable product with uses --lines. Check the retired names in the glossary, path matches, ignored spans, and exception count."
+    },
+    "cli.uses": {
+      "maxAgeDays": 365,
+      "statement": "Uses lists counted occurrences by file in descending count order. A name and --lines select individual locations and identifiers.",
+      "sources": [
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_uses(args, cwd, out) -> int:", "end": "out.write(\"no counted uses\\n\")"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "s = sub.add_parser(\"uses\", help=\"list the files that hold counted uses of retired names\")", "end": "s.set_defaults(func=cmd_uses)"}},
+        {"path": "index.json", "pointer": "/terms/harness/was", "equals": ["account"]}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "To locate a retired name"},
+        {"path": "README.md", "quote": "vapor-spec.pyz uses account"},
+        {"path": "FORMAT.md", "quote": "vapor-spec uses [NAME]", "context": "line"}
+      ],
+      "terms": ["uses account", "counted uses"],
+      "review": "Run uses with at least two files and compare uses account --lines with the expected paths and line numbers. Confirm the example name is retired."
+    },
+    "cli.evidence": {
+      "maxAgeDays": 365,
+      "statement": "The product examples link a verification to a JSON key. The check requires each configured pointer to resolve inside the repository.",
+      "sources": [
+        {"path": "tool/vapor_spec/check.py", "line": "REPO = \".spec/repo.json\""},
+        {"path": "tool/vapor_spec/check.py", "line": "REPO_KEYS = (\"components\", \"scan\", \"exceptions\", \"evidence\")"},
+        {"path": "tool/vapor_spec/check.py", "line": "POINTER_KEYS = (\"kind\", \"file\", \"key\")"},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "if key not in REPO_KEYS:", "end": "if key not in SCAN_KEYS:"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "evidence = data.get(\"evidence\", {})", "end": "return cfg, problems"}},
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "for sid, pointers in sorted(state.cfg.evidence.items()):", "end": "\"restore the evidence, or correct the pointer in .spec/repo.json\", gate=\"5\"))"}},
+        {"path": "index.json", "pointer": "/statements/ui.navigation.compact-detail/evidence"},
+        {"path": "index.json", "pointer": "/statements/ui.navigation.compact-detail/applies"},
+        {"path": "index.json", "pointer": "/statements/ui.navigation.compact-detail/version", "equals": 1},
+        {"path": "index.json", "pointer": "/statements/ui.navigation.compact-detail/status"},
+        {"path": "tool/vapor_spec/parse.py", "line": "EVIDENCE_KINDS = (\"test\", \"model\", \"proof\", \"journey\", \"budget\")"}
+      ],
+      "dependsOn": ["cli.verification"],
+      "targets": [
+        {"path": "FORMAT.md", "quote": "`components` lists the components", "context": "line"},
+        {"path": "FORMAT.md", "quote": "The repository's components, scan rules", "context": "line"},
+        {"path": "FORMAT.md", "quote": "defines the `find-session` journey"},
+        {"path": "FORMAT.md", "quote": "\"ui.navigation.compact-detail\":"},
+        {"path": "FORMAT.md", "quote": "An evidence pointer names", "context": "line"},
+        {"path": "FORMAT.md", "quote": "assume a test cites"},
+        {"path": "FORMAT.md", "quote": "\"verified\": [\"ui.navigation.compact-detail\"]"},
+        {"path": "FORMAT.md", "quote": "An evidence pointer fails", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Comma-separated kinds", "context": "line"},
+        {"path": "README.md", "quote": "For a first pin"},
+        {"path": "README.md", "quote": "{\"components\":[\"core\"]}"}
+      ],
+      "terms": ["ui.navigation.compact-detail", "evidence pointer", "find-session"],
+      "review": "Run test_doc_examples.py and Evidence tests. Confirm ledger regeneration agrees with the example and that removing the key fails both pointer and verification checks. Verify path and kind restrictions."
+    },
+    "cli.editorial": {
+      "maxAgeDays": 365,
+      "statement": "Changing meaning raises a statement version. An editorial build preserves the previous hash for a wording change, including after a rename.",
+      "sources": [
+        {"path": "tool/vapor_spec/index.py", "range": {"start": "current_ids = {s.id for s in spec.statements}", "end": "% (former, holder.id if holder else old_id)))"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_build(args, cwd, out) -> int:", "end": "index, problems, _ = spec_problems(root, editorial=args.editorial)"}},
+        {"path": "tool/vapor_spec/cli.py", "line": "s.add_argument(\"--editorial\", action=\"store_true\", help=\"record text edits at the same version as wording-only changes\")"},
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "def parse_marker_id(inner: str):", "end": "return (ident, int(version)), \"\""}}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "Commit `index.json` with the change"},
+        {"path": "README.md", "quote": "python3 tool/vapor_spec build\npython3 tool/vapor_spec check"},
+        {"path": "FORMAT.md", "quote": "A change of meaning", "context": "line"},
+        {"path": "FORMAT.md", "quote": "A renamed id keeps", "context": "line"},
+        {"path": "FORMAT.md", "quote": "vapor-spec build [--check] [--editorial]", "context": "line"}
+      ],
+      "terms": ["--editorial", "wording change"],
+      "review": "Run index history and diff tests. In a disposable copy reword a statement without a version bump and compare a normal build with build --editorial. Inspect the stored hash."
+    },
+    "spec.examples": {
+      "maxAgeDays": 365,
+      "statement": "The term excerpt and fuel statement use the current glossary and behaviour definitions, including the refused synonyms and critical flag.",
+      "sources": [
+        {"path": "index.json", "pointer": "/terms/harness/ignore/0"},
+        {"path": "index.json", "pointer": "/terms/harness/note/0"},
+        {"path": "index.json", "pointer": "/terms/harness/text"},
+        {"path": "index.json", "pointer": "/terms/harness/since"},
+        {"path": "index.json", "pointer": "/terms/harness/source"},
+        {"path": "index.json", "pointer": "/terms/harness/status"},
+        {"path": "index.json", "pointer": "/terms/harness/was"},
+        {"path": "index.json", "pointer": "/terms/harness/kept"},
+        {"path": "index.json", "pointer": "/terms/harness/never"},
+        {"path": "index.json", "pointer": "/statements/mission.fuel.stop/text"},
+        {"path": "index.json", "pointer": "/statements/mission.fuel.stop/source"},
+        {"path": "index.json", "pointer": "/statements/mission.fuel.stop/status"},
+        {"path": "index.json", "pointer": "/statements/mission.fuel.stop/version"},
+        {"path": "index.json", "pointer": "/statements/mission.fuel.stop/critical"},
+        {"path": "index.json", "pointer": "/statements/mission.fuel.stop/applies"},
+        {"path": "index.json", "pointer": "/statements/mission.fuel.stop/evidence"}
+      ],
+      "targets": [
+        {"path": "FORMAT.md", "quote": "The [harness entry]"},
+        {"path": "FORMAT.md", "quote": "term[harness]"},
+        {"path": "FORMAT.md", "quote": "spec[mission.fuel.stop]"},
+        {"path": "README.md", "quote": "Behaviour as short statements", "context": "line"}
+      ],
+      "terms": ["term[harness]", "mission.fuel.stop"],
+      "review": "Compare the two Markdown examples with the opening lines of the harness entry and the mission fuel rule. Check the fields against show for both entries."
+    },
+    "spec.plans": {
+      "maxAgeDays": 365,
+      "statement": "The release-based pin and centrally managed exceptions are proposals. Products use their own configuration and a commit lock.",
+      "sources": [
+        {"path": "decisions/0802-pin-a-release-and-check-every-change.md", "range": {"start": "## Status", "end": "## Context"}},
+        {"path": "decisions/0802-pin-a-release-and-check-every-change.md", "range": {"start": "## Decision", "end": "## Alternatives"}},
+        {"path": "index.json", "pointer": "/statements/naming.rename.exception-home/status", "equals": "proposed"},
+        {"path": "index.json", "pointer": "/statements/spec.pin.present/status", "equals": "proposed"},
+        {"path": "index.json", "pointer": "/statements/spec.pin.release-tool/status", "equals": "proposed"},
+        {"path": "tool/vapor_spec/check.py", "line": "REPO_KEYS = (\"components\", \"scan\", \"exceptions\", \"evidence\")"},
+        {"path": "tool/vapor_spec/check.py", "line": "LOCK_KEYS = (\"commit\", \"date\", \"sha256\")"}
+      ],
+      "targets": [
+        {"path": "FORMAT.md", "quote": "The [pin proposal]"},
+        {"path": "FORMAT.md", "quote": "`naming.rename.exception-home`", "context": "line"},
+        {"path": "FORMAT.md", "quote": "`spec.pin.present`", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Record exceptions in"}
+      ],
+      "terms": ["compact glossary", "release-tool", "exception-home"],
+      "review": "Inspect decision 0802 and all three statement statuses. Compare the current lock fields and repo keys with the proposed changes."
+    },
+    "spec.concepts": {
+      "maxAgeDays": 365,
+      "statement": "The overview describes the proposed mission model and distinguishes sessions, trails, Field, Forum, apps, and Health.",
+      "sources": [
+        {"path": "index.json", "pointer": "/terms/session/text"},
+        {"path": "index.json", "pointer": "/terms/chapter/text"},
+        {"path": "index.json", "pointer": "/terms/trail/text"},
+        {"path": "index.json", "pointer": "/terms/mission/text"},
+        {"path": "index.json", "pointer": "/terms/workflow/text"},
+        {"path": "index.json", "pointer": "/terms/Field/text"},
+        {"path": "index.json", "pointer": "/terms/Forum/text"},
+        {"path": "index.json", "pointer": "/terms/app/text"},
+        {"path": "index.json", "pointer": "/terms/Health/text"},
+        {"path": "index.json", "pointer": "/statements/mission.ephemeral.from-prompt/text"},
+        {"path": "index.json", "pointer": "/statements/mission.ephemeral.from-prompt/status", "equals": "proposed"},
+        {"path": "index.json", "pointer": "/statements/forum.web.public-band/text"},
+        {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/text"},
+        {"path": "decisions/1310-work-views-and-reusable-definitions.md", "range": {"start": "## Status", "end": "## Context"}},
+        {"path": "decisions/1310-work-views-and-reusable-definitions.md", "range": {"start": "## Decision", "end": "## Alternatives"}}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "In the proposed model"},
+        {"path": "README.md", "quote": "One portable record per session"},
+        {"path": "README.md", "quote": "This table describes"}
+      ],
+      "terms": ["one-off mission", "portable record", "reusable procedure"],
+      "review": "Compare each row with the glossary, the proposal in decision 1310, and the statement about prompts without a mission. Check whether the Field and web Forum have different audiences."
+    },
+    "spec.entries": {
+      "maxAgeDays": 365,
+      "statement": "Entry parsing recognizes markers at column zero, ends entries at headings or markers, and ignores fenced examples outside entries.",
+      "sources": [
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "HEADING_RE = re.compile(r\"^#{1,6}(?:[ \\t]|$)\")", "end": "FIELD_RE = re.compile(r\"^- ([a-z][a-z-]*): (\\S(?:.*\\S)?)$\")"}},
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "def split_entries(path: str, text: str, kind: str):", "end": "return entries, problems"}},
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "def _collect(raw: RawEntry, schema: dict, label: str):", "end": "return values, problems"}},
+        {"path": "tool/vapor_spec/index.py", "range": {"start": "def _read(root: str, rel: str) -> str:", "end": "def text_hash(text: str) -> str:"}}
+      ],
+      "targets": [
+        {"path": "FORMAT.md", "quote": "An entry starts with a marker"},
+        {"path": "FORMAT.md", "quote": "A leading byte order mark"},
+        {"path": "FORMAT.md", "quote": "The `vapor-spec` tool reads Markdown"}
+      ],
+      "terms": ["entry syntax", "byte order mark"],
+      "review": "Run EntryStructure and EntrySyntax tests. Compare an indented marker, a fenced example, and an out-of-place field. Confirm a leading byte order mark and invalid input bytes behave as documented."
+    },
+    "spec.terms": {
+      "maxAgeDays": 365,
+      "statement": "The term format sets name equivalence, field counts, and the distinction between ruled and proposed terms.",
+      "sources": [
+        {"path": "tool/vapor_spec/parse.py", "line": "TERM_STATUSES = (\"ruled\", \"proposed\")"},
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "TERM_NAME_RE = re.compile(r\"^[A-Za-z0-9]+(?:[ .-][A-Za-z0-9]+)*$\")", "end": "RETIRED_NAME_RE = re.compile(r\"^[a-z]+$\")"}},
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "TERM_KEYS = {", "end": "STATEMENT_KEYS = {"}},
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "def _source(value: str, number: int, path: str, label: str, problems):", "end": "def term_from_raw(raw: RawEntry):"}},
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "def term_from_raw(raw: RawEntry):", "end": "return term, problems"}},
+        {"path": "tool/vapor_spec/index.py", "range": {"start": "def _rules(spec: Spec) -> None:", "end": "term_segments = {term_key(t.name) for t in spec.terms}"}},
+        {"path": "tool/vapor_spec/index.py", "range": {"start": "def term_key(name: str) -> str:", "end": "return name.lower().replace(\" \", \"-\")"}}
+      ],
+      "targets": [
+        {"path": "FORMAT.md", "quote": "The word inside the brackets"},
+        {"path": "FORMAT.md", "quote": "Date the name took effect"},
+        {"path": "README.md", "quote": "The owner chose the name", "context": "line"},
+        {"path": "README.md", "quote": "An agent chose the name", "context": "line"},
+        {"path": "README.md", "quote": "The owner rules on", "context": "line"}
+      ],
+      "terms": ["term name", "retired name belongs"],
+      "review": "Run TermParsing and SpecRules tests. Inspect the field table and compare terms differing only by case, a hyphen, or a space. Try an unknown key."
+    },
+    "spec.rules": {
+      "maxAgeDays": 365,
+      "statement": "Statement syntax constrains IDs, required fields, statuses, and evidence kinds.",
+      "sources": [
+        {"path": "tool/vapor_spec/parse.py", "line": "EVIDENCE_KINDS = (\"test\", \"model\", \"proof\", \"journey\", \"budget\")"},
+        {"path": "tool/vapor_spec/parse.py", "line": "STATEMENT_STATUSES = (\"accepted\", \"proposed\", \"retired\")"},
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "SEGMENT = r\"[a-z0-9]+(?:-[a-z0-9]+)*\"", "end": "ID_RE = re.compile(r\"^%s(?:\\.%s){1,3}$\" % (SEGMENT, SEGMENT))"}},
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "STATEMENT_KEYS = {", "end": "FORMAT_FIX = \"see FORMAT.md for the entry syntax\""}},
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "def statement_from_raw(raw: RawEntry):", "end": "return stmt, problems"}},
+        {"path": "tool/vapor_spec/index.py", "range": {"start": "term_segments = {term_key(t.name) for t in spec.terms}", "end": "\"name the current id of the statement that took over\"))"}}
+      ],
+      "targets": [
+        {"path": "FORMAT.md", "quote": "A statement id is two to four", "context": "line"},
+        {"path": "FORMAT.md", "quote": "An id is never reused", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Comma-separated component names"},
+        {"path": "README.md", "quote": "The owner stated or approved", "context": "line"},
+        {"path": "README.md", "quote": "A design choice that waits", "context": "line"},
+        {"path": "README.md", "quote": "The behaviour is not required", "context": "line"},
+        {"path": "README.md", "quote": "A statement marked"}
+      ],
+      "terms": ["statement id is", "evidence kinds"],
+      "review": "Run Ids, StatementParsing, and SpecRules tests. Compare statement fields and statuses with the parser. Try unknown components and a reserved segment."
+    },
+    "spec.decisions": {
+      "maxAgeDays": 365,
+      "statement": "Decision records follow a fixed title, section order, and status format.",
+      "sources": [
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "DECISION_PATH_RE = re.compile(r\"^decisions/(\\d{4})-%s\\.md$\" % SEGMENT)", "end": "DECISION_FILE_RE = re.compile(r\"^(\\d{4})-%s\\.md$\" % SEGMENT)"}},
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "DECISION_SECTIONS = [\"Status\", \"Context\", \"Decision\", \"Alternatives\", \"Consequences\"]", "end": "DECISION_STATUS_RE = re.compile(r\"^(proposed|accepted|superseded by (\\d{4}))$\")"}},
+        {"path": "tool/vapor_spec/parse.py", "range": {"start": "def parse_decision(path: str, name: str, text: str):", "end": "return decision, problems"}}
+      ],
+      "targets": [
+        {"path": "FORMAT.md", "quote": "A decision record is a Markdown file"}
+      ],
+      "terms": ["superseded by", "decision record is"],
+      "review": "Run Decisions tests with a valid record, a superseded decision, an invalid filename, and missing or misplaced sections."
     }
   }
 }
