@@ -2,20 +2,31 @@
 
 These proposals separate sharing an app from joining a space or contributing a post. [Decision 1311](../decisions/1311-apps-and-shared-spaces.md) extends the [package rules](plugins.md#publishing-apps-and-workflows). The [portable examples](../fixtures/shared-spaces/README.md) give the data format and expected results.
 
-## Choose a collection
+## Start with an empty app
+
+spec[app.native.local]
+Creating an app by name or adding a reviewed design for the first time MUST start an empty app on the device. A native client MUST let the person add an item and reopen the app without choosing storage, opening a browser, signing in, or connecting a host.
+- status: proposed
+- source: decisions/1312-native-apps.md
+- applies: core, tui, mac, ios
+- evidence: test
+
+## Choose other records
+
+The app's own items are its initial collection. Using other records requires a separate choice.
 
 spec[app.definition.portable]
 A portable app definition MUST describe its identity, version, labels, named query, layout, and displayed fields. Readers MUST reject unknown or repeated keys, unsupported values, and executable content.
 - status: proposed
 - source: decisions/1311-apps-and-shared-spaces.md
-- applies: core, web
+- applies: core, tui, mac, ios, web
 - evidence: test
 
 spec[app.install.binding]
 An installation MUST read only a compatible collection the person explicitly chose, within the app's request and the person's current access. Using the app with another collection MUST require a separate choice and permission to reuse the app.
 - status: proposed
 - source: decisions/1311-apps-and-shared-spaces.md
-- applies: core, web
+- applies: core, tui, mac, ios, web
 - evidence: test
 - critical: yes
 
@@ -23,7 +34,7 @@ spec[app.share.definition]
 Before sharing an app, the person MUST be able to review the exact definition and its reuse terms. Only the reviewed definition, reuse terms, and proof of publication MAY travel with the release.
 - status: proposed
 - source: decisions/1311-apps-and-shared-spaces.md
-- applies: core, web
+- applies: core, tui, mac, ios, web
 - evidence: test
 - critical: yes
 
@@ -33,7 +44,7 @@ spec[app.revision.signed]
 A release MUST bind the publisher, app identifier, version, definition, and reuse terms under a verifiable signature. A reader MUST reject a different release claiming the same publisher, identifier, and version.
 - status: proposed
 - source: decisions/1311-apps-and-shared-spaces.md
-- applies: core, web
+- applies: core, tui, mac, ios, web
 - evidence: test
 - critical: yes
 
@@ -41,14 +52,14 @@ spec[app.revision.proposal]
 A proposed edit MUST identify its contributor, exact base release, and selected changes under a verifiable signature. Applying it MUST require the publisher's review against that base.
 - status: proposed
 - source: decisions/1311-apps-and-shared-spaces.md
-- applies: core, web
+- applies: core, tui, mac, ios, web
 - evidence: test
 
 spec[app.revision.update]
 Each person MUST choose whether to apply a new release. Applying it MUST preserve the installation's collection, private choices, and records without expanding access.
 - status: proposed
 - source: decisions/1311-apps-and-shared-spaces.md
-- applies: core, web
+- applies: core, tui, mac, ios, web
 - evidence: test
 
 ## Join a shared space

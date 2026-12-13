@@ -134,14 +134,14 @@
   "spec.apps": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "At 09617bd both README rows agree with decision 1311 and the proposed rules at lines 14, 32, 40, and 64 of behaviour/apps-and-shared-spaces.md. A separate source requires a choice. Joining requires accepting an invitation. All four SharedSpaces tests passed, including independent installations and rejection of an altered signature.",
-    "fingerprint": "764a7b358b66e570cde29db313b802cf280c0ca8c80813166d17b60fc70c4a1a"
+    "evidence": "Decisions 1311 and 1312, app.native.local, app.install.binding, app.revision.signed, app.revision.proposal and shared-space.membership support README lines 36 and 147. Four tests in tests/test_shared_spaces.py passed. The initial app is empty. Other records require a choice and a design does not convey membership.",
+    "fingerprint": "ad4aaddec8218474daab75c33a1197b5da4d488e64957fb82aafcdee9dcf4eb6"
   },
   "spec.concepts": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Read README.md lines 28 to 39 against the regenerated index and decisions 1310 and 1311. The proposed mission starts with one session when a prompt names none. A session has one trail and chapters group turns by objective. The Field belongs to one person, the web Forum has a public audience, and each app installation uses a source the person chooses within current permissions. The Health row lists the subjects in the glossary. python3 tool/vapor_spec check --diff-base origin/main passed.",
-    "fingerprint": "03385d8e93c546051630a8b702a3ac1818ee912c80f9b10a3958a5ced4b8da7b"
+    "evidence": "README lines 28 to 39 match decisions 1310 and 1312, the glossary, and mission.ephemeral.from-prompt. The app row starts with empty local data and a separate choice of records. Reviewed the Field and Forum audiences and the one-session default. All 186 Cumulus edit cases passed.",
+    "fingerprint": "475f3ef7dba90a68e69ccf0cc3b3452c0f45037d5a368da9c47789ac794d420f"
   },
   "spec.decisions": {
     "assessment": "supported",
