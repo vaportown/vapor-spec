@@ -783,6 +783,20 @@
       "after": "python3 tool/vapor_spec build",
       "expect": ["cli.totals"]
     },
+    "apps.empty": {
+      "path": "index.json",
+      "before": "MUST start an empty app on the device",
+      "after": "MAY copy the publisher's items",
+      "expect": ["spec.apps"],
+      "expectBroken": []
+    },
+    "apps.local-status": {
+      "path": "index.json",
+      "before": "\"status\": \"proposed\",\n      \"text\": \"Creating an app by name",
+      "after": "\"status\": \"accepted\",\n      \"text\": \"Creating an app by name",
+      "expect": ["spec.apps"],
+      "expectBroken": ["spec.apps"]
+    },
     "apps.choice": {
       "path": "index.json",
       "before": "the person explicitly chose",
@@ -832,11 +846,11 @@
       "expect": [],
       "expectBroken": []
     },
-    "doc.app-collection": {
+    "doc.empty-app": {
       "kind": "document",
       "path": "README.md",
-      "before": "an accessible collection",
-      "after": "any collection",
+      "before": "an empty app on their device",
+      "after": "the publisher's items",
       "expect": ["spec.apps", "spec.concepts"]
     },
     "doc.app-signature": {

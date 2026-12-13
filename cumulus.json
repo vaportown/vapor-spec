@@ -548,9 +548,11 @@
     },
     "spec.apps": {
       "maxAgeDays": 365,
-      "statement": "The README describes proposed rules for choosing a collection, signing a release, reviewing edits, and joining a shared space by invitation.",
+      "statement": "The README describes proposed rules for creating an empty native app, choosing other records, signing a release, reviewing edits, and joining a shared space by invitation.",
       "sources": [
         {"path": "index.json", "pointer": "/terms/shared space/text"},
+        {"path": "index.json", "pointer": "/statements/app.native.local/text"},
+        {"path": "index.json", "pointer": "/statements/app.native.local/status", "equals": "proposed"},
         {"path": "index.json", "pointer": "/statements/app.install.binding/text"},
         {"path": "index.json", "pointer": "/statements/app.install.binding/status", "equals": "proposed"},
         {"path": "index.json", "pointer": "/statements/app.revision.signed/text"},
@@ -564,7 +566,7 @@
         {"path": "README.md", "quote": "| [App](behaviour/apps-and-shared-spaces.md)", "context": "line"},
         {"path": "README.md", "quote": "| [`apps-and-shared-spaces.md`]", "context": "line"}
       ],
-      "review": "Compare both README rows with the named statements and decision 1311. Run the shared space fixtures. Check that a new collection requires a separate choice and that installing an app grants no membership."
+      "review": "Compare the README rows with the named statements and decisions 1311 and 1312. Run the shared space fixtures. Check that other records require a separate choice and that installing an app grants no membership."
     },
     "spec.concepts": {
       "maxAgeDays": 365,
