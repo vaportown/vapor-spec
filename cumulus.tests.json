@@ -1054,6 +1054,34 @@
       "before": "These [decision records](decisions/) explain",
       "after": "The [decision records](decisions/) explain",
       "expect": []
+    },
+    "citation.marker-filter": {
+      "path": "tool/vapor_spec/scan.py",
+      "before": "has_marker = \"spec[\" in text",
+      "after": "has_marker = \"spec[impl \" in text",
+      "expect": ["cli.citations"],
+      "expectBroken": []
+    },
+    "citation.early-return": {
+      "path": "tool/vapor_spec/scan.py",
+      "before": "if not has_marker and first is None:",
+      "after": "if first is None:",
+      "expect": ["cli.citations"],
+      "expectBroken": []
+    },
+    "package.unittest": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: python3 -m unittest discover -s tests",
+      "after": "run: python3 -m unittest discover -s examples",
+      "expect": ["cli.package"],
+      "expectBroken": ["cli.package"]
+    },
+    "guide.tests": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "python3 -m unittest discover -s tests",
+      "after": "python3 -m unittest discover -s examples",
+      "expect": ["cli.package"]
     }
   }
 }

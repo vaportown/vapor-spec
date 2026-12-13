@@ -11,6 +11,18 @@ from helpers import ROOT, TempDirTest, run, write
 
 
 class ProductExamples(TempDirTest):
+    def test_readme_reference_fails_then_passes_alone(self):
+        text = Path(ROOT, "README.md").read_text(encoding="utf-8")
+        examples = re.findall(r"`(spec\[ref trail\.identity\.one-per-session(?:\+\d+)?\])`", text)
+        self.assertEqual(len(examples), 2)
+        product = self.make_product(ROOT, files={"example.md": examples[0] + "\n"})
+        code, report = self.check_json(product)
+        self.assertEqual(code, 1, report)
+        self.assertEqual([item["gate"] for item in report["errors"]], ["2"])
+        write(product, "example.md", examples[1] + "\n")
+        code, report = self.check_json(product)
+        self.assertEqual(code, 0, report["errors"])
+
     def test_format_configuration_and_ledger_agree(self):
         text = Path(ROOT, "FORMAT.md").read_text(encoding="utf-8")
 

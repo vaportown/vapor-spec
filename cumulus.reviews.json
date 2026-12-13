@@ -14,8 +14,8 @@
   "cli.citations": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "In a product pinned at 33008c2, the README +2 reference failed gate 2 at example.md line 1. The unsuffixed reference and the three naming markers passed. Markers tests covered older versions and renamed IDs.",
-    "fingerprint": "199fe4b8d89bd1f6671dd35de96d1bddbcd47117e99129fea6c6c21286b76f06"
+    "evidence": "In a product pinned at 33008c2, the README +2 reference failed gate 2 at example.md line 1. The unsuffixed reference and the three naming markers passed. Markers tests covered older versions and renamed IDs. The product example test extracted both README references. With only the future reference present the check failed at gate 2. The corrected reference passed. The cases cover the initial filter and its early return.",
+    "fingerprint": "74fa77c13b76437b6d55c28139461f118f6c8f460aa48e1576402af8de862907"
   },
   "cli.diff": {
     "assessment": "supported",
@@ -62,8 +62,8 @@
   "cli.package": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Two python3 tool/package.py runs at 33008c2 produced identical 153333-byte archives with SHA-256 starting 3774e43f5a5b. The archive ran from a product directory. Launchers compared the directory and module entry points.",
-    "fingerprint": "bc3baa605cbfa06b77d9ad68e4a50282db7dd259bcf3545829e12c2a304ff4d0"
+    "evidence": "Two python3 tool/package.py runs at 33008c2 produced identical 153333-byte archives with SHA-256 starting 3774e43f5a5b. The archive ran from a product directory. Launchers compared the directory and module entry points. The CI test command matches the README. Running discovery from the repository root exercised both product examples.",
+    "fingerprint": "d137a88319dc9a7440b6fadb67973fbcf67c634ed562ebcf7f530d7870f2e56b"
   },
   "cli.platforms": {
     "assessment": "supported",

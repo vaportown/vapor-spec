@@ -215,12 +215,14 @@
         {"path": "tool/package.py", "range": {"start": "HERE = os.path.dirname(os.path.abspath(__file__))", "end": "os.replace(tmp, output)"}},
         {"path": "tool/package.py", "range": {"start": "p.add_argument(\"--output\", default=os.path.join(os.path.dirname(HERE), \"dist\", \"vapor-spec.pyz\"))", "end": "digest = build(args.output)"}},
         {"path": "tool/vapor_spec/__main__.py", "range": {"start": "if not __package__:", "end": "sys.exit(main())"}},
+        {"path": ".github/workflows/ci.yml", "line": "run: python3 -m unittest discover -s tests"},
         {"path": ".github/workflows/ci.yml", "range": {"start": "- name: The single-file tool is reproducible and runs alone", "end": "python3 -I dist/vapor-spec.pyz status > /dev/null"}}
       ],
       "targets": [
         {"path": "README.md", "quote": "Package the CLI"},
         {"path": "README.md", "quote": "python3 tool/package.py"},
-        {"path": "README.md", "quote": "`python3 -m vapor_spec`"}
+        {"path": "README.md", "quote": "`python3 -m vapor_spec`"},
+        {"path": "README.md", "quote": "python3 -m unittest discover"}
       ],
       "terms": ["vapor-spec.pyz", "reproducible"],
       "review": "Run Launchers tests, build twice from one source, and compare bytes. Invoke the default output from a separate product root and compare the module and directory outputs."
@@ -270,6 +272,7 @@
       "sources": [
         {"path": "tool/vapor_spec/check.py", "range": {"start": "for m in state.scan.markers:", "end": "detail=\"now: %s\" % stmt[\"text\"], gate=\"3\"))"}},
         {"path": "tool/vapor_spec/scan.py", "line": "MARKER_RE = re.compile(r\"(?<!\\w)spec\\[(impl|verify|ref) ([^\\]\\n]*)\\]\")"},
+        {"path": "tool/vapor_spec/scan.py", "range": {"start": "def scan_text(self, path: str, text: str, result: ScanResult) -> None:", "end": "newlines = [m.start() for m in re.finditer(\"\\n\", text)]"}},
         {"path": "tool/vapor_spec/scan.py", "range": {"start": "if has_marker:", "end": "result.markers.append(Marker(m.group(1), m.group(2), path, line_of(m.start())))"}},
         {"path": "tool/vapor_spec/parse.py", "line": "ID_RE = re.compile(r\"^%s(?:\\.%s){1,3}$\" % (SEGMENT, SEGMENT))"},
         {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/version", "equals": 1},
