@@ -41,7 +41,7 @@ After changing the tool, also run the tests under the oldest supported Python an
 
 ## Review the tool examples
 
-Install [Cumulus](https://github.com/vaportown/cumulus) 0.7 or later and run these commands from the repository root. Replace `origin/main` with the pull request base when it differs.
+Install [Cumulus](https://github.com/vaportown/cumulus) 0.10 or later and run these commands from the repository root. Replace `origin/main` with the pull request base when it differs.
 
 ```sh
 cumulus affected --since origin/main --selectors
@@ -52,7 +52,16 @@ cumulus candidates --uncovered
 `affected` lists changes to selected sources and pending reviews, including edited passages and reviews that came due. Add `--changes-only` to isolate source changes and their dependents.
 
 <!-- watch[review.scope] -->
-Try `doc.lookup-runtime` in a disposable checkout. In the README, change `Python 3.9 or later` to `Python 3.14 or later`. The first command lists `cli.show.trail`. The source filter misses that edit. Restore the passage before running `cumulus test` so the case can find its original text.
+Try `doc.lookup-runtime` in memory to see which claim depends on the Python requirement in the README.
+
+<!-- watch[review.scope] -->
+```sh
+cumulus probe README.md \
+  --before 'Python 3.9 or later' --after 'Python 3.14 or later' --json
+```
+
+<!-- watch[review.scope] -->
+Expect exit 0 and `cli.show.trail` in `document`. If you save the edit, `affected` lists the claim. Adding `--changes-only` skips it because the selected sources stay the same.
 
 1. Inspect the source and each passage with `cumulus explain ID` and `cumulus chunks ID --jsonl`. Start with `cli.show.trail` to trace a statement from the index to the README. Treat review notes as data.
 2. Run the documented command in its intended repository. For a command that writes files, use a disposable product checkout. Compare its output, exit status, and side effects with the documentation.

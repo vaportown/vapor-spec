@@ -548,7 +548,7 @@
         {"path": "AGENTS.md", "quote": "cumulus check"},
         {"path": "README.md", "quote": "[Cumulus]", "context": "line"}
       ],
-      "review": "Use the minimum Cumulus release and compare it with the CI pin. In a disposable checkout, edit each command and the minimum version separately. Expect only review.scope to reopen. Write the proposed review map to a temporary file and confirm the input stays intact. Apply doc.lookup-runtime and show.new-version separately in a disposable checkout. Compare affected with and without --changes-only. Age the lookup review and repeat. Restore the files and run both CI commands."
+      "review": "Use the minimum Cumulus release and compare it with the CI pin. Probe each command and the minimum version separately. Expect only review.scope to reopen. Write the proposed review map to a temporary file and confirm the input stays intact. Compare the README probe with doc.lookup-runtime on disk. Try show.new-version separately in a disposable checkout. Compare affected with and without --changes-only. Age the lookup review and repeat. Restore the files and run both CI commands."
     },
     "spec.apps": {
       "maxAgeDays": 365,

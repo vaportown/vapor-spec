@@ -702,8 +702,8 @@
     "review.runtime": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "The source filter misses that edit.",
-      "after": "The source filter catches that edit.",
+      "before": "Adding `--changes-only` skips it",
+      "after": "Adding `--changes-only` includes it",
       "expect": ["review.scope"]
     },
     "review.version": {
@@ -723,8 +723,8 @@
     "review.minimum": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "0.7 or later",
-      "after": "0.6 or later",
+      "before": "0.10 or later",
+      "after": "0.9 or later",
       "expect": ["review.scope"]
     },
     "review.explain": {
@@ -769,11 +769,18 @@
       "after": "cumulus candidates",
       "expect": ["review.scope"]
     },
-    "review.test-example": {
+    "review.probe-readme": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "before running `cumulus test` so",
-      "after": "before running `cumulus test --bad-option` so",
+      "before": "cumulus probe README.md",
+      "after": "cumulus probe FORMAT.md",
+      "expect": ["review.scope"]
+    },
+    "review.probe-runtime": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--before 'Python 3.9 or later'",
+      "after": "--before 'Python 3.8 or later'",
       "expect": ["review.scope"]
     },
     "review.test-rules": {
