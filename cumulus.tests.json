@@ -671,6 +671,188 @@
       "after": "marker.verb == \"ref\" else None",
       "expect": ["cli.evidence", "cli.ledger", "cli.status", "cli.verification"]
     },
+    "review.fixture": {
+      "path": "cumulus.tests.json",
+      "before": "\"doc.lookup-runtime\": {",
+      "after": "\"doc.lookup-runtime-moved\": {",
+      "expect": ["review.scope"],
+      "expectBroken": ["review.scope"]
+    },
+    "review.lookup": {
+      "path": "cumulus.tests.json",
+      "before": "\"show.new-version\": {",
+      "after": "\"show.new-version-moved\": {",
+      "expect": ["review.scope"],
+      "expectBroken": ["review.scope"]
+    },
+    "review.first": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus affected --since origin/main --selectors",
+      "after": "cumulus affected --since origin/main --changes-only --selectors",
+      "expect": ["review.scope"]
+    },
+    "review.passages": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "including edited passages and reviews that came due",
+      "after": "excluding edited passages and reviews that came due",
+      "expect": ["review.scope"]
+    },
+    "review.runtime": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "The source filter misses that edit.",
+      "after": "The source filter catches that edit.",
+      "expect": ["review.scope"]
+    },
+    "review.version": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "breaks both the lookup and the citation",
+      "after": "breaks only the citation",
+      "expect": ["review.scope"]
+    },
+    "review.ci": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus check --require-reviews --summary",
+      "after": "cumulus check --summary",
+      "expect": ["review.scope"]
+    },
+    "review.outside": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "## Changing the specification",
+      "after": "## Editing the specification",
+      "expect": []
+    },
+    "review.skip-cases": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: cumulus test",
+      "after": "run: cumulus scan",
+      "expect": ["review.scope"],
+      "expectBroken": []
+    },
+    "review.skip-evidence": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: cumulus check --require-reviews --summary",
+      "after": "run: cumulus check --summary",
+      "expect": ["review.scope"],
+      "expectBroken": ["review.scope"]
+    },
+    "review.after": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: scripts/verify-repo.sh",
+      "after": "run: bash scripts/verify-repo.sh",
+      "expect": [],
+      "expectBroken": []
+    },
+    "doc.lookup-location": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "The final line points to the definition.",
+      "after": "The first line points to the definition.",
+      "expect": ["cli.citations", "cli.show.trail"]
+    },
+    "doc.lookup-neighbor": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "## How the parts fit",
+      "after": "## Connect the terms",
+      "expect": []
+    },
+    "doc.agent-reproducible": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "the reports, and `dist/vapor-spec.pyz` are reproducible",
+      "after": "the reports, and `dist/vapor-spec.pyz` can vary",
+      "expect": ["cli.package"]
+    },
+    "doc.agent-editorial": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "A change of meaning raises the statement's version",
+      "after": "A change of meaning preserves the statement's version",
+      "expect": ["cli.editorial"]
+    },
+    "doc.agent-build": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "python3 tool/vapor_spec build --check",
+      "after": "python3 tool/vapor_spec build",
+      "expect": ["cli.totals"]
+    },
+    "apps.choice": {
+      "path": "index.json",
+      "before": "the person explicitly chose",
+      "after": "the app chose",
+      "expect": ["spec.apps"],
+      "expectBroken": []
+    },
+    "apps.state": {
+      "path": "index.json",
+      "before": "\"status\": \"proposed\",\n      \"text\": \"An installation MUST read only",
+      "after": "\"status\": \"accepted\",\n      \"text\": \"An installation MUST read only",
+      "expect": ["spec.apps"],
+      "expectBroken": ["spec.apps"]
+    },
+    "apps.signature": {
+      "path": "index.json",
+      "before": "A release MUST bind the publisher",
+      "after": "A release MAY bind the publisher",
+      "expect": ["spec.apps"],
+      "expectBroken": []
+    },
+    "apps.review": {
+      "path": "index.json",
+      "before": "the publisher's review against that base",
+      "after": "automatic approval",
+      "expect": ["spec.apps"],
+      "expectBroken": []
+    },
+    "apps.membership": {
+      "path": "index.json",
+      "before": "MUST require accepting a valid invitation",
+      "after": "MUST allow joining without an invitation",
+      "expect": ["spec.apps"],
+      "expectBroken": []
+    },
+    "apps.space": {
+      "path": "index.json",
+      "before": "An invite-only space",
+      "after": "An open space",
+      "expect": ["spec.apps"],
+      "expectBroken": []
+    },
+    "apps.post-control": {
+      "path": "index.json",
+      "before": "A post address MUST identify",
+      "after": "A post address MAY identify",
+      "expect": [],
+      "expectBroken": []
+    },
+    "doc.app-collection": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "an accessible collection",
+      "after": "any collection",
+      "expect": ["spec.apps", "spec.concepts"]
+    },
+    "doc.app-signature": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "sharing a signed app",
+      "after": "sharing an unsigned app",
+      "expect": ["spec.apps"]
+    },
+    "doc.app-neighbor": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "Turning ultra mode on",
+      "after": "Starting ultra mode",
+      "expect": []
+    },
     "doc.lookup-runtime": {
       "kind": "document",
       "path": "README.md",
