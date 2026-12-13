@@ -3,6 +3,7 @@
   "documents": ["README.md", "FORMAT.md"],
   "claims": {
     "cli.totals": {
+      "maxAgeDays": 365,
       "statement": "A successful build --check prints term and statement totals from the index.",
       "sources": [
         {"path": "tool/vapor_spec/cli.py", "contains": "index.json is current: %d terms, %d statements"}
@@ -15,6 +16,7 @@
       "review": "Run python3 tool/vapor_spec build --check. Compare both totals with the lengths of terms and statements in index.json. Keep changing counts out of prose."
     },
     "cli.show.trail": {
+      "maxAgeDays": 365,
       "statement": "The lookup example shows the accepted trail rule for the trail and core components.",
       "sources": [
         {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/status", "equals": "accepted"},
@@ -31,6 +33,7 @@
       "review": "Run python3 tool/vapor_spec show trail.identity.one-per-session and compare every line with the README output. Check the status, component order, and version against the statement."
     },
     "cli.report": {
+      "maxAgeDays": 365,
       "statement": "A product check returns a JSON summary and describes each error with its location and fix.",
       "sources": [
         {"path": "tool/vapor_spec/cli.py", "contains": "data[\"summary\"] = summary"},

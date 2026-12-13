@@ -1,0 +1,20 @@
+{
+  "cli.report": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "ExitCodes.test_json_envelope passed. With an unknown marker, check --json exited 1 and reported gate 2 with a product summary containing pinned, files, and names. Outside a repository it exited 2 and omitted gate and summary.",
+    "fingerprint": "53ea49ce6b014045c05c1f1e51cfacfa904f0b6f4a6adc0fba8e8ae1cd30906f"
+  },
+  "cli.show.trail": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "From the repository root, python3 tool/vapor_spec show trail.identity.one-per-session matched all five README output lines. The index shows accepted version 1 for trail and core. Readme.test_statement_lookup_matches_the_cli passed.",
+    "fingerprint": "08ac282337d8fc791cc8de73c4c0c594c6c1e053dce5393ba081776c96e254b4"
+  },
+  "cli.totals": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "At 067a304, python3 tool/vapor_spec build --check printed 136 terms and 1413 statements. Both matched the collection lengths in index.json.",
+    "fingerprint": "f3d129ec3f5f5c7e91394cafd4328d0aa5e838ad543b4ec8510991aa1a741b92"
+  }
+}

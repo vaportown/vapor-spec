@@ -75,7 +75,7 @@ jobs:
       - name: Set up Cumulus
         uses: vaportown/cumulus@b698067ba6b4e47f7c8be0d29ef7161b4a8dd7c2 # v0.2.0
       - name: Review documentation against its sources
-        run: cumulus check --summary
+        run: cumulus check --require-reviews --summary
       - name: Verify the repository
         run: scripts/verify-repo.sh
 
