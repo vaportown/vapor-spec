@@ -128,8 +128,8 @@
   "spec.concepts": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Compared the nine glossary entries with the README table and decision 1310. The one-off mission rule remains proposed at 33008c2. The Forum web rule distinguishes the public audience from access to the Field.",
-    "fingerprint": "a722d471475cf30c83e9ddfcc7c0ed1b68d81707ca39336a9269f84fa6d32a66"
+    "evidence": "Read README.md lines 28 to 39 against the regenerated index and decisions 1310 and 1311. The proposed mission starts with one session when a prompt names none. A session has one trail and chapters group turns by objective. The Field belongs to one person, the web Forum has a public audience, and each app installation uses a source the person chooses within current permissions. The Health row lists the subjects in the glossary. python3 tool/vapor_spec check --diff-base origin/main passed.",
+    "fingerprint": "03385d8e93c546051630a8b702a3ac1818ee912c80f9b10a3958a5ced4b8da7b"
   },
   "spec.decisions": {
     "assessment": "supported",

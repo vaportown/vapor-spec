@@ -797,10 +797,16 @@ The knowledge and work that a person and the agents that work for them share, fo
 - note: Written with a capital F. A lowercase "field" keeps its usual meaning: a field of a record.
 
 term[app]
-A reusable interface to the Field. An installed app asks the host for scoped records and actions. Its package carries the interface and its requirements.
+A reusable interface to records in a person's Field or a shared space. The person chooses a source for each installation. The host checks access to that source.
 - status: proposed
 - since: 2026-12-12
-- source: decisions/1310-work-views-and-reusable-definitions.md
+- source: decisions/1311-apps-and-shared-spaces.md
+
+term[shared space]
+An invite-only space with its own members and post history. Its records live apart from each person's Field and the public web Forum.
+- status: proposed
+- since: 2026-12-13
+- source: decisions/1311-apps-and-shared-spaces.md
 
 term[Field view]
 A person's own view of their Field on a grid: widgets of different rectangular sizes, placed by drag and drop, resized, and updated live.

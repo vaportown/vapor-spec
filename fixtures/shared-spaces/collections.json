@@ -1,0 +1,53 @@
+{
+  "personal": [
+    {
+      "source": "collection-east",
+      "reader": "reader-a",
+      "label": "Private rehearsal notes",
+      "favorite": "east-01",
+      "records": [{"id": "east-01", "title": "Painted oars", "note": "Private east draft"}]
+    },
+    {
+      "source": "collection-west",
+      "reader": "reader-b",
+      "label": "Private listening list",
+      "favorite": "west-01",
+      "records": [{"id": "west-01", "title": "Cedar whistles", "note": "Private west draft"}]
+    }
+  ],
+  "shared": {
+    "original": {
+      "id": "space-north",
+      "shape": "song",
+      "members": ["reader-a", "reader-b"],
+      "invitations": ["invite-north-only"],
+      "posts": [{"id": "p1", "author": "reader-a", "title": "Night sails"}]
+    },
+    "creator": "reader-b",
+    "starter": {
+      "id": "space-south",
+      "shape": "song",
+      "members": ["reader-b"],
+      "invitations": [],
+      "posts": []
+    },
+    "preview": {
+      "space": "space-south",
+      "audience": ["reader-b"],
+      "content": {"title": "Cedar whistles"}
+    },
+    "expectedPost": {"id": "p1", "author": "reader-b", "title": "Cedar whistles"}
+  },
+  "refuse": [
+    ["\"version\":1", "\"version\":1e0"],
+    ["\"version\":1", "\"version\":1.0"],
+    ["\"version\":1", "\"version\":2147483648"],
+    ["\"version\":1", "\"version\":1,\"\\u0076ersion\":1"],
+    ["\"layout\":\"list\"", "\"layout\":\"list\",\"records\":[]"],
+    ["\"layout\":\"list\"", "\"layout\":\"list\",\"source\":\"collection-east\""],
+    ["items.list", "items.write"],
+    ["Friday picks", "Friday\\u202epicks"],
+    ["Friday picks", "Friday\\ud800picks"],
+    ["\"note\"", "\"note\",\"note\""]
+  ]
+}

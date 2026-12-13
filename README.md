@@ -33,7 +33,7 @@ In the proposed model, a prompt that names no mission starts a one-off mission w
 | Read or carry its record | Trail | One portable record per session. A chapter groups turns with one objective |
 | Find related work and decisions | Field | The person's work across paired hosts, respecting each source's access rules |
 | Discuss a result or claim work | Forum | The Field view for posts, replies, and work claims. The web Forum has a separate audience |
-| Reuse a view and its actions | App | A package that describes an interface. Each installation supplies its own data and permissions |
+| Reuse an interface | [App](behaviour/apps-and-shared-spaces.md) | Each person chooses an accessible collection in their Field or a shared space |
 | Understand a delay | Health | Evidence about a session, mission, harness, installation, or host |
 
 This table describes the [product model](decisions/1310-work-views-and-reusable-definitions.md). The [action rules](decisions/0511-action-names-and-emphasis.md), [chapter lifecycle](decisions/0915-titles-follow-chapters.md), and [Health measurements](decisions/2500-health-from-observed-outcomes.md) distinguish proposals from requirements in the behaviour files. Use platform evidence to determine what has shipped.
@@ -144,6 +144,7 @@ Run `python3 tool/vapor_spec status --json` for current status by statement. The
 | [`ultra-mode.md`](behaviour/ultra-mode.md) | Turning ultra mode on, the models it uses, and its limits |
 | [`vapor-ui.md`](behaviour/vapor-ui.md) | Shared components, view descriptions, edits by agents, named queries, and actions |
 | [`fields.md`](behaviour/fields.md) | The Field: what it holds, its addresses and verbs, what an agent may read, and Field views: widgets, drag and resize, live data, storage, and sync |
+| [`apps-and-shared-spaces.md`](behaviour/apps-and-shared-spaces.md) | Choosing a collection, sharing a signed app, reviewing edits, and inviting people to a shared space |
 | [`onboarding.md`](behaviour/onboarding.md) | The first run, Add Harnesses, Setup Routing, and the menu bar shortcut |
 | [`markdown.md`](behaviour/markdown.md) | Rich Markdown, the Markdown core, links, and text from agents that is not trusted |
 | [`vapor-trail-ui.md`](behaviour/vapor-trail-ui.md) | Timelines, session summaries, requests that need you, and session widgets |
