@@ -1,0 +1,1059 @@
+{
+  "version": 1,
+  "cases": {
+    "build.swap-totals": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "len(index[\"terms\"]), len(index[\"statements\"])))\n        return 0",
+      "after": "len(index[\"statements\"]), len(index[\"terms\"])))\n        return 0",
+      "expect": ["cli.totals"]
+    },
+    "build.accept-stale": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "if committed != text:",
+      "after": "if committed is None:",
+      "expect": ["cli.totals"]
+    },
+    "build.write-control": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "wrote index.json:",
+      "after": "built index.json:",
+      "expect": []
+    },
+    "show.skip-location": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "defined at %s:%d",
+      "after": "file: %s",
+      "expect": ["cli.show.trail"]
+    },
+    "show.rename": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "sub.add_parser(\"show\",",
+      "after": "sub.add_parser(\"read\",",
+      "expect": ["cli.queries", "cli.show.trail"]
+    },
+    "show.drop-trail": {
+      "path": "index.json",
+      "before": "Each session MUST have exactly one trail",
+      "after": "Each session MAY have one trail",
+      "expect": ["cli.show.trail", "spec.concepts"],
+      "expectBroken": []
+    },
+    "show.line": {
+      "path": "index.json",
+      "before": "\"line\": 9,\n      \"note\": [],\n      \"replaced-by\": null,\n      \"source\": \"owner 2026-12-07\",\n      \"status\": \"accepted\",\n      \"text\": \"Each session MUST have exactly one trail",
+      "after": "\"line\": 10,\n      \"note\": [],\n      \"replaced-by\": null,\n      \"source\": \"owner 2026-12-07\",\n      \"status\": \"accepted\",\n      \"text\": \"Each session MUST have exactly one trail",
+      "expect": ["cli.show.trail"],
+      "expectBroken": []
+    },
+    "show.new-version": {
+      "path": "index.json",
+      "before": "exactly one session.\",\n      \"version\": 1,",
+      "after": "exactly one session.\",\n      \"version\": 2,",
+      "expect": ["cli.citations", "cli.show.trail"],
+      "expectBroken": ["cli.citations", "cli.show.trail"]
+    },
+    "show.field-control": {
+      "path": "index.json",
+      "before": "\"trail.identity.one-per-session\": {",
+      "after": "\"trail.identity.one-per-session\":   { ",
+      "expect": []
+    },
+    "show.older-python": {
+      "path": ".github/workflows/ci.yml",
+      "before": "python: ['3.9', '3.14']",
+      "after": "python: ['3.10', '3.14']",
+      "expect": ["cli.show.trail"]
+    },
+    "find.ignore-case": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "wanted = [w.lower() for w in args.words]",
+      "after": "wanted = list(args.words)",
+      "expect": ["cli.queries"]
+    },
+    "terms.hide-synonyms": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "parts.append(\"never: %s\" % \", \".join(term[\"never\"]))",
+      "after": "pass",
+      "expect": ["cli.queries"]
+    },
+    "show.ignore-aliases": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "if query.lower() in term[\"was\"]:",
+      "after": "if query in term[\"was\"]:",
+      "expect": ["cli.queries"]
+    },
+    "show.term-format-control": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "term[%s]  %s since %s, source %s",
+      "after": "term[%s]  %s (%s) %s",
+      "expect": []
+    },
+    "status.skip-proposals": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "if term[\"status\"] == \"proposed\":",
+      "after": "if term[\"status\"] == \"ruled\":",
+      "expect": ["cli.status"]
+    },
+    "status.default-lock": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "require_lock(root)\n    state, problems = load_product(root)",
+      "after": "state, problems = load_product(root)",
+      "expect": ["cli.status"]
+    },
+    "status.require-implementation": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "return bool(self.verify.get(sid))",
+      "after": "return bool(self.impl.get(sid) and self.verify.get(sid))",
+      "expect": ["cli.evidence", "cli.ledger", "cli.status", "cli.verification"]
+    },
+    "status.ignore-failed-pointer": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "and not self.pointer_failures.get(sid)",
+      "after": "or not self.pointer_failures.get(sid)",
+      "expect": ["cli.evidence", "cli.ledger", "cli.status", "cli.verification"]
+    },
+    "status.check-digest": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "if actual != lock[\"sha256\"]:",
+      "after": "if actual == lock[\"sha256\"]:",
+      "expect": ["cli.diff", "cli.ledger", "cli.status"]
+    },
+    "report.rename-gate": {
+      "path": "tool/vapor_spec/problems.py",
+      "before": "data[\"gate\"] = self.gate",
+      "after": "data[\"check\"] = self.gate",
+      "expect": ["cli.report"]
+    },
+    "report.remove-summary": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "data[\"summary\"] = summary",
+      "after": "data[\"totals\"] = summary",
+      "expect": ["cli.report"]
+    },
+    "report.rename-product": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "args.json, \"product\", out",
+      "after": "args.json, \"repository\", out",
+      "expect": ["cli.groups", "cli.report"]
+    },
+    "report.files": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "\"files\": state.scan.files",
+      "after": "\"scanned\": state.scan.files",
+      "expect": ["cli.report"]
+    },
+    "report.commit-length": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "summary[\"pinned\"][\"commit\"][:12]",
+      "after": "summary[\"pinned\"][\"commit\"][:7]",
+      "expect": ["cli.report"]
+    },
+    "report.json-grouped": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "\"report\": report,",
+      "after": "\"report\": grouped(report),",
+      "expect": ["cli.groups", "cli.report"]
+    },
+    "report.collapse-sooner": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "GROUP_ABOVE = 3",
+      "after": "GROUP_ABOVE = 2",
+      "expect": ["cli.groups"]
+    },
+    "report.ignore-expanded": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "report if every else grouped(report)",
+      "after": "grouped(report)",
+      "expect": ["cli.groups"]
+    },
+    "report.no-impl": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "if stmt[\"status\"] == \"accepted\" and not state.impl.get(sid):",
+      "after": "if not state.impl.get(sid):",
+      "expect": ["cli.groups"]
+    },
+    "report.sort-control": {
+      "path": "tool/vapor_spec/problems.py",
+      "before": "self.file, self.line, self.gate, self.message",
+      "after": "self.file, self.line, self.message, self.gate",
+      "expect": []
+    },
+    "exit.malformed": {
+      "path": "tool/vapor_spec/problems.py",
+      "before": "if any(p.malformed for p in problems):",
+      "after": "if all(p.malformed for p in problems):",
+      "expect": ["cli.exit"]
+    },
+    "exit.arguments": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "raise SystemExit(2)",
+      "after": "raise SystemExit(1)",
+      "expect": ["cli.exit"]
+    },
+    "exit.suggestion-control": {
+      "path": "tool/vapor_spec/problems.py",
+      "before": "JSON has no positions.",
+      "after": "JSON does not record positions.",
+      "expect": []
+    },
+    "platform.drop-feature": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "platforms.table(data, args.feature, args.platform)",
+      "after": "platforms.table(data, None, args.platform)",
+      "expect": ["cli.platforms"]
+    },
+    "platform.compile": {
+      "path": "tool/vapor_spec/platforms.py",
+      "before": "return \"Seam kept\"",
+      "after": "return \"Built and tested\"",
+      "expect": ["cli.platforms"]
+    },
+    "platform.mislabel": {
+      "path": "tool/vapor_spec/platforms.py",
+      "before": "return \"Unqualified\"",
+      "after": "return \"Released\"",
+      "expect": ["cli.platforms"]
+    },
+    "platform.target": {
+      "path": "platforms.json",
+      "before": "\"windows-x64\": \"Windows x86-64\"",
+      "after": "\"win64\": \"Windows x86-64\"",
+      "expect": ["cli.platforms"]
+    },
+    "platform.other-target-control": {
+      "path": "platforms.json",
+      "before": "\"windows-arm\": \"Windows ARM64\"",
+      "after": "\"windows-arm\": \"Windows on ARM64\"",
+      "expect": []
+    },
+    "platform.job-result": {
+      "path": "scripts/check-platform-evidence.py",
+      "before": "proof[\"runner\"] not in body[\"labels\"]",
+      "after": "proof[\"runner\"] in body[\"labels\"]",
+      "expect": ["ci.platforms"]
+    },
+    "platform.testflight-tag": {
+      "path": "scripts/check-platform-evidence.py",
+      "before": "!= product[\"sha\"]",
+      "after": "== product[\"sha\"]",
+      "expect": ["ci.platforms"]
+    },
+    "platform.release": {
+      "path": "scripts/check-platform-evidence.py",
+      "before": "if expected - uploaded:",
+      "after": "if expected & uploaded:",
+      "expect": ["ci.platforms"]
+    },
+    "platform.step": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: python3 scripts/check-platform-evidence.py",
+      "after": "run: python3 tool/vapor_spec platforms --check",
+      "expect": ["ci.platforms"]
+    },
+    "platform.step-control": {
+      "path": ".github/workflows/ci.yml",
+      "before": "- name: Tool tests",
+      "after": "- name: Python tests",
+      "expect": []
+    },
+    "package.timestamp": {
+      "path": "tool/package.py",
+      "before": "date_time=EPOCH",
+      "after": "date_time=(2025, 1, 1, 0, 0, 0)",
+      "expect": ["cli.package"]
+    },
+    "package.archive": {
+      "path": "tool/package.py",
+      "before": "\"dist\", \"vapor-spec.pyz\"",
+      "after": "\"out\", \"vapor-spec.pyz\"",
+      "expect": ["cli.package"]
+    },
+    "package.message-control": {
+      "path": "tool/package.py",
+      "before": "wrote %s (sha256 %s)",
+      "after": "archive %s (sha256 %s)",
+      "expect": []
+    },
+    "sync.digest": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "\"sha256\": hashlib.sha256(raw).hexdigest()",
+      "after": "\"sha256\": hashlib.sha256(raw.strip()).hexdigest()",
+      "expect": ["cli.sync"]
+    },
+    "sync.sha": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "[0-9a-f]{40}|[0-9a-f]{64}",
+      "after": "[0-9a-f]{7}|[0-9a-f]{40}",
+      "expect": ["cli.sync"]
+    },
+    "sync.commit-flag": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "s.add_argument(\"--commit\", required=True",
+      "after": "s.add_argument(\"--commit\", required=False",
+      "expect": ["cli.sync"]
+    },
+    "ci.tool-source": {
+      "path": "tool/ci-check.sh",
+      "before": "\"$COMMIT\" tool index.json",
+      "after": "HEAD tool index.json",
+      "expect": ["ci.pin"]
+    },
+    "ci.index-comparison": {
+      "path": "tool/ci-check.sh",
+      "before": "cmp -s \"$WORK/index.json\" .spec/index.json",
+      "after": "cmp -s .spec/index.json .spec/index.json",
+      "expect": ["ci.pin"]
+    },
+    "ci.action-base": {
+      "path": "action.yml",
+      "before": "inputs.base || github.event.pull_request.base.sha",
+      "after": "inputs.base",
+      "expect": ["ci.pin"]
+    },
+    "ci.description-control": {
+      "path": "action.yml",
+      "before": "Git ref to compare with.",
+      "after": "Git reference for comparison.",
+      "expect": []
+    },
+    "citation.future": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "if version > stmt[\"version\"]:",
+      "after": "if version > stmt[\"version\"] + 1:",
+      "expect": ["cli.citations"]
+    },
+    "citation.ref": {
+      "path": "tool/vapor_spec/scan.py",
+      "before": "(impl|verify|ref)",
+      "after": "(impl|verify)",
+      "expect": ["cli.citations"]
+    },
+    "citation.stale": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "elif version < stmt[\"version\"]:",
+      "after": "elif version < stmt[\"version\"] - 1:",
+      "expect": ["cli.citations"]
+    },
+    "citation.grammar": {
+      "path": "tool/vapor_spec/parse.py",
+      "before": "(?:\\.%s){1,3}",
+      "after": "(?:\\.%s){1,4}",
+      "expect": ["cli.citations", "spec.rules"]
+    },
+    "ledger.tighten": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "elif not init and have < ledger[\"names\"][name]:",
+      "after": "elif not init and have != ledger[\"names\"][name]:",
+      "expect": ["cli.ledger"]
+    },
+    "ledger.tracked": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "load_product(root, untracked=False)",
+      "after": "load_product(root, untracked=True)",
+      "expect": ["cli.ledger", "cli.scan"]
+    },
+    "ledger.verified": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "if not state.verified(sid):",
+      "after": "if not state.verify.get(sid):",
+      "expect": ["cli.ledger"]
+    },
+    "diff.higher-limit": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "if count > before:",
+      "after": "if count > before + 1:",
+      "expect": ["cli.diff"]
+    },
+    "diff.drop-exception": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "if (name, glob.pattern) not in old_exceptions:",
+      "after": "if (name, glob.pattern) in old_exceptions:",
+      "expect": ["cli.diff"]
+    },
+    "diff.pin": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "old_lock.get(\"commit\") == lock[\"commit\"]",
+      "after": "old_lock.get(\"commit\") != lock[\"commit\"]",
+      "expect": ["cli.diff"]
+    },
+    "diff.ignore-field": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "for key in (\"status\", \"applies\", \"evidence\", \"critical\"):",
+      "after": "for key in (\"status\", \"applies\", \"evidence\"):",
+      "expect": ["cli.diff"]
+    },
+    "scan.max-bytes": {
+      "path": "tool/vapor_spec/scan.py",
+      "before": "MAX_BYTES = 2 * 1024 * 1024",
+      "after": "MAX_BYTES = 4 * 1024 * 1024",
+      "expect": ["cli.scan"]
+    },
+    "scan.binary": {
+      "path": "tool/vapor_spec/scan.py",
+      "before": "SNIFF_BYTES = 8192",
+      "after": "SNIFF_BYTES = 1024",
+      "expect": ["cli.scan"]
+    },
+    "scan.empty-include": {
+      "path": "tool/vapor_spec/scan.py",
+      "before": "if include is not None else None",
+      "after": "if include else None",
+      "expect": ["cli.scan"]
+    },
+    "scan.ignore": {
+      "path": "tool/vapor_spec/scan.py",
+      "before": "[\"--others\", \"--exclude-standard\"]",
+      "after": "[\"--others\"]",
+      "expect": ["cli.scan"]
+    },
+    "scan.paths": {
+      "path": "tool/vapor_spec/scan.py",
+      "before": "self._record(hit, item, 0, name, result)",
+      "after": "self._record(hit, item, 1, name, result)",
+      "expect": ["cli.names", "cli.scan"]
+    },
+    "scan.diff-control": {
+      "path": "tool/vapor_spec/scan.py",
+      "before": "git ends a name that holds a space",
+      "after": "git ends a name with a space",
+      "expect": []
+    },
+    "names.plural": {
+      "path": "tool/vapor_spec/scan.py",
+      "before": "for cut in (1, 2):",
+      "after": "for cut in (2,):",
+      "expect": ["cli.names"]
+    },
+    "names.uppercase": {
+      "path": "tool/vapor_spec/words.py",
+      "before": "if j - i == 1:",
+      "after": "if j - i == 2:",
+      "expect": ["cli.names"]
+    },
+    "names.reason": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "if not isinstance(reason, str) or not reason.strip():",
+      "after": "if not isinstance(reason, str):",
+      "expect": ["cli.names"]
+    },
+    "names.exempt-fields": {
+      "path": "tool/vapor_spec/index.py",
+      "before": "(\"was\", \"kept\", \"note\", \"ignore\")",
+      "after": "(\"was\", \"kept\", \"ignore\")",
+      "expect": ["cli.names"]
+    },
+    "uses.order": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "key=lambda item: (-item[1], item[0])",
+      "after": "key=lambda item: (item[1], item[0])",
+      "expect": ["cli.uses"]
+    },
+    "uses.locations": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "use.path, use.line, use.identifier",
+      "after": "use.path, 0, use.identifier",
+      "expect": ["cli.uses"]
+    },
+    "evidence.missing": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "if not _has_key(data, pointer.key):",
+      "after": "if pointer.key not in data:",
+      "expect": ["cli.evidence", "cli.ledger", "cli.status", "cli.verification"]
+    },
+    "evidence.file": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "if not os.path.isfile(full):",
+      "after": "if not os.path.exists(full):",
+      "expect": ["cli.evidence", "cli.ledger", "cli.status", "cli.verification"]
+    },
+    "evidence.kind": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "elif kind not in stmt[\"evidence\"]:",
+      "after": "elif kind in stmt[\"evidence\"]:",
+      "expect": ["cli.evidence"]
+    },
+    "editorial.same-version": {
+      "path": "tool/vapor_spec/index.py",
+      "before": "if editorial or already:",
+      "after": "if already:",
+      "expect": ["cli.editorial"]
+    },
+    "editorial.hash": {
+      "path": "tool/vapor_spec/index.py",
+      "before": "history.append(old_hash)",
+      "after": "history.append(h)",
+      "expect": ["cli.editorial"]
+    },
+    "editorial.version": {
+      "path": "tool/vapor_spec/parse.py",
+      "before": "or int(version) < 2:",
+      "after": "or int(version) < 3:",
+      "expect": ["cli.editorial"]
+    },
+    "examples.harness": {
+      "path": "index.json",
+      "before": "\"seat\",\n        \"subscription\"",
+      "after": "\"profile\",\n        \"subscription\"",
+      "expect": ["spec.examples"]
+    },
+    "examples.fuel": {
+      "path": "index.json",
+      "before": "crosses the mission's fuel budget, the session MUST stop.",
+      "after": "crosses the mission's fuel budget, the session MAY stop.",
+      "expect": ["spec.examples"]
+    },
+    "plan.state": {
+      "path": "index.json",
+      "before": "\"status\": \"proposed\",\n      \"text\": \"Exceptions to the name check",
+      "after": "\"status\": \"accepted\",\n      \"text\": \"Exceptions to the name check",
+      "expect": ["spec.plans"],
+      "expectBroken": ["spec.plans"]
+    },
+    "plan.direction": {
+      "path": "decisions/0802-pin-a-release-and-check-every-change.md",
+      "before": "only inside the released index",
+      "after": "in an optional configuration file",
+      "expect": ["spec.plans"]
+    },
+    "plan.alternative-control": {
+      "path": "decisions/0802-pin-a-release-and-check-every-change.md",
+      "before": "Trust the pinned copy.",
+      "after": "Use the pinned copy.",
+      "expect": []
+    },
+    "model.chapter": {
+      "path": "index.json",
+      "before": "A sequence of turns in one session that share an objective.",
+      "after": "A fixed number of turns in one session.",
+      "expect": ["spec.concepts"]
+    },
+    "model.terms-control": {
+      "path": "index.json",
+      "before": "\"areas\": [",
+      "after": "\"areas\": [\n",
+      "expect": []
+    },
+    "entries.fences": {
+      "path": "tool/vapor_spec/parse.py",
+      "before": "if f and current is None:",
+      "after": "if f:",
+      "expect": ["spec.entries"]
+    },
+    "entries.indented": {
+      "path": "tool/vapor_spec/parse.py",
+      "before": "if MARKER_LIKE_RE.match(line)",
+      "after": "if MARKER_LINE_RE.match(line)",
+      "expect": ["spec.entries"]
+    },
+    "terms.case": {
+      "path": "tool/vapor_spec/index.py",
+      "before": "return name.lower().replace(\" \", \"-\")",
+      "after": "return name.replace(\" \", \"-\")",
+      "expect": ["spec.terms"]
+    },
+    "terms.status": {
+      "path": "tool/vapor_spec/parse.py",
+      "before": "TERM_STATUSES = (\"ruled\", \"proposed\")",
+      "after": "TERM_STATUSES = (\"ruled\",)",
+      "expect": ["spec.terms"]
+    },
+    "rules.critical": {
+      "path": "tool/vapor_spec/parse.py",
+      "before": "if value != \"yes\":",
+      "after": "if value not in (\"yes\", \"no\"):",
+      "expect": ["spec.rules"]
+    },
+    "rules.evidence": {
+      "path": "tool/vapor_spec/parse.py",
+      "before": "(\"test\", \"model\", \"proof\", \"journey\", \"budget\")",
+      "after": "(\"test\", \"model\", \"proof\", \"budget\")",
+      "expect": ["cli.evidence", "spec.rules"]
+    },
+    "rules.unknown-component": {
+      "path": "tool/vapor_spec/index.py",
+      "before": "if component not in spec.components:",
+      "after": "if component not in spec.components and component != \"extra\":",
+      "expect": ["spec.rules"]
+    },
+    "decisions.sections": {
+      "path": "tool/vapor_spec/parse.py",
+      "before": "[\"Status\", \"Context\", \"Decision\", \"Alternatives\", \"Consequences\"]",
+      "after": "[\"Status\", \"Context\", \"Decision\", \"Consequences\"]",
+      "expect": ["spec.decisions"]
+    },
+    "decisions.heading": {
+      "path": "tool/vapor_spec/parse.py",
+      "before": "if names != DECISION_SECTIONS:",
+      "after": "if sorted(names) != sorted(DECISION_SECTIONS):",
+      "expect": ["spec.decisions"]
+    },
+    "decisions.fixture-control": {
+      "path": "tool/vapor_spec/parse.py",
+      "before": "list each area once",
+      "after": "list an area once",
+      "expect": []
+    },
+    "build.allow-old-index": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "if f.read() != fresh:",
+      "after": "if f.read() == fresh:",
+      "expect": ["cli.totals"]
+    },
+    "queries.ignore-pin": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "load_index_file(os.path.join(root, INDEX), INDEX)",
+      "after": "load_index_file(os.path.join(root, \"index.json\"), INDEX)",
+      "expect": ["cli.queries", "cli.show.trail", "cli.status"]
+    },
+    "queries.fuel-text-control": {
+      "path": "index.json",
+      "before": "Every surface that shows a session MUST show the session's fuel.",
+      "after": "A session MAY display the fuel figure.",
+      "expect": []
+    },
+    "sync.lock-location": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "LOCK = \".spec/lock.json\"",
+      "after": "LOCK = \".spec/pin.json\"",
+      "expect": ["cli.sync"]
+    },
+    "names.drop-reason": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "EXCEPTION_KEYS = (\"name\", \"path\", \"reason\")",
+      "after": "EXCEPTION_KEYS = (\"name\", \"path\")",
+      "expect": ["cli.names"]
+    },
+    "words.suggestion-control": {
+      "path": "tool/vapor_spec/words.py",
+      "before": "return word + \"es\"",
+      "after": "return word + \"s\"",
+      "expect": []
+    },
+    "ledger.control": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "the ledger, and sync.",
+      "after": "the ledger, and synchronization.",
+      "expect": []
+    },
+    "platform.control": {
+      "path": "tool/vapor_spec/platforms.py",
+      "before": "OS and CPU, for the images",
+      "after": "OS and CPU for the images",
+      "expect": []
+    },
+    "names.control": {
+      "path": "tool/vapor_spec/words.py",
+      "before": "Rules, each covered by a test:",
+      "after": "Rules for this module:",
+      "expect": []
+    },
+    "index.control": {
+      "path": "tool/vapor_spec/index.py",
+      "before": "Build index.json from the spec repository",
+      "after": "Build index.json from the spec files",
+      "expect": []
+    },
+    "pin.control": {
+      "path": "tool/ci-check.sh",
+      "before": "never from the checkout under test.",
+      "after": "independent of the product checkout.",
+      "expect": []
+    },
+    "evidence.control": {
+      "path": "scripts/check-platform-evidence.py",
+      "before": "Read public API metadata",
+      "after": "Read API metadata",
+      "expect": []
+    },
+    "status.verification-marker": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "marker.verb == \"verify\" else None",
+      "after": "marker.verb == \"ref\" else None",
+      "expect": ["cli.evidence", "cli.ledger", "cli.status", "cli.verification"]
+    },
+    "doc.lookup-runtime": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "Python 3.9 or later",
+      "after": "Python 3.14 or later",
+      "expect": [
+        "cli.show.trail"
+      ]
+    },
+    "doc.lookup-output": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "applies: trail, core",
+      "after": "applies: core",
+      "expect": [
+        "cli.show.trail"
+      ]
+    },
+    "doc.lookup-command": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "tool/vapor_spec show trail.identity.one-per-session\n",
+      "after": "tool/vapor_spec show trail.identity.one-per-session --json\n",
+      "expect": [
+        "cli.show.trail"
+      ]
+    },
+    "doc.concept-table": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "A chapter groups turns with one objective",
+      "after": "A chapter spans different sessions",
+      "expect": [
+        "spec.concepts"
+      ]
+    },
+    "doc.platform-table": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "Seam kept | A successful compile",
+      "after": "Seam kept | A passing device test",
+      "expect": [
+        "cli.platforms"
+      ]
+    },
+    "doc.testflight": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "While the logs are available",
+      "after": "After the logs expire",
+      "expect": [
+        "ci.platforms"
+      ]
+    },
+    "doc.platform-overlap": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "validates the inventory offline",
+      "after": "validates the inventory on GitHub",
+      "expect": [
+        "ci.platforms",
+        "cli.platforms"
+      ]
+    },
+    "doc.build-flag": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "sh\npython3 tool/vapor_spec build --check",
+      "after": "sh\npython3 tool/vapor_spec build --write",
+      "expect": [
+        "cli.totals"
+      ]
+    },
+    "doc.build-table": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "reports totals on success without writing it",
+      "after": "writes the index on success",
+      "expect": [
+        "cli.editorial",
+        "cli.totals"
+      ]
+    },
+    "doc.search-conjunction": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "match every search word",
+      "after": "match any search word",
+      "expect": [
+        "cli.queries"
+      ]
+    },
+    "doc.status-partition": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "Each applicable local component shows the same state",
+      "after": "Each applicable local component shows a separate state",
+      "expect": [
+        "cli.status"
+      ]
+    },
+    "doc.verification-predicate": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "all configured evidence pointers resolve",
+      "after": "any one configured evidence pointer resolves",
+      "expect": [
+        "cli.evidence",
+        "cli.ledger",
+        "cli.status",
+        "cli.verification"
+      ]
+    },
+    "doc.module": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "on `PYTHONPATH`",
+      "after": "on `PATH`",
+      "expect": [
+        "cli.package"
+      ]
+    },
+    "doc.sync-commit": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "commit format without looking it up in Git",
+      "after": "commit format by looking it up in Git",
+      "expect": [
+        "cli.sync"
+      ]
+    },
+    "doc.sync-command": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "../vapor-spec/index.json --commit \"$(git",
+      "after": "../vapor-spec/index.json --rev \"$(git",
+      "expect": [
+        "cli.sync"
+      ]
+    },
+    "doc.action-hash": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "compares its index with the product copy",
+      "after": "uses the default branch",
+      "expect": [
+        "ci.pin"
+      ]
+    },
+    "doc.future-citation": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "reports the file and line and exits 1",
+      "after": "reports the file and line and exits 0",
+      "expect": [
+        "cli.citations"
+      ]
+    },
+    "doc.group-size": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "either group has more than three entries",
+      "after": "either group has three or more entries",
+      "expect": [
+        "cli.groups"
+      ]
+    },
+    "doc.uses-order": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "files by count, largest first",
+      "after": "files by count, smallest first",
+      "expect": [
+        "cli.uses"
+      ]
+    },
+    "doc.json-output": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "`summary` with `pinned`",
+      "after": "`summary` with `lock`",
+      "expect": [
+        "cli.report"
+      ]
+    },
+    "doc.word-boundary": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "It skips `accountant`",
+      "after": "It counts `accountant`",
+      "expect": [
+        "cli.names"
+      ]
+    },
+    "doc.usage-error": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "2 | Invalid command arguments",
+      "after": "1 | Invalid command arguments",
+      "expect": [
+        "cli.exit"
+      ]
+    },
+    "doc.editorial-hash": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "to record the previous text hash",
+      "after": "to replace the previous text hash",
+      "expect": [
+        "cli.editorial"
+      ]
+    },
+    "doc.marker-indent": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "at column 0. Its body",
+      "after": "at any column. Its body",
+      "expect": [
+        "spec.entries"
+      ]
+    },
+    "doc.term-normalization": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "unique without regard to case",
+      "after": "unique with regard to case",
+      "expect": [
+        "spec.terms"
+      ]
+    },
+    "doc.statement-table": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "`critical` | 0 or 1",
+      "after": "`critical` | 1",
+      "expect": [
+        "spec.rules"
+      ]
+    },
+    "doc.fuel-example": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "the session MUST stop.",
+      "after": "the session MAY stop.",
+      "expect": [
+        "spec.examples"
+      ]
+    },
+    "doc.name-example": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "never: seat, subscription",
+      "after": "never: profile, subscription",
+      "expect": [
+        "spec.examples"
+      ]
+    },
+    "doc.decision-order": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "with these headings, in this order",
+      "after": "with these headings, in any order",
+      "expect": [
+        "spec.decisions"
+      ]
+    },
+    "doc.scan-boundary": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "files over 2 MiB",
+      "after": "files of at least 2 MiB",
+      "expect": [
+        "cli.scan"
+      ]
+    },
+    "doc.evidence-key": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "\"key\": \"find-session\"",
+      "after": "\"key\": \"find-sessions\"",
+      "expect": [
+        "cli.evidence"
+      ]
+    },
+    "doc.ledger-fixture": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "\"account\": 0, \"task\": 0",
+      "after": "\"account\": 1, \"task\": 0",
+      "expect": [
+        "cli.evidence"
+      ]
+    },
+    "doc.ledger-effect": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "leaves recorded counts alone",
+      "after": "raises recorded counts",
+      "expect": [
+        "cli.ledger"
+      ]
+    },
+    "doc.diff-base": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "an absent entry in that ledger counts as zero",
+      "after": "an absent entry has no upper limit",
+      "expect": [
+        "cli.diff"
+      ]
+    },
+    "doc.lock-exception": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "reads the index without comparing its digest",
+      "after": "checks the digest before reading the index",
+      "expect": [
+        "cli.ledger",
+        "cli.status"
+      ]
+    },
+    "doc.report-hash": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "first 12 hex digits",
+      "after": "first 8 hex digits",
+      "expect": [
+        "cli.report"
+      ]
+    },
+    "doc.proposal-state": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "describes two changes awaiting a decision",
+      "after": "describes two accepted changes",
+      "expect": [
+        "spec.plans"
+      ]
+    },
+    "doc.proposal-overlap": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "reason. Use `check --diff-base REF`",
+      "after": "reason. Use `check --all`",
+      "expect": [
+        "cli.diff",
+        "spec.plans"
+      ]
+    },
+    "doc.title-control": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "# File format",
+      "after": "# File formats",
+      "expect": []
+    },
+    "doc.offset-control": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "# vapor-spec\n\n",
+      "after": "# vapor-spec\n\nA reference guide.\n\n",
+      "expect": []
+    },
+    "doc.heading-control": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "## Pin and check a product repository",
+      "after": "## Configure a product repository",
+      "expect": []
+    },
+    "doc.neighbor-control": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "One statement holds one idea",
+      "after": "Each statement expresses one idea",
+      "expect": []
+    },
+    "doc.index-control": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "These [decision records](decisions/) explain",
+      "after": "The [decision records](decisions/) explain",
+      "expect": []
+    }
+  }
+}

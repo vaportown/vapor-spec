@@ -1,20 +1,170 @@
 {
+  "ci.pin": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "At 33008c2 the README command printed the full action pin. The local check passed against the sibling clone and rejected the edited index with exit 1. CiCheckTest also ran the pinned tool after a later commit.",
+    "fingerprint": "a05e3509888a8eed896ebf7f8eddfd737b78d681e2b07a31319198758c107240"
+  },
+  "ci.platforms": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Compared the workflow and check-platform-evidence.py. PlatformTests rejected altered release assets, an incorrect runner or commit, a skipped step, and inconsistent TestFlight jobs in fixtures. The log comparison requires --recheck-testflight-logs.",
+    "fingerprint": "83016053bd78aa2d68eea50bedd57b572380e409523fe8357acc91ef5f15de9d"
+  },
+  "cli.citations": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "In a product pinned at 33008c2, the README +2 reference failed gate 2 at example.md line 1. The unsuffixed reference and the three naming markers passed. Markers tests covered older versions and renamed IDs.",
+    "fingerprint": "199fe4b8d89bd1f6671dd35de96d1bddbcd47117e99129fea6c6c21286b76f06"
+  },
+  "cli.diff": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "SpecDiffBase, PinnedSpec, and LedgerHistory passed. A changed index at the same commit and a raised count failed. Scope, exception, and verification changes appeared in the report. The first pin listed its initial limits.",
+    "fingerprint": "a10b29016762fe7232e651d77c89d4b06a93f53c1a6cc79dc203eece4b3a8a7c"
+  },
+  "cli.editorial": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "In a disposable spec copy, a wording change without a version bump failed build. Running build --editorial retained the previous hash. Renames and SpecDiffBase passed for the same rule across a rename and repeated edits.",
+    "fingerprint": "b041030bf9bf3e5260cbf837d053240da56b2cc9be088df7db4a81f21fd2a2ff"
+  },
+  "cli.evidence": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "ProductExamples ran the two FORMAT.md JSON blocks against the pinned index. Ledger generation matched, one account use was excepted, and removing find-session failed gates 5 and 6. Evidence tests rejected a directory and an escaping link.",
+    "fingerprint": "e658e28afa5f9e4be21b842ba758124749bda3591d865fc6d67fa0c6c2f71609"
+  },
+  "cli.exit": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "ExitCodes and RepoConfig passed. The product check returned 0 after fixing a citation, 1 for a future version, and 2 for malformed ledger JSON. A short sync SHA returned 2.",
+    "fingerprint": "67b00bd50ad8eb9c793281e233bdf536fed760d667ce2599f0cfaa3cef81ec01"
+  },
+  "cli.groups": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "At 33008c2 the product check and check --all represented the same 176 missing implementations as check --json. The grouping function kept three items separate and folded four for both report kinds. Report tests passed.",
+    "fingerprint": "d0acf0ce1bfb54afd14182d9d55b98c2109f8aa035999beee8eed5a8130e03a9"
+  },
+  "cli.ledger": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "ProductExamples regenerated the documented ledger and failed gate 6 after loss of evidence. An untracked use left ledger --tighten unchanged. Ledger and LedgerHistory passed their count and verification cases.",
+    "fingerprint": "7378739fcb10f9962817aac1d49cc59eaa1d84f411e9418145db444fcd8f6b17"
+  },
+  "cli.names": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "The README identifier examples yielded five account uses and two task uses. ProductExamples removed one occurrence by path. Word, ignore, and exception tests passed, including a missing reason at gate 7.",
+    "fingerprint": "3ddd029b94e7607f286250e4d4015b83ee2f88a03afd6a5fdb4bcac3143df4a5"
+  },
+  "cli.package": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Two python3 tool/package.py runs at 33008c2 produced identical 153333-byte archives with SHA-256 starting 3774e43f5a5b. The archive ran from a product directory. Launchers compared the directory and module entry points.",
+    "fingerprint": "bc3baa605cbfa06b77d9ad68e4a50282db7dd259bcf3545829e12c2a304ff4d0"
+  },
+  "cli.platforms": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "At 33008c2 platforms --check accepted 36 features, 16 platforms, and 48 evidence records. The README filters returned Windows x86-64 and Mobile app. All ten evidence kinds and both empty-cell states matched the label table.",
+    "fingerprint": "4459a72908a9d751732e82c3a68dc8bee52f698332e6429ec5c8719abb4eb9af"
+  },
+  "cli.queries": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "At 33008c2 show resolved account and fuel.surface.cli. The two fuel rules pointed to vapor-trail-ui.md and trail.md. Both cases of find plan note returned eight matches. Queries passed for the product pin.",
+    "fingerprint": "bce119d0964fe19268ff7780dcdaa7888c7403ae1f6922a9b96c498dcd311e26"
+  },
   "cli.report": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "ExitCodes.test_json_envelope passed. With an unknown marker, check --json exited 1 and reported gate 2 with a product summary containing pinned, files, and names. Outside a repository it exited 2 and omitted gate and summary.",
-    "fingerprint": "53ea49ce6b014045c05c1f1e51cfacfa904f0b6f4a6adc0fba8e8ae1cd30906f"
+    "evidence": "ExitCodes.test_json_envelope and PinnedSpec passed. A future marker produced gate 2, a location, and a product summary with 40 commit digits and 64 digest digits. A malformed ledger returned mode error without a summary.",
+    "fingerprint": "c0e9f427682c133bc3db3ed0e91a2534ef6614463ae7cccc006240547fa3045e"
+  },
+  "cli.scan": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "A scratch product included the 2 MiB file and the file with a NUL after 8192 bytes. It skipped an oversized file, an earlier NUL, and a symlink, counted names in paths, and scanned zero files with an empty include list.",
+    "fingerprint": "894ff521c5125a9905f9bbd3c6eb46e9d973fb6da383e85647c5cbaf0b5a0f5b"
   },
   "cli.show.trail": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "From the repository root, python3 tool/vapor_spec show trail.identity.one-per-session matched all five README output lines. The index shows accepted version 1 for trail and core. Readme.test_statement_lookup_matches_the_cli passed.",
-    "fingerprint": "08ac282337d8fc791cc8de73c4c0c594c6c1e053dce5393ba081776c96e254b4"
+    "evidence": "At 33008c2 show trail.identity.one-per-session matched the five README output lines on Python 3.9 and 3.15. The index gives version 1, accepted for trail and core, at behaviour/trail.md line 9. Readme passed.",
+    "fingerprint": "1506573dd99e54d55c371402a9c7a72619f9c4d8bade2187865b07a8c52226f4"
+  },
+  "cli.status": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "At 33008c2 status --json listed 1413 statements, and --proposed listed 1235 terms and statements. A wrong product digest gave exit 2 for status and ledger, while status --proposed returned the same list and check failed.",
+    "fingerprint": "0a7a38be9de4698216223369ac0f576c7069a563e9b209fc9c3681a29b0bf9cd"
+  },
+  "cli.sync": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "The README sync command copied the index byte for byte and wrote the full commit, UTC date, and matching SHA-256 beginning ef9b8cc1b5ce. A short SHA failed with exit 2. A syntactically valid unknown SHA passed.",
+    "fingerprint": "2634628f348366980ded576d5ba86fa9dc33a1927c7780eebed03ea117c1b881"
   },
   "cli.totals": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "At 067a304, python3 tool/vapor_spec build --check printed 136 terms and 1413 statements. Both matched the collection lengths in index.json.",
-    "fingerprint": "f3d129ec3f5f5c7e91394cafd4328d0aa5e838ad543b4ec8510991aa1a741b92"
+    "evidence": "At 33008c2 build --check printed 136 terms and 1413 statements, matching both index lengths. In a disposable copy it exited 1 after an index edit and preserved the edited bytes.",
+    "fingerprint": "2a04093f94b21345b5b50a7ffaf8bc3d6ad49d5157de0633f0a4874000654fb9"
+  },
+  "cli.uses": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "In a product with five account uses in example.md and one in other.md, uses listed example.md first. The README uses account --lines command returned five locations at example.md line 1 and one at other.md line 1.",
+    "fingerprint": "d72a0b1e8874d46a4913ad3531d19691b0cc9082b5df3ba0bec6165742b51b64"
+  },
+  "cli.verification": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "A verify marker without impl made trail and core both report verified for the same rule. ProductExamples saw verified become missing after removing find-session, with gates 5 and 6 on the following check.",
+    "fingerprint": "b05d1496603bf51e7a6e1119433bb6f923480db49c7c5fca17ba969458440576"
+  },
+  "spec.concepts": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Compared the nine glossary entries with the README table and decision 1310. The one-off mission rule remains proposed at 33008c2. The Forum web rule distinguishes the public audience from access to the Field.",
+    "fingerprint": "a722d471475cf30c83e9ddfcc7c0ed1b68d81707ca39336a9269f84fa6d32a66"
+  },
+  "spec.decisions": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Decisions tests accepted the expected headings and a superseded status. They rejected an invalid filename and missing or misplaced headings. Compared the documented sequence with DECISION_SECTIONS.",
+    "fingerprint": "b2a3af29cef4e7a03aa3e8cf346337ed4499bb4bb7b91ec20db68cafb89a0843"
+  },
+  "spec.entries": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "EntryStructure, EntrySyntax, and the invalid UTF-8 test passed. The parser accepted a leading byte order mark, ignored fenced samples, and rejected an indented marker and a field outside an entry.",
+    "fingerprint": "60edb9146917680132013d1575ac2f517ef15e609120d1f1c1edf69a53f1c5ff"
+  },
+  "spec.examples": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "At 33008c2 both FORMAT.md excerpts matched the glossary and behaviour files. The harness entry refuses seat and subscription. The mission.fuel.stop rule requires test and model evidence and carries the critical flag.",
+    "fingerprint": "1d63934f83ba6e1ad07156a743841e469d2995c16d54480fe4ac1dcffa01aa9f"
+  },
+  "spec.plans": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Decision 0802 and the index mark naming.rename.exception-home, spec.pin.present, and spec.pin.release-tool as proposals. The loader accepts exceptions in repo.json and sync writes a commit, date, and index digest.",
+    "fingerprint": "01aec4becabda720ed664b18e9c516cb940ebfe8b8097c855542af4060b7b0f6"
+  },
+  "spec.rules": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Ids, StatementParsing, SpecRules, and index Rules passed. Compared the field table with the parser. Tests covered statuses, critical flags, invalid ID segments, and unknown components.",
+    "fingerprint": "c012acbc28ef46dd3d347e66737809022ddd3e6a66e7508a2c1bf026e9503a17"
+  },
+  "spec.terms": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "TermParsing, Rules, and SpecRules passed. Duplicate names differing by case or by a space and hyphen failed. An unknown field, duplicate single field, and missing required fields produced diagnostics.",
+    "fingerprint": "7d2a21adc970730074164102c3a5ba7b2a8c116f4f4c54b1342e57e8719f704e"
   }
 }
