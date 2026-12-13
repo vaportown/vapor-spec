@@ -26,8 +26,8 @@
   "cli.editorial": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "In a disposable spec copy, a wording change without a version bump failed build. Running build --editorial retained the previous hash. Renames and SpecDiffBase passed for the same rule across a rename and repeated edits.",
-    "fingerprint": "b041030bf9bf3e5260cbf837d053240da56b2cc9be088df7db4a81f21fd2a2ff"
+    "evidence": "Rewording trail.identity.one-per-session without a version change failed build in a disposable copy. With --editorial, version 1 kept the previous hash in editorial and recorded a new text hash. Renames and SpecDiffBase passed.",
+    "fingerprint": "1f549c683943918c48667f8d360d784e7dba7be3c74f0232349014484981b72e"
   },
   "cli.evidence": {
     "assessment": "supported",
@@ -62,8 +62,8 @@
   "cli.package": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Two python3 tool/package.py runs at 33008c2 produced identical 153333-byte archives with SHA-256 starting 3774e43f5a5b. The archive ran from a product directory. Launchers compared the directory and module entry points. The CI test command matches the README. Running discovery from the repository root exercised both product examples.",
-    "fingerprint": "d137a88319dc9a7440b6fadb67973fbcf67c634ed562ebcf7f530d7870f2e56b"
+    "evidence": "Python 3.9.6 and 3.15.2 built identical 153,333-byte archives from 09617bd with SHA-256 starting 3774e43f5a5b. The directory, module, and archive printed identical terms. The archive also printed them and the README lookup from a separate product directory. Both Launchers tests passed.",
+    "fingerprint": "e924671d5a06e91658fdf4bdc02822fe5627c3b3d8562db2450c27d5336e5a60"
   },
   "cli.platforms": {
     "assessment": "supported",
@@ -92,8 +92,8 @@
   "cli.show.trail": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "At 33008c2 show trail.identity.one-per-session matched the five README output lines on Python 3.9 and 3.15. The index gives version 1, accepted for trail and core, at behaviour/trail.md line 9. Readme passed.",
-    "fingerprint": "1506573dd99e54d55c371402a9c7a72619f9c4d8bade2187865b07a8c52226f4"
+    "evidence": "On Python 3.9.6 and 3.15.2, show trail.identity.one-per-session printed all five README lines. The last points to behaviour/trail.md line 9. Its rule is accepted for trail and core at version 1. Both Readme tests passed.",
+    "fingerprint": "c9acbf84865f558e7edd7f52b8e50f7c066416bebe9a560cafe27e1097490430"
   },
   "cli.status": {
     "assessment": "supported",
@@ -110,8 +110,8 @@
   "cli.totals": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "At 33008c2 build --check printed 136 terms and 1413 statements, matching both index lengths. In a disposable copy it exited 1 after an index edit and preserved the edited bytes.",
-    "fingerprint": "2a04093f94b21345b5b50a7ffaf8bc3d6ad49d5157de0633f0a4874000654fb9"
+    "evidence": "At 09617bd the index has 137 terms and 1,427 statements. The build --check command printed both totals and kept the file intact. In a disposable copy the same command returned 1 on a changed index and preserved the edited bytes.",
+    "fingerprint": "be33a9f5eeb17f295d1c4d545a1a8fdf4ed1f6e2b489591304dd57817032a9bd"
   },
   "cli.uses": {
     "assessment": "supported",
@@ -124,6 +124,18 @@
     "date": "2026-12-13",
     "evidence": "A verify marker without impl made trail and core both report verified for the same rule. ProductExamples saw verified become missing after removing find-session, with gates 5 and 6 on the following check.",
     "fingerprint": "b05d1496603bf51e7a6e1119433bb6f923480db49c7c5fca17ba969458440576"
+  },
+  "review.scope": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "On Cumulus 0.7.0 and 0.9.1, doc.lookup-runtime and an expired review each listed cli.show.trail only without --changes-only. The next heading stayed quiet. Both modes caught show.new-version at lookup selector 2 and citation selector 5. The workflow runs the saved cases and requires evidence.",
+    "fingerprint": "dc9805a8f5c381c98a96a680fb8630cd4ee9024b1750e2cbff2e7bb6170c91ce"
+  },
+  "spec.apps": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "At 09617bd both README rows agree with decision 1311 and the proposed rules at lines 14, 32, 40, and 64 of behaviour/apps-and-shared-spaces.md. A separate source requires a choice. Joining requires accepting an invitation. All four SharedSpaces tests passed, including independent installations and rejection of an altered signature.",
+    "fingerprint": "764a7b358b66e570cde29db313b802cf280c0ca8c80813166d17b60fc70c4a1a"
   },
   "spec.concepts": {
     "assessment": "supported",

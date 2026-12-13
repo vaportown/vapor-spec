@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "documents": ["README.md", "FORMAT.md"],
+  "documents": ["README.md", "FORMAT.md", "AGENTS.md"],
   "claims": {
     "cli.totals": {
       "maxAgeDays": 365,
@@ -44,7 +44,8 @@
       ],
       "targets": [
         {"path": "README.md", "quote": "python3 tool/vapor_spec show trail.identity.one-per-session"},
-        {"path": "README.md", "quote": "spec[trail.identity.one-per-session]"}
+        {"path": "README.md", "quote": "spec[trail.identity.one-per-session]"},
+        {"path": "README.md", "quote": "Pin the spec in a product repository"}
       ],
       "terms": ["trail.identity.one-per-session", "one portable record per session"],
       "review": "Run Readme.test_statement_lookup_matches_the_cli and compare every output line with the definition in behaviour/trail.md. Run the example on the oldest Python in the CI matrix."
@@ -219,6 +220,7 @@
         {"path": ".github/workflows/ci.yml", "range": {"start": "- name: The single-file tool is reproducible and runs alone", "end": "python3 -I dist/vapor-spec.pyz status > /dev/null"}}
       ],
       "targets": [
+        {"path": "AGENTS.md", "quote": "dist/vapor-spec.pyz", "context": "line"},
         {"path": "README.md", "quote": "Package the CLI"},
         {"path": "README.md", "quote": "python3 tool/package.py"},
         {"path": "README.md", "quote": "`python3 -m vapor_spec`"},
@@ -467,6 +469,7 @@
         {"path": "tool/vapor_spec/parse.py", "range": {"start": "def parse_marker_id(inner: str):", "end": "return (ident, int(version)), \"\""}}
       ],
       "targets": [
+        {"path": "AGENTS.md", "quote": "build --editorial", "context": "line"},
         {"path": "README.md", "quote": "Commit `index.json` with the change"},
         {"path": "README.md", "quote": "python3 tool/vapor_spec build\npython3 tool/vapor_spec check"},
         {"path": "FORMAT.md", "quote": "A change of meaning", "context": "line"},
@@ -526,6 +529,42 @@
       ],
       "terms": ["compact glossary", "release-tool", "exception-home"],
       "review": "Inspect decision 0802 and all three statement statuses. Compare the current lock fields and repo keys with the proposed changes."
+    },
+    "review.scope": {
+      "maxAgeDays": 365,
+      "statement": "The first review command includes passage edits and due reviews. CI tests the saved edits and requires evidence for each claim.",
+      "sources": [
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Set up Cumulus", "end": "run: cumulus check --require-reviews --summary"}},
+        {"path": "cumulus.tests.json", "pointer": "/cases/doc.lookup-runtime"},
+        {"path": "cumulus.tests.json", "pointer": "/cases/show.new-version"}
+      ],
+      "targets": [
+        {"path": "AGENTS.md", "quote": "cumulus affected"},
+        {"path": "AGENTS.md", "quote": "In `show.new-version`", "context": "line"},
+        {"path": "AGENTS.md", "quote": "Run both CI checks", "context": "line"},
+        {"path": "AGENTS.md", "quote": "cumulus check"}
+      ],
+      "review": "Apply doc.lookup-runtime and show.new-version separately in a disposable checkout. Compare affected with and without --changes-only. Age the lookup review and repeat. Restore the files and run both CI commands."
+    },
+    "spec.apps": {
+      "maxAgeDays": 365,
+      "statement": "The README describes proposed rules for choosing a collection, signing a release, reviewing edits, and joining a shared space by invitation.",
+      "sources": [
+        {"path": "index.json", "pointer": "/terms/shared space/text"},
+        {"path": "index.json", "pointer": "/statements/app.install.binding/text"},
+        {"path": "index.json", "pointer": "/statements/app.install.binding/status", "equals": "proposed"},
+        {"path": "index.json", "pointer": "/statements/app.revision.signed/text"},
+        {"path": "index.json", "pointer": "/statements/app.revision.signed/status", "equals": "proposed"},
+        {"path": "index.json", "pointer": "/statements/app.revision.proposal/text"},
+        {"path": "index.json", "pointer": "/statements/app.revision.proposal/status", "equals": "proposed"},
+        {"path": "index.json", "pointer": "/statements/shared-space.membership/text"},
+        {"path": "index.json", "pointer": "/statements/shared-space.membership/status", "equals": "proposed"}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "| [App](behaviour/apps-and-shared-spaces.md)", "context": "line"},
+        {"path": "README.md", "quote": "| [`apps-and-shared-spaces.md`]", "context": "line"}
+      ],
+      "review": "Compare both README rows with the named statements and decision 1311. Run the shared space fixtures. Check that a new collection requires a separate choice and that installing an app grants no membership."
     },
     "spec.concepts": {
       "maxAgeDays": 365,
