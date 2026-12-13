@@ -8,8 +8,8 @@
   "ci.platforms": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Compared the workflow and check-platform-evidence.py. PlatformTests rejected altered release assets, an incorrect runner or commit, a skipped step, and inconsistent TestFlight jobs in fixtures. The log comparison requires --recheck-testflight-logs.",
-    "fingerprint": "83016053bd78aa2d68eea50bedd57b572380e409523fe8357acc91ef5f15de9d"
+    "evidence": "Reviewed the GitHub qualification lookups and README at b5b7074 with the job-list fallback. The same pinned run, job, source SHA, runner, and successful steps remain required. Nine platform tests passed, including gateway failure, duplicate, mismatch, and missing cases. The live verifier checked 47 GitHub responses against 48 evidence records.",
+    "fingerprint": "a46a99955cf96e0e843eeffc6843c0e2a352dfb637b7c0c2b12b4cae0baf04ba"
   },
   "cli.citations": {
     "assessment": "supported",
@@ -128,8 +128,8 @@
   "spec.concepts": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Compared the nine glossary entries with the README table and decision 1310. The one-off mission rule remains proposed at 33008c2. The Forum web rule distinguishes the public audience from access to the Field.",
-    "fingerprint": "a722d471475cf30c83e9ddfcc7c0ed1b68d81707ca39336a9269f84fa6d32a66"
+    "evidence": "Read README.md lines 28 to 39 against the regenerated index and decisions 1310 and 1311. The proposed mission starts with one session when a prompt names none. A session has one trail and chapters group turns by objective. The Field belongs to one person, the web Forum has a public audience, and each app installation uses a source the person chooses within current permissions. The Health row lists the subjects in the glossary. python3 tool/vapor_spec check --diff-base origin/main passed.",
+    "fingerprint": "03385d8e93c546051630a8b702a3ac1818ee912c80f9b10a3958a5ced4b8da7b"
   },
   "spec.decisions": {
     "assessment": "supported",

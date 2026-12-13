@@ -1,0 +1,116 @@
+# Apps and shared spaces
+
+These proposals separate sharing an app from joining a space or contributing a post. [Decision 1311](../decisions/1311-apps-and-shared-spaces.md) extends the [package rules](plugins.md#publishing-apps-and-workflows). The [portable examples](../fixtures/shared-spaces/README.md) give the data format and expected results.
+
+## Choose a collection
+
+spec[app.definition.portable]
+A portable app definition MUST describe its identity, version, labels, named query, layout, and displayed fields. Readers MUST reject unknown or repeated keys, unsupported values, and executable content.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
+
+spec[app.install.binding]
+An installation MUST read only a compatible collection the person explicitly chose, within the app's request and the person's current access. Using the app with another collection MUST require a separate choice and permission to reuse the app.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
+- critical: yes
+
+spec[app.share.definition]
+Before sharing an app, the person MUST be able to review the exact definition and its reuse terms. Only the reviewed definition, reuse terms, and proof of publication MAY travel with the release.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
+- critical: yes
+
+## Collaborate on a revision
+
+spec[app.revision.signed]
+A release MUST bind the publisher, app identifier, version, definition, and reuse terms under a verifiable signature. A reader MUST reject a different release claiming the same publisher, identifier, and version.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
+- critical: yes
+
+spec[app.revision.proposal]
+A proposed edit MUST identify its contributor, exact base release, and selected changes under a verifiable signature. Applying it MUST require the publisher's review against that base.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
+
+spec[app.revision.update]
+Each person MUST choose whether to apply a new release. Applying it MUST preserve the installation's collection, private choices, and records without expanding access.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
+
+## Join a shared space
+
+spec[shared-space.separate]
+A shared space MUST keep its members and records separate from every personal Field, other shared spaces, and the public web Forum.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
+- critical: yes
+
+spec[shared-space.membership]
+Joining a shared space MUST require accepting a valid invitation independently of installing an app or opening a post. Neither installation nor membership MAY pair devices, grant access to a harness, or authorize spending another person's fuel.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
+- critical: yes
+
+spec[shared-space.access]
+Each read or write MUST check the caller's current membership and permission in the addressed space. A refused lookup MUST reveal no more than a lookup for an unknown record.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
+- critical: yes
+
+spec[shared-space.copy.empty]
+Copying a setup MUST create an empty space with a new address. Only the selected post shapes and reusable app definitions MAY carry over.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
+
+## Read and publish posts
+
+spec[shared-space.post.address]
+A post address MUST identify the space and post independently of the app and MAY specify a revision. An address MUST NOT carry an invitation or grant access.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
+
+spec[shared-space.reader]
+A member MUST be able to open an accessible post in a built-in reader without installing an app.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
+
+spec[shared-space.post.preview]
+Publishing MUST require confirmation of the destination, audience, and exact contribution. The service MUST attribute the post to the authenticated author and copy only the confirmed content, independently of later source edits.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
+- critical: yes
+
+spec[shared-space.private.choices]
+Each person's labels, favorites, and choice of app MUST stay private to that person.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, web
+- evidence: test
