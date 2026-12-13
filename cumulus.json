@@ -539,12 +539,16 @@
         {"path": "cumulus.tests.json", "pointer": "/cases/show.new-version"}
       ],
       "targets": [
+        {"path": "AGENTS.md", "quote": "Install [Cumulus]", "context": "line"},
         {"path": "AGENTS.md", "quote": "cumulus affected"},
+        {"path": "AGENTS.md", "quote": "Inspect the source and each passage", "context": "line"},
         {"path": "AGENTS.md", "quote": "In `show.new-version`", "context": "line"},
+        {"path": "AGENTS.md", "quote": "run `cumulus record", "context": "line"},
         {"path": "AGENTS.md", "quote": "Run both CI checks", "context": "line"},
-        {"path": "AGENTS.md", "quote": "cumulus check"}
+        {"path": "AGENTS.md", "quote": "cumulus check"},
+        {"path": "README.md", "quote": "[Cumulus]", "context": "line"}
       ],
-      "review": "Apply doc.lookup-runtime and show.new-version separately in a disposable checkout. Compare affected with and without --changes-only. Age the lookup review and repeat. Restore the files and run both CI commands."
+      "review": "Use the minimum Cumulus release and compare it with the CI pin. In a disposable checkout, edit each command and the minimum version separately. Expect only review.scope to reopen. Write the proposed review map to a temporary file and confirm the input stays intact. Apply doc.lookup-runtime and show.new-version separately in a disposable checkout. Compare affected with and without --changes-only. Age the lookup review and repeat. Restore the files and run both CI commands."
     },
     "spec.apps": {
       "maxAgeDays": 365,

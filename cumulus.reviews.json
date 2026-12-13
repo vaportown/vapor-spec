@@ -128,8 +128,8 @@
   "review.scope": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "On Cumulus 0.7.0 and 0.9.1, doc.lookup-runtime and an expired review each listed cli.show.trail only without --changes-only. The next heading stayed quiet. Both modes caught show.new-version at lookup selector 2 and citation selector 5. The workflow runs the saved cases and requires evidence.",
-    "fingerprint": "dc9805a8f5c381c98a96a680fb8630cd4ee9024b1750e2cbff2e7bb6170c91ce"
+    "evidence": "At 5b4309b, Cumulus 0.7.0 reopened only review.scope for edits to all 11 command occurrences in AGENTS.md and the README, the minimum version, and the redirect. The adjacent headings stayed quiet. `cumulus record` preserved the input. The full report alone caught doc.lookup-runtime and an expired review. Both reports caught show.new-version at lookup selector 2 and citation selector 5.",
+    "fingerprint": "6e86189c9766b023545f5d05f8a14bade2610b167865a1ddf092b8e9f42d249c"
   },
   "spec.apps": {
     "assessment": "supported",
