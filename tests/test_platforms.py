@@ -2,15 +2,19 @@
 # SPDX-License-Identifier: MIT
 
 import base64
+import contextlib
 import copy
 import importlib.util
+import io
 import json
 import hashlib
 import plistlib
+import subprocess
 import tempfile
 import zipfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from helpers import ROOT, run
 from vapor_spec import platforms
@@ -23,6 +27,52 @@ script.loader.exec_module(audit)
 class PlatformTests(unittest.TestCase):
     def setUp(self):
         self.matrix = json.loads((Path(ROOT) / "platforms.json").read_text())
+
+    def verify_responses(self, proof, responses):
+        def gh(command, **kwargs):
+            self.assertEqual(command[:2], ["gh", "api"])
+            response = responses[command[2]]
+            if isinstance(response, list):
+                response = response.pop(0)
+            if isinstance(response, int):
+                raise subprocess.CalledProcessError(1, command, stderr=f"gh: Server Error (HTTP {response})\n")
+            return subprocess.CompletedProcess(command, 0, stdout=json.dumps(response))
+
+        with patch.object(audit, "read", return_value={"evidence": [proof]}), \
+                patch.object(audit.sys, "argv", [script.name]), \
+                patch.object(audit.subprocess, "run", side_effect=gh), \
+                contextlib.redirect_stdout(io.StringIO()):
+            audit.main()
+
+    def test_run_listing_can_supply_only_the_exact_pinned_job(self):
+        proof = next(p for p in self.matrix["evidence"] if p["id"] == "local-file-import")
+        path, = audit.endpoint(proof)
+        listing = f"repos/vaportown/{proof['repo']}/actions/runs/{proof['run']}/jobs?filter=all&per_page=10"
+        job = dict(id=proof["job"], run_id=proof["run"], head_sha=proof["sha"], name=proof["name"],
+                   status="completed", conclusion="success", labels=[proof["runner"]],
+                   steps=[dict(name=s, conclusion="success") for s in proof["steps"]])
+        other = dict(job, id=job["id"] + 1)
+        self.verify_responses(proof, {path: job})
+        for status in (502, 503, 504):
+            with self.subTest(status=status):
+                self.verify_responses(proof, {path: status, listing: [status, {"total_count": 2, "jobs": [other]}],
+                                              listing + "&page=2": {"total_count": 2, "jobs": [job]}})
+        for jobs in ([], [other], [job, job], [dict(job, run_id=1)], [dict(job, head_sha="0" * 40)],
+                     [dict(job, labels=[])], [dict(job, steps=[])], [dict(job, conclusion="failure")]):
+            with self.subTest(jobs=jobs), self.assertRaises(ValueError):
+                self.verify_responses(proof, {path: 502, listing: {"total_count": len(jobs), "jobs": jobs}})
+        with self.assertRaises(ValueError):
+            self.verify_responses(proof, {path: 502, listing: {"total_count": 2, "jobs": [job]},
+                                          listing + "&page=2": {"total_count": 2, "jobs": []}})
+        for status in (401, 403, 404, 429, 500):
+            with self.subTest(status=status), self.assertRaises(subprocess.CalledProcessError):
+                self.verify_responses(proof, {path: status})
+        for errors in ([502, 503, 504], [403]):
+            with self.assertRaises(subprocess.CalledProcessError):
+                self.verify_responses(proof, {path: 502, listing: errors})
+            self.assertEqual(errors, [])
+        with self.assertRaises(ValueError):
+            self.verify_responses(proof, {path: dict(job, conclusion="failure")})
 
     def test_supplier_engine_and_source_do_not_mark_a_surface_shipped(self):
         code, table = run(["platforms", "--feature", "browser", "--platform", "windows-x64"], ROOT)
@@ -116,6 +166,17 @@ class PlatformTests(unittest.TestCase):
         def manifest(source):
             return {"path": "ios/project.yml", "encoding": "base64", "content": base64.b64encode(source.encode())}
         audit.check_testflight(processing, upload, run, ref, manifest(project), proof)
+        job_path, upload_path, run_path, ref_path, manifest_path = audit.endpoint(proof)
+        listing = run_path + "/jobs?filter=all&per_page=10"
+        response = {job_path: processing, upload_path: 503, run_path: run, ref_path: ref,
+                    manifest_path: dict(manifest(project), content=manifest(project)["content"].decode()),
+                    listing: {"total_count": 2, "jobs": [processing, upload]}}
+        self.verify_responses(proof, response)
+        with self.assertRaises(ValueError):
+            self.verify_responses(proof, {**response, listing: {
+                "total_count": 2, "jobs": [processing, dict(upload, steps=[])]}})
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.verify_responses(proof, {**response, upload_path: upload, run_path: 502})
         # A later workflow commit may legitimately dispatch this exact older product.
         later = "b" * 40
         audit.check_testflight(dict(processing, head_sha=later), dict(upload, head_sha=later), dict(run, head_sha=later),

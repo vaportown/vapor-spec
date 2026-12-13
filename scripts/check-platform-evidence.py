@@ -144,6 +144,55 @@ def fetch(path):
     return path, json.loads(process.stdout)
 
 
+def gateway_error(exc):
+    return re.search(r"\(HTTP (502|503|504)\)\s*\Z", exc.stderr or "")
+
+
+def jobs_page(path):
+    # A gateway can also time out on a page of the run listing.
+    for attempt in range(3):
+        try:
+            return fetch(path)[1]
+        except subprocess.CalledProcessError as exc:
+            if attempt == 2 or not gateway_error(exc):
+                raise
+
+
+def listed_job(path, job_id):
+    """Read every page so a second occurrence of the pinned job cannot go unnoticed."""
+    jobs = {}
+    page = 1
+    total = None
+    while total is None or len(jobs) < total:
+        body = jobs_page(path if page == 1 else f"{path}&page={page}")
+        if total is None:
+            total = body["total_count"]
+        if (type(total) is not int or body["total_count"] != total
+                or not isinstance(body["jobs"], list) or not body["jobs"]):
+            raise ValueError(path + ": incomplete or inconsistent job listing")
+        for job in body["jobs"]:
+            ident = job["id"]
+            if type(ident) is not int or ident in jobs:
+                raise ValueError(path + ": invalid or duplicate job ID")
+            jobs[ident] = job
+        page += 1
+    if len(jobs) != total or job_id not in jobs:
+        raise ValueError(f"{path}: expected exactly one job {job_id} in the complete run")
+    return jobs[job_id]
+
+
+def fetch_evidence(request):
+    path, run = request
+    try:
+        return fetch(path)
+    except subprocess.CalledProcessError as exc:
+        if run is None or not gateway_error(exc):
+            raise
+    # Only the transport changes. The caller checks the same job, runner, and steps.
+    actions, job = path.rsplit("/jobs/", 1)
+    return path, listed_job(f"{actions}/runs/{run}/jobs?filter=all&per_page=10", int(job))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--sdk-archive", type=Path, help="also verify the bytes of the published SDK locally")
@@ -164,9 +213,14 @@ def main():
             check_archive(args.sdk_archive, archive)
         else:
             download_and_check_archive(proof["repo"], proof["tag"], archive)
-    paths = sorted({path for proof in proofs + archive_jobs for path in endpoint(proof)})
+    paths = {}
+    for proof in proofs + archive_jobs:
+        for path in endpoint(proof):
+            run = proof["run"] if proof["kind"] in JOB_TYPES and "/actions/jobs/" in path else None
+            if paths.setdefault(path, run) != run:
+                raise ValueError(path + ": conflicting pinned runs")
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-        results = dict(pool.map(fetch, paths))
+        results = dict(pool.map(fetch_evidence, sorted(paths.items())))
     for proof in proofs + archive_jobs:
         if proof["kind"] == "testflight":
             check_testflight(*(results[path] for path in endpoint(proof)), proof)

@@ -8,8 +8,8 @@
   "ci.platforms": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Compared the workflow and check-platform-evidence.py. PlatformTests rejected altered release assets, an incorrect runner or commit, a skipped step, and inconsistent TestFlight jobs in fixtures. The log comparison requires --recheck-testflight-logs.",
-    "fingerprint": "83016053bd78aa2d68eea50bedd57b572380e409523fe8357acc91ef5f15de9d"
+    "evidence": "Reviewed the GitHub qualification lookups and README at b5b7074 with the job-list fallback. The same pinned run, job, source SHA, runner, and successful steps remain required. Nine platform tests passed, including gateway failure, duplicate, mismatch, and missing cases. The live verifier checked 47 GitHub responses against 48 evidence records.",
+    "fingerprint": "a46a99955cf96e0e843eeffc6843c0e2a352dfb637b7c0c2b12b4cae0baf04ba"
   },
   "cli.citations": {
     "assessment": "supported",
