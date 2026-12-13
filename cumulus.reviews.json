@@ -128,8 +128,8 @@
   "review.scope": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "At 5b4309b, Cumulus 0.7.0 reopened only review.scope for edits to all 11 command occurrences in AGENTS.md and the README, the minimum version, and the redirect. The adjacent headings stayed quiet. `cumulus record` preserved the input. The full report alone caught doc.lookup-runtime and an expired review. Both reports caught show.new-version at lookup selector 2 and citation selector 5.",
-    "fingerprint": "6e86189c9766b023545f5d05f8a14bade2610b167865a1ddf092b8e9f42d249c"
+    "evidence": "Ran the lookup example on 0.10.0 and the CI pin. The runtime requirement reopened cli.show.trail in memory and on disk. The source filter omitted that edit and the aged review. Raising the version reopened both the rule and its citation. Each command and minimum version edit identified review.scope. Recording the decision separately preserved the original. Compared all 200 simulated edits with fresh disk scans using the 0.10.1 release.",
+    "fingerprint": "8194926b12fd236b8ab1644c164e5fa3dd632469bcc5fb9e1490e588ea621d65"
   },
   "spec.apps": {
     "assessment": "supported",
