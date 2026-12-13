@@ -720,6 +720,97 @@
       "after": "cumulus check --summary",
       "expect": ["review.scope"]
     },
+    "review.minimum": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "0.7 or later",
+      "after": "0.6 or later",
+      "expect": ["review.scope"]
+    },
+    "review.explain": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus explain ID",
+      "after": "cumulus explain ID --bad-option",
+      "expect": ["review.scope"]
+    },
+    "review.chunks": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus chunks ID --jsonl",
+      "after": "cumulus chunks ID --jsonl --bad-option",
+      "expect": ["review.scope"]
+    },
+    "review.record": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus record",
+      "after": "cumulus record --bad-option",
+      "expect": ["review.scope"]
+    },
+    "review.pin": {
+      "path": ".github/workflows/ci.yml",
+      "before": "uses: vaportown/cumulus@",
+      "after": "uses: vaportown/cumulus@0",
+      "expect": ["review.scope"],
+      "expectBroken": []
+    },
+    "review.redirect": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "> review.next.json",
+      "after": "> cumulus.reviews.json",
+      "expect": ["review.scope"]
+    },
+    "review.candidates": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus candidates --uncovered",
+      "after": "cumulus candidates",
+      "expect": ["review.scope"]
+    },
+    "review.test-example": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "before running `cumulus test` so",
+      "after": "before running `cumulus test --bad-option` so",
+      "expect": ["review.scope"]
+    },
+    "review.test-rules": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "before running `cumulus test`.",
+      "after": "before running `cumulus test --bad-option`.",
+      "expect": ["review.scope"]
+    },
+    "review.test-ci": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "\ncumulus test\n",
+      "after": "\ncumulus test --bad-option\n",
+      "expect": ["review.scope"]
+    },
+    "review.readme-report": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "cumulus affected --since origin/main --summary",
+      "after": "cumulus affected --since origin/main --summary --bad-option",
+      "expect": ["review.scope"]
+    },
+    "review.readme-test": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "`cumulus test`",
+      "after": "`cumulus test --bad-option`",
+      "expect": ["review.scope"]
+    },
+    "review.readme-heading": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "## Limits",
+      "after": "## CLI limits",
+      "expect": []
+    },
     "review.outside": {
       "kind": "document",
       "path": "AGENTS.md",
