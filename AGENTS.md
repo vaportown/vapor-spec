@@ -33,7 +33,9 @@ After changing the tool, also run the tests under the oldest supported Python an
 
 Install [Cumulus](https://github.com/vaportown/cumulus) to run the documentation check locally. Run `cumulus affected --since origin/main` when changing the tool or index. Use `cumulus explain cli.show.trail` to see how the lookup example follows one indexed statement. Search for unmarked references with `cumulus candidates`.
 
-Verify each affected example against the command output. Keep [the selectors](cumulus.json) and examples together, then run `cumulus check --summary`. The specification defines behaviour. Cumulus only links the examples to their sources.
+CI runs `cumulus check --require-reviews --summary`. Review a claim when its passage or selected inputs change, when evidence is missing, or when its [review interval](cumulus.json) expires. Compare each example with the command output, including any conditions on where or when it works.
+
+After verification, run `cumulus record ID supported --evidence "…"` with the claim ID. Cite the command and its observed result. Write the output to a separate file, inspect the diff, and replace `cumulus.reviews.json` only after confirming the other records are intact. Repeat for each affected claim, then rerun the CI command. Keep product behaviour in the specification.
 
 ## Changing the specification
 

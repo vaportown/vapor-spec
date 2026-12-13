@@ -54,6 +54,7 @@ python3 tool/vapor_spec build --check
 
 ## Look up a term or a statement
 
+<!-- claim[cli.show.trail] -->
 From the spec repository root, look up the rule that connects a session to its trail.
 
 ```sh
