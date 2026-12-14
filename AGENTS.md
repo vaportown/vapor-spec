@@ -16,21 +16,36 @@ Prove the smallest useful change from start to finish before extending it. Try a
 
 # Agent instructions (`vapor-spec`)
 
-This repository holds the specification of the Vapor projects and the tool that checks a repository against it. [`README.md`](README.md) explains the layout, and [`FORMAT.md`](FORMAT.md) is the exact syntax the tool reads.
+Use the Rust CLI in Cumulus to read Vapor requirements, check product citations, and compare coverage across repositories. [`README.md`](README.md) explains the layout, and [`FORMAT.md`](FORMAT.md) is the exact syntax the tool reads.
 
 ## What must stay true
 
-- The tool uses the Python standard library only and runs on Python 3.9 and later. It calls no model, opens no network connection, and reads nothing outside the repository it checks.
+- Keep the Python checker in `tool/vapor_spec/` compatible with Python 3.9 and later using only the standard library. It calls no model, opens no network connection, and reads nothing outside the repository it checks. The pinned [action](action.yml) and [local wrapper](tool/ci-check.sh) run the checker from the product’s locked commit.
 - The same input gives the same bytes: `index.json`, the reports, and `dist/vapor-spec.pyz` are reproducible.
 - A statement's id is stable. A change of meaning raises the statement's version. A reworded statement that means the same is built with `build --editorial`.
 - A term's `status: ruled` and its `was:` lines record the owner's naming decisions. Agents add terms as `proposed` and never change a ruled entry without the owner.
 - Every file here is public. Keep out personal names, machine paths, private project names, and unreleased plans the owner has not chosen to publish.
+
+## Look up a rule and check its use
+
+Install [Cumulus](https://github.com/vaportown/cumulus) 0.13 or later. Run these examples from the vapor-spec root. The last command compares the two sibling product checkouts against this specification.
+
+```sh
+cumulus spec show trail.identity.one-per-session
+cumulus spec platforms --feature mobile --json
+cumulus spec rollup --critical --require-verified ../vapor ../vapor-mac
+```
+
+If `rollup` exits 1, look for critical rules that lack verification in a declared component. Compare the rule version with the test marker and run the test before changing the marker.
+
+From a product root, run `cumulus spec check --verify-pin ../vapor-spec` with the locked commit in the sibling clone. Use `--diff-base REF` to compare with the pull request base.
 
 ## Verification commands
 
 Run these before every pull request. CI runs the same commands.
 
 ```sh
+bash scripts/check-native-spec.sh
 python3 -m unittest discover -s tests
 python3 tool/vapor_spec build --check
 python3 tool/vapor_spec check
@@ -41,7 +56,7 @@ After changing the tool, also run the tests under the oldest supported Python an
 
 ## Review the tool examples
 
-Install [Cumulus](https://github.com/vaportown/cumulus) 0.10 or later and run these commands from the repository root. Replace `origin/main` with the pull request base when it differs.
+Run these commands from the repository root. Replace `origin/main` with the pull request base when it differs.
 
 ```sh
 cumulus affected --since origin/main --selectors
@@ -78,7 +93,7 @@ cumulus check --require-reviews --summary
 
 - Put a behaviour in `behaviour/` as a `spec[...]` entry, one idea per statement, in glossary words.
 - Use `status: accepted` with an owner source only for what the owner stated. Everything an agent designed is `proposed` and cites a record in `decisions/`.
-- Run `python3 tool/vapor_spec build` and commit the regenerated `index.json` with the change.
+- Run `cumulus spec build` and commit the regenerated `index.json` with the change.
 
 ## Writing and documentation standards
 

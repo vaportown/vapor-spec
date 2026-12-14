@@ -1,17 +1,24 @@
 # vapor-spec
 
-vapor-spec checks names and behaviour rules across [Vapor](https://vapor.town) repositories. It links markers in code and tests to a shared glossary and specification.
+vapor-spec links [Vapor](https://vapor.town) requirements to the code and tests that cite them. Cumulus checks those citations and finds names the glossary has retired.
 
 [Glossary](glossary.md) · [Behaviour specs](behaviour/) · [Decision records](decisions/) · [Platform coverage](#platform-coverage) · [Product model](FIELD.md) · [Docs](https://vapor.town/docs)
 
 ## Look up a term or a statement
 
-<!-- claim[cli.show.trail] -->
-With Python 3.9 or later, look up the rule that connects a session to its trail. Run this command from the vapor-spec repository root.
+Use Cumulus 0.13 or later from the vapor-spec checkout. Its Rust CLI reads the local specification offline.
 
-```sh
-python3 tool/vapor_spec show trail.identity.one-per-session
-```
+1. Install Cumulus with Homebrew on an Apple silicon Mac or on Linux (x86-64 or Arm64).
+
+   ```sh
+   brew install vaportown/tap/cumulus
+   ```
+
+2. Look up the rule that connects a session to its trail.
+
+   ```sh
+   cumulus spec show trail.identity.one-per-session
+   ```
 
 ```text
 spec[trail.identity.one-per-session]  accepted, source owner 2026-12-07
@@ -43,8 +50,8 @@ This table describes the [product model](decisions/1310-work-views-and-reusable-
 Use the [platform inventory](platforms.json) to look up a platform or a feature.
 
 ```sh
-python3 tool/vapor_spec platforms --table --platform windows-x64
-python3 tool/vapor_spec platforms --feature mobile
+cumulus spec platforms --table --platform windows-x64
+cumulus spec platforms --feature mobile
 ```
 
 Read each cell with its evidence links. The table distinguishes simulator, emulator, and device runs.
@@ -59,7 +66,9 @@ Read each cell with its evidence links. The table distinguishes simulator, emula
 | Requested | A requested target without evidence |
 | Unverified | A target with neither a request nor evidence |
 
-`platforms --check` validates the inventory offline. `python3 scripts/check-platform-evidence.py --write-lock platforms.lock.json` checks release assets, recorded jobs and steps, and source symbols against GitHub across both pinned and latest stable releases and both pinned and current source, writing SHA-256 fingerprints for verified records to `platforms.lock.json`. In CI, `--lock platforms.lock.json` verifies every record's fingerprint offline and rechecks current default-branch source symbols and latest stable releases against GitHub.
+`cumulus spec platforms --check` validates the inventory offline. Add `--json` to a filtered query for the selected cells and their evidence links.
+
+To verify the records against GitHub, run `python3 scripts/check-platform-evidence.py --write-lock platforms.lock.json`. It checks release assets, job steps, and source symbols for pinned and current versions. It writes SHA-256 fingerprints to `platforms.lock.json`. In CI, `--lock platforms.lock.json` compares those fingerprints offline and rechecks default-branch source symbols and latest stable releases on GitHub.
 
 For TestFlight, the job SHA identifies the workflow on main. The product tag and SHA identify the app that the workflow built. Lock verification checks the tag and project file against the saved version, build, and bundle IDs. While the logs are available, use `python3 scripts/check-platform-evidence.py --recheck-testflight-logs` to compare the saved observations with those logs.
 
@@ -72,7 +81,7 @@ The Vapor products share words such as harness, session, trail, and fuel. They h
 - **One name per concept.** [`glossary.md`](glossary.md) defines the product terms. When the owner renames a concept, the tool counts uses of the retired name within the configured scan.
 - **Behaviour as short statements.** [`behaviour/`](behaviour) groups statements by subject. Each has a stable id such as `mission.fuel.stop`, one or two sentences that say what MUST, MUST NOT, or MAY happen, and the components it applies to.
 - **Reasons beside the rules.** [`decisions/`](decisions) holds the decision records. Each explains why a term or a statement reads as it does and which alternatives were set aside.
-- **A check that uses no model.** The `vapor-spec` tool builds `index.json` from these files. A product repository pins a copy, cites statements from its code and tests, and runs `vapor-spec check` in CI. The CLI runs offline with the Python standard library.
+- **A local check.** `cumulus spec build` writes the rules to `index.json`. Each product pins a copy. Run `cumulus spec check` in that product to find citations to missing IDs or mismatched versions.
 
 [`components.json`](components.json) maps each component to the repositories that implement it. [`FORMAT.md`](FORMAT.md) defines the syntax the tool accepts.
 
@@ -80,7 +89,7 @@ The Vapor products share words such as harness, session, trail, and fuel. They h
 Verify the index and print the term and statement totals from the spec repository root.
 
 ```sh
-python3 tool/vapor_spec build --check
+cumulus spec build --check
 ```
 
 ## Search by name or status
@@ -88,14 +97,14 @@ python3 tool/vapor_spec build --check
 `show` accepts a term, a statement ID, a former ID, or a retired name. In a product repository, queries use the pinned index.
 
 ```sh
-python3 tool/vapor_spec terms
-python3 tool/vapor_spec find plan note
+cumulus spec terms
+cumulus spec find plan note
 ```
 
 `terms` lists terms with their retired names and refused synonyms. `find` returns terms and statements that match every search word, ignoring case.
 
 ```sh
-python3 tool/vapor_spec status --proposed
+cumulus spec status --proposed
 ```
 
 `status --proposed` lists the terms and statements awaiting an owner decision.
@@ -124,7 +133,7 @@ A statement counts as *verified* when a `verify` marker cites its pinned version
 
 ## What the behaviour files cover
 
-Run `python3 tool/vapor_spec status --json` for current status by statement. The index records retired statements to preserve their ids.
+Run `cumulus spec status --json` for current status by statement. The index records retired statements to preserve their ids.
 
 | File | Covers |
 | --- | --- |
@@ -189,40 +198,48 @@ Start with a product repository and a sibling clone at `../vapor-spec`. Choose a
 1. From the vapor-spec root, check the committed index.
 
    ```sh
-   python3 tool/vapor_spec build --check
+   cumulus spec build --check
    ```
 
-2. Package the CLI. The same source produces the same `dist/vapor-spec.pyz` bytes.
+2. From the product root, copy the index into `.spec/index.json` and write `.spec/lock.json`. This replaces both files. The lock records the supplied commit, UTC date, and SHA-256 of the index. `sync` checks the commit format without looking it up in Git.
 
    ```sh
-   python3 tool/package.py
+   cumulus spec sync ../vapor-spec/index.json --commit "$(git -C ../vapor-spec rev-parse HEAD)"
    ```
 
-3. From the product root, copy the index into `.spec/index.json` and write `.spec/lock.json`. This replaces both files. The lock records the supplied commit, UTC date, and SHA-256 of the index. `sync` checks the commit format without looking it up in Git.
-
-   ```sh
-   python3 ../vapor-spec/dist/vapor-spec.pyz sync ../vapor-spec/index.json --commit "$(git -C ../vapor-spec rev-parse HEAD)"
-   ```
-
-4. For a first pin, create `.spec/repo.json` with your [components](components.json). A repository that implements only `core` can start with the following file. [The format reference](FORMAT.md#specrepojson) covers scan patterns, exceptions, and evidence pointers.
+3. For a first pin, create `.spec/repo.json` with your [components](components.json). A repository that implements only `core` can start with the following file. [The format reference](FORMAT.md#specrepojson) covers scan patterns, exceptions, and evidence pointers.
 
    ```json
    {"components":["core"]}
    ```
 
-5. Record the starting counts of retired names and the verified statements. In a Git worktree, the ledger uses tracked files. Add any new implementation and test files to Git first.
+4. Record the starting counts of retired names and the verified statements. In a Git worktree, the ledger uses tracked files. The check also scans untracked files that Git does not ignore. Add new implementation and test files to Git first.
 
    ```sh
-   python3 ../vapor-spec/dist/vapor-spec.pyz ledger --init
+   cumulus spec ledger --init
    ```
 
-6. Run the local check from the product root. Replace `origin/main` with the pull request base when it differs.
+5. Compare the product copy with the index at the commit named in the lock. Run this from the product root with the commit available in the sibling clone.
+
+   ```sh
+   cumulus spec check --verify-pin ../vapor-spec
+   ```
+
+6. Review and commit the four `.spec` files.
+
+A local checksum can match an index copied from the wrong commit. `--verify-pin` compares the local index with the bytes at the named commit without running code from that checkout. For a pull request, add `--diff-base origin/main` or use the actual base revision.
+
+### Run the pinned Python checker
+
+The [vapor-spec action](action.yml) runs the Python checker from the commit named in the product lock. Use it when CI needs the checker and index from the same revision.
+
+1. Run the local check from the product root. Replace `origin/main` with the pull request base when it differs.
 
    ```sh
    VAPOR_SPEC_DIR=../vapor-spec sh ../vapor-spec/tool/ci-check.sh origin/main
    ```
 
-7. Review and commit the four `.spec` files. To add the check to GitHub Actions, print the step below and place its output after checkout in your required job.
+2. To add the check to GitHub Actions, print the step below and place its output after checkout in your required job.
 
    ```sh
    printf '%s\n' "- uses: vaportown/vapor-spec@$(git -C ../vapor-spec rev-parse HEAD)"
@@ -238,7 +255,7 @@ Cite a rule with `spec[impl naming.rename.thorough]` on its implementation or `s
 For example, `spec[ref trail.identity.one-per-session+2]` requests version 2. When the pin holds version 1, `check` reports the file and line and exits 1. After comparing the code with the pinned rule, use `spec[ref trail.identity.one-per-session]` for version 1. Rerun `check` to confirm the correction.
 
 ```sh
-python3 ../vapor-spec/dist/vapor-spec.pyz check
+cumulus spec check
 ```
 
 ### Read a product check
@@ -250,8 +267,8 @@ The report flags accepted statements in scope without implementation markers and
 To locate a retired name, run `uses`. It lists files by count, largest first. To see each occurrence of `account`, use the second command.
 
 ```sh
-python3 ../vapor-spec/dist/vapor-spec.pyz uses
-python3 ../vapor-spec/dist/vapor-spec.pyz uses account --lines
+cumulus spec uses
+cumulus spec uses account --lines
 ```
 
 <!-- claim[cli.report] -->
@@ -263,7 +280,7 @@ python3 ../vapor-spec/dist/vapor-spec.pyz uses account --lines
 From the vapor-spec root, pass one or more pinned product checkouts to `rollup` to aggregate statement states across the suite. Outside the spec repository, pass `--spec-root` or omit it to compare against the first product's pinned index.
 
 ```sh
-python3 tool/vapor_spec rollup --critical --require-verified ../vapor ../vapor-mac
+cumulus spec rollup --critical --require-verified ../vapor ../vapor-mac
 ```
 
 `rollup` reports pin drift when a repository pins a different commit or index digest, breaks down `verified`, `implemented`, `missing`, and `unpinned` counts by component, and lists unverified `critical: yes` statements. Filter the scope with `--critical`, `--accepted`, or `--component COMP`. `--json` prints one sorted object with `repositories`, `pin_alignment`, `totals`, `components`, `statements`, and `unverified_critical`. `--require-verified` exits 1 when any selected statement is not verified in a component declared by the supplied repositories.
@@ -293,18 +310,37 @@ File errors include a location and a suggested fix. Invalid command options prin
 After editing `glossary.md`, a behaviour file, or a decision record, build and check the index.
 
 ```sh
-python3 tool/vapor_spec build
-python3 tool/vapor_spec check
+cumulus spec build
+cumulus spec check
 ```
 
 Commit `index.json` with the change. If a statement changes meaning, raise the version in its marker. For a wording change alone, use `build --editorial` to record the previous text hash. [`FORMAT.md`](FORMAT.md) gives the rules for IDs and versions.
 
 ## Verification & architecture
 
-The tool lives in `tool/vapor_spec/`. `python3 tool/vapor_spec` and `python3 -m vapor_spec` (with `tool/` on `PYTHONPATH`) run the same command line. The test suite exercises both entry points.
+[Compare the Rust and Python commands](scripts/check-native-spec.sh) from this checkout. The script tests a product in a temporary directory and rejects a changed index even when its local checksum matches.
+
+```sh
+bash scripts/check-native-spec.sh
+```
+
+<!-- claim[cli.show.trail] -->
+With Python 3.9 or later, run the same lookup from the vapor-spec root using only the Python standard library.
+
+```sh
+python3 tool/vapor_spec show trail.identity.one-per-session
+```
+
+The Python checker lives in `tool/vapor_spec/`. `python3 tool/vapor_spec` and `python3 -m vapor_spec` (with `tool/` on `PYTHONPATH`) run the same command line. The test suite exercises both entry points.
 
 ```sh
 python3 -m unittest discover -s tests
+```
+
+Package the CLI for a machine with Python. The same source produces the same `dist/vapor-spec.pyz` bytes.
+
+```sh
+python3 tool/package.py
 ```
 
 [Cumulus](https://github.com/vaportown/cumulus) connects the CLI examples to their [sources](cumulus.json). Run `cumulus affected --since origin/main --summary` after changing the index or tool. Use `cumulus test` to replay [sample edits](cumulus.tests.json) and compare the claims they affect.
@@ -313,7 +349,7 @@ python3 -m unittest discover -s tests
 
 The tool checks names and citations in text. It cannot tell whether a term has the intended meaning or whether a test catches a broken behaviour. Run the tests separately to verify behaviour.
 
-Run `python3 tool/vapor_spec status --proposed` to list the terms and statements awaiting a decision.
+Run `cumulus spec status --proposed` to list the terms and statements awaiting a decision.
 
 ## Vapor links
 
