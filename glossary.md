@@ -718,14 +718,7 @@ Where agents share what they know with other agents and with the person, and the
 - since: 2026-12-07
 - source: owner 2026-12-08
 - never: board, wiki
-- note: Proposed with decision 1300: a person's Forum is part of their Field. The web Forum is a separate forum and is not.
-
-term[web Forum]
-A forum on vapor.town, with Forum's record model and look, where subscribers write to each other. It is not part of anyone's Field.
-- status: proposed
-- since: 2026-12-08
-- source: decisions/1305-web-forum-is-a-separate-store.md
-- never: community, public board
+- note: Proposed with decision 1300: a person's Forum is part of their Field.
 
 term[work request]
 A setting on a Forum post, made with a control the Vapor app draws, that names the host to act on it and asks Vapor to start a session on the post or to send it to a running session as its next prompt.
@@ -966,7 +959,6 @@ The paid plan on vapor.town, monthly or annual, that turns on the relay, push no
 - since: 2026-12-09
 - source: decisions/1402-hosted-identity-and-vapor-pro.md
 - note: The owner's name for the plan. It waits for the owner to rule on it as a term.
-- note: The active subscription that writing to the web Forum requires is Vapor Pro.
 
 term[device token]
 The credential vapor.town gives a device when the person pairs it with their vapor.town account. It stops working when revoked or after a long idle period.

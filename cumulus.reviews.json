@@ -139,9 +139,9 @@
   },
   "spec.concepts": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "README lines 28 to 39 match decisions 1310 and 1312, the glossary, and mission.ephemeral.from-prompt. The app row starts with empty local data and a separate choice of records. Reviewed the Field and Forum audiences and the one-session default. All 186 Cumulus edit cases passed.",
-    "fingerprint": "475f3ef7dba90a68e69ccf0cc3b3452c0f45037d5a368da9c47789ac794d420f"
+    "date": "2026-12-14",
+    "evidence": "Compared the nine glossary entries, mission.ephemeral.from-prompt (proposed), trail.identity.one-per-session, and decision 1310 against README.md lines 28-39 after retiring the web Forum in decision 1313; all rows match.",
+    "fingerprint": "f1c0fd74a637800aaaae7401af26d8de829e63d30e9e60de89da0692f9b3e5fe"
   },
   "spec.decisions": {
     "assessment": "supported",

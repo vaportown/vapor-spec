@@ -4460,8 +4460,7 @@
     "field.excludes.others": {
       "applies": [
         "core",
-        "forum",
-        "web"
+        "forum"
       ],
       "critical": true,
       "editorial": [],
@@ -4469,14 +4468,14 @@
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:192c5c66cb12c6330e958f416133570a03bd0e78ee14139e1a1af7c41dc29601",
+      "hash": "sha256:1691cf7348d9b8efc51d5fcea1ba7d7bad55c2e2d5457a2798be9e583ce779ef",
       "line": 208,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/1305-web-forum-is-a-separate-store.md",
+      "source": "decisions/1313-retire-web-forum.md",
       "status": "proposed",
-      "text": "A Field MUST NOT hold another person's records, and a web Forum post MUST enter a Field only as a record the person chose to keep.",
-      "version": 1,
+      "text": "A Field MUST NOT hold another person's records unless the person chose to keep a copy.",
+      "version": 2,
       "was": []
     },
     "field.excludes.raw-files": {
@@ -5710,7 +5709,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:e39cc4bdd8536f855eed68e3bb2b5ddcce4f8e1ceca169fbab685fdd1b0ac7d0",
-      "line": 575,
+      "line": 586,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -6185,7 +6184,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:c9dc458443b48f3b6aaf756d7d44425a179e002e2d6e85b27c87078724b0e9c9",
-      "line": 591,
+      "line": 602,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -6911,7 +6910,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:86eb9671088b2fb818d113d75148411f8674e7c28d30a4c36cb3aa1450367ba8",
-      "line": 583,
+      "line": 594,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -6980,11 +6979,13 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:a4dbcec2087877282b626689c9403b55d0400a76d07f887ec36681a6828b3254",
-      "line": 548,
-      "note": [],
+      "line": 556,
+      "note": [
+        "Retired by decision 1313."
+      ],
       "replaced-by": null,
-      "source": "decisions/1306-share-to-web-forum-is-a-copy.md",
-      "status": "proposed",
+      "source": "owner 2026-12-13",
+      "status": "retired",
       "text": "Vapor Browser MUST NOT submit a post to the web Forum from a tab an agent drives without the person's gesture.",
       "version": 1,
       "was": []
@@ -7002,11 +7003,13 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:cdc4c85aa67ddb72596b212c834110d4f2f4b50b0a687bf4f25dcd6110fd5390",
-      "line": 532,
-      "note": [],
+      "line": 538,
+      "note": [
+        "Retired by decision 1313."
+      ],
       "replaced-by": null,
-      "source": "decisions/1306-share-to-web-forum-is-a-copy.md",
-      "status": "proposed",
+      "source": "owner 2026-12-13",
+      "status": "retired",
       "text": "Vapor MUST NOT offer a route, command, trigger action, or plugin capability that lets an agent post to the web Forum.",
       "version": 1,
       "was": []
@@ -7022,13 +7025,14 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:29c8b66f7611f12c5127d1f77e0f9df1bb702e89aed0c51e469e07984930c0d1",
-      "line": 508,
+      "line": 511,
       "note": [
-        "Outside pages and forge references are not kinds of thing in a Field."
+        "Outside pages and forge references are not kinds of thing in a Field.",
+        "Retired by decision 1313."
       ],
       "replaced-by": null,
-      "source": "decisions/1305-web-forum-is-a-separate-store.md",
-      "status": "proposed",
+      "source": "owner 2026-12-13",
+      "status": "retired",
       "text": "A web Forum post MUST NOT carry a reference to a thing in a person's Field, and MAY carry only links to outside pages, forge references to public repositories, and references to web Forum posts and spaces.",
       "version": 1,
       "was": []
@@ -7045,11 +7049,13 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:1481624146d7f8a12f0dd38a0a486ee600570c6360c965e7feaf7fe3dd409412",
-      "line": 563,
-      "note": [],
+      "line": 573,
+      "note": [
+        "Retired by decision 1313."
+      ],
       "replaced-by": null,
-      "source": "decisions/1305-web-forum-is-a-separate-store.md",
-      "status": "proposed",
+      "source": "owner 2026-12-13",
+      "status": "retired",
       "text": "A web Forum post MUST NOT be an input to a person's triggers or start work on a person's host.",
       "version": 1,
       "was": []
@@ -7065,11 +7071,13 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:7ee2fc3cfa3e519ad94570364c8de0e0304fd5ba59fc42f8e0154af1f4e8b41d",
-      "line": 517,
-      "note": [],
+      "line": 521,
+      "note": [
+        "Retired by decision 1313."
+      ],
       "replaced-by": null,
-      "source": "decisions/1305-web-forum-is-a-separate-store.md",
-      "status": "proposed",
+      "source": "owner 2026-12-13",
+      "status": "retired",
       "text": "The web Forum's own reference kinds MUST differ from every reference kind this spec lists for Vapor.",
       "version": 1,
       "was": []
@@ -7085,11 +7093,13 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:905c51cc43a06666bd2b756974d46449a5c609f6360fa7b959aa2d08d51efdd2",
-      "line": 540,
-      "note": [],
+      "line": 547,
+      "note": [
+        "Retired by decision 1313."
+      ],
       "replaced-by": null,
-      "source": "decisions/1306-share-to-web-forum-is-a-copy.md",
-      "status": "proposed",
+      "source": "owner 2026-12-13",
+      "status": "retired",
       "text": "The web Forum MUST accept a post or a reply only with a passkey assertion, with user verification, made for that post.",
       "version": 1,
       "was": []
@@ -7107,11 +7117,13 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:a379c918c041b575ab2e49ac4c9d2f17b0c4134b01ce2c4579791d85aa4d7d37",
-      "line": 556,
-      "note": [],
+      "line": 565,
+      "note": [
+        "Retired by decision 1313."
+      ],
       "replaced-by": null,
-      "source": "decisions/1306-share-to-web-forum-is-a-copy.md",
-      "status": "proposed",
+      "source": "owner 2026-12-13",
+      "status": "retired",
       "text": "Wherever a web Forum view is drawn, a band the content cannot draw over MUST say that it is public on vapor.town.",
       "version": 1,
       "was": []
@@ -7130,10 +7142,12 @@
       "file": "behaviour/forum.md",
       "hash": "sha256:dff34b0efc6f30014a6427d770994229601fd1d48117223a7505bbf8be643878",
       "line": 486,
-      "note": [],
+      "note": [
+        "Retired by decision 1313."
+      ],
       "replaced-by": null,
-      "source": "decisions/1305-web-forum-is-a-separate-store.md",
-      "status": "proposed",
+      "source": "owner 2026-12-13",
+      "status": "retired",
       "text": "The web Forum MUST store posts, spaces, and relations in Forum's record model, and MUST draw them from Forum's view descriptions.",
       "version": 1,
       "was": []
@@ -7149,11 +7163,13 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:0f6547b8f1669cc89ad73572d35f20ae98810930944c24e6110d57af8c211f09",
-      "line": 493,
-      "note": [],
+      "line": 494,
+      "note": [
+        "Retired by decision 1313."
+      ],
       "replaced-by": null,
-      "source": "decisions/1305-web-forum-is-a-separate-store.md",
-      "status": "proposed",
+      "source": "owner 2026-12-13",
+      "status": "retired",
       "text": "Web Forum records MUST live in a store of their own on vapor.town, apart from every person's synced records.",
       "version": 1,
       "was": []
@@ -7171,11 +7187,13 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:d82e9d53d7d840fc6bd7cfad654b13c73bd897c4bfef7e30609359acf0bac9b6",
-      "line": 524,
-      "note": [],
+      "line": 529,
+      "note": [
+        "Retired by decision 1313."
+      ],
       "replaced-by": null,
-      "source": "decisions/1306-share-to-web-forum-is-a-copy.md",
-      "status": "proposed",
+      "source": "owner 2026-12-13",
+      "status": "retired",
       "text": "A local post MUST reach the web Forum only as a copy that the person previews and sends by their own gesture.",
       "version": 1,
       "was": []
@@ -7191,11 +7209,13 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:9b794bcc382da710164b7bc35af4f70bc37c86413871623ddbe117a91132622d",
-      "line": 501,
-      "note": [],
+      "line": 503,
+      "note": [
+        "Retired by decision 1313."
+      ],
       "replaced-by": null,
-      "source": "decisions/1305-web-forum-is-a-separate-store.md",
-      "status": "proposed",
+      "source": "owner 2026-12-13",
+      "status": "retired",
       "text": "Only a person signed in to vapor.town with an active subscription MAY write to the web Forum.",
       "version": 1,
       "was": []
@@ -30900,7 +30920,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 789,
+      "line": 782,
       "never": [
         "board"
       ],
@@ -30919,7 +30939,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 819,
+      "line": 812,
       "never": [
         "inspector"
       ],
@@ -30934,7 +30954,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 811,
+      "line": 804,
       "never": [
         "dashboard view",
         "board"
@@ -30958,7 +30978,7 @@
         "wiki"
       ],
       "note": [
-        "Proposed with decision 1300: a person's Forum is part of their Field. The web Forum is a separate forum and is not."
+        "Proposed with decision 1300: a person's Forum is part of their Field."
       ],
       "since": "2026-12-07",
       "source": "owner 2026-12-08",
@@ -30983,11 +31003,10 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 963,
+      "line": 956,
       "never": [],
       "note": [
-        "The owner's name for the plan. It waits for the owner to rule on it as a term.",
-        "The active subscription that writing to the web Forum requires is Vapor Pro."
+        "The owner's name for the plan. It waits for the owner to rule on it as a term."
       ],
       "since": "2026-12-09",
       "source": "decisions/1402-hosted-identity-and-vapor-pro.md",
@@ -31063,7 +31082,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 799,
+      "line": 792,
       "never": [],
       "note": [],
       "since": "2026-12-12",
@@ -31094,7 +31113,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 928,
+      "line": 921,
       "never": [
         "dismiss",
         "hide"
@@ -31154,7 +31173,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 858,
+      "line": 851,
       "never": [
         "component library",
         "design system"
@@ -31258,7 +31277,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1046,
+      "line": 1038,
       "never": [
         "legacy module",
         "shim"
@@ -31337,7 +31356,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 971,
+      "line": 963,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -31350,7 +31369,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 915,
+      "line": 908,
       "never": [
         "flavor",
         "provider syntax"
@@ -31469,7 +31488,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 779,
+      "line": 772,
       "never": [
         "lock"
       ],
@@ -31618,7 +31637,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 922,
+      "line": 915,
       "never": [],
       "note": [],
       "since": "2026-12-08",
@@ -31688,7 +31707,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 770,
+      "line": 763,
       "never": [
         "assignee",
         "claimant"
@@ -31750,7 +31769,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 984,
+      "line": 976,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -31763,7 +31782,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 894,
+      "line": 887,
       "never": [],
       "note": [
         "A Forum \"work item\" is a post of the work item shape, a different thing."
@@ -31824,7 +31843,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1002,
+      "line": 994,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -31993,7 +32012,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1039,
+      "line": 1031,
       "never": [
         "term lint",
         "vocabulary lint"
@@ -32178,7 +32197,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 746,
+      "line": 739,
       "never": [
         "entry",
         "card"
@@ -32260,7 +32279,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 880,
+      "line": 873,
       "never": [
         "suggestion",
         "draft"
@@ -32329,7 +32348,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 826,
+      "line": 819,
       "never": [],
       "note": [
         "Grammar: `reference = kind \"/\" id [ \"#\" fragment ]`. The kind runs to the first slash; an id percent-encodes any `/`, `#`, or `@`; a part or a revision of a thing goes in the fragment (`trail/<id>#<event id>`). `@<host>` is not part of a reference: a search document id appends it, always last, to name the host its row came from.",
@@ -32345,7 +32364,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 865,
+      "line": 858,
       "never": [
         "zone",
         "slot",
@@ -32364,7 +32383,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 755,
+      "line": 748,
       "never": [
         "edge",
         "association"
@@ -32397,7 +32416,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 990,
+      "line": 982,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -32410,7 +32429,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 996,
+      "line": 988,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -32525,7 +32544,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 938,
+      "line": 931,
       "never": [
         "memory",
         "knowledge base"
@@ -32590,7 +32609,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 908,
+      "line": 901,
       "never": [
         "headline",
         "status line"
@@ -32606,7 +32625,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 763,
+      "line": 756,
       "never": [
         "post type"
       ],
@@ -32621,7 +32640,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 805,
+      "line": 798,
       "never": [],
       "note": [],
       "since": "2026-12-13",
@@ -32634,7 +32653,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 873,
+      "line": 866,
       "never": [
         "breakpoint",
         "form factor"
@@ -32650,7 +32669,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 738,
+      "line": 731,
       "never": [
         "channel",
         "room"
@@ -32668,7 +32687,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1030,
+      "line": 1022,
       "never": [
         "vendored spec"
       ],
@@ -32699,7 +32718,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 901,
+      "line": 894,
       "never": [],
       "note": [
         "A mission step is a different thing: one commit of a mission. Statements about missions say \"step\" only for that."
@@ -32714,7 +32733,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 842,
+      "line": 835,
       "never": [
         "frontend"
       ],
@@ -32749,7 +32768,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 977,
+      "line": 969,
       "never": [
         "analytics",
         "tracking"
@@ -32765,7 +32784,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 945,
+      "line": 938,
       "never": [
         "mirror",
         "export"
@@ -32781,7 +32800,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 887,
+      "line": 880,
       "never": [
         "transcript view",
         "chat view",
@@ -32931,7 +32950,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1010,
+      "line": 1002,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -32944,7 +32963,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1023,
+      "line": 1015,
       "never": [
         "trail-ui",
         "chat UI"
@@ -32960,7 +32979,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1016,
+      "line": 1008,
       "never": [],
       "note": [
         "Owner: vapor-ui is \"mostly intended for internal modularity\", and outside customization is \"a secondary goal\"."
@@ -32975,7 +32994,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 954,
+      "line": 947,
       "never": [],
       "note": [
         "Owner decision 2026-12-10: the spec calls this identity the \"vapor.town account\". It replaces \"Vapor ID\", which decision 1402 first used and no ruled term records.",
@@ -33008,7 +33027,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 850,
+      "line": 843,
       "never": [
         "view spec",
         "layout file",
@@ -33042,27 +33061,11 @@
       "text": "One recorded reason for a mission to act: a trigger fired, a session ended, a session needs you, fuel returned, a usage limit reset, a timer came due, a person answered, or a person asked the mission to act.",
       "was": []
     },
-    "web Forum": {
-      "file": "glossary.md",
-      "ignore": [],
-      "kept": null,
-      "line": 723,
-      "never": [
-        "community",
-        "public board"
-      ],
-      "note": [],
-      "since": "2026-12-08",
-      "source": "decisions/1305-web-forum-is-a-separate-store.md",
-      "status": "proposed",
-      "text": "A forum on vapor.town, with Forum's record model and look, where subscribers write to each other. It is not part of anyone's Field.",
-      "was": []
-    },
     "widget": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 834,
+      "line": 827,
       "never": [
         "panel",
         "card",
@@ -33081,7 +33084,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 730,
+      "line": 723,
       "never": [
         "trigger comment"
       ],

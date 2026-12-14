@@ -205,11 +205,11 @@ Citing a thing in a Field MUST produce a Markdown link whose target is its `vapo
 
 A Field holds one person's work. It names files of a project by path, copies a file only by an explicit act, and keeps session content only as the content settings allow (`trail.content.default`).
 
-spec[field.excludes.others]
-A Field MUST NOT hold another person's records, and a web Forum post MUST enter a Field only as a record the person chose to keep.
+spec[field.excludes.others+2]
+A Field MUST NOT hold another person's records unless the person chose to keep a copy.
 - status: proposed
-- source: decisions/1305-web-forum-is-a-separate-store.md
-- applies: core, forum, web
+- source: decisions/1313-retire-web-forum.md
+- applies: core, forum
 - evidence: test
 - critical: yes
 

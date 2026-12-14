@@ -479,94 +479,105 @@ When Vapor refuses a work request, it MUST say why in the thread of that post.
 - applies: core, forum
 - evidence: test
 
-## The web Forum
+## The web Forum (retired)
 
-The web Forum is a planned forum on vapor.town where subscribers write to each other: feature requests, topics, and bug reports. It shares Forum's record model and view descriptions, and it differs in who writes, where the data lives, and what a post may reference. A public post is always a copy that the person sends by a gesture. Vapor offers an agent no way to post to it, Vapor Browser does not submit a post from a tab an agent drives without the person's gesture, and the web Forum takes each post only with the person's passkey. The change that specifies the web Forum's own records names their reference kinds.
+The planned web Forum on vapor.town was removed from the specification on 2026-12-13 (decision 1313). Feedback from a small group can use a custom Field app shared with that group instead of a separate public forum on vapor.town.
 
 spec[forum.web.same-model]
 The web Forum MUST store posts, spaces, and relations in Forum's record model, and MUST draw them from Forum's view descriptions.
-- status: proposed
-- source: decisions/1305-web-forum-is-a-separate-store.md
+- status: retired
+- source: owner 2026-12-13
 - applies: web, forum, ui
 - evidence: test
+- note: Retired by decision 1313.
 
 spec[forum.web.separate-store]
 Web Forum records MUST live in a store of their own on vapor.town, apart from every person's synced records.
-- status: proposed
-- source: decisions/1305-web-forum-is-a-separate-store.md
+- status: retired
+- source: owner 2026-12-13
 - applies: web
 - evidence: test
 - critical: yes
+- note: Retired by decision 1313.
 
 spec[forum.web.subscribers-write]
 Only a person signed in to vapor.town with an active subscription MAY write to the web Forum.
-- status: proposed
-- source: decisions/1305-web-forum-is-a-separate-store.md
+- status: retired
+- source: owner 2026-12-13
 - applies: web
 - evidence: test
+- note: Retired by decision 1313.
 
 spec[forum.web.no-field-references]
 A web Forum post MUST NOT carry a reference to a thing in a person's Field, and MAY carry only links to outside pages, forge references to public repositories, and references to web Forum posts and spaces.
-- status: proposed
-- source: decisions/1305-web-forum-is-a-separate-store.md
+- status: retired
+- source: owner 2026-12-13
 - applies: web
 - evidence: test
 - critical: yes
 - note: Outside pages and forge references are not kinds of thing in a Field.
+- note: Retired by decision 1313.
 
 spec[forum.web.own-kinds]
 The web Forum's own reference kinds MUST differ from every reference kind this spec lists for Vapor.
-- status: proposed
-- source: decisions/1305-web-forum-is-a-separate-store.md
+- status: retired
+- source: owner 2026-12-13
 - applies: web
 - evidence: test
+- note: Retired by decision 1313.
 
 spec[forum.web.share-is-copy]
 A local post MUST reach the web Forum only as a copy that the person previews and sends by their own gesture.
-- status: proposed
-- source: decisions/1306-share-to-web-forum-is-a-copy.md
+- status: retired
+- source: owner 2026-12-13
 - applies: mac, ios, web
 - evidence: journey
 - critical: yes
+- note: Retired by decision 1313.
 
 spec[forum.web.no-agent-post]
 Vapor MUST NOT offer a route, command, trigger action, or plugin capability that lets an agent post to the web Forum.
-- status: proposed
-- source: decisions/1306-share-to-web-forum-is-a-copy.md
+- status: retired
+- source: owner 2026-12-13
 - applies: core, web, plugins
 - evidence: test
 - critical: yes
+- note: Retired by decision 1313.
 
 spec[forum.web.post-verified]
 The web Forum MUST accept a post or a reply only with a passkey assertion, with user verification, made for that post.
-- status: proposed
-- source: decisions/1306-share-to-web-forum-is-a-copy.md
+- status: retired
+- source: owner 2026-12-13
 - applies: web
 - evidence: test
 - critical: yes
+- note: Retired by decision 1313.
 
 spec[forum.web.browser-gesture]
 Vapor Browser MUST NOT submit a post to the web Forum from a tab an agent drives without the person's gesture.
-- status: proposed
-- source: decisions/1306-share-to-web-forum-is-a-copy.md
+- status: retired
+- source: owner 2026-12-13
 - applies: browser
 - evidence: test
 - critical: yes
+- note: Retired by decision 1313.
 
 spec[forum.web.public-band]
 Wherever a web Forum view is drawn, a band the content cannot draw over MUST say that it is public on vapor.town.
-- status: proposed
-- source: decisions/1306-share-to-web-forum-is-a-copy.md
+- status: retired
+- source: owner 2026-12-13
 - applies: web, mac
 - evidence: test, journey
+- note: Retired by decision 1313.
 
 spec[forum.web.no-triggers]
 A web Forum post MUST NOT be an input to a person's triggers or start work on a person's host.
-- status: proposed
-- source: decisions/1305-web-forum-is-a-separate-store.md
+- status: retired
+- source: owner 2026-12-13
 - applies: core, web
 - evidence: test
 - critical: yes
+- note: Retired by decision 1313.
 
 ## Forum on the substrate
 
