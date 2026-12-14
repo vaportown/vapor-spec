@@ -35,12 +35,13 @@ A timeline MUST show each routing decision at the point where it applied, and MU
 - applies: trail-ui, tui, mac, ios
 - evidence: test
 
-spec[session.turn.fold+2]
-A finished turn's row MUST show its short summary with its duration, step count, model, and fuel when known. The turn summary MUST be the deepest level in the session reader.
+spec[session.turn.fold+3]
+Chapter summaries expanding to turn summaries, with duration, step count, model, and fuel when known, MUST be the default folded level in the session reader. Expanding a turn MUST show its prompt, Markdown response, attachments, and folded steps when readable locally or via trail content relay, or state why it is unavailable.
 - status: proposed
 - source: decisions/0913-turns-form-chapters.md
 - applies: trail-ui, tui, mac, ios
 - evidence: test, journey
+- note: Shows an explicit unavailable state when the device is offline, trail content relay is off, or a by-reference file is gone.
 
 spec[session.timeline.chapter-reader]
 The session reader MUST show previous chapter summaries, the current chapter summary, and the latest turn summary. A person MUST be able to expand a chapter to read its turn summaries.

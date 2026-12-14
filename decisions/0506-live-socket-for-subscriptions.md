@@ -10,9 +10,11 @@ Fields update live, and the session timeline streams text as it arrives. The fir
 
 ## Decision
 
-A new socket under the `/v2` routes carries every query subscription in the suite. A subscription receives a snapshot, then ordered changes stamped with the event log position. A change is a JSON Patch by default, or a typed kind that the query declares, such as the timeline's text appends. When a subscriber falls behind, the daemon drops its pending changes and sends a fresh snapshot.
+One multiplexed WebSocket at `/v2/subscriptions` carries every live named-query subscription in the suite (`ui.query.one-socket+2`). The connection authenticates once at HTTP upgrade with the caller's principal token. Individual `Subscribe` frames may supply an optional `grant_id` strictly to narrow the principal's authority to one mission or scope; a subscription frame never widens the socket principal's permissions. Whenever a `grant_id` or mission scope expires or is revoked, the daemon evicts affected subscriptions immediately in-stream with a typed revocation close frame without dropping unrelated subscriptions on the same socket.
 
-The socket applies the same page guard as every other `/v2` route: it refuses a browser origin and a host name other than the loopback address and port. An older daemon answers 404, and the surface falls back to timed reads.
+A subscription receives an initial snapshot, then ordered changes stamped with the event log position. A change is a JSON Patch by default, or a typed delta that the query declares, such as timeline text appends. An active subscription accepts in-place `Update` frames with revised query arguments (such as scrolling viewport ranges or filter limits) under the same subscription ID, sending incremental diffs or a replacement snapshot without tearing down the subscription or blanking drawn cells. When a subscriber falls behind, the daemon drops its pending changes and sends a fresh snapshot. On an offline mobile or local replica (`SurfaceReplica`), subscribing to or reading a host-only query returns a typed `OfflineHostRequired` state immediately rather than hanging or returning empty rows.
+
+Every `/v2` view route and `/v2/subscriptions` upgrade enforces transport-specific origin and host checks (`HostRule`, `ui.local.origin-check+2`): reject any request carrying a browser `Origin` header or a `Sec-Fetch-Site` value other than `none` across all transports; require the exact bound loopback address and port in `Host` on loopback TCP; allow an absent or loopback `Host` header on Unix domain sockets; and require authenticated Relay or Remote framing on tunnelled connections. An older daemon answers 404, and the surface falls back to timed reads.
 
 ## Alternatives
 

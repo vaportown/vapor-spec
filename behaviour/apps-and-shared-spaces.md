@@ -4,19 +4,20 @@ These proposals separate sharing an app from joining a space or contributing a p
 
 ## Start with an empty app
 
-spec[app.native.local]
-Creating an app by name or adding a reviewed design for the first time MUST start an empty app on the device. A native client MUST let the person add an item and reopen the app without choosing storage, opening a browser, signing in, or connecting a host.
+spec[app.native.local+2]
+Creating an app by name or adding a reviewed design for the first time MUST start an empty app on the device. Its default collection MUST create an app-bound space in the core shape-record store with `local = true` and `agent_visibility = hidden` until the person opts into sync or binds another space. A native client MUST let the person add an item and reopen the app without choosing storage, opening a browser, signing in, or connecting a host.
 - status: proposed
 - source: decisions/1312-native-apps.md
 - applies: core, tui, mac, ios
 - evidence: test
+- critical: yes
 
 ## Choose other records
 
 The app's own items are its initial collection. Using other records requires a separate choice.
 
-spec[app.definition.portable]
-A portable app definition MUST describe its identity, version, labels, named query, layout, and displayed fields. Readers MUST reject unknown or repeated keys, unsupported values, and executable content.
+spec[app.definition.portable+2]
+A portable app definition MUST use either the compact `vapor-app-v1` format (lowering into a view description over a core shape-record collection) or a data-only `.vpkg` bundle carrying a multi-query view description, `reusable` terms, algorithm-tagged signatures, and signed typed-operation proposal envelopes. Readers MUST reject unknown or repeated keys, unsupported values, and executable content.
 - status: proposed
 - source: decisions/1311-apps-and-shared-spaces.md
 - applies: core, tui, mac, ios, web

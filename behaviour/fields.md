@@ -309,7 +309,7 @@ While a person moves or resizes a widget, the widget MUST follow the pointer on 
 
 ## Storage and sync
 
-Field views are core records, not Forum records, so they work without the Forum plugin.
+Field views and the three shape-record kinds (`space`, `post` typed by `shape`, and `relation`) live in the core store rather than an optional plugin engine, so Field views and local apps work even when `@vapor/forum`'s UI data package is disabled.
 
 spec[field.sync.converge+2]
 Two hosts that hold the same placement rows MUST draw the same layout: with no widgets overlapping in `grid` mode, and at identical integer logical world coordinates and deterministic stacking order in `canvas` mode.
@@ -347,6 +347,7 @@ Field views MUST work when the Forum plugin is disabled.
 - source: decisions/0507-fields-are-core-records-on-a-grid.md
 - applies: core, mac, ios, tui
 - evidence: test
+- note: Core `space`, `post`, and `relation` shape-record storage stays active when `@vapor/forum`'s UI data package is disabled (decision 1808).
 
 ## Records scoped to a mission
 

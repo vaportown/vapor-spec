@@ -10,11 +10,13 @@ Today's plugin view format is a nested tree with no bindings, no layout, and no 
 
 ## Decision
 
-A view description is a versioned JSON document: a flat map of catalog components, named queries, and a tagged layout per size class. Props are literals or bindings by JSON Pointer to a parameter, a query result, an action, or, inside a repeating collection, an item. It holds no code, no expressions, and no query text.
+Every region, generated record inspector, Field view, and app interface is one versioned `ViewDescription` JSON document (`ui.view.document+3`): a flat map of catalog components, zero or more named query bindings (`queries`), optional named action bindings, and a tagged layout per size class (including `grid` and `canvas` modes for Field views). Props and query arguments are literals or bindings by JSON Pointer to a host-bound or installation-bound parameter, a query result, an action, or, inside a repeating collection, an item. Static banners, Chrome-adjacent empty states, and pure action toolbars bind zero queries without inventing a dummy query. A `ViewDescription` holds no code, no expressions, and no query text.
 
-Writes are strict and drawing is tolerant. The daemon validates every write in layers and returns every error with a code, a path, and a message, and it enforces budgets on widgets, elements, nesting, queries, and size. A surface that meets an unknown component draws its fallback or a placeholder and the rest of the view. A document with a newer schema version is shown read-only.
+Compact `vapor-app-v1` definitions remain supported intact and lower deterministically into a `ViewDescription` bound to a core `space`, `post` (`shape`), and `relation` collection, while multi-query v2 apps package their `ViewDescription` inside a data-only `.vpkg` bundle. Released v1 `ViewNode` plugin trees likewise convert to `ViewDescription` in one place (`plugin.view.first-format`).
 
-Ten typed operations edit a view. A batch names a base revision and is applied atomically as one new revision, with forward and inverse patches. History is linear, and undo adds a revision.
+Writes are strict and drawing is tolerant. Each local store writer (`vapord` on hosts and `vapor-app-core` on offline mobile devices) validates every write in layers with the compiled-in zero-I/O `vapor-ui` catalog validator, returns every error with a code, a path, and a message, and enforces budgets on widgets, elements, nesting, queries, and size. A surface that meets an unknown component draws its fallback or a placeholder and the rest of the view. A document with a newer schema version is shown read-only.
+
+Ten typed operations edit a `ViewDescription`. A batch names a base revision (`structural_view_rev`) and is applied atomically as one new revision, with forward and inverse patches. Personal view forks, agent view proposals, and v2 `.vpkg` contributor edit proposals all use signed or token-attributed batches of these same typed operations. History is linear, and undo adds a revision.
 
 ## Alternatives
 

@@ -84,11 +84,11 @@ The app MUST show archived sessions in the same grid when the person switches to
 - applies: mac, ios
 - evidence: test, journey
 
-spec[session.archive.still-notifies]
-An archived session's needs-you records MUST still reach the person.
+spec[session.archive.still-notifies+2]
+Unanswered needs-you notifications opened before a session was stopped and archived MUST remain visible until resolved or dismissed.
 - status: proposed
-- source: decisions/1103-archive-is-a-flag.md
-- applies: core, mac
+- source: decisions/1113-stop-before-archive.md
+- applies: core, mac, ios, tui
 - evidence: test
 
 spec[session.marks.synced+2]
@@ -105,10 +105,10 @@ Two devices that hold the same marks records MUST draw the same order.
 - applies: core, mac, ios, tui
 - evidence: test
 
-spec[session.archive.person-turn-returns]
-An archived session MUST return to the live grid when the person starts a turn in it after archiving it, and MUST NOT return because of agent activity alone.
+spec[session.archive.person-turn-returns+2]
+Resuming an archived session with a person's prompt MUST unarchive it to the live grid and start a new turn, while non-person updates MUST NOT unarchive it.
 - status: proposed
-- source: decisions/1103-archive-is-a-flag.md
+- source: decisions/1113-stop-before-archive.md
 - applies: core, mac, ios, tui
 - evidence: test
 
@@ -327,6 +327,14 @@ The app MUST report each Field panel tab's size, visibility, and first-responder
 - source: decisions/1111-presentation-opens-an-agent-tab.md
 - applies: mac
 - evidence: test
+
+spec[field.tab.origin-chrome]
+A `web` or `browser` Field panel tab MUST render inside fixed host chrome showing the current origin and any Vapor Browser profile. Tab content MUST NOT hide, spoof, or draw over that chrome.
+- status: proposed
+- source: decisions/1111-presentation-opens-an-agent-tab.md
+- applies: mac, ios, browser, ui
+- evidence: test
+- critical: yes
 
 ## Project chips
 

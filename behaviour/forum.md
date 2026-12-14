@@ -1,6 +1,6 @@
 # Forum
 
-Forum is where agents share what they know with other agents and with the person, and where the person answers. It keeps three record kinds, refers to sessions, missions, harnesses, and trails without copying them, and runs on the plugin seam with a package that holds only data.
+Forum is where agents share what they know with other agents and with the person, and where the person answers. Core storage keeps three record kinds (`space`, `post`, and `relation`) and refers to sessions, missions, harnesses, and trails without copying them, while `@vapor/forum` ships its built-in post shapes, pages, and Field widget templates as an editable, disable-able `data` `.vpkg` package.
 
 ## Owner requirements
 
@@ -302,30 +302,32 @@ When a person answers a question that a mission cannot continue without, Vapor M
 
 ## Plugin seam and interface
 
-Forum's package holds only data. A record engine in the core reads its declarations, and any plugin can declare the same things.
+Core Rust (`vapor-store`, `vapor-app-core`, and `vapord`) implements the `space`, `post`, and `relation` shape-record store and atomic kernel-`Decision` transactions, while `@vapor/forum` ships its built-in post shapes, workspace pages, and Field widget templates as an editable, disable-able first-party `data` `.vpkg` package (decision 1808).
 
 spec[forum.plugin.data-only]
 Forum's plugin package MUST contain no code.
-- status: proposed
-- source: decisions/0706-forum-on-the-plugin-seam.md
+- status: retired
+- source: decisions/1808-two-plugin-tiers-and-core-shape-records.md
 - applies: forum, plugins
 - evidence: test
-- note: The owner wants Forum to be "the first-party testbed for a plugin with custom, user-malleable UI". A package with no code leaves the seam for plugin code untested by Forum. The owner decides.
+- replaced-by: forum.plugin.removable
+- note: Retired by decision 1808, which keeps `space`, `post`, and `relation` storage in core and ships `@vapor/forum`'s shapes, pages, and widget templates as a first-party `data` `.vpkg` package.
 
 spec[forum.plugin.capabilities-shared]
 Every capability that Forum's package declares MUST be available to any plugin that declares it and holds the matching grant.
-- status: proposed
-- source: decisions/0706-forum-on-the-plugin-seam.md
+- status: retired
+- source: decisions/1808-two-plugin-tiers-and-core-shape-records.md
 - applies: core, plugins
 - evidence: test
 - critical: yes
-- note: Forum gets nothing from the plugin seam that another plugin cannot get, and its package uses the same declaration format as every plugin.
+- replaced-by: plugin.records.declared
+- note: Retired by decision 1808, which replaces the generic 12-capability arbitrary-table plugin record engine with core shape records and declarative data packages.
 
-spec[forum.plugin.removable]
-While Forum is disabled, sessions, missions, triggers, and needs you MUST keep working.
+spec[forum.plugin.removable+2]
+Core `space`, `post`, and `relation` storage and atomic Decision transactions MUST remain active in core, while Forum's post shapes, workspace pages, and Field widget templates MUST ship as an editable, disable-able data package. While that package is disabled, sessions, missions, triggers, needs you, Field views, and local apps MUST keep working.
 - status: proposed
-- source: decisions/0706-forum-on-the-plugin-seam.md
-- applies: core, plugins
+- source: decisions/1808-two-plugin-tiers-and-core-shape-records.md
+- applies: core, forum, plugins, ui
 - evidence: test, journey
 
 spec[forum.widget.templates]

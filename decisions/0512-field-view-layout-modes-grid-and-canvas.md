@@ -12,7 +12,7 @@ Allowing both layouts without duplicating widget contracts, named-query bindings
 
 ## Decision
 
-Give every Field view a declared `layout_mode` of `"grid"` (default) or `"canvas"` (opt-in). Both modes share the exact same widget catalog, named-query bindings, typed edit operations, and atomic per-widget placement rows.
+Give every Field view `ViewDescription` (`ui.view.document+3`) a declared `layout_mode` of `"grid"` (default) or `"canvas"` (opt-in), validated by the zero-I/O `vapor-ui` catalog validator linked into both `vapord` and `vapor-app-core` (`ui.catalog.daemon-version+2`). Both modes share the exact same widget catalog, zero-or-more named-query bindings, `0502` typed edit operations, and atomic per-widget placement rows.
 
 - **`grid` mode (default):** Keeps all of decision 0507 unchanged: packed, non-overlapping grid per size class with deterministic push-then-pack normalization on read, responsive reflow, and direct terminal grid/table rendering.
 - **`canvas` mode (opt-in):** Stores each widget's placement as one atomic integer tuple `(x, y, w, h, z)` in logical world units (`i32` points at 1.0x zoom, never floating-point coordinates) so concurrent merges never tear coordinates across hosts. Overlap is permitted, and stacking order converges deterministically on `(z, hlc, host_id, element_id)`.

@@ -18,7 +18,7 @@ Apply the result against the exact turn revision and predecessor used as input. 
 
 The chapter and turn summaries are derived text under decision 0911. Cite the turn by its existing trail reference. An unavailable source leaves that reference unavailable. The reader never saves another copy of the original to make the link work. A helper result cannot create or reopen a declared question. Use the existing decision record for a live question and its resolution, even when an older summary mentions the question.
 
-Reading a chapter expands its turn summaries. Show the latest turn once when the current chapter expands. Keep the original session available from its Rex pane on supported desktops. This revises the turn-step reader in decision 0604. The source and accounting detail remain available to the tools that read the trail.
+Make `chapter summary -> turn summary` the default folded reading level (`session.turn.fold+3`). Reading a chapter expands its turn summaries, showing the latest turn once when the current chapter expands. Expanding any turn summary reveals that turn's full prompt, rendered Markdown response, verified attachments, and folded steps through trail reads whenever the content is available locally on the host or authorized via `trail content relay`. When a paired device is offline, `trail content relay` is off, or a by-reference transcript file is gone, expanding the turn displays an explicit unavailable state stating why rather than hiding the expansion control or caching a duplicate transcript copy. Keep the original session available from its Rex pane on supported desktops. This revises the turn-step reader in decision 0604. The source and accounting detail remain available to the tools that read the trail.
 
 ## Alternatives
 
