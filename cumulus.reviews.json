@@ -19,9 +19,9 @@
   },
   "cli.diff": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "SpecDiffBase, PinnedSpec, and LedgerHistory passed. A changed index at the same commit and a raised count failed. Scope, exception, and verification changes appeared in the report. The first pin listed its initial limits.",
-    "fingerprint": "a10b29016762fe7232e651d77c89d4b06a93f53c1a6cc79dc203eece4b3a8a7c"
+    "date": "2026-12-14",
+    "evidence": "At a1a30f0 Rust and Python produced identical JSON for a product tree before and after a digest change at the same spec commit. Both exited 0 then 1. An early exit and an ignored diff each let an altered error report pass. Both edits reopened this claim. The locked wrapper and 15 Git comparison tests passed on the same tool at 62f6bc8.",
+    "fingerprint": "a830f31cf86ddba7596a145f535671f0d5613d60769a7ee1ca3d703ffb6b4d75"
   },
   "cli.editorial": {
     "assessment": "supported",
@@ -62,8 +62,8 @@
   "cli.native": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Setup 5433546 installed Cumulus 0.13.0. Its Apple silicon SHA-256 starts 7bf20b9f54ff and matches the tap formula. The fixed comparisons passed at 96dcc8c. An incorrect lookup stopped the script with exit 1 and a failed native command propagated exit 42. Python 3.9 and 3.14 returned the same rule as Rust.",
-    "fingerprint": "278f028459d56c0d124cc57fcb87fbaa59fa392c7c90eaeebc5dcd5dff1d35ff"
+    "evidence": "Setup e8c89aa4 installed 0.14.0 from f9291e11. Its Apple silicon digest starts b302caa6f51d. The script at a1a30f0 passed with Python 3.9 and 3.14. A wrong lookup and an altered failure report each exited 1. A command failure propagated exit 42. Allowing the step to fail or dropping shell error handling reopened this claim.",
+    "fingerprint": "d2db3f5924857dd1ae25f4c4fe5a05eb5cd72a47a234d2a376b240118aaa91aa"
   },
   "cli.package": {
     "assessment": "supported",
@@ -146,8 +146,8 @@
   "review.scope": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Ran affected --since origin/main --selectors and the 233 saved edits. Changing the comparison base instruction reopened only review.scope. A heading change had no effect. In the 96dcc8c fixture, --changes-only excluded a text edit and an expired review. A version bump broke both cli.show.trail and cli.citations in both modes.",
-    "fingerprint": "ed8370dd7bb163f1e2b85a5bc4fbfd03cdf9089dce1144a61e035bda892bf5cd"
+    "evidence": "Cumulus 0.14.0 found three gaps at 777f98a against 96dcc8c and none at 62f6bc8. A split instruction exited 1. A registered rename listed the old path and exited 0. All 257 cases passed. Replacing the pull request trigger, allowing the step to fail, and ignoring its exit code each reopened review. A push branch edit stayed quiet. The changes-only report omitted a README edit and an expired review. Both modes flagged a rule version change.",
+    "fingerprint": "6fcca25f389184333e9e8971bb116b620ffee824b7db42425c208e190f819fc0"
   },
   "spec.apps": {
     "assessment": "supported",

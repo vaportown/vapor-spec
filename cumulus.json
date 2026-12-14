@@ -4,10 +4,12 @@
   "claims": {
     "cli.native": {
       "maxAgeDays": 365,
-      "statement": "Cumulus 0.13 runs the spec commands in Rust. CI compares the local index, rule lookup, platform reports, and product checks with the Python tool.",
+      "statement": "Cumulus runs the spec commands in Rust. CI compares the local index, rule lookup, platform reports, and product checks with the Python tool.",
       "sources": [
-        {"path": ".github/workflows/ci.yml", "line": "uses: vaportown/cumulus@54335460ec7aa3dd6eb0f13f19bc8f874fbb2f8b # v0.13.0", "url": "https://github.com/vaportown/cumulus/releases/tag/v0.13.0"},
+        {"path": ".github/workflows/ci.yml", "line": "uses: vaportown/cumulus@e8c89aa43fce460f4b4edba1c39fe33a9004172b # v0.14.0", "url": "https://github.com/vaportown/cumulus/releases/tag/v0.14.0"},
         {"path": ".github/workflows/ci.yml", "line": "run: bash scripts/check-native-spec.sh"},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Compare native spec checks with the Python tool", "end": "- name: Verify the repository"}},
+        {"path": "scripts/check-native-spec.sh", "line": "set -euo pipefail"},
         {"path": "scripts/check-native-spec.sh", "range": {"start": "compare() {", "end": "diff -u \"$work/python\" \"$work/native\""}},
         {"path": "scripts/check-native-spec.sh", "line": "compare check"},
         {"path": "scripts/check-native-spec.sh", "line": "compare check --json"}
@@ -389,6 +391,9 @@
       "maxAgeDays": 365,
       "statement": "A base comparison rejects a higher ledger limit or changed digest at the same commit and reports scope and statement changes.",
       "sources": [
+        {"path": "scripts/check-native-spec.sh", "range": {"start": "git add -- .spec/index.json .spec/lock.json .spec/ledger.json .spec/repo.json", "end": "compare check --diff-base \"$base\" --json"}},
+        {"path": "scripts/check-native-spec.sh", "line": "expect_failure 1 check --diff-base \"$base\" --json"},
+        {"path": "scripts/check-native-spec.sh", "range": {"start": "grep -Fq \"differs from the index at $revision\" \"$work/report\"", "end": "diff -u \"$work/python\" \"$work/report\""}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "if baseline_ref:", "end": "return index, problems, report"}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "def statement_changes(old: Optional[dict], new: dict, ref: str) -> List[dict]:", "end": "return report"}},
         {"path": "tool/vapor_spec/cli.py", "line": "index, problems, report = spec_problems(root, baseline_ref=args.diff_base)"},
@@ -400,6 +405,8 @@
       ],
       "targets": [
         {"path": "README.md", "quote": "The product checks]"},
+        {"path": "README.md", "quote": "For a pull request, add", "context": "line"},
+        {"path": "AGENTS.md", "quote": "to compare with the pull request base.", "context": "line"},
         {"path": "FORMAT.md", "quote": "With `--diff-base REF`, `check` rejects", "context": "line"},
         {"path": "FORMAT.md", "quote": "`verified` lists", "context": "line"},
         {"path": "FORMAT.md", "quote": "vapor-spec check [--diff-base", "context": "line"},
@@ -410,7 +417,7 @@
         {"path": "FORMAT.md", "quote": "review new exception name"}
       ],
       "terms": ["--diff-base", "recorded count"],
-      "review": "Run the spec diff, first pin, and changed scope tests. Check reported additions, removed verifications, and same-commit digest and count failures against a Git base."
+      "review": "Run scripts/check-native-spec.sh. Compare the Rust and Python JSON reports and exit codes before and after changing a product digest under the same commit. Run the spec diff, first pin, and changed scope tests. Check reported additions, removed verifications, and same-commit digest and count failures against a Git base."
     },
     "cli.scan": {
       "maxAgeDays": 365,
@@ -594,9 +601,13 @@
     },
     "review.scope": {
       "maxAgeDays": 365,
-      "statement": "The first review command includes passage edits and due reviews. CI tests the saved edits and requires evidence for each claim.",
+      "statement": "The affected command includes passage edits and due reviews. CI tests the saved edits and requires evidence for each claim. On pull requests, matching text that loses its last claim fails the coverage check.",
       "sources": [
         {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Set up Cumulus", "end": "run: cumulus check --require-reviews --summary"}},
+        {"path": ".github/workflows/ci.yml", "line": "fetch-depth: 2"},
+        {"path": ".github/workflows/ci.yml", "line": "pull_request:"},
+        {"path": ".github/workflows/ci.yml", "line": "run: cumulus coverage --since \"$BASE\" --fail-on-loss"},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Find passages that lost their last claim", "end": "- name: Compare native spec checks with the Python tool"}},
         {"path": "cumulus.tests.json", "pointer": "/cases/doc.lookup-runtime"},
         {"path": "cumulus.tests.json", "pointer": "/cases/show.new-version"}
       ],
@@ -607,11 +618,11 @@
         {"path": "AGENTS.md", "quote": "In `show.new-version`", "context": "line"},
         {"path": "AGENTS.md", "quote": "run `cumulus record", "context": "line"},
         {"path": "AGENTS.md", "quote": "Run these commands from the repository root.", "context": "line"},
-        {"path": "AGENTS.md", "quote": "Run both CI checks", "context": "line"},
+        {"path": "AGENTS.md", "quote": "Run the saved edits", "context": "line"},
         {"path": "AGENTS.md", "quote": "cumulus check"},
         {"path": "README.md", "quote": "[Cumulus]", "context": "line"}
       ],
-      "review": "Use the minimum Cumulus release and compare it with the CI pin. Probe each command and the minimum version separately. The minimum version and setup pin also affect cli.native. Write the proposed review map to a temporary file and confirm the input stays intact. Compare the README probe with doc.lookup-runtime on disk. Try show.new-version separately in a disposable checkout. Compare affected with and without --changes-only. Age the lookup review and repeat. Restore the files and run both CI commands."
+      "review": "Use the minimum Cumulus release and compare it with the CI pin. Probe each command and the minimum version separately. The minimum version and setup pin also affect cli.native. Write the proposed review map to a temporary file and confirm the input stays intact. Compare the README probe with doc.lookup-runtime on disk. Try show.new-version separately in a disposable checkout. Compare affected with and without --changes-only. Age the lookup review and repeat. In a checkout with two levels of history, separate an instruction from its marker. Compare the result with a registered rename and an unrelated heading change. Restore the files and run the CI commands."
     },
     "spec.apps": {
       "maxAgeDays": 365,
