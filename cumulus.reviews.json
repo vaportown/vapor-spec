@@ -134,8 +134,8 @@
   "spec.apps": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Compared README.md lines 36 and 147 against decisions 1311 and 1312, behaviour/apps-and-shared-spaces.md, and glossary.md after removing the stale web Forum reference from shared space (decision 1313); unittest test_shared_spaces passes and all rows match.",
-    "fingerprint": "28ec397c7022b2d300ec908d3cd60dcf2fe6b82ddcd6ef75e8a0a6e147a512a8"
+    "evidence": "Compared README.md lines 36 and 147 against decisions 1311 and 1312 and behaviour/apps-and-shared-spaces.md (app.native.local, app.install.binding, app.revision.signed+2 with algorithm-tagged keys and signatures, app.revision.proposal, and shared-space.membership, all proposed); ran python3 -B -m unittest discover -s tests -p test_shared_spaces.py (4 tests OK, including untagged key and signature rejection).",
+    "fingerprint": "541e3db22258e8bddf3a175e7d027893e029aad10262bc7177d3f1bbc5813c64"
   },
   "spec.concepts": {
     "assessment": "supported",

@@ -28,11 +28,19 @@ Where a connection may be sent and how it authenticates MUST be stored with its 
 - evidence: test
 - critical: yes
 
-spec[connection.add.person-at-host]
-Only the person, at the computer that holds a connection, MUST be able to add, edit, rotate, or remove it; Vapor MUST refuse these from inside a session and from another device.
+spec[connection.store.platform-boundary]
+Vapor MUST store connection secrets and allowed destination hosts in the platform's native credential store (Keychain on macOS, DPAPI on Windows, and Secret Service on desktop Linux), falling back on unattended headless Linux to an owner-only `0600` sealed file and stating directly that processes running under the same operating-system UID outside a filesystem sandbox can read that file.
 - status: proposed
 - source: decisions/2000-connections-keep-credentials-from-sessions.md
-- applies: core
+- applies: core, guides
+- evidence: test
+- critical: yes
+
+spec[connection.add.person-at-host+2]
+Only the person at the computer holding a connection MUST be able to add, edit, rotate, or remove it, verified by hardware presence on macOS and Windows or, on a standalone Linux host, by Unix-socket `SO_PEERCRED` confirming the caller is outside every Vapor-managed session (`not_from_a_session`) paired with direct `/dev/tty` secret entry; Vapor MUST refuse connection mutations from inside any session and from another device.
+- status: proposed
+- source: decisions/2000-connections-keep-credentials-from-sessions.md
+- applies: core, mac
 - evidence: test
 - critical: yes
 
@@ -88,6 +96,14 @@ A client program MUST use a connection only through a session it runs, and MUST 
 - status: proposed
 - source: decisions/2000-connections-keep-credentials-from-sessions.md
 - applies: core
+- evidence: test
+- critical: yes
+
+spec[connection.use.plugins-and-programs]
+A sandboxed plugin or a mission program holding a person-authored grant to a connection MAY issue brokered HTTP effects through the daemon without holding direct network access, while the connection's allowed hostnames MUST remain strictly in the host-local protected store item rather than in portable definitions or published host facts.
+- status: proposed
+- source: decisions/2000-connections-keep-credentials-from-sessions.md
+- applies: core, plugins
 - evidence: test
 - critical: yes
 
@@ -185,6 +201,14 @@ No process but the Vapor daemon MUST hold a connection's plaintext value for red
 - evidence: test
 - critical: yes
 
+spec[connection.redact.no-oracle]
+The daemon MUST scrub connection secrets internally on ingest before persisting, indexing, summarizing, syncing, or returning data, and MUST NOT expose any caller-facing route or command that accepts input text and echoes back its redacted form.
+- status: proposed
+- source: decisions/2000-connections-keep-credentials-from-sessions.md
+- applies: core
+- evidence: test
+- critical: yes
+
 spec[connection.record.content-free]
 A record of a connection's use MUST NOT contain the value, the path, headers, or bodies.
 - status: proposed
@@ -193,25 +217,24 @@ A record of a connection's use MUST NOT contain the value, the path, headers, or
 - evidence: test
 - critical: yes
 
-## Questions for the owner
+## Child environments
 
-Two choices wait for the owner. The statements below say what Vapor does if the owner agrees with the recommendation, and stay proposed until the owner answers.
+Vapor never delivers connection secrets through environment variables and scrubs registered secrets from every child environment it spawns.
 
 spec[connection.exposed.named]
 Vapor MUST put a connection's value into a session's environment only when the person chose that way of use for that connection and that grant, and MUST tell the person that the session can read it.
-- status: proposed
+- status: retired
 - source: decisions/2000-connections-keep-credentials-from-sessions.md
 - applies: core
 - evidence: test
 - critical: yes
-- note: Whether Vapor offers this way of use at all is an open question for the owner. Until it is answered, it is built last and is off for every connection until the person turns it on.
+- note: Retired by decision 2000: Vapor provides no environment-variable secret delivery into sessions.
 
-spec[connection.inherit.unattended-removed]
-Once the person adds a value to a connection, a launch the person did not start themselves MUST NOT carry any environment variable that holds that value in any encoding Vapor redacts, and Vapor MUST show at that moment which launches lose it.
+spec[connection.inherit.unattended-removed+2]
+Once the person registers a secret value in a connection, Vapor MUST scrub any environment variable holding that value in any encoding Vapor redacts from every child process Vapor spawns, and MUST show which interactive and unattended launches lose that variable when the connection is added.
 - status: proposed
 - source: decisions/2000-connections-keep-credentials-from-sessions.md
 - applies: core
 - evidence: test
 - critical: yes
-- note: This waits on the owner: it changes what launches the person did not start themselves receive, including today's triggers, whose permission mode otherwise stays as it is.
-- note: Files the person keeps, such as a tool's own credential file, are not touched and stay readable by a session.
+- note: Files the person keeps, such as a tool's own credential file, are not modified and remain readable by a session where the platform permits it.

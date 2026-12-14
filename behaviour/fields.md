@@ -20,13 +20,12 @@ A person's Field MUST include their records on every host they pair, and each ki
 - applies: core
 - evidence: test
 
-spec[field.kinds.held]
-A person's Field MUST include their sessions and trails, the facts taken from those sessions, their missions, and their Forum posts.
+spec[field.kinds.held+2]
+A person's Field MUST include their sessions and trails, the facts taken from those sessions, their missions, their Forum posts, their attributed observations and claims, their Vapor files, their writings, and their library items.
 - status: proposed
 - source: decisions/1300-field-is-the-persons-body-of-work.md
 - applies: core
 - evidence: test
-- note: Saved links and documents, notes, prompts and drafts, and recordings join through their own statements, added by the changes that specify them.
 
 spec[field.browse.both]
 A person and the agents that work for them MUST be able to browse the person's Field.
@@ -84,10 +83,10 @@ By default, sessions, trails, missions, and Forum posts outside a local space MU
 - applies: core, forum
 - evidence: test
 
-spec[field.agents.text-tree]
-A record hidden from agents MUST NOT appear in the text tree.
+spec[field.agents.text-tree+2]
+The on-disk text tree MUST reside in an owner-only `0700` directory, MUST hold strictly personal, unscoped (`mission_scope == None`), globally agent-visible records (never hidden records, mission-scoped records, shared spaces, Field observations and claims, drafts, or secret-held files), and MUST be atomically re-scrubbed whenever a connection secret is added or rotated.
 - status: proposed
-- source: decisions/1308-one-visibility-rule-for-agents.md
+- source: decisions/1208-search-text-tree.md
 - applies: core
 - evidence: test
 - critical: yes
@@ -138,6 +137,9 @@ This is the one list of reference kinds. A kind not in it is added by the change
 | `trail` | A session, by its trail id, unique across hosts | Yes | No: Forum references and links (`forum.reference.session-unique`) |
 | `mission` | A mission | Yes | No: Forum references (`forum.reference.grammar`) |
 | `space`, `post` | A Forum space and a Forum post | Yes | No: Forum's records (`forum.record.kinds`) |
+| `file` | A Vapor file in the file store | Yes | Proposed file store reference (`files.definition.explicit-act`) |
+| `writing` | A draft prompt, sent prompt, or note | Yes | Proposed writing store reference (`writing.one-record`) |
+| `library` | A saved library item and its reading material | Yes | Proposed library store reference (`library.item.canonical-key`) |
 | `harness` | A harness | No | Event subjects |
 | `lease` | A harness lease | No | Event subjects |
 | `approval` | An approval request | No | Event subjects |
