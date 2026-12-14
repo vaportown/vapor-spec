@@ -10,7 +10,7 @@ Triggers are edited by people, by managers, by plugins, and from a phone, and th
 
 ## Decision
 
-Triggers are rows with revisions, written through idempotent commands like missions. `vapor trigger apply` and `export` move them to and from TOML files.
+Triggers are rules stored as data with revisions (and embedded in definitions under decision 1800), written through idempotent commands like missions. `vapor trigger apply` and `export` move standalone rules to and from TOML files. Pre-mailbox trigger hold and event-staleness queues (`trigger.condition.hold` and `trigger.flow.stale`) are retired in favour of mailbox holding (`mission.mailbox.held-firings`) and per-rule age expiry on undelivered firings (`rule.expire.undelivered`).
 
 ## Alternatives
 

@@ -10,14 +10,15 @@ Every session Vapor started before this change was an interactive program in a t
 
 ## Decision
 
-A manager is one session whose turns are separate non-interactive calls on a mid-tier model, each returning one decision as JSON that matches a schema. A turn has no tools by default, a deadline, and size limits on its input and answer, and it starts without the conversation of any earlier turn. Vapor carries what the manager needs between turns: a wake packet built from mission state, and short notes the manager writes. A manager turn runs only on a harness whose launches Vapor meters, so Antigravity harnesses wait until their launches are metered.
+A manager runs as stateless, tool-free helper calls on a mid-tier model (`helper.not-a-session`, `helper.no-tools`), each returning one structured JSON decision matching the mission's schema. A manager turn has no terminal, no tools, a deadline, and size limits on its input and answer; it carries over no conversation from earlier turns and creates no session record or session id in any trail. Vapor supplies a wake packet built from mission state and short manager notes stored in mission tables, and runs manager calls only on harnesses whose usage Vapor meters. Fuel from each manager helper receipt is measured and debited against the mission's covering fuel budgets (`manager.fuel.counted`).
 
 ## Alternatives
 
-- A long-lived interactive manager session. It is simple to picture, but it occupies a harness, breaks at the first usage limit, and its turns cannot be held to a limit.
-- A manager with tools that runs Vapor commands itself. Each tool call is another model request, and the decision cannot be checked as one object.
-- A direct API call with an API key. That sits outside the subscription model Vapor is built around.
+- A long-lived interactive manager session. It occupies a harness, breaks at the first usage limit, and cannot hold turns to fixed input and time limits.
+- A manager with tools that runs Vapor commands itself. Each tool call adds another model request, and the output cannot be validated as one decision object.
+- Giving the manager a persistent session id in a trail. Helper turns are derived orchestration overhead rather than a user-visible session conversation.
+- A direct API call with an API key. That sits outside the subscription pool Vapor routes over.
 
 ## Consequences
 
-Each turn pays for its input with no prompt cache hit, which the interface shows as the manager's share of the mission's fuel. Any harness the manager rule allows can take the next turn. Each provider's non-interactive flags need a live check on a machine before Vapor relies on them there.
+Each manager turn pays for its input without a persistent conversation cache, and surfaces report the manager's share of the mission's fuel (`manager.fuel.share-shown`). Any eligible mid-tier harness can serve the next manager turn, and every effect synthesized from a manager turn keeps `Origin::Manager` in the mission kernel (decision 0304).

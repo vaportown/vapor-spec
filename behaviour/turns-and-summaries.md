@@ -47,11 +47,11 @@ A state inferred only from timing MUST NOT make a session need you.
 - evidence: test
 - critical: yes
 
-spec[session.turn.pause-notification+2]
-When a turn pauses for something a person must do (a question, a permission, or a usage limit with no harness left), Vapor MUST raise a Decision for it, and MUST resolve it when the pause ends.
+spec[session.turn.pause-notification+3]
+When a turn pauses for something a person must answer (a question, an approval request, or a usage limit with no harness left), Vapor MUST raise a Decision for it. When a turn or browser tab pauses for an interactive step with no Decision choices, Vapor MUST open an open-only notification with no separate answer authority, and MUST resolve the Decision or notification when the pause ends.
 - status: proposed
-- source: decisions/1805-mission-scoped-records.md
-- applies: core
+- source: decisions/1510-decision-notification-bridge-and-kernel-cutover.md
+- applies: core, browser
 - evidence: test, journey
 
 spec[session.turn.hooks-through-plan]
@@ -303,10 +303,11 @@ An evaluation against a live model MUST be started by a person under a fuel cap 
 
 spec[summary.final.ask-line]
 Vapor MUST keep for each turn a one-sentence line that restates what the person asked for in it.
-- status: proposed
+- status: retired
 - source: decisions/0903-final-digest-one-call.md
 - applies: core
 - evidence: test
+- note: Retired from the turn-digest schema in favour of the turn summary, chapter summary, and inline digest `asks` (decisions 0903 and 0913).
 
 spec[summary.final.scrubbed]
 Vapor MUST remove secrets from model-written summaries, ask lines, items, and titles before it stores them.
@@ -327,17 +328,20 @@ Vapor MUST NOT store a mid-turn summary or a live activity line.
 
 spec[needs-you.detected.from-items]
 Each item extracted from a final response MUST become a needs-you notification that names the turn and the quote it came from.
-- status: proposed
-- source: decisions/0904-detected-items-are-notifications.md
+- status: retired
+- source: decisions/1510-decision-notification-bridge-and-kernel-cutover.md
 - applies: core
 - evidence: test
+- replaced-by: needs-you.detected.answer-inline
+- note: Retired by decision 1510 (superseding decision 0904): extracted `asks` stay on the turn digest for inline reply without minting `notifications` rows.
 
 spec[needs-you.detected.followup-passive]
 A follow-up extracted from a side note MUST be listed with the session's open needs-you notifications and MUST NOT count toward the needs-you count or interrupt the person.
-- status: proposed
-- source: decisions/0905-followups-are-passive.md
+- status: retired
+- source: decisions/1510-decision-notification-bridge-and-kernel-cutover.md
 - applies: core, mac, ios, tui
 - evidence: test
+- note: Retired by decision 1510 (superseding decision 0905): side-note follow-ups stay on the turn digest rather than minting passive `notifications` rows.
 
 spec[needs-you.detected.answer-as-prompt]
 When a person answers extracted items, Vapor MUST deliver the answers to the session as one prompt.
@@ -356,35 +360,35 @@ A person MUST be able to answer the questions extracted from a session's last tu
 spec[needs-you.detected.superseded]
 When the person starts a new turn in a session, Vapor MUST resolve that session's open extracted questions and pending items that the turn did not answer.
 - status: proposed
-- source: decisions/0904-detected-items-are-notifications.md
+- source: decisions/0906-answers-go-as-prompts.md
 - applies: core
 - evidence: test
 
 spec[needs-you.detected.declared-first]
 When an extracted item asks what an open declared request already asks, Vapor MUST drop the extracted item.
 - status: proposed
-- source: decisions/0904-detected-items-are-notifications.md
+- source: decisions/0903-final-digest-one-call.md
 - applies: core
 - evidence: test
 
 spec[needs-you.detected.no-remote-interrupt]
 An extracted item MUST NOT, on its own, interrupt the person on any device or wake a mission's manager.
 - status: proposed
-- source: decisions/0904-detected-items-are-notifications.md
+- source: decisions/0903-final-digest-one-call.md
 - applies: core, ios
 - evidence: test
 
 spec[needs-you.item.answer-kind]
 Each extracted item MUST carry how it is answered (one choice, several choices, free text, or approval of an action) and the options it offers when it offers any.
 - status: proposed
-- source: decisions/0904-detected-items-are-notifications.md
+- source: decisions/0903-final-digest-one-call.md
 - applies: core
 - evidence: test
 
 spec[needs-you.item.options-grounded]
 Vapor MUST keep an extracted option only when it occurs in the response.
 - status: proposed
-- source: decisions/0904-detected-items-are-notifications.md
+- source: decisions/0903-final-digest-one-call.md
 - applies: core
 - evidence: test
 

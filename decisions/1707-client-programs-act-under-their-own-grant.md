@@ -10,7 +10,7 @@ The owner wants a typed client library so a person's own program can drive missi
 
 ## Decision
 
-- A client program acts under one grant, given only by a command the person types on that computer, and checked on every request instead of the person's authority. Its commands come from a closed allow-list, and person-only acts are refused.
+- A client program acts under one grant, given only by a command the person types on that computer, and checked on every request instead of the person's authority. Its commands come from a closed allow-list, person-only acts are refused, and `timer.set@1` arms a one-shot timer only (recurring schedules live exclusively on declarative `MissionSchedule` entries).
 - It starts sessions no wider than its grant and never wider than reviewed. It never steers or interrupts a session; its prompts wait for the turn's end.
 - Its secret is shown once and stored as a hash, and it exchanges the secret for short-lived tokens. A session it prompts or continues has a recorded mode no wider than reviewed, its starts default to ask, and fuel is counted per client program. The person can see and revoke each client program.
 - Admission is idempotent per issuer and request id. The library never resends a command whose outcome is unknown, and a subscription resumes from its cursor and reports gaps.

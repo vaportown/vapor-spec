@@ -14,7 +14,7 @@ Each listener is a stored endpoint with an unguessable id on the daemon's existi
 
 For senders on the internet, the relay holds an endpoint that stores each request encrypted to the host's public key and forwards it over the host's existing outbound connection when the host is connected. The host verifies the signature with a secret that only it holds.
 
-An event carries no authority: a trigger's action runs with what the trigger's owner may do. An outside payload reaches an agent only when the trigger asks for it, marked as outside content.
+An event carries no authority: a trigger's action runs with what the trigger's owner may do. External webhook and event payloads are stored as quota- and TTL-bounded artifacts passed strictly by reference (`payload_ref`), never interpolated into prompt templates (`trigger.external.payload-opt-in`), and reach an agent marked as outside content only when the session reads that reference under its own grant (`rule.deliver.event-by-reference`).
 
 ## Alternatives
 

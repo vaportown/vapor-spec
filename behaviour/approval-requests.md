@@ -109,7 +109,7 @@ When Vapor leaves an approval request to the person, the session MUST enter the 
 spec[notification.needs-you.reminds+2]
 While a needs-you notification that a client declared stays open, Vapor MUST remind the person of it until it is resolved.
 - status: proposed
-- source: decisions/0904-detected-items-are-notifications.md
+- source: decisions/0409-vapor-answers-approval-requests.md
 - applies: core, mac, ios
 - evidence: test
 - note: Owner: "perhaps we need like sticky persistent notifications since it's most likely you weren't at the computer".

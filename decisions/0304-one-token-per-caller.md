@@ -10,14 +10,15 @@ Before this change the wrapper and the agent inside a mission session shared one
 
 ## Decision
 
-Mission routes use the daemon's shared token model and add no kind of their own. The agent's session token may only report, note, ask, and ask whether it must stop. The wrapper's token, returned before the client starts and held only in the wrapper's memory, serves the control channel that carries a stop. A manager turn's helper receives its own wrapper token on standard input, and only that token is accepted for a decision. The fuel reading comes from the daemon's own meter and from no caller, and the stop request lives in daemon state.
+Mission routes use the daemon's shared caller model and add no credential family of their own. The agent's session token may report, note, ask, and query whether it must stop. The wrapper's token, issued before the client starts and held only in wrapper memory, serves the control channel that delivers a stop. A manager turn is invoked directly by the daemon as a tool-free helper call and receives no bearer token on standard input or in its environment; the daemon reads and validates the helper's structured output directly and refuses any manager decision sent from a working session. Every Decision answer or effect synthesized from a manager turn preserves `Origin::Manager` in the mission kernel and is never elevated to `Origin::Kernel`, because `Origin::Kernel` bypasses `who_may_issue` and `GrantSet::permits`. The fuel reading comes from the daemon's own meter rather than any caller, and the stop request lives in daemon state.
 
 ## Alternatives
 
-- A wrapper secret in an environment variable or a file. Any process of the same user can read it.
+- Passing a wrapper or manager bearer token to the helper model on standard input. That places a live daemon credential inside the model process's input channel.
+- Elevating daemon-parsed manager decisions to `Origin::Kernel`. That skips caller and `GrantSet::permits` checks on manager-requested effects.
+- A wrapper secret in an environment variable or a file. Any process running as the same OS user can read it.
 - A stop file in the session's folder. The session can delete it.
-- Fuel readings posted by the wrapper. That is one more writable input to the stop.
-- Mission credentials beside the shared token model. Two token models in one daemon.
+- Fuel readings posted by the wrapper. That adds another writable input to the fuel stop.
 
 ## Consequences
 

@@ -24,3 +24,4 @@ A mission is a small supervised actor with a minted id, an address in the refere
 - Recovery is "load rows, settle started effects", which is short and testable.
 - Sequences are rules on a child's exit, or a program.
 - Formal models of the step, supervision, moves, definitions, effects, and the grant to decide check these properties.
+- Decisions 0300 and 0301 are superseded by this record.

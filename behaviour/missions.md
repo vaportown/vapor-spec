@@ -1,25 +1,25 @@
 # Missions
 
-A mission is any unit of work, from a plain session to standing work. A mission that wakes on its own has a manager that decides its next step, and fuel budgets may limit it, while the daemon keeps the mailbox, timers, the fuel ledger, and a journal of every change. These statements hold what the owner stated and what other parts of Vapor rely on: the interfaces they read, the compatibility promises, and the safety and privacy properties.
+A mission is any unit of work, from a one-off session to standing work. Standing work with no handling rules or program gets a manager by default, and a person may enable a manager as an optional fallback stage on a project or mission, while the daemon keeps the mailbox, timers, the fuel ledger, and a journal of every change. These statements hold what the owner stated and what other parts of Vapor rely on: the interfaces they read, the compatibility promises, and the safety and privacy properties.
 
-The owner asks that missions be "extremely flexible": the most basic one has a recurring trigger, others are a chain of actions in response to a trigger, and richer ones assign fuel to parts of their work. Whether Vapor should also integrate a local workflow runner with resumption is an open design question in decision 0303.
+The owner asks that missions be "extremely flexible": the most basic one has a recurring trigger, others run a chain of rules or a reusable workflow in response to events, and richer ones assign fuel to parts of their work.
 
 ## The manager
 
-A mission that wakes on its own has a manager: a session on a mid-tier model that takes short turns, decides whether to start a session when a trigger wakes the mission, and decides again when a session ends.
+A manager is an optional fallback stage on a mid-tier model that takes short, stateless helper turns when no rule or program of the mission handles an event or Decision.
 
-spec[manager.mission.every+3]
-A mission that wakes on its own MUST have a manager, and a mission that does not, such as a kept mission that never wakes on its own, MUST NOT have one.
+spec[manager.mission.every+4]
+A mission with handling rules, a program, a declared check, or the built-in ephemeral definition MUST have no manager by default. Vapor MUST enable a manager by default only for standing work created with no handling rules or program, MUST refuse a manager setting in the global definition, and MUST let a person enable a manager on a project or mission as an optional fallback stage.
 - status: accepted
-- source: owner 2026-12-09
+- source: owner 2026-12-13
 - applies: core
 - evidence: test
-- note: What counts as waking on its own is the proposed `manager.mission.self-waking` (decision 1608).
+- note: `manager.mode` defaults to `"none"` for rule, program, `until-check`, and ephemeral missions, defaults to `"judge"` only on standing-brief templates with no handling rules or program, and runs as Stage 4 fallback when enabled on a project or mission (decision 1608).
 
-spec[manager.mission.self-waking+2]
-Vapor MUST count a mission as waking on its own when a rule or a schedule of its own can wake it without the person.
+spec[manager.mission.self-waking+3]
+Vapor MUST count a mission as standing work that wakes on its own when a rule or schedule can wake it without the person, and MUST default its manager mode to active only when the mission is created for standing work with no handling rules, program, or declared check of its own.
 - status: proposed
-- source: decisions/1600-every-session-in-a-mission.md
+- source: decisions/1608-what-a-mission-gets-by-default.md
 - applies: core
 - evidence: test
 
@@ -46,31 +46,31 @@ The fuel a manager uses MUST be measured and MUST count against its mission's fu
 - applies: core, trail
 - evidence: test
 
-spec[manager.wake.decides-run+2]
-When a trigger wakes a mission that has a manager, the manager MUST decide whether to start a session.
+spec[manager.wake.decides-run+3]
+When a trigger wakes a mission that has an enabled fallback manager and no rule or program of the mission handles the entry, the manager MUST decide whether to start a session.
 - status: accepted
-- source: owner 2026-12-09
+- source: owner 2026-12-13
 - applies: core
 - evidence: test, journey
 
-spec[manager.end.decides-next+2]
-When a session of a mission that has a manager ends, the manager MUST decide whether to start another session and whether cleanup or a notification is needed.
+spec[manager.end.decides-next+3]
+When a session ends in a mission that has an enabled fallback manager and no rule or program of the mission handles the exit or Decision, the manager MUST decide whether to start another session and whether cleanup or a notification is needed.
 - status: accepted
-- source: owner 2026-12-09
+- source: owner 2026-12-13
 - applies: core
 - evidence: test, journey
 - note: The manager sees the firings that `trigger.overlap.pending-to-manager` reports and decides whether to start another session.
 
-spec[manager.turn.no-terminal]
-Every manager turn MUST run as a fresh call with no terminal, and MUST NOT carry a conversation over from an earlier turn.
+spec[manager.turn.no-terminal+2]
+Every manager turn MUST run as a stateless, tool-free helper call with no terminal, no carried conversation from an earlier turn, and no session id in any trail.
 - status: proposed
 - source: decisions/0302-manager-fresh-print-turns.md
-- applies: core
+- applies: core, trail
 - evidence: test
 
 ## Manager decisions
 
-The manager chooses and the daemon guarantees: every decision is checked, held to the mission's limits, and applied once, and every wake the manager decides on has a default.
+The manager chooses and the daemon guarantees: every decision is validated, held to the mission's limits and grants, and applied once.
 
 spec[manager.decision.validated+2]
 A manager's answer MUST be one of the named choices of the Decision it answers, and Vapor MUST validate it before it has any effect.
@@ -80,18 +80,18 @@ A manager's answer MUST be one of the named choices of the Decision it answers, 
 - evidence: test
 - critical: yes
 
-spec[manager.decision.only-manager]
-Vapor MUST accept a manager decision only from a manager turn of that mission, and MUST refuse one sent from a working session.
+spec[manager.decision.only-manager+2]
+Vapor MUST accept a manager decision only from the daemon's own tool-free manager helper call for that mission without passing any bearer token to the model, MUST refuse one sent from a working session, and MUST stamp every manager-produced effect with manager origin rather than kernel origin so caller and grant checks apply.
 - status: proposed
 - source: decisions/0304-one-token-per-caller.md
 - applies: core
-- evidence: test
+- evidence: test, model
 - critical: yes
 
 spec[manager.decision.limited]
 A manager's decision MUST NOT cause more sessions at once, a higher effort, a larger ultra mode size, more fuel, or a longer wait than the mission allows.
 - status: proposed
-- source: decisions/0303-manager-chooses-daemon-guarantees.md
+- source: decisions/1505-one-decision-record.md
 - applies: core
 - evidence: test, model
 - critical: yes
@@ -99,23 +99,24 @@ A manager's decision MUST NOT cause more sessions at once, a higher effort, a la
 spec[manager.decision.ultra-pin]
 When a manager names ultra mode on or off for a session, routing MUST NOT change that choice.
 - status: proposed
-- source: decisions/0303-manager-chooses-daemon-guarantees.md
+- source: decisions/1505-one-decision-record.md
 - applies: core
 - evidence: test
 
 spec[manager.failure.default]
 When a manager cannot produce a valid decision, Vapor MUST apply the mission's default for that wake and record why.
-- status: proposed
-- source: decisions/0303-manager-chooses-daemon-guarantees.md
+- status: retired
+- source: decisions/1505-one-decision-record.md
 - applies: core
 - evidence: test, model
 - critical: yes
-- note: With missions as actors, the default is the safe default of the Decision the manager did not answer (`decision.deadline-safe`).
+- replaced-by: decision.deadline-safe
+- note: Retired when missions became actors: a failed manager stage falls through to the person (`decision.fall-through`), and an unanswered Decision takes its safe default (`decision.deadline-safe`).
 
 spec[mission.wake.default]
 Every kind of wake MUST have a default decision that Vapor applies when the manager gives no valid decision for it.
 - status: retired
-- source: decisions/0303-manager-chooses-daemon-guarantees.md
+- source: decisions/1505-one-decision-record.md
 - applies: core
 - evidence: test
 - replaced-by: decision.deadline-safe
@@ -124,17 +125,19 @@ Every kind of wake MUST have a default decision that Vapor applies when the mana
 spec[manager.input.labelled]
 Text that comes from outside Vapor or from a working session MUST reach the manager labelled as data, apart from its instructions.
 - status: proposed
-- source: decisions/0303-manager-chooses-daemon-guarantees.md
+- source: decisions/1505-one-decision-record.md
 - applies: core
 - evidence: test
 - critical: yes
 
 spec[manager.owner.first]
 A person's command to pause, stop, or end a mission MUST take effect before any manager decision that has not yet been applied.
-- status: proposed
-- source: decisions/0303-manager-chooses-daemon-guarantees.md
+- status: retired
+- source: decisions/1500-missions-are-supervised-actors.md
 - applies: core
 - evidence: model, test
+- replaced-by: mission.mailbox.control-first
+- note: Retired when missions became actors: control entries jump the mailbox (`mission.mailbox.control-first`) and ending a mission withdraws open Decisions (`decision.answer.conditional`).
 
 ## Wakes
 
@@ -143,7 +146,7 @@ A wake is one recorded reason for a mission to act. Runs are no longer a concept
 spec[mission.wake.accounted]
 Every recorded wake MUST end as a run it opened, a decision that consumed it, or a recorded skip with a reason.
 - status: retired
-- source: decisions/0301-wake-inbox-before-action.md
+- source: decisions/1500-missions-are-supervised-actors.md
 - applies: core
 - evidence: test, model
 - critical: yes
@@ -153,7 +156,7 @@ Every recorded wake MUST end as a run it opened, a decision that consumed it, or
 spec[mission.wake.pending]
 While a run is open, each trigger's wakes MUST be kept as one pending wake with a count and the first and last times.
 - status: retired
-- source: decisions/0301-wake-inbox-before-action.md
+- source: decisions/1500-missions-are-supervised-actors.md
 - applies: core
 - evidence: test, model
 - replaced-by: mission.mailbox.no-loss
@@ -161,16 +164,17 @@ While a run is open, each trigger's wakes MUST be kept as one pending wake with 
 
 spec[mission.wake.answer]
 When a person answers a question that a mission asked, Vapor MUST wake the mission with the answer, including a mission that was converted while it waited.
-- status: proposed
-- source: decisions/0301-wake-inbox-before-action.md
+- status: retired
+- source: decisions/1500-missions-are-supervised-actors.md
 - applies: core, forum
 - evidence: test
-- note: Missions that run today still wake on an answer this way. Once missions run as actors, `forum.needs-you.mission-resumes` replaces it (decision 1500).
+- replaced-by: forum.needs-you.mission-resumes
+- note: Retired when missions became actors: `forum.needs-you.mission-resumes` delivers the answer into the mission's mailbox (decision 1500).
 
 spec[mission.run.single]
 A mission MUST have at most one open run.
 - status: retired
-- source: decisions/0300-run-above-session-start.md
+- source: decisions/1500-missions-are-supervised-actors.md
 - applies: core
 - evidence: test, model
 - critical: yes
@@ -181,7 +185,7 @@ A mission MUST have at most one open run.
 spec[mission.run.paused-holds]
 A run that is paused for fuel, paused at a usage limit, or in the state needs you MUST stay open.
 - status: retired
-- source: decisions/0300-run-above-session-start.md
+- source: decisions/1500-missions-are-supervised-actors.md
 - applies: core
 - evidence: test, model
 - note: Retired when missions became actors: a mission has no runs to hold open; a paused session stays the mission's child (decision 1500).
@@ -189,26 +193,30 @@ A run that is paused for fuel, paused at a usage limit, or in the state needs yo
 
 spec[mission.start.once]
 Each session start and each manager turn MUST happen at most once, across crashes and restarts.
-- status: proposed
-- source: decisions/0300-run-above-session-start.md
+- status: retired
+- source: decisions/1500-missions-are-supervised-actors.md
 - applies: core
 - evidence: model, test
 - critical: yes
+- replaced-by: journal.key-stable
+- note: Retired when missions became actors: effect idempotency (`journal.key-stable`), single session start in flight (`mission.supervision.one-start-in-flight`), and model-call recording (`journal.model-call-once`) enforce at-most-once execution.
 
 spec[mission.start.session-id]
 Every session start and manager turn in a mission MUST carry the id of the session it starts or continues, so that its fuel and its trail join that session.
-- status: proposed
-- source: decisions/0300-run-above-session-start.md
+- status: retired
+- source: decisions/1500-missions-are-supervised-actors.md
 - applies: core, trail
 - evidence: test
+- replaced-by: manager.fuel.counted
+- note: Retired because manager turns are stateless helper calls with no session id in a trail (`manager.turn.no-terminal`), while child sessions keep their own trail identity and manager fuel is metered from helper receipts (`manager.fuel.counted`).
 
 spec[mission.reference.host-qualified+2]
 A reference to a mission that leaves the host running the mission MUST name that host.
 - status: proposed
-- source: decisions/0309-missions-v2-beside-v1.md
+- source: decisions/1600-every-session-in-a-mission.md
 - applies: core, web, forum, ui
 - evidence: test
-- note: A mission id is chosen by a person and is unique only on its host. Runs are no longer a concept of missions (decision 1608).
+- note: A mission id is unique only on its host. Runs are no longer a concept of missions (decision 1608).
 
 ## Sessions in a mission
 
@@ -352,19 +360,20 @@ A fuel budget that stops MUST let a session start only on a harness whose fuel V
 
 spec[fuel.budget.debt]
 A fuel budget converted from an earlier mission MAY let a session finish past its limit, and while it is in excess the mission MUST NOT start new work.
-- status: proposed
+- status: retired
 - source: decisions/0307-reserve-and-fuel-stop.md
 - applies: core
 - evidence: test, model
-- note: This is how missions behave before the upgrade, kept for converted missions. It departs from `mission.fuel.stop` until a person changes each mission, and the owner decides whether that departure stands.
+- replaced-by: mission.fuel.stop
+- note: Retired pre-actor converted-mission debt exception so `mission.fuel.stop` binds on every active fuel budget.
 
 spec[fuel.budget.trial]
 A person MAY add a fuel budget on trial, and a budget on trial MUST NOT stop, pause, or refuse a session.
-- status: proposed
+- status: retired
 - source: decisions/0306-fuel-budgets-measured-first.md
 - applies: core
 - evidence: test
-- note: A budget on trial records where it would have stopped a session. Because it stops nothing, it is not one of the fuel budgets that `mission.fuel.stop` binds. The owner decides whether budgets on trial stand.
+- note: Retired pre-actor trial-budget exception to `mission.fuel.stop`; budgets are previewed by replaying recorded history instead (decision 0306).
 
 spec[manager.fuel.share-shown]
 Vapor MUST show how much of a mission's fuel its manager used.
@@ -379,29 +388,31 @@ The journal records every change to a mission and why. Text that a manager write
 
 spec[mission.why.answered+2]
 For any mission, Vapor MUST be able to say why it last started a session, did not start one, paused, or stopped.
-- status: proposed
-- source: decisions/0305-journal-beside-state.md
+- status: retired
+- source: decisions/1502-journal-beside-state.md
 - applies: core, tui, mac, ios
 - evidence: test, journey
+- replaced-by: describe.why
+- note: Retired when missions became actors: `describe.why` explains what a mission did last from its step and effect journal (decision 1509).
 
 spec[mission.event.lifecycle+2]
 When a mission starts, pauses, continues, or ends, Vapor MUST emit an event in the same transaction.
 - status: proposed
-- source: decisions/0305-journal-beside-state.md
+- source: decisions/1502-journal-beside-state.md
 - applies: core
 - evidence: test
 
 spec[mission.event.no-text]
 A mission's lifecycle events MUST NOT carry text that a manager or a session wrote.
 - status: proposed
-- source: decisions/0305-journal-beside-state.md
+- source: decisions/1502-journal-beside-state.md
 - applies: core, plugins
 - evidence: test
 
 spec[mission.journal.owner-only]
 Text that a manager wrote MUST NOT leave the host that runs its mission, except to a device that the relay marks as signed in by the person.
 - status: proposed
-- source: decisions/0305-journal-beside-state.md
+- source: decisions/1502-journal-beside-state.md
 - applies: core, web
 - evidence: test
 - critical: yes
@@ -409,20 +420,22 @@ Text that a manager wrote MUST NOT leave the host that runs its mission, except 
 spec[mission.journal.apart-from-trail]
 Text that a manager wrote MUST NOT be stored in any trail.
 - status: proposed
-- source: decisions/0305-journal-beside-state.md
+- source: decisions/1502-journal-beside-state.md
 - applies: core, trail
 - evidence: test
 
 spec[mission.journal.retention]
 Journal entries older than the mission's journal retention setting MUST be reduced to their kind, ids, times, and fuel figures.
-- status: proposed
-- source: decisions/0305-journal-beside-state.md
+- status: retired
+- source: decisions/1502-journal-beside-state.md
 - applies: core
 - evidence: test
+- replaced-by: journal.retention
+- note: Replaced by `journal.retention` in `mission-actors.md` so retention preserves unresolved unknown effects until settled or deleted (decision 1502).
 
 ## Interfaces and compatibility
 
-Mission data reaches every surface and Field view through named queries. Missions that exist before the upgrade keep their behaviour, and released apps keep working.
+Mission data reaches every surface and Field view through named queries, and released apps and earlier CLI verbs keep working.
 
 spec[mission.status.needs-you-first]
 When a mission both needs you and is paused for fuel, every surface MUST show needs you.
@@ -434,23 +447,24 @@ When a mission both needs you and is paused for fuel, every surface MUST show ne
 spec[mission.data.named+2]
 Mission state, journal, and fuel MUST be offered as named queries, and mission commands as named actions, so that a Field view can use them.
 - status: proposed
-- source: decisions/0309-missions-v2-beside-v1.md
+- source: decisions/1600-every-session-in-a-mission.md
 - applies: core, ui
 - evidence: test
 
 spec[mission.upgrade.behaviour-kept]
 After an upgrade, an existing mission MUST behave as it did before until a person changes it.
-- status: proposed
-- source: decisions/0309-missions-v2-beside-v1.md
+- status: retired
+- source: decisions/1600-every-session-in-a-mission.md
 - applies: core
 - evidence: test, journey
 - critical: yes
-- note: For converted missions this is an exception to the owner's `manager.mission.every`, `manager.wake.decides-run`, `manager.end.decides-next`, `trigger.overlap.pending-to-manager`, and `mission.fuel.stop`. A converted mission keeps its session-led scheduling until a person gives it a manager. The exception waits on the owner's ruling.
+- replaced-by: mission.migrate.additive
+- note: Retired so converted missions follow the supervised actor model and `mission.fuel.stop` without a separate session-led scheduler exception, while `mission.migrate.additive` preserves additive migration and released-app routes (decision 1600).
 
 spec[mission.upgrade.downgrade-safe]
 After a downgrade, an earlier daemon MUST NOT run a converted mission from out-of-date fuel figures.
 - status: proposed
-- source: decisions/0309-missions-v2-beside-v1.md
+- source: decisions/1600-every-session-in-a-mission.md
 - applies: core
 - evidence: test, journey
 - critical: yes
@@ -458,13 +472,13 @@ After a downgrade, an earlier daemon MUST NOT run a converted mission from out-o
 spec[mission.compat.earlier-apps]
 Released apps MUST keep reading and commanding missions through the earlier wire formats.
 - status: proposed
-- source: decisions/0309-missions-v2-beside-v1.md
+- source: decisions/1600-every-session-in-a-mission.md
 - applies: core, mac, ios, web
 - evidence: test
 
 spec[mission.compat.verbs-kept]
 Every earlier mission command and option MUST keep working under its earlier name.
 - status: proposed
-- source: decisions/0309-missions-v2-beside-v1.md
+- source: decisions/1600-every-session-in-a-mission.md
 - applies: core
 - evidence: test

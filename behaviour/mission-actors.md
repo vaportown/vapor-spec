@@ -90,6 +90,14 @@ A mission's rules MUST receive only events about the mission, its children, and 
 - evidence: test
 - critical: yes
 
+spec[mission.mailbox.held-firings]
+While a mission is waiting for fuel or is at its limit on sessions running at once, matching rule firings MUST enter the mission's mailbox in the held state rather than being dropped at match time. Held firings MUST coalesce by firing key under the rule's overlap policy and expire by the rule's age limit before acting if still undelivered.
+- status: proposed
+- source: decisions/1807-rules-that-keep-failing-pause.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
 ## Steps
 
 A step is computed outside any transaction and committed in one short transaction, conditional on the mission's revision. Here "step" means a mission step, not a step inside a turn.
@@ -386,6 +394,14 @@ A definition's references MUST NOT place text from an event or from a mission's 
 - evidence: test
 - critical: yes
 
+spec[vocabulary.timer.one-shot]
+A timer command in the mission vocabulary MUST arm a one-shot timer only; recurring schedules MUST live exclusively on declarative schedule rules in definitions.
+- status: proposed
+- source: decisions/1707-client-programs-act-under-their-own-grant.md
+- applies: core
+- evidence: test
+- note: `timer.set@1` is one-shot; recurring schedules belong to declarative `MissionSchedule` entries on definitions.
+
 ## Limits on sessions
 
 One rule each for how many sessions run at once, in a mission and on a host.
@@ -396,11 +412,12 @@ When a start would exceed its mission's limit on sessions running at once, or th
 - source: decisions/1806-one-rule-for-each-limit.md
 - applies: core
 - evidence: test
+- note: Incoming rule firings that match while the mission is at its parallel-session limit or waiting for fuel are held and coalesced in the mailbox with per-rule age expiry (`mission.mailbox.held-firings`, `rule.expire.undelivered`).
 
 ## Decision projection and kernel cutover
 
-spec[mission.decision.one-way-projection]
-For kernel-owned decisions, the kernel decision table MUST be the sole state authority, MUST write its notification projection row inside the same SQLite transaction, and MUST route notification-route answers and snoozes through the kernel's first-wins update transaction rather than mutating projection rows independently.
+spec[mission.decision.one-way-projection+2]
+For kernel-owned Decisions, the kernel Decision table MUST be the sole lifecycle authority and MUST write its notification projection row inside the same SQLite transaction. Notification answers MUST route through the kernel's first-wins conditional answer transaction, while notification snooze and acknowledge metadata MAY update unresolved projection rows (`state != 'resolved'`) without extending the Decision deadline or recording an answer.
 - status: proposed
 - source: decisions/1510-decision-notification-bridge-and-kernel-cutover.md
 - applies: core
