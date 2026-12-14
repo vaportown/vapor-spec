@@ -172,3 +172,42 @@ The host MUST issue a preview reference only for a file the person selected or a
 - applies: core, ui, ios, mac
 - evidence: test, journey
 - critical: yes
+
+spec[files.preview.range-encrypted]
+Bytes served for a paired preview MUST be encrypted end to end in authenticated 256 KiB blocks bound to the preview reference and block index, and the host MUST recheck the pairing, session permission, reparse-point safety, and file revision on every range request without holding long-lived open file descriptors on workspace files.
+- status: proposed
+- source: decisions/2102-paired-preview-streaming-and-block-sync.md
+- applies: core, ios, mac
+- evidence: test
+- critical: yes
+
+spec[files.preview.no-library-copy]
+Opening a paired preview MUST NOT import the file into the viewer's file library or persist unencrypted media bytes to disk outside a bounded volatile playback buffer, and MUST keep lock-screen metadata neutral.
+- status: proposed
+- source: decisions/2102-paired-preview-streaming-and-block-sync.md
+- applies: ui, ios, mac
+- evidence: test
+
+spec[files.preview.secret-held]
+Before serving a paired preview of a text file, the host MUST screen an immutable snapshot for secrets and MUST refuse to serve bytes for a file that matches, reporting only the hold reason.
+- status: proposed
+- source: decisions/2102-paired-preview-streaming-and-block-sync.md
+- applies: core, ui, ios, mac
+- evidence: test
+- critical: yes
+
+spec[files.sync.encrypted-blocks]
+When Vapor transfers file bytes between devices for sync or for an attachment larger than the inline capture limit, it MUST encrypt each 256 KiB block end to end with a per-file key sealed to the device group, authenticate block index and file identity in AAD, and verify every block and the whole-file digest before admitting the file.
+- status: proposed
+- source: decisions/2102-paired-preview-streaming-and-block-sync.md
+- applies: core, mac, ios
+- evidence: test
+- critical: yes
+
+spec[files.cache.eviction-not-deletion]
+Evicting cached bytes for an on-open file MUST leave the manifest record intact, MUST NOT move the file to trash, and MUST NOT evict an origin-only file, a pinned file, or an every-desktop file on a desktop host; uncommitted upload staging blocks MAY expire after their staging TTL before a file is admitted.
+- status: proposed
+- source: decisions/2102-paired-preview-streaming-and-block-sync.md
+- applies: core, mac, ios
+- evidence: test
+- critical: yes

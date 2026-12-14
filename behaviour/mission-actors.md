@@ -397,6 +397,24 @@ When a start would exceed its mission's limit on sessions running at once, or th
 - applies: core
 - evidence: test
 
+## Decision projection and kernel cutover
+
+spec[mission.decision.one-way-projection]
+For kernel-owned decisions, the kernel decision table MUST be the sole state authority, MUST write its notification projection row inside the same SQLite transaction, and MUST route notification-route answers and snoozes through the kernel's first-wins update transaction rather than mutating projection rows independently.
+- status: proposed
+- source: decisions/1510-decision-notification-bridge-and-kernel-cutover.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[mission.kernel.cutover-gates]
+The mission actor kernel MUST NOT become the default runtime until store-backed crash-recovery simulation against real SQLite, dual-route decision answer parity, and shadow-to-on soak checks all pass.
+- status: proposed
+- source: decisions/1510-decision-notification-bridge-and-kernel-cutover.md
+- applies: core
+- evidence: test
+- critical: yes
+
 spec[limits.unattended.host]
 Vapor MUST bound, with one host-wide setting, the number of sessions running at once that an effect started rather than a person's gesture.
 - status: proposed

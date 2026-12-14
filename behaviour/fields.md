@@ -278,13 +278,13 @@ A Field view MUST change only through the person's edits, proposals the person a
 - applies: core
 - evidence: test
 
-spec[field.grid.no-overlap]
-Widgets in a Field view MUST NOT overlap.
+spec[field.grid.no-overlap+2]
+Widgets in a Field view using the default `grid` layout mode MUST NOT overlap.
 - status: proposed
-- source: decisions/0507-fields-are-core-records-on-a-grid.md
+- source: decisions/0512-field-view-layout-modes-grid-and-canvas.md
 - applies: ui, core, mac, ios, tui
 - evidence: test
-- note: A grid with no overlap may rule out a Field view laid out as an infinite canvas, one of the layouts in `ui.compose.layouts`. The owner decides.
+- note: Owner confirmed openness to infinite canvas layouts on 2026-12-13; Field views declare `grid` (default) or `canvas` (opt-in).
 
 ## Live data and smoothness
 
@@ -309,13 +309,20 @@ While a person moves or resizes a widget, the widget MUST follow the pointer on 
 
 Field views are core records, not Forum records, so they work without the Forum plugin.
 
-spec[field.sync.converge]
-Two hosts that hold the same placement rows MUST draw the same layout, with no widgets overlapping.
+spec[field.sync.converge+2]
+Two hosts that hold the same placement rows MUST draw the same layout: with no widgets overlapping in `grid` mode, and at identical integer logical world coordinates and deterministic stacking order in `canvas` mode.
 - status: proposed
-- source: decisions/0507-fields-are-core-records-on-a-grid.md
+- source: decisions/0512-field-view-layout-modes-grid-and-canvas.md
 - applies: ui, core, mac, ios, tui
 - evidence: test
 - note: Proved by a property test that merges two hosts' edit histories in every order.
+
+spec[field.canvas.fallback-order]
+Surfaces without a 2D canvas MUST draw a `canvas` Field view using one deterministic ordered list or inspector fallback computed by the shared app-core library and MUST state that spatial layout is shown as a list.
+- status: proposed
+- source: decisions/0512-field-view-layout-modes-grid-and-canvas.md
+- applies: ui, core, ios, tui
+- evidence: test
 
 spec[field.subject.host]
 A Field view's reference to a mission MUST name the host that holds it, and a Field view's reference to a session MUST use the session's trail id.

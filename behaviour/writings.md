@@ -215,3 +215,28 @@ Completion of an asynchronous send MUST clear only the draft revision that was s
 - source: decisions/2201-recovering-the-prompt-being-edited.md
 - applies: mac, ios, tui
 - evidence: test
+
+## On-device speech input
+
+spec[compose.voice.on-device-only]
+Speech input MUST transcribe audio strictly on the device on every platform and MUST NOT stream microphone audio to Vapor servers or a third-party cloud recognition service.
+- status: proposed
+- source: decisions/2202-on-device-speech-input.md
+- applies: core, tui, ui, mac, ios
+- evidence: test
+- critical: yes
+
+spec[compose.voice.privilege-separated]
+Where Vapor runs a local speech-recognition model helper, the parent app or terminal MUST own microphone capture and pipe raw audio to a SHA-256-verified worker confined without network or host-filesystem access.
+- status: proposed
+- source: decisions/2202-on-device-speech-input.md
+- applies: core, tui, ui
+- evidence: test
+- critical: yes
+
+spec[compose.voice.permission-explicit]
+Vapor MUST request microphone permission only after the person activates speech input, and denying permission or running without a local engine MUST preserve the draft and normal keyboard input.
+- status: proposed
+- source: decisions/2202-on-device-speech-input.md
+- applies: tui, ui, mac, ios
+- evidence: test, journey
