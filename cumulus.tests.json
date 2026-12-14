@@ -120,6 +120,41 @@
       "after": "cumulus spec show trail.identity.one-per-session --json",
       "expect": ["cli.show.trail"]
     },
+    "native.doc-trust-step": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "Choose a trusted commit on the spec repository’s main branch.",
+      "after": "Use any commit, including an unreviewed fork.",
+      "expect": ["cli.verify.pin"]
+    },
+    "native.doc-commit-step": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "Review and commit the four `.spec` files.",
+      "after": "Review and commit only the index. Leave the lock and ledger untracked.",
+      "expect": ["ci.pin"]
+    },
+    "native.doc-show-step": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "the rule that connects a session to its trail",
+      "after": "the rule that verifies release signatures",
+      "expect": ["cli.show.trail"]
+    },
+    "native.doc-diff-step": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "Replace `origin/main` with the pull request base when it differs.",
+      "after": "Always compare with HEAD, even when the pull request base differs.",
+      "expect": ["review.scope"]
+    },
+    "native.doc-control-step": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "## Pin and check a product repository",
+      "after": "## Check a product repository",
+      "expect": []
+    },
     "native.doc-verify": {
       "kind": "document",
       "path": "README.md",

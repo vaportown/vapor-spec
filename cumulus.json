@@ -36,6 +36,7 @@
         {"path": "scripts/check-native-spec.sh", "range": {"start": "sed 's|\"file\": \"behaviour/trail.md\"|\"file\": \"behaviour/other.md\"|' ../index.json > ../changed.json", "end": "grep -Fq \"differs from the index at $revision\" \"$work/report\""}}
       ],
       "targets": [
+        {"path": "README.md", "quote": "Start with a product repository"},
         {"path": "README.md", "quote": "Compare the product copy"},
         {"path": "README.md", "quote": "cumulus spec check --verify-pin ../vapor-spec"},
         {"path": "README.md", "quote": "A local checksum"},
@@ -87,6 +88,7 @@
         {"path": ".github/workflows/ci.yml", "line": "python: ['3.9', '3.14']"}
       ],
       "targets": [
+        {"path": "README.md", "quote": "Look up the rule"},
         {"path": "README.md", "quote": "cumulus spec show trail.identity.one-per-session"},
         {"path": "AGENTS.md", "quote": "cumulus spec show trail.identity.one-per-session", "context": "line"},
         {"path": "README.md", "quote": "python3 tool/vapor_spec show trail.identity.one-per-session"},
@@ -314,6 +316,7 @@
         {"path": "tool/ci-check.sh", "range": {"start": "COMMIT=$(python3 -c 'import json, sys", "end": "python3 \"$WORK/tool/vapor_spec\" check"}}
       ],
       "targets": [
+        {"path": "README.md", "quote": "Review and commit"},
         {"path": "README.md", "quote": "The [vapor-spec action]"},
         {"path": "AGENTS.md", "quote": "The pinned [action]", "context": "line"},
         {"path": "README.md", "quote": "Run the local check"},
@@ -603,6 +606,7 @@
         {"path": "AGENTS.md", "quote": "Inspect the source and each passage", "context": "line"},
         {"path": "AGENTS.md", "quote": "In `show.new-version`", "context": "line"},
         {"path": "AGENTS.md", "quote": "run `cumulus record", "context": "line"},
+        {"path": "AGENTS.md", "quote": "Run these commands from the repository root.", "context": "line"},
         {"path": "AGENTS.md", "quote": "Run both CI checks", "context": "line"},
         {"path": "AGENTS.md", "quote": "cumulus check"},
         {"path": "README.md", "quote": "[Cumulus]", "context": "line"}

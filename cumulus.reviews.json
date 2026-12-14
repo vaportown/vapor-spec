@@ -2,8 +2,8 @@
   "ci.pin": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "The README printed the full action pin 96dcc8ce55fc678467c1c36bbda4721e118981eb. The local wrapper read tool and index at that commit. It passed the disposable product, rejected a different index with exit 1, and passed after restoring the copy. CiCheckTest passed.",
-    "fingerprint": "1e7ba2b1db447c376bdec254c2ccf7b59f06996c671af89a1dbdd7a5de2e99b7"
+    "evidence": "A new clone of the four-file example at 96dcc8c passed both the pinned wrapper and the native check against origin/main. Removing lock.json failed the check. Restoring it passed. The wrapper rejected a different index at that commit. The saved edit that omits the lock and ledger reopened ci.pin.",
+    "fingerprint": "1e09d01af876f192530d169ef53ffa57ea7720585a2b2b1d253b195864454612"
   },
   "ci.platforms": {
     "assessment": "supported",
@@ -104,8 +104,8 @@
   "cli.show.trail": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Cumulus 0.13.0 and Python 3.9 and 3.14 printed the same accepted trail.identity.one-per-session statement, owner source, trail and core components, and behaviour/trail.md line 9 from 96dcc8c. The README output test passed. An unknown lookup returned 2.",
-    "fingerprint": "b09c8d6f012d5e67c2f8b44e668e035ae6ddf697589dd0ed54618eb9d0e20605"
+    "evidence": "Cumulus 0.13 and the reference checker printed the same trail.identity.one-per-session rule from the index. It connects one session to one trail, applies to trail and core, and points to behaviour/trail.md line 9. Changing the lookup description to release signatures reopened only cli.show.trail.",
+    "fingerprint": "7b9860485ad75f0cdf550d1b2f064e26bd6232b7a5bdb977eab29c9b325ec150"
   },
   "cli.status": {
     "assessment": "supported",
@@ -140,14 +140,14 @@
   "cli.verify.pin": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Cumulus 0.13 verified the sample product at 96dcc8c. Syncing an altered definition path under that same commit produced a matching local digest and passed the default check. The Git comparison rejected it with exit 1. Restoring the committed bytes passed.",
-    "fingerprint": "e9ff9fa8e0e8c2395de6785adbc74915454afd830187eb6035412c738f3121e8"
+    "evidence": "Chose 96dcc8c on main with no local edits. Both checks passed in a fresh clone of the sample product. A different index with the same commit and a matching local digest passed the default check. Git comparison rejected it with exit 1. The edited trust instruction reopened only cli.verify.pin.",
+    "fingerprint": "82b666350be490502aa06b1fb70f673f5837e53f5734394a9585e18a9046319e"
   },
   "review.scope": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "The 0.13.0 setup and 228 saved edits covered the workflow pin, minimum version, and review commands. The README probe selected only cli.show.trail. In a copy of 96dcc8c, a passage edit and an expired review disappeared with --changes-only. A version bump broke both cli.show.trail and cli.citations in both modes. Batch output went to a separate file.",
-    "fingerprint": "67bddd2d3207e0603321932ab38c9f12c26cb5b225b5790af3d703c569cda18d"
+    "evidence": "Ran affected --since origin/main --selectors and the 233 saved edits. Changing the comparison base instruction reopened only review.scope. A heading change had no effect. In the 96dcc8c fixture, --changes-only excluded a text edit and an expired review. A version bump broke both cli.show.trail and cli.citations in both modes.",
+    "fingerprint": "ed8370dd7bb163f1e2b85a5bc4fbfd03cdf9089dce1144a61e035bda892bf5cd"
   },
   "spec.apps": {
     "assessment": "supported",
