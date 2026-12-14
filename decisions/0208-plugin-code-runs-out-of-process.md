@@ -10,16 +10,16 @@ Today's TypeScript view plugins run in an interpreter inside the Mac app. Vapor 
 
 ## Decision
 
-No plugin code runs in the daemon, in a Vapor app, or on the phone. Code runs in one of two places: the plugin sandbox, for process, worker, and MCP plugins, or the lens host, a sandboxed child process of the daemon with no file, network, process, or credential access, for view functions. A package with no code declares triggers, records, and views as data.
+No plugin code runs in the daemon, in a Vapor app, in the terminal UI, or on mobile devices. Current-protocol plugins use two tiers (decision 1808): `data` `.vpkg` packages with zero executable code, and `process` plugins (including workers and MCP servers) that run out of process inside the OS plugin sandbox. For released v1 `.ts` view plugins, `TsPluginEngine` (`rquickjs`, `wasmi`, and `oxc_*`) lives only in `vapor-plugin-host` on the host under decision 1708 `Profile::ComputeOnly`, never inside `Vapor.app`, `VaporIOS`, or `vapor-tui`, while `vapor-app-core` retains `SurfaceCore` package-staging APIs for declarative `.vpkg` packages.
 
-Any plugin may declare record tables, queries, and actions under its own namespace. The core's record engine, which is part of Vapor and holds no plugin's name, runs those declarations on the host and on the phone. Forum is such a package, and it uses only what every plugin can use.
+A `data` package declares post shapes over the core `space`, `post`, and `relation` shape-record store, `ViewDescription`s, rules, and static named query and action bindings rather than arbitrary plugin-namespaced SQLite tables (`plugin.records.declared+2`). Core Rust (`vapor-store` and `vapor-app-core`) runs the shape-record store and atomic kernel-`Decision` transactions on hosts and offline mobile devices, while `@vapor/forum` ships its built-in shapes, workspace pages, and Field widget templates as a disable-able first-party `data` `.vpkg` package (`forum.plugin.removable+2`).
 
 ## Alternatives
 
-- A built-in tier compiled into Vapor for its own plugins. Forum would prove nothing about what other plugins can do, and the isolation rule would need a standing exception.
-- View functions inside the app's process. A fault or a slow function lands in the app, and the phone could not run them.
-- Forum as a worker on the host only. The phone could not apply Forum operations offline.
+- A generic arbitrary-table record engine per plugin namespace (decision 0706). Superseded by decision 1808 because core shape records (`space`, `post` with `shape`, and `relation`) cover custom post shapes without duplicating sealed sync or atomic `Decision` transactions.
+- Script or WebAssembly view functions inside client processes (`Vapor.app`, `VaporIOS`, or `vapor-tui`), or a separate current-protocol `lens` tier. Rejected because faults and interpreter attack surface would land in client processes and iOS cannot execute dynamic plugin code; declarative `ViewDescription` documents need no code.
+- Forum storage as a host-only worker process. Rejected because offline mobile replicas could not apply `space`, `post`, or `relation` operations locally.
 
 ## Consequences
 
-The isolation rule has no exception. A view function costs a message to the lens host, so apps read lens results as data. A test package that holds no Forum name exercises every record capability Forum uses.
+The out-of-process isolation rule has no exception, and client binaries carry zero JS or WASM plugin engines. Released v1 `.ts` plugins keep working on desktop hosts through `vapor-plugin-host` under `Profile::ComputeOnly`, while current-protocol UI extensions ship as declarative `ViewDescription` data in `.vpkg` packages.

@@ -23,11 +23,18 @@ Surfaces MUST share tokens, component contracts, view descriptions, and registri
 - applies: ui, mac, ios, tui, browser
 - evidence: test
 
-spec[ui.catalog.daemon-version]
-The daemon MUST validate view descriptions against the catalog it was released with, and MUST NOT take a catalog from a surface.
+spec[ui.tokens.single-source]
+The `vapor-ui` token source and zero-dependency generator MUST define all four appearances, the `linen` and `fjord` panel palettes, viewport thresholds, and key maps. Tokens MUST include all 11 chrome and overflow-provider colour roles with `index256` and `ansi16` terminal fallbacks, plus the `ui`, `reading`, and `code` typeface roles.
 - status: proposed
 - source: decisions/0500-vapor-ui-shared-data-native-drawing.md
-- applies: core, ui
+- applies: ui, core, tui, mac, ios, browser, web
+- evidence: test
+
+spec[ui.catalog.daemon-version+2]
+Each local store writer, on a host daemon or an offline device, MUST validate view descriptions against its compiled-in zero-I/O catalog. A writer MUST NOT accept a catalog from a caller, surface, or peer.
+- status: proposed
+- source: decisions/0500-vapor-ui-shared-data-native-drawing.md
+- applies: core, ui, ios
 - evidence: test
 - critical: yes
 
@@ -80,14 +87,22 @@ Every surface MUST show needs you with the same glyph and the same colour token.
 - applies: ui, mac, ios, tui, browser
 - evidence: test
 
+spec[ui.glyphs.no-raw-pua]
+Tokens and view descriptions MUST identify icons by named semantic glyph IDs and MUST NOT contain raw Unicode Private Use Area codepoints. Session art facets MUST keep a non-ASCII `fallback_glyph` for released apps while adding semantic `glyph_id` additively across clients and the relay.
+- status: proposed
+- source: decisions/0501-component-contracts-and-gallery.md
+- applies: ui, core, tui, mac, ios, browser, web
+- evidence: test
+- note: Keeps sync.facets.typed-fields compatible with released v1 apps while surfaces render semantic glyph IDs.
+
 ## View descriptions
 
 A view description is data. The daemon checks every write, and surfaces draw what they can.
 
-spec[ui.view.document+2]
-A view MUST be a named query from the registry, its arguments as literals or host-bound parameters, a catalog layout, and optional actions, contributed by a definition or a data package.
+spec[ui.view.document+3]
+Every region, record inspector, Field view, and app interface MUST be one view description contributed by a person, a definition, or a data package. It MUST hold catalog components, zero or more named query bindings with literal or host-bound arguments, a layout per size class, and optional actions.
 - status: proposed
-- source: decisions/1804-views-are-queries-and-layouts.md
+- source: decisions/0502-view-descriptions-and-typed-operations.md
 - applies: ui, core
 - evidence: test
 
@@ -181,15 +196,15 @@ The daemon MUST refuse to apply a proposal, turn on live edits, reset a region o
 - critical: yes
 - note: An agent that reads the person's local token file acts as the person, inside the trust boundary of the person's user. This statement covers every agent and plugin on the normal path.
 
-spec[ui.screens.fixed]
-Approval, sign-in, permission, confirmation, onboarding, and Settings MUST be drawn by fixed app code, and a view description MUST NOT change them.
+spec[ui.screens.fixed+2]
+Approval and attention cards, prompt composers, sign-in, permission, confirmation, onboarding, and Settings MUST be drawn by fixed native shell code. They MUST NOT be exposed as malleable regions or altered by a view description.
 - status: proposed
 - source: decisions/0504-fixed-shell-and-composed-regions.md
 - applies: mac, ios, tui, browser
 - evidence: test
 - critical: yes
 - was: ui.host-surface.fixed
-- note: Keeping these screens out of an agent's reach narrows `ui.region.redesign`. The owner decides.
+- note: Prunes `session.detail.attention_card` and `composer.*` from malleable regions, narrowing `ui.region.redesign`. The owner decides.
 
 spec[ui.region.reset]
 A person MUST be able to restore any region to its shipped default from a control that no view description can change.
@@ -206,8 +221,8 @@ Editing a shipped region or page MUST make the person's own copy, and a later re
 - applies: core, ui
 - evidence: test
 
-spec[ui.local.origin-check]
-The daemon MUST refuse a view request or a subscription socket that carries a browser origin, or a host name other than its own loopback address and port.
+spec[ui.local.origin-check+2]
+Every view route and `/v2/subscriptions` upgrade MUST reject any browser `Origin` header or `Sec-Fetch-Site` value other than `none` across all transports. Transport `Host` checks MUST require the bound loopback host and port on loopback TCP, allow absent or loopback `Host` on Unix sockets, and require authenticated relay framing.
 - status: proposed
 - source: decisions/0506-live-socket-for-subscriptions.md
 - applies: core
@@ -232,12 +247,13 @@ A subscription MUST deliver a snapshot and then ordered changes, and MUST delive
 - applies: core
 - evidence: test
 
-spec[ui.query.one-socket]
-Every live subscription to a named query MUST use the one subscription socket.
+spec[ui.query.one-socket+2]
+Every live named-query subscription MUST multiplex over `/v2/subscriptions`, authenticated once at upgrade by principal token with narrowing-only per-subscription `grant_id` and immediate in-stream eviction upon revocation. The socket MUST support in-place `Update` resubscription for scrolling viewports without blanking cells, and offline replicas MUST return `OfflineHostRequired` for host-only queries.
 - status: proposed
 - source: decisions/0506-live-socket-for-subscriptions.md
 - applies: core, ui, trail-ui, mac, ios, tui
 - evidence: test
+- critical: yes
 
 spec[ui.query.local-class]
 A query classed as local MUST NOT be served through the relay.
@@ -310,6 +326,13 @@ The daemon MUST compose each region from the data that plugins contribute to it.
 - applies: plugins, core
 - evidence: test
 - note: `plugin.isolation.out-of-process` keeps plugin code out of the daemon's process, and `plugin.ui.data-only` makes every contribution data.
+
+spec[ui.region.session-row]
+Session row regions (`leading_visual`, `badges`, `trailing_actions`, and `context_menu`) MAY accept declarative view-description facet and action bindings composed from data.
+- status: proposed
+- source: decisions/0504-fixed-shell-and-composed-regions.md
+- applies: core, ui, plugins, mac, ios, tui
+- evidence: test
 
 ## Views on the substrate
 
@@ -425,15 +448,16 @@ If a personal edit conflicts with a shipped change, Vapor MUST keep the last wor
 - applies: core, ui
 - evidence: test, journey
 
-spec[ui.selection.exact-source]
-Opening a saved selection MUST resolve the captured personal view, source records and data revision under the viewer's current access. A hidden source MUST appear identical to an unknown source to an agent or plugin.
+spec[ui.selection.exact-source+2]
+Opening a saved selection MUST resolve `(view_id, structural_view_rev)` and each target's canonical Field reference and string `record_rev` under the viewer's current access. Session targets MUST use `trail/<id>`, refusing portable Field citations until `trail/<id>` is known, and a hidden source MUST match an unknown source for agents and plugins.
 - status: proposed
 - source: decisions/0510-personal-view-updates-and-selection-sources.md
 - applies: core, ui
 - evidence: test, journey
+- critical: yes
 
-spec[ui.selection.semantic-targets]
-A saved selection of several view elements MUST identify the selected elements and their records across changes of viewport or row order.
+spec[ui.selection.semantic-targets+2]
+A selection receipt digest MUST bind `(view_id, structural_view_rev)` and each target's canonical Field reference, string `record_rev`, `element_id`, `bound_field_path`, and optional quote. The digest MUST exclude sibling table rows, row order, viewport bounds, and mutable column labels so selections survive layout changes.
 - status: proposed
 - source: decisions/0510-personal-view-updates-and-selection-sources.md
 - applies: ui, mac, ios, tui, web

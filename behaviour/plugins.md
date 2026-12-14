@@ -1,6 +1,6 @@
 # Plugins
 
-A plugin extends Vapor by observing events, deciding at named decision points, and providing named capabilities, and it declares all three in one manifest. Plugin code always runs outside Vapor's own processes, so a package that holds only data, such as Vapor Forum, can do everything other plugins can do without running code inside Vapor.
+A plugin extends Vapor in one of two current-protocol tiers: a `data` `.vpkg` package with zero executable code (declaring post shapes over core shape records, view descriptions, rules, and static bindings) or a sandboxed out-of-process `process` plugin (advising at hook points, answering named queries, or running workers and MCP servers). Plugin code always runs outside Vapor's own daemon and client processes.
 
 ## Isolation
 
@@ -29,21 +29,23 @@ A plugin MUST contribute interface only as data that each Vapor interface draws.
 
 ## Records
 
-Vapor Forum is the first package built this way. `forum.plugin.data-only` and `forum.plugin.capabilities-shared` hold it to what every plugin gets.
+Data `.vpkg` packages, including `@vapor/forum`, extend the core `space`, `post`, and `relation` shape-record store with declared post shapes, view descriptions, rules, and static query and action bindings rather than arbitrary relational tables (decision 1808).
 
-spec[plugin.records.declared]
-A plugin MAY declare records, queries, and actions that Vapor runs for it without plugin code.
+spec[plugin.records.declared+2]
+A data package MAY declare post shapes over the core shape-record store, view descriptions, rules, and static named query and action bindings that Vapor runs without plugin code, and MUST NOT declare arbitrary relational tables.
 - status: proposed
-- source: decisions/0208-plugin-code-runs-out-of-process.md
-- applies: core, plugins, forum
+- source: decisions/1808-two-plugin-tiers-and-core-shape-records.md
+- applies: core, plugins, forum, ui
 - evidence: test
 
 spec[plugin.records.namespace]
 Vapor MUST keep a plugin's declared records, queries, and actions inside the plugin's own namespace.
-- status: proposed
-- source: decisions/0208-plugin-code-runs-out-of-process.md
+- status: retired
+- source: decisions/1808-two-plugin-tiers-and-core-shape-records.md
 - applies: core, plugins, forum
 - evidence: test
+- replaced-by: plugin.records.declared
+- note: Retired by decision 1808; data packages declare post shapes and view descriptions over core shape records rather than per-plugin SQLite table namespaces.
 
 ## Capabilities, decisions, and triggers
 
@@ -111,7 +113,7 @@ A plugin written for a released version MUST receive the same payload bytes, sen
 
 ## Plugins on the substrate
 
-Plugins speak one protocol in three tiers: data, process, and lens. In the first vocabulary they advise at hook points and answer named queries. Released plugins of the earlier format keep today's dispatcher and sandbox default, and Vapor shows each plugin that runs unconfined.
+Current-protocol plugins speak one protocol in two tiers: `data` and `process` (decision 1808). In the first vocabulary, `process` plugins advise at hook points and answer named queries, while `data` `.vpkg` packages contribute post shapes, view descriptions, rules, and static bindings. Released v1 TypeScript view plugins run only in `vapor-plugin-host` under `Profile::ComputeOnly`, keeping script and WebAssembly plugin engines out of client binaries while `vapor-app-core` retains declarative `.vpkg` package staging. Released process plugins of the earlier format keep their dispatcher and sandbox default, and Vapor shows each plugin that runs unconfined.
 
 spec[plugin.observe.effects-only]
 A plugin MUST act on Vapor only by returning answers at hook points, rows of queries, or, once available, effects, which Vapor carries out and records.
@@ -127,11 +129,11 @@ The provider of a hook point MUST be chosen by the nearest scope that names one.
 - applies: core, plugins
 - evidence: test
 
-spec[plugin.sandbox.default]
-Vapor MUST run plugins of the current protocol, the commands that rules run, the lens host, and the program worker inside a sandbox, and MUST show every plugin that runs unconfined as unconfined.
+spec[plugin.sandbox.default+2]
+Current-protocol plugins MUST use only the `data` and `process` tiers, and native and terminal surfaces MUST NOT embed script or WebAssembly plugin engines. Vapor MUST run `process` plugins, rule commands, program workers, and the host-side `ComputeOnly` legacy TypeScript bridge inside a sandbox, and MUST mark any unconfined legacy plugin as unconfined.
 - status: proposed
-- source: decisions/1802-hook-points-and-one-plugin-protocol.md
-- applies: core, plugins
+- source: decisions/1808-two-plugin-tiers-and-core-shape-records.md
+- applies: core, plugins, mac, ios, tui
 - evidence: test
 - critical: yes
 

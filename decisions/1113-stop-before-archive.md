@@ -16,7 +16,7 @@ Stop interrupts the provider and leaves the session open. Stop and Archive reque
 
 The host checks which session owns the pane when it acts. A delayed reply about the old pane cannot close or archive its successor. If the host is unavailable, the stop fails, or the pane has another owner, the app keeps the cell visible.
 
-After closure, the app records the archive time on the existing marks record. A finished session with no remaining pane can move to the archive immediately. Unarchive restores its position in the grid. Opening a new running session requires a separate action.
+After closure, the app records the archive time on the existing marks record. A finished session with no remaining pane can move to the archive immediately. Unanswered needs-you notifications that were opened before the session was stopped and archived remain visible until the person resolves or dismisses them (`session.archive.still-notifies+2`). Unarchive restores the session's position in the live grid without starting work, whereas resuming an archived session with a new prompt unarchives it to the live grid and starts a new turn (`session.archive.person-turn-returns+2`); background sync or metadata updates never unarchive it.
 
 ## Alternatives
 

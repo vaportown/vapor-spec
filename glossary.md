@@ -922,9 +922,10 @@ term[archive]
 A person's choice to hide a session or a mission from the live grid without ending or deleting it. Unarchive returns it.
 - status: proposed
 - since: 2026-12-08
-- source: decisions/1103-archive-is-a-flag.md
+- source: decisions/1113-stop-before-archive.md
 - never: dismiss, hide
 - note: "Dismiss" stays the name of the CLI verb that removes a record from the daemon's list.
+- note: Under decision 1113 (superseding decision 1103), archiving a working session stops it and closes its owned Rex pane before hiding its cell, while unanswered notifications opened before archiving remain visible and resuming the session with a new prompt unarchives it to start a new turn.
 
 ## Search
 

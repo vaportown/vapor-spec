@@ -10,11 +10,13 @@ The owner introduces the Field while describing Forum: widgets of different rect
 
 ## Decision
 
-The daemon's core store holds Fields, split into rows that sync through the generic entity sync. A widget's placement is one value, so a merge never mixes two hosts' rectangles. A Field holds bindings and literals and never query results.
+Each Field view is a `ViewDescription` (`ui.view.document+3`) stored in the core store and split into rows that sync through generic entity sync. A widget's placement is one atomic value, so a merge never mixes two hosts' coordinates. A Field view holds zero or more named query bindings and literals and never query results.
 
-A Field is a grid per size class, with rectangles in grid units and no overlap. One push-then-pack rule settles every edit, and one fixed normalization turns any set of merged placement rows into one layout, ordered by clock, host, and element id. Every host computes it on read and none writes it back. Both rules exist in Rust and Swift and are held equal by shared test vectors.
+The three shape-record kinds (`space`, `post` typed by `shape`, and `relation`) form the core Field shape-record store in Rust (`vapor-store` and `vapor-app-core`). Because shape-record storage and Field view storage both live in core rather than inside an optional plugin engine, Field views and local apps work even when `@vapor/forum`'s UI data package is disabled (`field.store.without-forum`, decision 1808).
 
-A reference to a mission or a session names its host. Templates live in vapor-ui and include a plugin's widgets only when that plugin is enabled, so Fields work without Forum.
+In the default `grid` layout mode (decision 0512), a Field view is a grid per size class, with rectangles in grid units and no overlap. One push-then-pack rule settles every edit, and one fixed normalization turns any set of merged placement rows into one layout, ordered by clock, host, and element id. Every host computes it on read and none writes it back. Both rules exist in Rust and Swift and are held equal by shared test vectors.
+
+A reference to a mission names its host, and a reference to a session uses `trail/<id>`. Templates live in `vapor-ui` and include `@vapor/forum`'s contributed widgets only when that package is enabled.
 
 ## Alternatives
 

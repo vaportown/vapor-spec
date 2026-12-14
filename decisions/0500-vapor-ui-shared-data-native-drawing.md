@@ -12,17 +12,18 @@ Today one shared change crosses three repositories, three to five pull requests,
 
 ## Decision
 
-vapor-ui shares data and ships native building blocks. The data is tokens, component contracts with fixtures, view descriptions, registries of named queries and actions, key maps, and flows. Each surface draws that data with its own toolkit: one Swift package for Apple surfaces and one Rust crate of terminal widgets. The web takes generated tokens only.
+vapor-ui shares data and ships native building blocks. Consolidate legacy `theme.toml` into `vapor-ui/tokens/vapor.tokens.json` with zero-dependency codegen as the single source of truth across all four DTCG appearances plus the `linen` and `fjord` panel palettes (including all 11 chrome and overflow-provider roles from legacy `theme.toml` with `index256` and `ansi16` terminal fallbacks, viewport thresholds, and key maps) and the three semantic typeface roles (`ui`, `reading`, and `code`) (`ui.tokens.single-source`). Alongside tokens, `vapor-ui` holds component contracts with fixtures, `ViewDescription` schemas, registries of named queries and actions, semantic glyph IDs, key maps, and flows. Each surface draws that data with its own toolkit: one Swift package for Apple surfaces, native desktop and mobile toolkits on Windows, Linux, and Android, and one Rust crate of terminal widgets. The web takes generated tokens only.
 
-The authored sources, the generator, the committed generated outputs, the Swift package, and the Rust crates live in one new public repository. Consumers follow it by revision, and a bot opens each revision update. The daemon validates view descriptions against the catalog compiled into it, so a new component, prop, query, or action reaches stored views with a daemon release, while a token value or a change to how a component draws needs no CLI release.
+The authored sources, the zero-dependency generator, the committed generated outputs, the Swift package, and the Rust crates live in one public repository. Consumers follow it by revision, and a bot opens each revision update. Link the pure-Rust zero-I/O `vapor-ui` catalog validator into both `vapord` and `vapor-app-core` so each local store writer (`vapord` on desktop hosts and `vapor-app-core` on offline mobile devices for `1312` local apps) validates `ViewDescription`s against its compiled-in catalog and never accepts a catalog from a caller, surface, or peer (`ui.catalog.daemon-version+2`). A new component, prop, query, or action reaches stored views with a host or client release that embeds the updated validator, while a token value or a change to how a component draws needs no schema change.
 
 ## Alternatives
 
+- Keep `theme.toml` in the CLI repository beside `vapor.tokens.json`. Two token authorities would drift across terminal `index256`/`ansi16` fallbacks, panel palettes, viewport thresholds, and typeface roles.
 - A shared renderer in Rust that draws every surface. It loses native text, accessibility, and scrolling on Apple surfaces.
 - A web view on every surface. Same losses, and Vapor Browser's security windows would host a second web stack.
 - Keep Rust in the CLI repository and move only Swift. Tokens would keep crossing repositories on a release tag.
 - Put vapor-ui inside the CLI repository. Swift package consumers would clone the whole CLI repository.
-- Load the catalog into the daemon at run time. A newer app could widen what the daemon accepts, and validation would stop being a property of the installed daemon.
+- Load the catalog into `vapord` or `vapor-app-core` at run time from a caller or peer. An untrusted or newer caller could widen what a local store writer accepts, and validation would stop being a property of the installed binary.
 
 ## Consequences
 
