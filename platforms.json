@@ -78,6 +78,37 @@
         "ios-sim"
       ]
     },
+    "live-window": {
+      "name": "Live session controls in the desktop window",
+      "requested": [
+        "windows",
+        "linux-gnu",
+        "linux-musl",
+        "linux-arm",
+        "mac",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "live-menu": {
+      "name": "Live session controls in the menu bar or tray",
+      "requested": [
+        "windows",
+        "linux-gnu",
+        "mac",
+        "windows-x64",
+        "windows-arm"
+      ]
+    },
+    "live-phone": {
+      "name": "Live session controls in the mobile app",
+      "requested": [
+        "android",
+        "android-emu",
+        "ios",
+        "ios-sim"
+      ]
+    },
     "apps": {
       "name": "Create and share apps",
       "requested": [
