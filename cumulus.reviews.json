@@ -2,8 +2,8 @@
   "ci.pin": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "A new clone of the four-file example at 96dcc8c passed both the pinned wrapper and the native check against origin/main. Removing lock.json failed the check. Restoring it passed. The wrapper rejected a different index at that commit. The saved edit that omits the lock and ledger reopened ci.pin.",
-    "fingerprint": "1e09d01af876f192530d169ef53ffa57ea7720585a2b2b1d253b195864454612"
+    "evidence": "The README printed a full action pin at bafa013e. The action forwards the requested base or the pull request base. Raising the account count from 0 to 1 passed without a base. The locked wrapper and Rust check both rejected it with a base. The wrapper also rejected a changed index. Restoring it passed. CiCheckTest passed on Python 3.9.6 and 3.14.6.",
+    "fingerprint": "a87b9018af935c5adb9ac68012224f241a36bc76cb5795242be7219a4fa6063c"
   },
   "ci.platforms": {
     "assessment": "supported",
@@ -20,8 +20,8 @@
   "cli.diff": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "At a1a30f0 Rust and Python produced identical JSON for a product tree before and after a digest change at the same spec commit. Both exited 0 then 1. An early exit and an ignored diff each let an altered error report pass. Both edits reopened this claim. The locked wrapper and 15 Git comparison tests passed on the same tool at 62f6bc8.",
-    "fingerprint": "a830f31cf86ddba7596a145f535671f0d5613d60769a7ee1ca3d703ffb6b4d75"
+    "evidence": "At bafa013e the Rust and Python checks rejected a drop from revision 2 to 1 only with the base. The summary kept the fix. At 7be7103, a Git tree with session.title.generated at 3 and HEAD at 2 showed why the supplied base matters. Reading HEAD, returning no baseline, or dropping the version comparison made Python pass. Rust rejected all three. Restored Python rejected the downgrade. In 16 job result pairs, only two successes passed Required. Python 3.9 and 3.14 each passed 18 history and lock tests.",
+    "fingerprint": "cf6c51ef8bc2919e84d5bb5f66deaf867e5aab85e4a3b64f428d1b7971fa2be6"
   },
   "cli.editorial": {
     "assessment": "supported",
@@ -62,8 +62,8 @@
   "cli.native": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Setup e8c89aa4 installed 0.14.0 from f9291e11. Its Apple silicon digest starts b302caa6f51d. The script at a1a30f0 passed with Python 3.9 and 3.14. A wrong lookup and an altered failure report each exited 1. A command failure propagated exit 42. Allowing the step to fail or dropping shell error handling reopened this claim.",
-    "fingerprint": "d2db3f5924857dd1ae25f4c4fe5a05eb5cd72a47a234d2a376b240118aaa91aa"
+    "evidence": "Setup 43c55711 installed Cumulus 0.15.0 from 615b4107. The Apple silicon SHA-256 starts 7fb39264798d. At bafa013e, the trail lookup and scripts/check-native-spec.sh matched Python 3.9.6 and 3.14.6. A changed lookup failed the comparison with exit 1. A failed build propagated exit 42.",
+    "fingerprint": "dd2c7518e1c79927a135e21a742e9a58a708351eb77eed9c17b6bcbb373b1652"
   },
   "cli.package": {
     "assessment": "supported",
@@ -146,8 +146,8 @@
   "review.scope": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Cumulus 0.14.0 found three gaps at 777f98a against 96dcc8c and none at 62f6bc8. A split instruction exited 1. A registered rename listed the old path and exited 0. All 257 cases passed. Replacing the pull request trigger, allowing the step to fail, and ignoring its exit code each reopened review. A push branch edit stayed quiet. The changes-only report omitted a README edit and an expired review. Both modes flagged a rule version change.",
-    "fingerprint": "6fcca25f389184333e9e8971bb116b620ffee824b7db42425c208e190f819fc0"
+    "evidence": "Cumulus 0.15.0 with two levels of history caught a split, a withdrawn path, and a unique identical move. Registering the new path passed. A move with edits listed the old path without failing. The changes-only report omitted an edited passage and an expired review. All 301 cases passed. Making the last step optional before or after its command or skipping Required on either side of its timeout reopened both reviews. Changing the hygiene timeout stayed quiet. The parsed workflow matched 7be7103.",
+    "fingerprint": "c75f7b8728fd48e1fb5e8d1c67aaeb72af86b6d640d62c134ddf4109b48b2297"
   },
   "spec.apps": {
     "assessment": "supported",

@@ -532,6 +532,48 @@
       "after": "inputs.base",
       "expect": ["ci.pin"]
     },
+    "ci.wrapper-base": {
+      "path": "tool/ci-check.sh",
+      "before": "python3 \"$WORK/tool/vapor_spec\" check --diff-base \"$1\"",
+      "after": "python3 \"$WORK/tool/vapor_spec\" check",
+      "expect": ["ci.pin"],
+      "expectBroken": ["ci.pin"]
+    },
+    "ci.action-fallback": {
+      "path": "action.yml",
+      "before": "default: ''",
+      "after": "default: HEAD",
+      "expect": ["ci.pin"],
+      "expectBroken": ["ci.pin"]
+    },
+    "ci.action-check": {
+      "path": "action.yml",
+      "before": "sh \"$GITHUB_ACTION_PATH/tool/ci-check.sh\" \"$VAPOR_SPEC_BASE\"",
+      "after": "sh \"$GITHUB_ACTION_PATH/tool/ci-check.sh\"",
+      "expect": ["ci.pin"],
+      "expectBroken": ["ci.pin"]
+    },
+    "ci.wrapper-command": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "VAPOR_SPEC_DIR=../vapor-spec sh ../vapor-spec/tool/ci-check.sh origin/main",
+      "after": "VAPOR_SPEC_DIR=../vapor-spec sh ../vapor-spec/tool/ci-check.sh",
+      "expect": ["ci.pin"]
+    },
+    "ci.action-revision": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "- uses: vaportown/vapor-spec@$(git -C ../vapor-spec rev-parse HEAD)",
+      "after": "- uses: vaportown/vapor-spec@main",
+      "expect": ["ci.pin"]
+    },
+    "ci.action-heading": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "### Run the pinned Python checker",
+      "after": "### Verify with the pinned Python tool",
+      "expect": []
+    },
     "ci.description-control": {
       "path": "action.yml",
       "before": "Git ref to compare with.",
@@ -628,6 +670,244 @@
       "after": "diff -u \"$work/report\" \"$work/report\"",
       "expect": ["cli.diff"],
       "expectBroken": ["cli.diff"]
+    },
+    "diff.base-uses-head": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "\"show\", \"%s:index.json\" % ref",
+      "after": "\"show\", \"HEAD:index.json\"",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
+    "diff.base-skipped": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "return validate_index(data, \"index.json@%s\" % ref)",
+      "after": "return None",
+      "expect": ["cli.diff"],
+      "expectBroken": ["cli.diff"]
+    },
+    "diff.base-control": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "\"\"\"Every rule of the spec repository.",
+      "after": "\"\"\"Every check in the spec repository.",
+      "expect": [],
+      "expectBroken": []
+    },
+    "diff.base-statements": {
+      "path": "tool/vapor_spec/index.py",
+      "before": "base = baseline.get(\"statements\", {}) if has_baseline else {}",
+      "after": "base = {}",
+      "expect": ["cli.diff"],
+      "expectBroken": ["cli.diff"]
+    },
+    "diff.base-statement-id": {
+      "path": "tool/vapor_spec/index.py",
+      "before": "old = base.get(stmt.id)",
+      "after": "old = None",
+      "expect": ["cli.diff", "cli.editorial"],
+      "expectBroken": ["cli.diff"]
+    },
+    "diff.version-decrease": {
+      "path": "tool/vapor_spec/index.py",
+      "before": "if stmt.version < old_version:",
+      "after": "if False and stmt.version < old_version:",
+      "expect": ["cli.diff", "cli.editorial"],
+      "expectBroken": []
+    },
+    "diff.gate-if-optional": {
+      "path": ".github/workflows/ci.yml",
+      "before": "if: always()",
+      "after": "if: always()\n    continue-on-error: true",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.python-history": {
+      "path": ".github/workflows/ci.yml",
+      "before": "python3 tool/vapor_spec check --diff-base \"$BASE_SHA\"",
+      "after": "python3 tool/vapor_spec check",
+      "expect": ["cli.diff"],
+      "expectBroken": ["cli.diff"]
+    },
+    "diff.python-base": {
+      "path": ".github/workflows/ci.yml",
+      "before": "BASE_SHA: ${{ github.event.pull_request.base.sha }}",
+      "after": "BASE_SHA: ${{ github.sha }}",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
+    "diff.python-optional": {
+      "path": ".github/workflows/ci.yml",
+      "before": "- name: Check the specification",
+      "after": "- name: Check the specification\n        continue-on-error: true",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
+    "diff.python-ignore-exit": {
+      "path": ".github/workflows/ci.yml",
+      "before": "python3 tool/vapor_spec check --diff-base \"$BASE_SHA\"",
+      "after": "python3 tool/vapor_spec check --diff-base \"$BASE_SHA\" || true",
+      "expect": ["cli.diff"],
+      "expectBroken": ["cli.diff"]
+    },
+    "diff.required": {
+      "path": ".github/workflows/ci.yml",
+      "before": "needs: [check, hygiene]",
+      "after": "needs: [check]",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": ["cli.diff", "review.scope"]
+    },
+    "diff.gate-optional": {
+      "path": ".github/workflows/ci.yml",
+      "before": "      - name: Every blocking job passed",
+      "after": "      - name: Every blocking job passed\n        continue-on-error: true",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-skipped": {
+      "path": ".github/workflows/ci.yml",
+      "before": "      - name: Every blocking job passed",
+      "after": "      - name: Every blocking job passed\n        if: false",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-tail": {
+      "path": ".github/workflows/ci.yml",
+      "before": "          done\n",
+      "after": "          done\n        continue-on-error: true\n",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-job-tail": {
+      "path": ".github/workflows/ci.yml",
+      "before": "          done\n",
+      "after": "          done\n    continue-on-error: true\n",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-early": {
+      "path": ".github/workflows/ci.yml",
+      "before": "needs: [check, hygiene]",
+      "after": "needs: [check, hygiene]\n    continue-on-error: true",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-skip-job": {
+      "path": ".github/workflows/ci.yml",
+      "before": "if: always()",
+      "after": "if: false",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-no-exit": {
+      "path": ".github/workflows/ci.yml",
+      "before": "              exit 1",
+      "after": "              exit 0",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.required-result": {
+      "path": ".github/workflows/ci.yml",
+      "before": "if [ \"$result\" != success ]; then",
+      "after": "if false; then",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.python-depth": {
+      "path": ".github/workflows/ci.yml",
+      "before": "fetch-depth: 0",
+      "after": "fetch-depth: 1",
+      "expect": ["cli.diff"],
+      "expectBroken": ["cli.diff"]
+    },
+    "diff.required-timeout": {
+      "path": ".github/workflows/ci.yml",
+      "before": "timeout-minutes: 2",
+      "after": "timeout-minutes: 3",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-before-timeout": {
+      "path": ".github/workflows/ci.yml",
+      "before": "timeout-minutes: 2",
+      "after": "continue-on-error: true\n    timeout-minutes: 2",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-after-timeout": {
+      "path": ".github/workflows/ci.yml",
+      "before": "timeout-minutes: 2",
+      "after": "timeout-minutes: 2\n    continue-on-error: true",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.required-control": {
+      "path": ".github/workflows/ci.yml",
+      "before": "name: Repository hygiene\n    runs-on: ubuntu-24.04\n    timeout-minutes: 5",
+      "after": "name: Repository hygiene\n    runs-on: ubuntu-24.04\n    timeout-minutes: 6",
+      "expect": [],
+      "expectBroken": []
+    },
+    "diff.history-control": {
+      "path": ".github/workflows/ci.yml",
+      "before": "- name: The committed index matches the specification",
+      "after": "- name: Check the generated index",
+      "expect": [],
+      "expectBroken": []
+    },
+    "diff.python-event": {
+      "path": ".github/workflows/ci.yml",
+      "before": "if [ \"$GITHUB_EVENT_NAME\" = pull_request ]; then",
+      "after": "if [ \"$GITHUB_EVENT_NAME\" = push ]; then",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
+    "diff.python-missing-base": {
+      "path": ".github/workflows/ci.yml",
+      "before": ": \"${BASE_SHA:?Missing pull request base}\"",
+      "after": ":",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
+    "diff.native-history": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: cumulus spec check --diff-base \"$SPEC_REF\" --summary",
+      "after": "run: cumulus spec check --summary",
+      "expect": ["cli.diff"],
+      "expectBroken": ["cli.diff"]
+    },
+    "diff.native-base": {
+      "path": ".github/workflows/ci.yml",
+      "before": "SPEC_REF: ${{ github.event.pull_request.base.sha }}",
+      "after": "SPEC_REF: ${{ github.sha }}",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
+    "diff.native-event": {
+      "path": ".github/workflows/ci.yml",
+      "before": "if: github.event_name == 'pull_request'\n        env:\n          SPEC_REF:",
+      "after": "if: github.event_name == 'push'\n        env:\n          SPEC_REF:",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
+    "diff.native-optional": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: cumulus spec check --diff-base \"$SPEC_REF\" --summary",
+      "after": "run: cumulus spec check --diff-base \"$SPEC_REF\" --summary\n        continue-on-error: true",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
+    "diff.native-ignore-exit": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: cumulus spec check --diff-base \"$SPEC_REF\" --summary",
+      "after": "run: cumulus spec check --diff-base \"$SPEC_REF\" --summary || true",
+      "expect": ["cli.diff"],
+      "expectBroken": ["cli.diff"]
+    },
+    "diff.native-command": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus spec check --diff-base origin/main --summary",
+      "after": "cumulus spec check --summary",
+      "expect": ["cli.diff"]
     },
     "diff.base-instructions": {
       "kind": "document",
@@ -1008,8 +1288,8 @@
     "review.minimum": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "0.14 or later",
-      "after": "0.13 or later",
+      "before": "0.15 or later",
+      "after": "0.14 or later",
       "expect": ["cli.native", "review.scope"]
     },
     "review.explain": {
@@ -1124,24 +1404,31 @@
       "expect": ["review.scope"],
       "expectBroken": ["review.scope"]
     },
+    "review.evidence-optional": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: cumulus check --require-reviews --summary",
+      "after": "run: cumulus check --require-reviews --summary\n        continue-on-error: true",
+      "expect": ["review.scope"],
+      "expectBroken": []
+    },
     "review.coverage-trigger": {
       "path": ".github/workflows/ci.yml",
       "before": "  pull_request:",
       "after": "  merge_group:",
-      "expect": ["review.scope"],
-      "expectBroken": ["review.scope"]
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": ["cli.diff", "review.scope"]
     },
     "review.coverage-optional": {
       "path": ".github/workflows/ci.yml",
-      "before": "run: cumulus coverage --since \"$BASE\" --fail-on-loss",
-      "after": "run: cumulus coverage --since \"$BASE\" --fail-on-loss\n        continue-on-error: true",
+      "before": "run: cumulus coverage --since \"$BASE\" --fail-on-loss --fail-on-exclusion",
+      "after": "run: cumulus coverage --since \"$BASE\" --fail-on-loss --fail-on-exclusion\n        continue-on-error: true",
       "expect": ["review.scope"],
       "expectBroken": []
     },
     "review.coverage-ignore-exit": {
       "path": ".github/workflows/ci.yml",
-      "before": "run: cumulus coverage --since \"$BASE\" --fail-on-loss",
-      "after": "run: cumulus coverage --since \"$BASE\" --fail-on-loss || true",
+      "before": "run: cumulus coverage --since \"$BASE\" --fail-on-loss --fail-on-exclusion",
+      "after": "run: cumulus coverage --since \"$BASE\" --fail-on-loss --fail-on-exclusion || true",
       "expect": ["review.scope"],
       "expectBroken": ["review.scope"]
     },
@@ -1156,13 +1443,13 @@
       "path": ".github/workflows/ci.yml",
       "before": "fetch-depth: 2",
       "after": "fetch-depth: 1",
-      "expect": ["review.scope"],
-      "expectBroken": ["review.scope"]
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": ["cli.diff", "review.scope"]
     },
     "review.coverage-event": {
       "path": ".github/workflows/ci.yml",
-      "before": "if: github.event_name == 'pull_request'",
-      "after": "if: github.event_name == 'push'",
+      "before": "if: github.event_name == 'pull_request'\n        env:\n          BASE:",
+      "after": "if: github.event_name == 'push'\n        env:\n          BASE:",
       "expect": ["review.scope"],
       "expectBroken": []
     },
@@ -1175,8 +1462,15 @@
     },
     "review.coverage-loss": {
       "path": ".github/workflows/ci.yml",
-      "before": "run: cumulus coverage --since \"$BASE\" --fail-on-loss",
-      "after": "run: cumulus coverage --since \"$BASE\"",
+      "before": "run: cumulus coverage --since \"$BASE\" --fail-on-loss --fail-on-exclusion",
+      "after": "run: cumulus coverage --since \"$BASE\" --fail-on-exclusion",
+      "expect": ["review.scope"],
+      "expectBroken": ["review.scope"]
+    },
+    "review.coverage-exclusion": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: cumulus coverage --since \"$BASE\" --fail-on-loss --fail-on-exclusion",
+      "after": "run: cumulus coverage --since \"$BASE\" --fail-on-loss",
       "expect": ["review.scope"],
       "expectBroken": ["review.scope"]
     },
@@ -1190,8 +1484,8 @@
     "review.coverage-command": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "cumulus coverage --since origin/main --fail-on-loss",
-      "after": "cumulus coverage --since HEAD",
+      "before": "cumulus coverage --since origin/main --fail-on-loss --fail-on-exclusion",
+      "after": "cumulus coverage --since origin/main --fail-on-loss",
       "expect": ["review.scope"]
     },
     "review.coverage-status": {
@@ -1199,6 +1493,20 @@
       "path": "AGENTS.md",
       "before": "exits 1 when matching text loses its last claim",
       "after": "exits 0 when matching text loses its last claim",
+      "expect": ["review.scope"]
+    },
+    "review.coverage-exact": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "identical contents and form a unique pair",
+      "after": "similar names",
+      "expect": ["review.scope"]
+    },
+    "review.coverage-edited": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "check the new path against `documents` and read the diff",
+      "after": "ignore the new path",
       "expect": ["review.scope"]
     },
     "review.coverage-rename": {

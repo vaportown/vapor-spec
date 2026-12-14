@@ -44,7 +44,8 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          if [ -n "$BASE_SHA" ]; then
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            : "${BASE_SHA:?Missing pull request base}"
             python3 tool/vapor_spec check --diff-base "$BASE_SHA"
           else
             python3 tool/vapor_spec check
@@ -74,16 +75,21 @@ jobs:
           persist-credentials: false
           fetch-depth: 2
       - name: Set up Cumulus
-        uses: vaportown/cumulus@e8c89aa43fce460f4b4edba1c39fe33a9004172b # v0.14.0
+        uses: vaportown/cumulus@43c55711116632afcaa6f7d65463e7020d6dd1f5 # v0.15.0
       - name: Test which claims each edit affects
         run: cumulus test
       - name: Review documentation against its sources
         run: cumulus check --require-reviews --summary
-      - name: Find passages that lost their last claim
+      - name: Compare statement versions with the pull request base
+        if: github.event_name == 'pull_request'
+        env:
+          SPEC_REF: ${{ github.event.pull_request.base.sha }}
+        run: cumulus spec check --diff-base "$SPEC_REF" --summary
+      - name: Find lost passages and excluded documents
         if: github.event_name == 'pull_request'
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
-        run: cumulus coverage --since "$BASE" --fail-on-loss
+        run: cumulus coverage --since "$BASE" --fail-on-loss --fail-on-exclusion
       - name: Compare native spec checks with the Python tool
         run: bash scripts/check-native-spec.sh
       - name: Verify the repository
@@ -105,3 +111,4 @@ jobs:
               exit 1
             fi
           done
+...
