@@ -24,14 +24,17 @@
         {"path": "README.md", "quote": "bash scripts/check-native-spec.sh"},
         {"path": "AGENTS.md", "quote": "Use the Rust CLI in Cumulus", "context": "line"},
         {"path": "AGENTS.md", "quote": "Install [Cumulus]", "context": "line"},
-        {"path": "AGENTS.md", "quote": "bash scripts/check-native-spec.sh", "context": "line"}
+        {"path": "AGENTS.md", "quote": "bash scripts/check-native-spec.sh", "context": "line"},
+        {"path": "FORMAT.md", "quote": "[Install Cumulus]", "context": "line"},
+        {"path": "FORMAT.md", "quote": "reads Markdown entries and JSON configuration", "context": "line"}
       ],
-      "review": "Check the pinned setup action against the release and run bash scripts/check-native-spec.sh. Compare the documented lookup with both Python versions. Confirm a failed native command and different output each stop the script."
+      "review": "Check the pinned setup action against the release and run bash scripts/check-native-spec.sh. Compare the documented lookup with both Python versions. Confirm a failed native command and different output each stop the script. Match the FORMAT.md command names and flags to cumulus spec help. Run each command with --json in the appropriate checkout."
     },
     "cli.verify.pin": {
       "maxAgeDays": 365,
       "statement": "In a product checkout, cumulus spec check --verify-pin compares the copied index with the Git commit named in the lock, even if the local checksum matches.",
       "sources": [
+        {"path": "scripts/check-native-spec.sh", "line": "expect_failure 2 check --verify-pin \"$root\""},
         {"path": "scripts/check-native-spec.sh", "range": {"start": "revision=$(git rev-parse HEAD)", "end": "git show \"$revision:index.json\" > \"$work/index.json\""}},
         {"path": "scripts/check-native-spec.sh", "line": "cumulus spec check --verify-pin \"$root\" > /dev/null"},
         {"path": "scripts/check-native-spec.sh", "range": {"start": "expect_failure() {", "end": "exit 1"}},
@@ -42,9 +45,11 @@
         {"path": "README.md", "quote": "Compare the product copy"},
         {"path": "README.md", "quote": "cumulus spec check --verify-pin ../vapor-spec"},
         {"path": "README.md", "quote": "A local checksum"},
-        {"path": "AGENTS.md", "quote": "From a product root, run", "context": "line"}
+        {"path": "AGENTS.md", "quote": "From a product root, run", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Checks entries and the index here", "context": "line"},
+        {"path": "FORMAT.md", "quote": "in the product to compare its index", "context": "line"}
       ],
-      "review": "Run the product example in a disposable Git repository. Give a different valid index the same commit and a matching local checksum. Compare the default check with --verify-pin and restore the original bytes."
+      "review": "Run the product example in a disposable Git repository. Give a different valid index the same commit and a matching local checksum. Compare the default check with --verify-pin and restore the original bytes. Confirm --verify-pin exits 2 in the specification repository."
     },
     "cli.totals": {
       "maxAgeDays": 365,
@@ -57,7 +62,7 @@
       ],
       "targets": [
         {"path": "README.md", "quote": "check the committed index"},
-        {"path": "FORMAT.md", "quote": "vapor-spec build [--check] [--editorial]", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Writes `index.json`. With", "context": "line"},
         {"path": "FORMAT.md", "quote": "Built from the files above by", "context": "line"},
         {"path": "FORMAT.md", "quote": "Checks entries and the index here", "context": "line"}
       ],
@@ -104,6 +109,8 @@
       "maxAgeDays": 365,
       "statement": "Lookup resolves old names and former IDs. Search matches every word in either terms or statements.",
       "sources": [
+        {"path": "scripts/check-native-spec.sh", "line": "compare terms"},
+        {"path": "tool/vapor_spec/check.py", "line": "\"find the right id with vapor-spec find, or sync a spec that holds it\", gate=\"2\"))"},
         {"path": "scripts/check-native-spec.sh", "line": "compare find plan note"},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "def current_index(root: str, kind: str) -> dict:", "end": "def _read_baseline(root: str):"}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_terms(args, cwd, out) -> int:", "end": "out.write(\"  \".join(parts) + \"\\n\")"}},
@@ -119,12 +126,13 @@
         {"path": "README.md", "quote": "cumulus spec terms"},
         {"path": "README.md", "quote": "`terms` lists terms"},
         {"path": "README.md", "quote": "`show` and `find` locate"},
-        {"path": "FORMAT.md", "quote": "vapor-spec terms`", "context": "line"},
-        {"path": "FORMAT.md", "quote": "vapor-spec show ID_OR_TERM", "context": "line"},
-        {"path": "FORMAT.md", "quote": "vapor-spec find WORDS", "context": "line"}
+        {"path": "FORMAT.md", "quote": "If a Python diagnostic suggests"},
+        {"path": "FORMAT.md", "quote": "Lists terms with their retired names", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Prints a term or statement", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Returns terms and statements matching", "context": "line"}
       ],
       "terms": ["former ID", "retired name", "find plan note"],
-      "review": "Run the Queries tests. Compare terms, show account, a former statement ID, and find PLAN NOTE with the current index. Confirm both fuel statement locations and that a product uses its own copy."
+      "review": "Run the Queries tests. Compare terms, show account, a former statement ID, and find PLAN NOTE with the current index. Confirm both fuel statement locations and that a product uses its own copy. Check both search suggestions for an unknown citation."
     },
     "cli.verification": {
       "maxAgeDays": 365,
@@ -155,7 +163,7 @@
       "targets": [
         {"path": "README.md", "quote": "`status --proposed` lists"},
         {"path": "README.md", "quote": "status --json` for current status"},
-        {"path": "FORMAT.md", "quote": "vapor-spec status [--proposed]", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Lists statements and their components here", "context": "line"},
         {"path": "FORMAT.md", "quote": "a lock digest mismatch"}
       ],
       "mentions": ["cumulus spec status --proposed"],
@@ -166,6 +174,7 @@
       "maxAgeDays": 365,
       "statement": "A product check in JSON includes a summary and structured diagnostics. Unreadable inputs can stop the check before a summary exists.",
       "sources": [
+        {"path": "scripts/check-native-spec.sh", "range": {"start": "cumulus spec check --summary --json > \"$work/summary\"", "end": "grep -Fq '\"reportCounts\":' \"$work/summary\""}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "def emit(problems: List[Problem], report: List[dict], as_json: bool, mode: str, out, summary=None,", "end": "out.write(json.dumps(data, indent=2, sort_keys=True) + \"\\n\")"}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "out.write(\"summary:\\n\")", "end": "out.write(\"  %s: %d, %s%s\\n\" % (name, n[\"count\"], ledger, excepted))"}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "return emit(problems, report, args.json, \"spec\", out, every=args.all)", "end": "return emit(problems, report, args.json, \"product\", out, summary=summary, every=args.all)"}},
@@ -175,16 +184,18 @@
         {"path": "tool/vapor_spec/check.py", "range": {"start": "summary = {", "end": "return problems, report, summary"}}
       ],
       "targets": [
-        {"path": "FORMAT.md", "quote": "vapor-spec check [--diff-base", "context": "line"},
-        {"path": "FORMAT.md", "quote": "The text summary gives"}
+        {"path": "FORMAT.md", "quote": "Checks entries and the index here", "context": "line"},
+        {"path": "FORMAT.md", "quote": "The text summary gives"},
+        {"path": "FORMAT.md", "quote": "counts advisory items and keeps", "context": "line"}
       ],
       "terms": ["check --json", "summary with", "12 hex digits"],
-      "review": "Run ExitCodes.test_json_envelope. Compare an unknown marker, a missing input, and a passing check in text and JSON. Check optional fields, full hashes in JSON, and both prefixes in text."
+      "review": "Run ExitCodes.test_json_envelope. Compare an unknown marker, a missing input, and a passing check in text and JSON. Check optional fields, full hashes in JSON, and both prefixes in text. Compare --summary --json counts with the full report and check that every error and fix remains."
     },
     "cli.groups": {
       "maxAgeDays": 365,
-      "statement": "The text report groups more than three missing implementations or refused synonyms. Expanded and JSON reports include every item.",
+      "statement": "The text report groups more than three missing implementations or refused synonyms. The default JSON report and check --all include every item. The Rust CLI counts advisories with --summary.",
       "sources": [
+        {"path": "scripts/check-native-spec.sh", "range": {"start": "compare check --all", "end": "expect_failure 2 check --all --summary"}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "GROUPED = {", "end": "len(same), label, \", \".join(names), len(same) - GROUP_ABOVE)})"}},
         {"path": "tool/vapor_spec/cli.py", "line": "\"report\": report,"},
         {"path": "tool/vapor_spec/cli.py", "line": "for item in (report if every else grouped(report)):"},
@@ -195,12 +206,13 @@
       ],
       "targets": [
         {"path": "README.md", "quote": "Use `check --all` to expand"},
-        {"path": "FORMAT.md", "quote": "vapor-spec check [--diff-base", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Checks entries and the index here", "context": "line"},
         {"path": "FORMAT.md", "quote": "For groups of more than three"},
-        {"path": "FORMAT.md", "quote": "`check` reports accepted statements"}
+        {"path": "FORMAT.md", "quote": "`check` reports accepted statements"},
+        {"path": "FORMAT.md", "quote": "counts advisory items and keeps", "context": "line"}
       ],
       "terms": ["check --all", "report item"],
-      "review": "Run Report tests with three and four items. Compare the long groups and examples with check --all and with the complete JSON arrays."
+      "review": "Run Report tests with three and four items. Compare the long groups and examples with check --all and with the complete JSON arrays. Compare --summary --json counts with the full report. Confirm --all and --summary together exit 2."
     },
     "cli.exit": {
       "maxAgeDays": 365,
@@ -224,6 +236,7 @@
       "maxAgeDays": 365,
       "statement": "The platform table supports feature and target filters and distinguishes evidence types. The inventory check validates local records.",
       "sources": [
+        {"path": "scripts/check-native-spec.sh", "line": "expect_failure 2 platforms --table --check"},
         {"path": "scripts/check-native-spec.sh", "range": {"start": "compare platforms --check", "end": "compare platforms --feature mobile"}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_platforms(args, cwd, out) -> int:", "end": "out.write(platforms.table(data, args.feature, args.platform))"}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "s = sub.add_parser(\"platforms\", help=\"show feature availability and its evidence\")", "end": "s.set_defaults(func=cmd_platforms)"}},
@@ -240,11 +253,11 @@
         {"path": "README.md", "quote": "The table distinguishes"},
         {"path": "README.md", "quote": "| Unqualified |"},
         {"path": "README.md", "quote": "`cumulus spec platforms --check` validates"},
-        {"path": "FORMAT.md", "quote": "vapor-spec platforms [--table", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Prints the inventory as a Markdown table", "context": "line"},
         {"path": "FORMAT.md", "quote": "| `platforms.json`", "context": "line"}
       ],
       "terms": ["platforms --", "Built and tested", "Beta delivered", "Seam kept"],
-      "review": "Run both README filters and platforms --check. Compare the labels with tier and table. Exercise every evidence class and both empty-cell cases."
+      "review": "Run both README filters and platforms --check. Compare the labels with tier and table. Exercise every evidence class and both empty-cell cases. Confirm --table and --check together exit 2."
     },
     "ci.platforms": {
       "maxAgeDays": 365,
@@ -304,7 +317,7 @@
         {"path": "README.md", "quote": "cumulus spec sync"},
         {"path": "FORMAT.md", "quote": "A copy of this repository", "context": "line"},
         {"path": "FORMAT.md", "quote": "`commit` (40 or 64", "context": "line"},
-        {"path": "FORMAT.md", "quote": "vapor-spec sync INDEX_JSON", "context": "line"}
+        {"path": "FORMAT.md", "quote": "Copies the index into `.spec/`", "context": "line"}
       ],
       "terms": [".spec/lock.json", "sync INDEX_JSON", "cumulus spec sync"],
       "review": "Run the README sync command with Cumulus and compare it with the packaged Python checker. Compare bytes and the digest, date, and commit. Try an unknown full SHA and a short one in a disposable checkout."
@@ -326,7 +339,8 @@
         {"path": "README.md", "quote": "Run the local check"},
         {"path": "README.md", "quote": "VAPOR_SPEC_DIR="},
         {"path": "README.md", "quote": "print the step below"},
-        {"path": "README.md", "quote": "- uses: vaportown/vapor-spec@"}
+        {"path": "README.md", "quote": "- uses: vaportown/vapor-spec@"},
+        {"path": "FORMAT.md", "quote": "The [pinned Python checker]", "context": "line"}
       ],
       "terms": ["ci-check.sh", "pin the spec", "spec commit"],
       "review": "Run CiCheckTest and the local command with a sibling clone. Check that the action uses the supplied base or the pull request base, and that the wrapper passes it to the locked checker. Confirm the generated step includes the full commit and changing the pinned index fails before checking the product."
@@ -362,6 +376,8 @@
       "maxAgeDays": 365,
       "statement": "The ledger reads tracked files, records missing starting counts, lowers stored counts, and adds verified statements in scope. A lost verification fails the check.",
       "sources": [
+        {"path": "scripts/check-native-spec.sh", "line": "cumulus spec ledger --tighten > /dev/null"},
+        {"path": "scripts/check-native-spec.sh", "line": "expect_failure 2 ledger --init --tighten"},
         {"path": "scripts/check-native-spec.sh", "line": "cumulus spec ledger --init"},
         {"path": "tool/vapor_spec/check.py", "line": "LEDGER = \".spec/ledger.json\""},
         {"path": "tool/vapor_spec/check.py", "line": "LEDGER_KEYS = (\"names\", \"verified\")"},
@@ -381,13 +397,13 @@
         {"path": "FORMAT.md", "quote": "Counts that may only fall", "context": "line"},
         {"path": "FORMAT.md", "quote": "`names` limits each", "context": "line"},
         {"path": "FORMAT.md", "quote": "`verified` lists", "context": "line"},
-        {"path": "FORMAT.md", "quote": "vapor-spec ledger --init", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Records missing names or lowers", "context": "line"},
         {"path": "FORMAT.md", "quote": "A statement in the ledger", "context": "line"},
         {"path": "FORMAT.md", "quote": "A retired name exceeds", "context": "line"},
         {"path": "FORMAT.md", "quote": "a lock digest mismatch"}
       ],
       "terms": ["ledger --init", "ledger --tighten", "verified list"],
-      "review": "Run Ledger tests and the example fixture. Compare tracked and untracked inputs. Try raising, then lowering, a count. Confirm init and tighten leave a higher count out of the ledger."
+      "review": "Run Ledger tests and the example fixture. Compare tracked and untracked inputs. Try raising, then lowering, a count. Confirm init and tighten leave a higher count out of the ledger. Confirm the two modes together exit 2."
     },
     "cli.diff": {
       "maxAgeDays": 365,
@@ -424,7 +440,7 @@
         {"path": "AGENTS.md", "quote": "to compare with the pull request base.", "context": "line"},
         {"path": "FORMAT.md", "quote": "With `--diff-base REF`, `check` rejects", "context": "line"},
         {"path": "FORMAT.md", "quote": "`verified` lists", "context": "line"},
-        {"path": "FORMAT.md", "quote": "vapor-spec check [--diff-base", "context": "line"},
+        {"path": "FORMAT.md", "quote": "Checks entries and the index here", "context": "line"},
         {"path": "FORMAT.md", "quote": "The copied index differs", "context": "line"},
         {"path": "FORMAT.md", "quote": "A retired name exceeds", "context": "line"},
         {"path": "FORMAT.md", "quote": "In this repository, `check --diff-base"},
@@ -505,7 +521,7 @@
       "targets": [
         {"path": "README.md", "quote": "To locate a retired name"},
         {"path": "README.md", "quote": "cumulus spec uses account"},
-        {"path": "FORMAT.md", "quote": "vapor-spec uses [NAME]", "context": "line"}
+        {"path": "FORMAT.md", "quote": "Lists counted uses by file", "context": "line"}
       ],
       "terms": ["uses account", "counted uses"],
       "review": "Run uses with at least two files and compare uses account --lines with the expected paths and line numbers. Confirm the example name is retired."
@@ -559,7 +575,7 @@
         {"path": "README.md", "quote": "cumulus spec build\ncumulus spec check"},
         {"path": "FORMAT.md", "quote": "A change of meaning", "context": "line"},
         {"path": "FORMAT.md", "quote": "A renamed id keeps", "context": "line"},
-        {"path": "FORMAT.md", "quote": "vapor-spec build [--check] [--editorial]", "context": "line"}
+        {"path": "FORMAT.md", "quote": "Writes `index.json`. With", "context": "line"}
       ],
       "terms": ["--editorial", "wording change"],
       "review": "Run index history and diff tests. In a disposable copy reword a statement without a version bump and compare a normal build with build --editorial. Inspect the stored hash."
@@ -706,7 +722,7 @@
       "targets": [
         {"path": "FORMAT.md", "quote": "An entry starts with a marker"},
         {"path": "FORMAT.md", "quote": "A leading byte order mark"},
-        {"path": "FORMAT.md", "quote": "The `vapor-spec` tool reads Markdown"}
+        {"path": "FORMAT.md", "quote": "reads Markdown entries and JSON configuration"}
       ],
       "terms": ["entry syntax", "byte order mark"],
       "review": "Run EntryStructure and EntrySyntax tests. Compare an indented marker, a fenced example, and an out-of-place field. Confirm a leading byte order mark and invalid input bytes behave as documented."
@@ -783,12 +799,13 @@
       "targets": [
         {"path": "AGENTS.md", "quote": "cumulus spec rollup --critical --require-verified", "context": "line"},
         {"path": "AGENTS.md", "quote": "If `rollup` exits", "context": "line"},
+        {"path": "README.md", "quote": "Add new files that cite rules"},
         {"path": "README.md", "quote": "cumulus spec rollup --critical --require-verified"},
         {"path": "README.md", "quote": "`rollup` reports pin drift"},
-        {"path": "FORMAT.md", "quote": "vapor-spec rollup [--spec-root DIR]", "context": "line"}
+        {"path": "FORMAT.md", "quote": "Aggregates statement coverage", "context": "line"}
       ],
-      "terms": ["vapor-spec rollup", "--require-verified", "unverified_critical"],
-      "review": "Run test_rollup.py across two disposable product repositories. Compare text and --json outputs for pin drift, --critical, --accepted, --component, and --require-verified exit codes 0, 1, and 2."
+      "terms": ["cumulus spec rollup", "vapor-spec rollup", "--require-verified", "unverified_critical"],
+      "review": "Run test_rollup.py across two disposable product repositories. Compare text and --json outputs for pin drift, --critical, --accepted, --component, and --require-verified exit codes 0, 1, and 2. Compare the same markers before and after adding their file to Git."
     }
   }
 }

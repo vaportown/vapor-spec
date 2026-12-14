@@ -120,6 +120,209 @@
       "expect": ["cli.verify.pin"],
       "expectBroken": []
     },
+    "native.terms": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "compare terms",
+      "after": "compare show account",
+      "expect": ["cli.queries"],
+      "expectBroken": ["cli.queries"]
+    },
+    "native.product-only": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "expect_failure 2 check --verify-pin \"$root\"",
+      "after": "expect_failure 0 check --verify-pin \"$root\"",
+      "expect": ["cli.verify.pin"],
+      "expectBroken": ["cli.verify.pin"]
+    },
+    "native.platform-modes": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "expect_failure 2 platforms --table --check",
+      "after": "expect_failure 0 platforms --table --check",
+      "expect": ["cli.platforms"],
+      "expectBroken": ["cli.platforms"]
+    },
+    "native.ledger-tighten": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "cumulus spec ledger --tighten > /dev/null",
+      "after": "cumulus spec ledger --init > /dev/null",
+      "expect": ["cli.ledger"],
+      "expectBroken": ["cli.ledger"]
+    },
+    "native.ledger-modes": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "expect_failure 2 ledger --init --tighten",
+      "after": "expect_failure 0 ledger --init --tighten",
+      "expect": ["cli.ledger"],
+      "expectBroken": ["cli.ledger"]
+    },
+    "native.check-modes": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "expect_failure 2 check --all --summary",
+      "after": "expect_failure 0 check --all --summary",
+      "expect": ["cli.groups"],
+      "expectBroken": ["cli.groups"]
+    },
+    "native.check-counts": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "cumulus spec check --summary --json > \"$work/summary\"",
+      "after": "cumulus spec check --json > \"$work/summary\"",
+      "expect": ["cli.groups", "cli.report"],
+      "expectBroken": ["cli.report"]
+    },
+    "native.check-output": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "grep -Fq '\"reportCounts\":'",
+      "after": "grep -Fq '\"report\":'",
+      "expect": ["cli.groups", "cli.report"],
+      "expectBroken": ["cli.report"]
+    },
+    "native.lookup-diagnostic": {
+      "path": "tool/vapor_spec/check.py",
+      "before": "find the right id with vapor-spec find",
+      "after": "find the right id with vapor-spec show",
+      "expect": ["cli.citations", "cli.queries"],
+      "expectBroken": ["cli.queries"]
+    },
+    "native.format-diagnostic": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "use `cumulus spec find` with words",
+      "after": "use `vapor-spec find` with words",
+      "expect": ["cli.queries"]
+    },
+    "native.format-reader": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "`cumulus spec` reads Markdown",
+      "after": "`vapor-spec` reads Markdown",
+      "expect": ["cli.native", "spec.entries"]
+    },
+    "native.format-version": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "0.15 or later",
+      "after": "0.14 or later",
+      "expect": ["cli.native"]
+    },
+    "native.format-json": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "Add `--json` to any command",
+      "after": "Add `--format json` to any command",
+      "expect": ["cli.native"]
+    },
+    "native.format-lock": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "uses the product’s locked revision",
+      "after": "uses the newest release",
+      "expect": ["ci.pin"]
+    },
+    "native.format-build": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "cumulus spec build [--check]",
+      "after": "vapor-spec build [--check]",
+      "expect": ["cli.editorial", "cli.totals"]
+    },
+    "native.format-check": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "[--all \\| --summary]",
+      "after": "[--all] [--summary]",
+      "expect": ["cli.diff", "cli.groups", "cli.report", "cli.totals", "cli.verify.pin"]
+    },
+    "native.format-pin": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "Only products accept `--verify-pin`",
+      "after": "Both accept `--verify-pin`",
+      "expect": ["cli.diff", "cli.groups", "cli.report", "cli.totals", "cli.verify.pin"]
+    },
+    "native.format-terms": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "`cumulus spec terms`",
+      "after": "`vapor-spec terms`",
+      "expect": ["cli.queries"]
+    },
+    "native.format-show": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "cumulus spec show ID_OR_TERM",
+      "after": "vapor-spec show ID_OR_TERM",
+      "expect": ["cli.queries"]
+    },
+    "native.format-find": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "cumulus spec find WORDS...",
+      "after": "cumulus spec search WORDS...",
+      "expect": ["cli.queries"]
+    },
+    "native.format-status": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "cumulus spec status [--proposed]",
+      "after": "cumulus spec status [--proposal]",
+      "expect": ["cli.status"]
+    },
+    "native.format-sync": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "sync INDEX_JSON --commit SHA",
+      "after": "sync INDEX_JSON --revision SHA",
+      "expect": ["cli.sync"]
+    },
+    "native.format-platforms": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "[--table \\| --check]",
+      "after": "[--table] [--check]",
+      "expect": ["cli.platforms"]
+    },
+    "native.format-uses": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "uses [NAME] [--lines]",
+      "after": "uses [NAME] [--files]",
+      "expect": ["cli.uses"]
+    },
+    "native.format-ledger": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "(--init \\| --tighten)",
+      "after": "[--init] [--tighten]",
+      "expect": ["cli.ledger"]
+    },
+    "native.format-rollup": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "[--require-verified] REPO",
+      "after": "[--verified] REPO",
+      "expect": ["cli.rollup"]
+    },
+    "native.format-pin-target": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "cumulus spec check --verify-pin DIR",
+      "after": "cumulus spec check --verify-pin SHA",
+      "expect": ["cli.verify.pin"]
+    },
+    "native.format-counts": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "`reportCounts` in place of `report`",
+      "after": "a full `report`",
+      "expect": ["cli.groups", "cli.report"]
+    },
+    "native.format-control": {
+      "kind": "document",
+      "path": "FORMAT.md",
+      "before": "| Command | Run in | Does |",
+      "after": "| Command | Directory | Result |",
+      "expect": []
+    },
     "native.doc-version": {
       "kind": "document",
       "path": "README.md",
@@ -2065,6 +2268,19 @@
       "path": "tool/vapor_spec/rollup.py",
       "before": "gate_ok = not require_verified or declared_unverified == 0",
       "after": "gate_ok = True",
+      "expect": ["cli.rollup"]
+    },
+    "rollup.tracked": {
+      "path": "tool/vapor_spec/rollup.py",
+      "before": "state, repo_problems = load_product(root, untracked=False)",
+      "after": "state, repo_problems = load_product(root, untracked=True)",
+      "expect": ["cli.rollup"]
+    },
+    "doc.rollup-tracked": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "it reads markers from tracked files only",
+      "after": "it reads markers from untracked files too",
       "expect": ["cli.rollup"]
     },
     "rollup.label-control": {
