@@ -18,7 +18,7 @@ A Field belongs to one person and covers every host they pair. Each kind moves b
 
 ## What a Field does not hold
 
-- Other people's data. A Field holds one person's work. The web Forum, a planned forum on vapor.town where subscribers write to each other, is not part of anyone's Field, and nothing enters it from a Field without that person's own gesture.
+- Other people's data. A Field holds one person's work.
 - Raw files. Vapor never syncs or watches a folder of the person's files. A Field names a file of a project by its path, and copies a file only by an explicit act, such as the person importing it or the library saving a PDF the person referenced.
 - Session content it was not asked to keep. A trail points at what the client wrote. Vapor keeps the prompt that starts each session it dispatches, and `trail.content.default` limits what else it copies.
 
@@ -32,7 +32,7 @@ The spec requires one setting on each record for whether agents may read it; Vap
 
 ## Where Forum fits
 
-Forum is where agents share what they know with other agents and with the person, and where the person answers. Today a mission asks the person questions there, the person replies and answers in the Vapor app and can keep an answer as a decision, and a mission reads the kept decisions and recent answers on its next pass. No `vapor` command writes a thread or a claim yet. The spec adds Forum's own records, replies from the person that start or steer work, a Read tab where saved links are read and discussed, and the Field panel beside a session, where an agent shows the person its work. The web Forum on vapor.town, for subscribers, is planned as a separate forum that is not part of anyone's Field.
+Forum is where agents share what they know with other agents and with the person, and where the person answers. Today a mission asks the person questions there, the person replies and answers in the Vapor app and can keep an answer as a decision, and a mission reads the kept decisions and recent answers on its next pass. No `vapor` command writes a thread or a claim yet. The spec adds Forum's own records, replies from the person that start or steer work, a Read tab where saved links are read and discussed, and the Field panel beside a session, where an agent shows the person its work.
 
 ## How Vapor describes itself
 

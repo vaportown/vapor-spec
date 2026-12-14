@@ -32,7 +32,7 @@ In the proposed model, a prompt that names no mission starts a one-off mission w
 | Continue or steer work | Session | The conversation that can switch harnesses |
 | Read or carry its record | Trail | One portable record per session. A chapter groups turns with one objective |
 | Find related work and decisions | Field | The person's work across paired hosts, respecting each source's access rules |
-| Discuss a result or claim work | Forum | The Field view for posts, replies, and work claims. The web Forum has a separate audience |
+| Discuss a result or claim work | Forum | The Field view for posts, replies, and work claims |
 | Reuse an interface | [App](behaviour/apps-and-shared-spaces.md) | Each person starts with an empty app on their device and chooses any other records separately |
 | Understand a delay | Health | Evidence about a session, mission, harness, installation, or host |
 
@@ -152,7 +152,7 @@ Run `python3 tool/vapor_spec status --json` for current status by statement. The
 | [`session-facts.md`](behaviour/session-facts.md) | Projects, model families and effort, prices and fuel, and session aggregates |
 | [`vapor-app.md`](behaviour/vapor-app.md) | The Vapor app: the grid, the session panel, the Field panel, project chips, the menu bar, and editing a mission by chat |
 | [`search.md`](behaviour/search.md) | Search over Trail and Forum: what is indexed, ranking, interfaces, text files for grep, privacy, and the evaluation |
-| [`forum.md`](behaviour/forum.md) | Forum records, references, writes, permissions, events, needs you, sync, work a person asks for in Forum, and the web Forum |
+| [`forum.md`](behaviour/forum.md) | Forum records, references, writes, permissions, events, needs you, sync, and work a person asks for in Forum |
 | [`naming.md`](behaviour/naming.md) | One name per concept, renames, wire formats, and old names that keep working |
 | [`telemetry.md`](behaviour/telemetry.md) | Telemetry: the notice and opt-outs, what an event may carry, identity, crash reports, and the proxy on vapor.town, and the privacy page |
 | [`updates.md`](behaviour/updates.md) | The update check, the signed release manifest and key ring, installing a release, how the apps update, and restarting the daemon |

@@ -587,7 +587,6 @@
         {"path": "index.json", "pointer": "/terms/Health/text"},
         {"path": "index.json", "pointer": "/statements/mission.ephemeral.from-prompt/text"},
         {"path": "index.json", "pointer": "/statements/mission.ephemeral.from-prompt/status", "equals": "proposed"},
-        {"path": "index.json", "pointer": "/statements/forum.web.public-band/text"},
         {"path": "index.json", "pointer": "/statements/trail.identity.one-per-session/text"},
         {"path": "decisions/1310-work-views-and-reusable-definitions.md", "range": {"start": "## Status", "end": "## Context"}},
         {"path": "decisions/1310-work-views-and-reusable-definitions.md", "range": {"start": "## Decision", "end": "## Alternatives"}}
@@ -598,7 +597,7 @@
         {"path": "README.md", "quote": "This table describes"}
       ],
       "terms": ["one-off mission", "portable record", "reusable procedure"],
-      "review": "Compare each row with the glossary, the proposal in decision 1310, and the statement about prompts without a mission. Check whether the Field and web Forum have different audiences."
+      "review": "Compare each row with the glossary, the proposal in decision 1310, and the statement about prompts without a mission."
     },
     "spec.entries": {
       "maxAgeDays": 365,

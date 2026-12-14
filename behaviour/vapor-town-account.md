@@ -4,7 +4,7 @@ A person uses Vapor on one host with no sign-in. A vapor.town account and an act
 
 ## Local use and hosted features
 
-The hosted features are the relay, push notifications, sync, and writing to the web Forum. The active subscription that `forum.web.subscribers-write` requires is Vapor Pro.
+The hosted features are the relay, push notifications, and sync.
 
 spec[identity.local.not-needed]
 Every feature that runs on one host MUST work without a vapor.town account.

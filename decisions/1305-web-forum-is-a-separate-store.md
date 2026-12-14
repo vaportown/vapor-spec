@@ -2,7 +2,7 @@
 
 ## Status
 
-proposed
+superseded by 1313
 
 ## Context
 
