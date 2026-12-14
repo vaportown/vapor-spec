@@ -78,6 +78,24 @@
         "ios-sim"
       ]
     },
+    "apps": {
+      "name": "Create and share apps",
+      "requested": [
+        "mac",
+        "mac-intel",
+        "linux-gnu",
+        "linux-musl",
+        "linux-arm",
+        "windows",
+        "windows-x64",
+        "windows-arm",
+        "ios",
+        "ios-sim",
+        "android",
+        "android-arm64",
+        "android-emu"
+      ]
+    },
     "browser": {
       "name": "Vapor Browser app",
       "requested": [
@@ -1280,6 +1298,136 @@
       "runner": "windows-2025",
       "steps": [
         "Read local host health with the Windows CLI"
+      ]
+    },
+    {
+      "id": "apps-mac",
+      "kind": "release",
+      "features": [
+        "apps",
+        "desktop"
+      ],
+      "platforms": [
+        "mac",
+        "mac-intel"
+      ],
+      "detail": "Choose Apps beside Missions or in the compact tab bar. The signed Mac app includes Apple silicon and Intel code. A shared design opens with an empty list.",
+      "repo": "vapor-mac",
+      "tag": "v0.14.34",
+      "assets": [
+        "Vapor-{version}-macos.zip",
+        "Vapor-{version}-macos.dmg",
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "id": "apps-terminal",
+      "kind": "release",
+      "features": [
+        "apps"
+      ],
+      "platforms": [
+        "mac",
+        "linux-gnu",
+        "linux-musl",
+        "linux-arm"
+      ],
+      "detail": "Run `vapor tui` in a local terminal and press `6` for Apps. Share a signed design, suggest edits, and apply updates while keeping your items private.",
+      "repo": "vapor",
+      "tag": "v0.7.28",
+      "assets": [
+        "vapor-{tag}-aarch64-apple-darwin.tar.gz",
+        "vapor-{tag}-x86_64-unknown-linux-gnu.tar.gz",
+        "vapor-{tag}-x86_64-unknown-linux-musl.tar.gz",
+        "vapor-{tag}-aarch64-unknown-linux-musl.tar.gz",
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "id": "apps-windows",
+      "kind": "runtime",
+      "features": [
+        "apps"
+      ],
+      "platforms": [
+        "windows-x64"
+      ],
+      "detail": "The Windows x86-64 runner passed 31 tests for private storage, signed files, and terminal actions. The job ran the tests without publishing a Windows installer.",
+      "repo": "vapor",
+      "sha": "d32eb3313210db291e7aa06ecf23dd717ac8b660",
+      "job": 151297685256,
+      "run": 49182221773,
+      "name": "windows / Shared Rust behaviors on Windows x86-64",
+      "runner": "windows-2025",
+      "steps": [
+        "Test Apps storage and signed file exchange on Windows"
+      ]
+    },
+    {
+      "id": "apps-android-build",
+      "kind": "compile",
+      "features": [
+        "apps",
+        "mobile"
+      ],
+      "platforms": [
+        "android-arm64"
+      ],
+      "detail": "The build packages the Apps preview as an ARM64 debug APK for Android 9 or later. The job builds the APK without installing it on a physical phone or publishing it to Google Play.",
+      "repo": "vapor",
+      "sha": "a6dd71e531960cff8cc0664f3902a8a0c956f375",
+      "job": 151279137352,
+      "run": 49176507462,
+      "name": "Compile the ARM64 surface and exercise its Kotlin API in an Android x86-64 app",
+      "runner": "ubuntu-24.04",
+      "steps": [
+        "Link the Android library, generate its Kotlin bindings and compile the consumer",
+        "Package the phone and emulator previews and the separate fixture"
+      ]
+    },
+    {
+      "id": "apps-android-emulator",
+      "kind": "emulator",
+      "features": [
+        "apps",
+        "mobile"
+      ],
+      "platforms": [
+        "android-emu"
+      ],
+      "detail": "The x86-64 emulator launched the Apps preview and found New app and Open app. A separate test app saved a private item and opened the signed design with an empty list.",
+      "repo": "vapor",
+      "sha": "a6dd71e531960cff8cc0664f3902a8a0c956f375",
+      "job": 151279137352,
+      "run": 49176507462,
+      "name": "Compile the ARM64 surface and exercise its Kotlin API in an Android x86-64 app",
+      "runner": "ubuntu-24.04",
+      "steps": [
+        "Link the emulator library and generate its own bindings",
+        "Package the phone and emulator previews and the separate fixture",
+        "Launch Apps and run the app-private session and SQLite fixture"
+      ]
+    },
+    {
+      "id": "apps-ios-simulator",
+      "kind": "simulator",
+      "features": [
+        "apps",
+        "mobile"
+      ],
+      "platforms": [
+        "ios-sim"
+      ],
+      "detail": "The iPhone simulator opened an empty library, created a reading list grouped by tag, added sample books, and previewed the design for sharing.",
+      "repo": "vapor-mac",
+      "sha": "2f43f8737598d573186dd57badeec4c58061ebd5",
+      "job": 151300974422,
+      "run": 49183169694,
+      "name": "iOS companion build",
+      "runner": "macos-26",
+      "steps": [
+        "Check iPhone setup, writing, and recovery on a disposable simulator",
+        "Save synthetic iPhone checkpoints"
       ]
     }
   ]
