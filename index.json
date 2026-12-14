@@ -1862,6 +1862,76 @@
       "version": 1,
       "was": []
     },
+    "compose.voice.on-device-only": {
+      "applies": [
+        "core",
+        "tui",
+        "ui",
+        "mac",
+        "ios"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/writings.md",
+      "hash": "sha256:83dad60ba584b6e57ec8308442c7c5623af367d689a5df9056a8e733f53fd521",
+      "line": 221,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2202-on-device-speech-input.md",
+      "status": "proposed",
+      "text": "Speech input MUST transcribe audio strictly on the device on every platform and MUST NOT stream microphone audio to Vapor servers or a third-party cloud recognition service.",
+      "version": 1,
+      "was": []
+    },
+    "compose.voice.permission-explicit": {
+      "applies": [
+        "tui",
+        "ui",
+        "mac",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/writings.md",
+      "hash": "sha256:ab3b8965bd6e292a648bf9af5e2c11b3a76090a9b060c1ff4778dc5055a5915e",
+      "line": 237,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2202-on-device-speech-input.md",
+      "status": "proposed",
+      "text": "Vapor MUST request microphone permission only after the person activates speech input, and denying permission or running without a local engine MUST preserve the draft and normal keyboard input.",
+      "version": 1,
+      "was": []
+    },
+    "compose.voice.privilege-separated": {
+      "applies": [
+        "core",
+        "tui",
+        "ui"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/writings.md",
+      "hash": "sha256:49b3fffd1ab2e9305ee56649d60e40f916c86aca7fa0a6834d03a1a7ad8314e1",
+      "line": 229,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2202-on-device-speech-input.md",
+      "status": "proposed",
+      "text": "Where Vapor runs a local speech-recognition model helper, the parent app or terminal MUST own microphone capture and pipe raw audio to a SHA-256-verified worker confined without network or host-filesystem access.",
+      "version": 1,
+      "was": []
+    },
     "connection.add.person-at-host": {
       "applies": [
         "core"
@@ -4352,6 +4422,29 @@
       "version": 1,
       "was": []
     },
+    "field.canvas.fallback-order": {
+      "applies": [
+        "ui",
+        "core",
+        "ios",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/fields.md",
+      "hash": "sha256:9b604ba9a335b5ef2e50d7852e2c73e41a83dddb4e97bbad8544c147f07f8ab8",
+      "line": 320,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0512-field-view-layout-modes-grid-and-canvas.md",
+      "status": "proposed",
+      "text": "Surfaces without a 2D canvas MUST draw a `canvas` Field view using one deterministic ordered list or inspector fallback computed by the shared app-core library and MUST state that spatial layout is shown as a list.",
+      "version": 1,
+      "was": []
+    },
     "field.cite.label": {
       "applies": [
         "core",
@@ -4557,7 +4650,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:1bc83091aff675beaffeab942f458db6695593607f4c88e05554d5475ba94c45",
-      "line": 402,
+      "line": 409,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1310-work-views-and-reusable-definitions.md",
@@ -4575,23 +4668,21 @@
         "tui"
       ],
       "critical": false,
-      "editorial": [
-        "sha256:f23f872bafa8951e9f8c62d9b4a87ecf7c0bb7d9857f9daaf7732034a55af60a"
-      ],
+      "editorial": [],
       "evidence": [
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:595c82ed9898d7a01e13faa19a8c3c8c7a16d4d8273e5a092d648da7825f2b89",
+      "hash": "sha256:66932ff9a86e845b685f0b26e3d8253712766b65f7fcc64a06f27e3a938c85cf",
       "line": 281,
       "note": [
-        "A grid with no overlap may rule out a Field view laid out as an infinite canvas, one of the layouts in `ui.compose.layouts`. The owner decides."
+        "Owner confirmed openness to infinite canvas layouts on 2026-12-13; Field views declare `grid` (default) or `canvas` (opt-in)."
       ],
       "replaced-by": null,
-      "source": "decisions/0507-fields-are-core-records-on-a-grid.md",
+      "source": "decisions/0512-field-view-layout-modes-grid-and-canvas.md",
       "status": "proposed",
-      "text": "Widgets in a Field view MUST NOT overlap.",
-      "version": 1,
+      "text": "Widgets in a Field view using the default `grid` layout mode MUST NOT overlap.",
+      "version": 2,
       "was": []
     },
     "field.kinds.held": {
@@ -4667,7 +4758,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:0f6b753b3dfb297b7a9264250e75ec6eb0f42d8f1b40cc06120b9bb6425abb94",
-      "line": 393,
+      "line": 400,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1309-attributed-observations-and-claims.md",
@@ -4687,7 +4778,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:376ba702d713deefef82824f6dfb592d154ef0ff0e51fad54f40dd65d1a2fa7c",
-      "line": 379,
+      "line": 386,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1309-attributed-observations-and-claims.md",
@@ -4707,7 +4798,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:39300a28ed6cef6b0e43248142e8c1f380da209ba354ab60c92eb0929d012aab",
-      "line": 386,
+      "line": 393,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1309-attributed-observations-and-claims.md",
@@ -4908,7 +4999,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:2c520befe2f4eb39e8713a3c504aa6ce870dfaa044468687f7e849712a4e9bfc",
-      "line": 346,
+      "line": 353,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -4928,7 +5019,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:79ced8acb94e05e6fecc0eab9ce47103efdf3d5886ca7e513c0c36b7e0679b23",
-      "line": 354,
+      "line": 361,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -4978,7 +5069,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:bdaef10c311793914d88db02443bedfd18befc2bc038e40a09b2019ed79c4067",
-      "line": 327,
+      "line": 334,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0507-fields-are-core-records-on-a-grid.md",
@@ -5003,7 +5094,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:058c0d121d19659e3a8dedcca1042a6fb3e221e3d04999665154930bf37c0153",
-      "line": 335,
+      "line": 342,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0507-fields-are-core-records-on-a-grid.md",
@@ -5027,7 +5118,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:b6994771f72a142960893a7a6524be15bef2f145f67d0081670f3c21224a1aae",
-      "line": 320,
+      "line": 327,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0507-fields-are-core-records-on-a-grid.md",
@@ -5050,16 +5141,16 @@
         "test"
       ],
       "file": "behaviour/fields.md",
-      "hash": "sha256:103d25b19558553129a1a38e31deba84cac04bd3a29cbe998be1d726b6c406a6",
+      "hash": "sha256:22a66440e2aee2f39b1f775d4596ba0edf68499f1f92e205202536e55b51c78d",
       "line": 312,
       "note": [
         "Proved by a property test that merges two hosts' edit histories in every order."
       ],
       "replaced-by": null,
-      "source": "decisions/0507-fields-are-core-records-on-a-grid.md",
+      "source": "decisions/0512-field-view-layout-modes-grid-and-canvas.md",
       "status": "proposed",
-      "text": "Two hosts that hold the same placement rows MUST draw the same layout, with no widgets overlapping.",
-      "version": 1,
+      "text": "Two hosts that hold the same placement rows MUST draw the same layout: with no widgets overlapping in `grid` mode, and at identical integer logical world coordinates and deterministic stacking order in `canvas` mode.",
+      "version": 2,
       "was": []
     },
     "field.tab.forum-pinned": {
@@ -5192,7 +5283,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:c012a74708c6ef88ded38767704438dc066f6c41b9325b64310589c369665cc4",
-      "line": 409,
+      "line": 416,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1310-work-views-and-reusable-definitions.md",
@@ -5249,6 +5340,28 @@
       "source": "owner 2026-12-07",
       "status": "accepted",
       "text": "A Field view MUST hold widgets of different rectangular sizes.",
+      "version": 1,
+      "was": []
+    },
+    "files.cache.eviction-not-deletion": {
+      "applies": [
+        "core",
+        "mac",
+        "ios"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/files.md",
+      "hash": "sha256:bcbc08949b12a9dfa4c6f1f12d802770c2e1a78560a4cb28bc8c2d32da75ee1a",
+      "line": 207,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2102-paired-preview-streaming-and-block-sync.md",
+      "status": "proposed",
+      "text": "Evicting cached bytes for an on-open file MUST leave the manifest record intact, MUST NOT move the file to trash, and MUST NOT evict an origin-only file, a pinned file, or an every-desktop file on a desktop host; uncommitted upload staging blocks MAY expire after their staging TTL before a file is admitted.",
       "version": 1,
       "was": []
     },
@@ -5585,6 +5698,50 @@
       "version": 1,
       "was": []
     },
+    "files.preview.no-library-copy": {
+      "applies": [
+        "ui",
+        "ios",
+        "mac"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/files.md",
+      "hash": "sha256:525b11802aad3fa064d5a3375b01bc4def6fb06d1140cc821ef10fb06ed27cd6",
+      "line": 184,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2102-paired-preview-streaming-and-block-sync.md",
+      "status": "proposed",
+      "text": "Opening a paired preview MUST NOT import the file into the viewer's file library or persist unencrypted media bytes to disk outside a bounded volatile playback buffer, and MUST keep lock-screen metadata neutral.",
+      "version": 1,
+      "was": []
+    },
+    "files.preview.range-encrypted": {
+      "applies": [
+        "core",
+        "ios",
+        "mac"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/files.md",
+      "hash": "sha256:996171d714daa1c89f1b996b798de55d51a8a23c5711a14f385a5f64a8688c56",
+      "line": 176,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2102-paired-preview-streaming-and-block-sync.md",
+      "status": "proposed",
+      "text": "Bytes served for a paired preview MUST be encrypted end to end in authenticated 256 KiB blocks bound to the preview reference and block index, and the host MUST recheck the pairing, session permission, reparse-point safety, and file revision on every range request without holding long-lived open file descriptors on workspace files.",
+      "version": 1,
+      "was": []
+    },
     "files.preview.read-only-sheet": {
       "applies": [
         "ui",
@@ -5606,6 +5763,29 @@
       "source": "owner 2026-12-10",
       "status": "accepted",
       "text": "A session MUST show a file reference as a chip with its name and type. Opening a supported file MUST show a read-only preview in a sheet.",
+      "version": 1,
+      "was": []
+    },
+    "files.preview.secret-held": {
+      "applies": [
+        "core",
+        "ui",
+        "ios",
+        "mac"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/files.md",
+      "hash": "sha256:3771667fa59de1fcfd0817228f6ea4e723862e8d978338cc7e37c3280f8225a4",
+      "line": 191,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2102-paired-preview-streaming-and-block-sync.md",
+      "status": "proposed",
+      "text": "Before serving a paired preview of a text file, the host MUST screen an immutable snapshot for secrets and MUST refuse to serve bytes for a file that matches, reporting only the hold reason.",
       "version": 1,
       "was": []
     },
@@ -5717,6 +5897,28 @@
       "version": 1,
       "was": []
     },
+    "files.sync.encrypted-blocks": {
+      "applies": [
+        "core",
+        "mac",
+        "ios"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/files.md",
+      "hash": "sha256:b7301bbfbb42cef221211262fc0a9d5b234cec717cb1135cf2c1d3b438f57bd7",
+      "line": 199,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2102-paired-preview-streaming-and-block-sync.md",
+      "status": "proposed",
+      "text": "When Vapor transfers file bytes between devices for sync or for an attachment larger than the inline capture limit, it MUST encrypt each 256 KiB block end to end with a per-file key sealed to the device group, authenticate block index and file identity in AAD, and verify every block and the whole-file digest before admitting the file.",
+      "version": 1,
+      "was": []
+    },
     "files.sync.only-vapor-files": {
       "applies": [
         "core",
@@ -5751,7 +5953,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:e39cc4bdd8536f855eed68e3bb2b5ddcce4f8e1ceca169fbab685fdd1b0ac7d0",
-      "line": 586,
+      "line": 611,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -5773,11 +5975,82 @@
       "file": "behaviour/forum.md",
       "hash": "sha256:d0d7c8c31f8c9b14d34c22da54ed822daee6333eedf8e6f8f67469e4bfaffd58",
       "line": 467,
-      "note": [],
+      "note": [
+        "Decision 1314 specifies the hardware-isolated key and registration model that satisfies this gate once implemented."
+      ],
       "replaced-by": null,
       "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
       "status": "proposed",
       "text": "Vapor MUST NOT start or steer work automatically from a work request until this spec states how the Vapor app's key is kept from agents.",
+      "version": 1,
+      "was": []
+    },
+    "forum.app-key.hardware-isolation": {
+      "applies": [
+        "core",
+        "forum",
+        "mac",
+        "ios"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:693a80e3bc74cb83340279ab7e0b0adc83ebf6f79bbed28156cff709e357d722",
+      "line": 476,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1314-app-signing-key-isolation-and-registration.md",
+      "status": "proposed",
+      "text": "A Vapor app's work-request signing key MUST be non-exportable and isolated from local agents by hardware and OS code-signing boundaries (Secure Enclave with Data Protection Keychain on Apple platforms, Windows Hello TPM on Windows, or a paired device, TPM2, or FIDO2 key on Linux); bare software keys MUST NOT authorize automatic work requests.",
+      "version": 1,
+      "was": []
+    },
+    "forum.app-key.presence-policy": {
+      "applies": [
+        "core",
+        "forum",
+        "mac",
+        "ios"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:8072b18d49821c1bf2dc411bd79245f45659fc9d843c22ec6066a871713033f4",
+      "line": 492,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1314-app-signing-key-isolation-and-registration.md",
+      "status": "proposed",
+      "text": "A work request that starts a new session MUST require fresh hardware user-presence verification by default, and a work request that steers an existing session MUST require an active timed hardware presence window and MUST NEVER widen grants, raise permission modes, or add host paths.",
+      "version": 1,
+      "was": []
+    },
+    "forum.app-key.registration-proof": {
+      "applies": [
+        "core",
+        "forum",
+        "mac",
+        "ios"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/forum.md",
+      "hash": "sha256:5cda86110e6f88dc405a231a276504ea4d88755aa9f6322bf056d1527e0cb7ea",
+      "line": 484,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1314-app-signing-key-isolation-and-registration.md",
+      "status": "proposed",
+      "text": "The daemon MUST NOT accept a work-request public key registration authenticated only by the local token file; registration MUST be verified by OS peer code-signing identity on the same host's Unix socket or through the signed device-group record.",
       "version": 1,
       "was": []
     },
@@ -6032,7 +6305,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:5fabf16d2f3198e11d01767f52bcb7b2ae9d952adc1b1634fe78201f348f4c36",
-      "line": 475,
+      "line": 500,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1304-forum-requests-by-control-and-signed-gesture.md",
@@ -6226,7 +6499,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:c9dc458443b48f3b6aaf756d7d44425a179e002e2d6e85b27c87078724b0e9c9",
-      "line": 602,
+      "line": 627,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -6952,7 +7225,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:86eb9671088b2fb818d113d75148411f8674e7c28d30a4c36cb3aa1450367ba8",
-      "line": 594,
+      "line": 619,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1805-mission-scoped-records.md",
@@ -7021,7 +7294,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:a4dbcec2087877282b626689c9403b55d0400a76d07f887ec36681a6828b3254",
-      "line": 556,
+      "line": 581,
       "note": [
         "Retired by decision 1313."
       ],
@@ -7045,7 +7318,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:cdc4c85aa67ddb72596b212c834110d4f2f4b50b0a687bf4f25dcd6110fd5390",
-      "line": 538,
+      "line": 563,
       "note": [
         "Retired by decision 1313."
       ],
@@ -7067,7 +7340,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:29c8b66f7611f12c5127d1f77e0f9df1bb702e89aed0c51e469e07984930c0d1",
-      "line": 511,
+      "line": 536,
       "note": [
         "Outside pages and forge references are not kinds of thing in a Field.",
         "Retired by decision 1313."
@@ -7091,7 +7364,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:1481624146d7f8a12f0dd38a0a486ee600570c6360c965e7feaf7fe3dd409412",
-      "line": 573,
+      "line": 598,
       "note": [
         "Retired by decision 1313."
       ],
@@ -7113,7 +7386,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:7ee2fc3cfa3e519ad94570364c8de0e0304fd5ba59fc42f8e0154af1f4e8b41d",
-      "line": 521,
+      "line": 546,
       "note": [
         "Retired by decision 1313."
       ],
@@ -7135,7 +7408,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:905c51cc43a06666bd2b756974d46449a5c609f6360fa7b959aa2d08d51efdd2",
-      "line": 547,
+      "line": 572,
       "note": [
         "Retired by decision 1313."
       ],
@@ -7159,7 +7432,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:a379c918c041b575ab2e49ac4c9d2f17b0c4134b01ce2c4579791d85aa4d7d37",
-      "line": 565,
+      "line": 590,
       "note": [
         "Retired by decision 1313."
       ],
@@ -7183,7 +7456,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:dff34b0efc6f30014a6427d770994229601fd1d48117223a7505bbf8be643878",
-      "line": 486,
+      "line": 511,
       "note": [
         "Retired by decision 1313."
       ],
@@ -7205,7 +7478,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:0f6547b8f1669cc89ad73572d35f20ae98810930944c24e6110d57af8c211f09",
-      "line": 494,
+      "line": 519,
       "note": [
         "Retired by decision 1313."
       ],
@@ -7229,7 +7502,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:d82e9d53d7d840fc6bd7cfad654b13c73bd897c4bfef7e30609359acf0bac9b6",
-      "line": 529,
+      "line": 554,
       "note": [
         "Retired by decision 1313."
       ],
@@ -7251,7 +7524,7 @@
       ],
       "file": "behaviour/forum.md",
       "hash": "sha256:9b794bcc382da710164b7bc35af4f70bc37c86413871623ddbe117a91132622d",
-      "line": 503,
+      "line": 528,
       "note": [
         "Retired by decision 1313."
       ],
@@ -9692,7 +9965,7 @@
       ],
       "file": "behaviour/mission-actors.md",
       "hash": "sha256:41cfaa9a10a84ca0f0c064bb6f90cc033dcd3405ed9fc07ab2b0dc34a3d94a7c",
-      "line": 400,
+      "line": 418,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1806-one-rule-for-each-limit.md",
@@ -10802,6 +11075,26 @@
       "version": 2,
       "was": []
     },
+    "mission.decision.one-way-projection": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/mission-actors.md",
+      "hash": "sha256:a09dc90c0c742932efc6fe14ecd293c867ed4e5ec8372839226ae93c46c9377f",
+      "line": 402,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1510-decision-notification-bridge-and-kernel-cutover.md",
+      "status": "proposed",
+      "text": "For kernel-owned decisions, the kernel decision table MUST be the sole state authority, MUST write its notification projection row inside the same SQLite transaction, and MUST route notification-route answers and snoozes through the kernel's first-wins update transaction rather than mutating projection rows independently.",
+      "version": 1,
+      "was": []
+    },
     "mission.domain.prompt-into": {
       "applies": [
         "core",
@@ -11603,6 +11896,26 @@
       "source": "owner 2026-12-09",
       "status": "accepted",
       "text": "Turning a session into a mission MUST keep the session's mission, ids, trail, journal, and running harness, and MUST NOT start or copy anything.",
+      "version": 1,
+      "was": []
+    },
+    "mission.kernel.cutover-gates": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/mission-actors.md",
+      "hash": "sha256:162d52c9ef13cd0fb2af5be3a58a16090edd3ba4c02e79554fe175d4fde96a42",
+      "line": 410,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1510-decision-notification-bridge-and-kernel-cutover.md",
+      "status": "proposed",
+      "text": "The mission actor kernel MUST NOT become the default runtime until store-backed crash-recovery simulation against real SQLite, dual-route decision answer parity, and shadow-to-on soak checks all pass.",
       "version": 1,
       "was": []
     },
@@ -16748,7 +17061,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:8b00676f0df84b1994e0bd3985ff65818f581cd2f9a28f42dea398fb45a75711",
-      "line": 205,
+      "line": 221,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -16848,7 +17161,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:91ef63183d067d89019190ffe48de6404b78cb2eb98c4469a5bc955dd19834f9",
-      "line": 226,
+      "line": 242,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -16888,7 +17201,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:9dc3d03b0748cd1f47a70f60ee35e75679b356937eae390ee6350d21f17dfd94",
-      "line": 212,
+      "line": 228,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -16948,7 +17261,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:ef00fa05901171ff5709dbb36356e6877895ed1d7c4ca3fb9dd6b8bd9ab041f8",
-      "line": 187,
+      "line": 203,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1704-one-confined-worker-per-mission.md",
@@ -17137,6 +17450,27 @@
       "version": 1,
       "was": []
     },
+    "program.realm.no-bigint-or-eval": {
+      "applies": [
+        "core",
+        "plugins"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/programs.md",
+      "hash": "sha256:611b182b5cbedb7e40b5e05f957f6b7d837fa5f6e3236420e911b4bb822db3f1",
+      "line": 195,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1708-compute-only-worker-confinement.md",
+      "status": "proposed",
+      "text": "Vapor MUST remove BigInt, eval, and dynamic Function construction from its QuickJS execution realms in addition to static save-time rejection so neither mission programs nor lens scripts can bypass deterministic metering at runtime.",
+      "version": 1,
+      "was": []
+    },
     "program.replay": {
       "applies": [
         "core"
@@ -17148,7 +17482,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:51c00e8857965ade11dd6c253238c0b5dc30226246ec1bb507c54971176b21fd",
-      "line": 219,
+      "line": 235,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -17188,7 +17522,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:5f71cfb9f7a9b4324036d841a967065f5f6e33c9a99e72ef28aa572fc5d05a43",
-      "line": 233,
+      "line": 249,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -17228,7 +17562,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:e80f5680f1a0245f5e5c11ca52205b44cc7972b41215179f74c26c44fc254a8b",
-      "line": 198,
+      "line": 214,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -17274,6 +17608,26 @@
       "source": "decisions/1704-one-confined-worker-per-mission.md",
       "status": "proposed",
       "text": "Vapor MUST say that programs are unavailable on Windows and on Linux kernels older than 6.2.",
+      "version": 1,
+      "was": []
+    },
+    "program.worker.compute-only-verified": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/programs.md",
+      "hash": "sha256:e3040ff68ffcd3ede96c5d0c886d1cc4fb4e3f6cecfb3ba40c56cbb74bbefbf6",
+      "line": 187,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1708-compute-only-worker-confinement.md",
+      "status": "proposed",
+      "text": "A compute-only program worker MUST deny all post-startup filesystem reads and writes, all network sockets, and all process spawning, and the parent daemon MUST verify that confinement from outside the worker and pass a forbidden-operation startup probe before sending the first input.",
       "version": 1,
       "was": []
     },
@@ -30921,7 +31275,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:4782ea5dc7f5c5a7a4e7ffd4d30c65ce34f95cb7042c46cdb98ee122e0dd2d00",
-      "line": 416,
+      "line": 423,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1310-work-views-and-reusable-definitions.md",
@@ -30947,7 +31301,7 @@
       ],
       "file": "behaviour/fields.md",
       "hash": "sha256:2f525ddba010ef493eaeda25778ec3ffd2b211ff8fac495f49e39e7c92ee38f4",
-      "line": 423,
+      "line": 430,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1310-work-views-and-reusable-definitions.md",

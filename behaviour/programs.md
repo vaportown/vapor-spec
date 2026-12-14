@@ -184,6 +184,22 @@ Each release MUST pass a corpus of hostile programs under the shipped confinemen
 - applies: core
 - evidence: test
 
+spec[program.worker.compute-only-verified]
+A compute-only program worker MUST deny all post-startup filesystem reads and writes, all network sockets, and all process spawning, and the parent daemon MUST verify that confinement from outside the worker and pass a forbidden-operation startup probe before sending the first input.
+- status: proposed
+- source: decisions/1708-compute-only-worker-confinement.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[program.realm.no-bigint-or-eval]
+Vapor MUST remove BigInt, eval, and dynamic Function construction from its QuickJS execution realms in addition to static save-time rejection so neither mission programs nor lens scripts can bypass deterministic metering at runtime.
+- status: proposed
+- source: decisions/1708-compute-only-worker-confinement.md
+- applies: core, plugins
+- evidence: test
+- critical: yes
+
 spec[program.honest-limit]
 Vapor's public text MUST say that a program's limits do not cover flaws in the program engine itself; that the operating system's confinement of the worker process is the boundary, so a flaw could let a program take over its worker and make its own mission issue any command that mission's grants allow, but not reach another mission or read files itself; that those commands include starting and prompting the mission's sessions, which have files, network, and credentials, so the mission's grants and the Decision stages, not the engine, bound what a taken-over program can cause; that running each step twice does not detect a worker that was taken over; and that a program's purity is enforced only by that confinement, so where the confined worker does not exist no program runs.
 - status: proposed
