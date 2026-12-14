@@ -36,14 +36,31 @@ Device-group records MUST accept hybrid X-Wing (`X25519` + `ML-KEM-768`, 1,216-b
 - evidence: test
 - critical: yes
 
+spec[crypto.sync.column-sealed]
+Personal synced columns carrying personal or session content MUST be encrypted end to end with `AES-256-GCM` under keys derived via `HKDF-SHA-256` from the device group's X-Wing epoch key, binding associated data to `(group_id, key_epoch, namespace, table_name, pk, col_name, col_hlc, sorted_blob_refs)` rather than mutable outer row clocks or fences. Devices MUST persist sealed ciphertext in the local outbox before the first push so retries across append-only and mutable tables remain byte-identical.
+- status: proposed
+- source: decisions/1404-end-to-end-sealed-personal-sync.md
+- applies: core, mac, ios, web
+- evidence: test
+- critical: yes
+
+spec[crypto.sync.opaque-keys-and-blobs]
+Synced rows MUST NOT place file paths, URLs, or repository names in plaintext primary keys, and rows referencing encrypted remote objects MUST list their ciphertext `SHA-256` digests in an outer `blob_refs` field authenticated inside the column's associated data so relay garbage collection preserves live encrypted objects.
+- status: proposed
+- source: decisions/1404-end-to-end-sealed-personal-sync.md
+- applies: core, mac, ios, web
+- evidence: test
+- critical: yes
+
 ## Algorithm-agile signing
 
-spec[crypto.update.signature-agility]
-Release manifests verified by `vapor-update` MUST support algorithm-tagged public keys and multi-signature verification so releases can pair classical Ed25519 with post-quantum ML-DSA-65 without breaking wire compatibility.
+spec[crypto.update.signature-agility+2]
+Release manifests verified by `vapor-update` MUST use algorithm-tagged public keys grouped into `required` and staged `optional` algorithm families, require one valid signature from every `required` family, ignore unrecognized `<alg>:` signature lines within a fixed line cap, and retroactively co-sign all non-EOL rollback target manifests before promoting a post-quantum family such as ML-DSA-65 to `required`.
 - status: accepted
 - source: decisions/1403-post-quantum-transport-and-sealing.md
 - applies: core
 - evidence: test
+- critical: yes
 
 spec[crypto.registry.signature-agility]
 Plugin bundles verified by the registry publisher and native clients MUST accept algorithm-tagged post-quantum co-signatures alongside Ed25519 without rejecting valid v1 bundles during transition.

@@ -36,7 +36,7 @@ The fixture groups three separate messages under `release`, `proposal`, and `upd
 | `vapor-app-release-v1` | `format`, `publisher`, `definition`, `reusable`, `digest`, `signature` |
 | `vapor-app-proposal-v1` | `format`, `contributor`, `base`, `edits`, `digest`, `signature` |
 
-The signing input is the object ending before the `digest` and `signature` keys, with its closing brace. Compute SHA-256 and sign the same bytes with Ed25519. Encode the public key, digest, and signature as 64, 64, and 128 lowercase hexadecimal digits, respectively.
+The signing input is the object ending before the `digest` and `signature` keys, with its closing brace. Compute SHA-256 as 64 lowercase hexadecimal digits, and tag public keys and signatures with their algorithm (`ed25519:` followed by 64 and 128 lowercase hexadecimal digits, respectively, or `mldsa65:` for ML-DSA-65). Reject untagged keys and signatures.
 
 The boolean `reusable` permits choosing the release in another collection. The proposal's `base` contains `publisher`, `id`, `version`, and `digest` in that order. Its `edits` select from `name`, `itemLabel`, `layout`, and `fields` in that order and must change the named base. Publication requires a separate signature from the publisher.
 

@@ -64,6 +64,14 @@ Vapor MUST screen a text file for secrets before sealing it, and MUST keep a fil
 - evidence: test
 - critical: yes
 
+spec[files.agents.scoped-access]
+A caller presenting a session token MUST be able to read, attach, or trash only Vapor files that the session created or that were explicitly granted or delivered to that session, and MUST NOT access secret-held files, global object-store paths, or cross-session trash.
+- status: proposed
+- source: decisions/2100-local-files-and-trash.md
+- applies: core
+- evidence: test
+- critical: yes
+
 spec[files.size.cap]
 Vapor MUST refuse to import a file over the person's size cap and MUST say the file's size and the cap.
 - status: proposed
@@ -196,11 +204,11 @@ Before serving a paired preview of a text file, the host MUST screen an immutabl
 - evidence: test
 - critical: yes
 
-spec[files.sync.encrypted-blocks]
-When Vapor transfers file bytes between devices for sync or for an attachment larger than the inline capture limit, it MUST encrypt each 256 KiB block end to end with a per-file key sealed to the device group, authenticate block index and file identity in AAD, and verify every block and the whole-file digest before admitting the file.
+spec[files.sync.encrypted-blocks+2]
+When Vapor transfers file bytes between devices for sync or for an attachment larger than the inline capture limit, it MUST encrypt blocks end to end at the file's recorded block size (1 MiB by default) using a parameterized `AES-256-GCM` sealer with a per-file key sealed to the device group, authenticating file identity, block size, and block index in associated data, and MUST address remote sync and staging blocks strictly by ciphertext `SHA-256`. Receiving devices MUST treat origin-minted file and block manifest identifiers as logical IDs without recomputing them from a host-local key, verifying every block's authentication tag and the whole-file plaintext `SHA-256` before admitting the file.
 - status: proposed
 - source: decisions/2102-paired-preview-streaming-and-block-sync.md
-- applies: core, mac, ios
+- applies: core, mac, ios, web
 - evidence: test
 - critical: yes
 

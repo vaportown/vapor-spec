@@ -60,7 +60,16 @@ def definition(raw):
 
 
 def verify(message):
-    key = message.get("publisher") or message["contributor"]
+    tagged_key = message.get("publisher") or message["contributor"]
+    tagged_sig = message["signature"]
+    if not (isinstance(tagged_key, str) and isinstance(tagged_sig, str)):
+        return False
+    key_alg, sep1, key = tagged_key.partition(":")
+    sig_alg, sep2, sig = tagged_sig.partition(":")
+    if not (sep1 and sep2 and key_alg == sig_alg == "ed25519"
+            and re.fullmatch("[0-9a-f]{64}", key)
+            and re.fullmatch("[0-9a-f]{128}", sig)):
+        return False
     body = {k: v for k, v in message.items() if k not in ("digest", "signature")}
     data = compact(body)
     if sha256(data).hexdigest() != message["digest"]:
@@ -73,7 +82,7 @@ def verify(message):
                           {key:jwk, format:'jwk'}, Buffer.from(signature, 'hex'));
         process.stdout.write(String(ok));
     """
-    return subprocess.check_output(["node", "-e", script, key, message["signature"]], input=data) == b"true"
+    return subprocess.check_output(["node", "-e", script, key, sig], input=data) == b"true"
 
 
 def accept_edit(release, proposal):
@@ -156,6 +165,8 @@ class SharedSpaces(unittest.TestCase):
                 self.assertTrue(verify(message))
         self.assertFalse(verify(dict(self.release, reusable=False)))
         self.assertFalse(verify(dict(self.proposal, signature=self.release["signature"])))
+        self.assertFalse(verify(dict(self.release, signature=self.release["signature"].removeprefix("ed25519:"))))
+        self.assertFalse(verify(dict(self.release, publisher=self.release["publisher"].removeprefix("ed25519:"))))
         # Check the literal bytes and the decoded values, including escaped strings.
         private = self.cases["personal"] + [self.cases["shared"]["original"], self.cases["shared"]["starter"]]
         for marker in strings(private):

@@ -59,15 +59,16 @@ A Vapor program MUST NOT install an artifact whose digest differs from the one t
 - evidence: test
 - critical: yes
 
-spec[key-ring.any-key]
-A Vapor program MUST accept a release manifest signed by any one key in its key ring.
+spec[key-ring.any-key+2]
+A Vapor program's key ring MUST group public keys by algorithm family as `required` or staged `optional`, require at least one valid signature from every `required` family on a release manifest, and ignore unrecognized `<alg>:` signature lines up to a fixed line cap while rejecting signature files past that cap.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
 - applies: core
 - evidence: test
+- critical: yes
 
-spec[key-ring.rotation]
-A new signing key MUST ship in the key ring of a release before any release manifest is signed with it, and a key MUST stay in the key ring until every supported release carries its successor.
+spec[key-ring.rotation+2]
+A new signing key MUST ship in the key ring of a release before any release manifest is signed with it, a key MUST stay in the key ring until every supported release carries its successor, and a staged `optional` post-quantum algorithm family MUST NOT be promoted to `required` until every non-EOL rollback target manifest has been retroactively co-signed with that family.
 - status: proposed
 - source: decisions/1401-signed-releases-and-idle-restarts.md
 - applies: core

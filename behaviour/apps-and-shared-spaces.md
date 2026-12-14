@@ -40,8 +40,8 @@ Before sharing an app, the person MUST be able to review the exact definition an
 
 ## Collaborate on a revision
 
-spec[app.revision.signed]
-A release MUST bind the publisher, app identifier, version, definition, and reuse terms under a verifiable signature. A reader MUST reject a different release claiming the same publisher, identifier, and version.
+spec[app.revision.signed+2]
+A release MUST bind the publisher, app identifier, version, definition, and reuse terms under an algorithm-tagged public key and signature (`ed25519:...` or `mldsa65:...`), and a proposed edit MUST likewise carry algorithm-tagged contributor keys and signatures. A reader MUST reject untagged keys or signatures and MUST reject a different release claiming the same publisher, identifier, and version.
 - status: proposed
 - source: decisions/1311-apps-and-shared-spaces.md
 - applies: core, tui, mac, ios, web
@@ -85,6 +85,22 @@ Each read or write MUST check the caller's current membership and permission in 
 - status: proposed
 - source: decisions/1311-apps-and-shared-spaces.md
 - applies: core, web
+- evidence: test
+- critical: yes
+
+spec[shared-space.crypto.epoch-chain]
+Shared-space content MUST be sealed end to end under a per-space X-Wing epoch key chain in which `space_epoch_k` wraps `space_epoch_{k-1}` for current members and rotates to a fresh epoch key whenever a member is removed, while the server MUST enforce current membership ACLs on every read and write and clients MUST wipe their local cache for a shared space upon membership revocation.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, mac, ios, web
+- evidence: test
+- critical: yes
+
+spec[shared-space.agents.isolated]
+Shared-space records MUST live outside personal Forum tables, MUST NOT enter the personal search index or the on-disk text tree, and MUST NOT be readable by agent sessions without an explicit per-space grant and untrusted-text wrapping.
+- status: proposed
+- source: decisions/1311-apps-and-shared-spaces.md
+- applies: core, forum, tui, mac, ios
 - evidence: test
 - critical: yes
 

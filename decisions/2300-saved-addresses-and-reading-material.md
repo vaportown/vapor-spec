@@ -12,7 +12,7 @@ The same paper or video can have several addresses. A prompt can also contain a 
 
 Use the same web address parser for finding a candidate, comparing item keys, and checking a destination before fetching. Compare ordinary addresses after removing tracking fields. Keep meaningful query fields in their original order. Preserve a fragment that routes to an application's page. Use a provider's work id when the saved address itself identifies the work on its provider.
 
-Apply capture rules to the original address and the place where it appeared. Consider only text written by the person. Check for code, logs, private destinations, account links, access keys, actions, and forge objects before offering a candidate. Count each item once per writing. When a writing contains more than five candidates, show the count and let the person choose.
+Apply capture rules to the original address and the place where it appeared. Consider only sent prompts and saved notes written by the person; never auto-capture links from unsent drafts (`library.capture.prompt-links+2`). Each captured item inherits `min(visibility, mission_scope)` from the source prompt or note so mission-scoped or agent-hidden writings never widen visibility through capture. Check for code, logs, private destinations, account links, access keys, actions, and forge objects before offering a candidate. Count each item once per writing. When a writing contains more than five candidates, show the count and let the person choose.
 
 Keep the saved address as the item's identity across redirects. Treat a page's claims about other addresses as untrusted metadata. An identity match by itself grants no permission to fetch a URL, share a record, or change someone else's item.
 

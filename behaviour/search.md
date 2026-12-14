@@ -4,8 +4,8 @@ Vapor keeps one local search index over sessions, turns, and Forum posts, and a 
 
 ## What is indexed
 
-spec[search.index.derived]
-The search index MUST hold only data derived from trails, their summaries and facts, and Forum records, and Vapor MUST be able to delete and rebuild it without losing anything else.
+spec[search.index.derived+2]
+The search index (`search.db`) MUST hold only data derived from trails, their summaries and facts, personal Forum records, `note` writings, and `library` chunks, keeping composer prompt history isolated in `prompt-history/search.db`, and Vapor MUST be able to delete and rebuild either derived index without losing anything else.
 - status: proposed
 - source: decisions/1200-search-derived-index.md
 - applies: core
@@ -33,12 +33,20 @@ Every search document id MUST name its origin host, and the same row MUST have t
 - applies: core
 - evidence: test
 
-spec[search.document.kinds]
-A search result MUST name a session, a turn, a post, or a piece of kept content by its reference, and MUST NOT name a relation, a space, or a forge item as a result of its own.
+spec[search.document.kinds+2]
+A search result from `search.db` MUST name a session, a turn, a personal Forum post, a `note` writing, a `library` chunk, or a piece of kept content by its reference, and MUST NOT name a draft, a shared-space record, a relation, a space, or a forge item as a result of its own.
 - status: proposed
 - source: decisions/1201-search-three-document-kinds.md
 - applies: core
 - evidence: test
+
+spec[search.memory.excluded]
+Field `observation` and `claim` records MUST NOT be indexed in `search.db` or returned by general search queries, and MUST instead be served through a dedicated `field.memory.search` operation that rechecks project, scope, historical cutoff, and full witness lineage on every read.
+- status: proposed
+- source: decisions/1201-search-three-document-kinds.md
+- applies: core
+- evidence: test
+- critical: yes
 
 spec[search.document.turn-facts]
 A turn's search document MUST carry the project, the project-relative paths, the forge references, the links, the model family, the host, and the error signatures that the turn's facts name.

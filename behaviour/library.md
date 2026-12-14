@@ -32,12 +32,13 @@ Until the person keeps an agent’s item, the save MUST NOT create any alias, me
 - evidence: test
 - critical: yes
 
-spec[library.capture.prompt-links]
-When automatic saving is enabled, Vapor MUST save eligible links in a prompt the person wrote. The person MUST be able to turn automatic saving off.
+spec[library.capture.prompt-links+2]
+When automatic saving is enabled, Vapor MUST capture eligible links only from sent prompts and saved notes written by the person, MUST NOT capture links from unsent drafts, and MUST assign each captured item the narrower visibility and mission scope (`min(visibility, mission_scope)`) of its source; the person MUST be able to turn automatic saving off.
 - status: accepted
-- source: owner 2026-12-08
+- source: owner 2026-12-13
 - applies: core, mac, ios, tui
 - evidence: test
+- critical: yes
 
 spec[library.capture.persons-writing-only]
 Automatic capture MUST consider only prompts and notes written by the person. A prompt injected by a mission, trigger, another session, or an unattributed command MUST stay out of automatic capture.

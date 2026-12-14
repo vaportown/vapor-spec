@@ -1,10 +1,10 @@
 # The vapor.town account and Vapor Pro
 
-A person uses Vapor on one host with no sign-in. A vapor.town account and an active Vapor Pro plan turn on the features that run on vapor.town: the relay, push notifications, and sync. vapor.town alone decides whether Vapor Pro is active. Decision 1402 explains each choice.
+A person uses Vapor on one host with no sign-in. A vapor.town account and an active Vapor Pro plan turn on the features that run on vapor.town: the relay, push notifications, personal sync, and creating or hosting a shared space (while an invited member with a free vapor.town account may participate in a shared space hosted by an active Vapor Pro subscriber). vapor.town alone decides whether Vapor Pro is active. Decision 1402 explains each choice.
 
 ## Local use and hosted features
 
-The hosted features are the relay, push notifications, and sync.
+The hosted features are the relay, push notifications, personal sync, and shared spaces.
 
 spec[identity.local.not-needed]
 Every feature that runs on one host MUST work without a vapor.town account.
@@ -15,10 +15,10 @@ Every feature that runs on one host MUST work without a vapor.town account.
 - evidence: test
 - critical: yes
 
-spec[vapor-pro.hosted.required]
-The relay, push notifications, and sync MUST serve a device only while its vapor.town account has an active Vapor Pro plan.
+spec[vapor-pro.hosted.required+2]
+Creating or hosting a shared space, the relay, push notifications, and personal sync MUST require an active Vapor Pro plan on the caller's vapor.town account, except that an invited member with a free vapor.town account MAY read and post inside a shared space hosted by an active Vapor Pro subscriber. All storage, bandwidth, and push quota for that shared space MUST meter strictly against the hosting subscriber's Vapor Pro plan, and writes to the space MUST freeze if that plan lapses past the 7-day grace period.
 - status: accepted
-- source: owner 2026-12-09
+- source: owner 2026-12-13
 - applies: web
 - evidence: test
 - critical: yes

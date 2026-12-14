@@ -96,3 +96,15 @@ Session records and session facet rows that an older build queued readable MUST 
 - source: decisions/1612-session-facets-leave-by-an-allow-list.md
 - applies: core
 - evidence: test
+
+## End-to-end sealed companion fields
+
+Decision 1404 adds end-to-end device-group sealing for personal sync without altering the outer fields read by released v1 apps.
+
+spec[sync.sealed.companion-cutover]
+End-to-end sealed session fields and facets MUST travel in a companion `_sealed` column or a versioned synced table while leaving outer v1 session fields in their blanked, neutral-title form for released apps, and plaintext v1 Forum dual-writes MUST stop only after every active device in the device group advertises `sealed-sync-v1`.
+- status: proposed
+- source: decisions/1404-end-to-end-sealed-personal-sync.md
+- applies: core, mac, ios, web
+- evidence: test
+- critical: yes

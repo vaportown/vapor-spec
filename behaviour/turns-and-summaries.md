@@ -670,10 +670,10 @@ Deleting a trail's content MUST also delete its summaries, extracted items, and 
 - applies: trail, core
 - evidence: test
 
-spec[digest.sealed]
-Summary, ask line, item, and title text MUST leave the host only sealed for the person's own devices, unless the person has turned on trail content relay.
+spec[digest.sealed+2]
+Summary, ask line, item, and title text persisted through sync MUST leave the host only sealed end to end for the person's device group, regardless of whether trail content relay is turned on; trail content relay MAY stream session content over transient device-to-device TLS connections and MUST NOT store unsealed digest text in relay sync tables.
 - status: proposed
-- source: decisions/0911-digests-stored-by-default.md
+- source: decisions/1404-end-to-end-sealed-personal-sync.md
 - applies: core, web
 - evidence: test
 - critical: yes
