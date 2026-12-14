@@ -21,7 +21,7 @@ compare() {
 expect_failure() {
   local expected=$1 status=0
   shift
-  cumulus spec "$@" > "$work/report" || status=$?
+  cumulus spec "$@" > "$work/report" 2>&1 || status=$?
   if [[ $status != "$expected" ]]; then
     cat "$work/report" >&2
     printf 'Expected exit %s for cumulus spec %s, got %s\n' "$expected" "$*" "$status" >&2
@@ -31,9 +31,12 @@ expect_failure() {
 
 compare build --check
 compare check
+expect_failure 2 check --verify-pin "$root"
+compare terms
 compare platforms --check
 compare platforms --table --platform windows-x64
 compare platforms --feature mobile
+expect_failure 2 platforms --table --check
 compare show trail.identity.one-per-session
 compare find plan note
 compare status --proposed
@@ -49,8 +52,14 @@ printf '%s\n' '{"components":["core"]}' > .spec/repo.json
 printf '%s\n' 'spec[ref trail.identity.one-per-session]' 'account' > example.md
 git add -- example.md
 cumulus spec ledger --init
+cumulus spec ledger --tighten > /dev/null
+expect_failure 2 ledger --init --tighten
 cumulus spec check --verify-pin "$root" > /dev/null
 compare check --json
+compare check --all
+cumulus spec check --summary --json > "$work/summary"
+grep -Fq '"reportCounts":' "$work/summary"
+expect_failure 2 check --all --summary
 compare uses account --lines
 compare rollup --spec-root "$root" --critical --json .
 

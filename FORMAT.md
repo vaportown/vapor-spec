@@ -1,6 +1,6 @@
 # File format
 
-The `vapor-spec` tool reads Markdown entries and JSON configuration. A malformed entry or duplicate ID produces a diagnostic with a file, line, and suggested fix.
+`cumulus spec` reads Markdown entries and JSON configuration. A malformed entry or duplicate ID produces a diagnostic with a file, line, and suggested fix.
 
 ## Files in this repository
 
@@ -10,8 +10,8 @@ The `vapor-spec` tool reads Markdown entries and JSON configuration. A malformed
 | `behaviour/*.md` | Statements: one entry per required behaviour |
 | `decisions/NNNN-slug.md` | Decision records: why a statement or term reads as it does |
 | `components.json` | Components and the repositories that implement them |
-| `index.json` | Built from the files above by `vapor-spec build`. Committed |
-| `platforms.json` | Features, targets, and evidence for `vapor-spec platforms` |
+| `index.json` | Built from the files above by `cumulus spec build`. Committed |
+| `platforms.json` | Features, targets, and evidence for `cumulus spec platforms` |
 | `platforms.lock.json` | SHA-256 fingerprints of verified immutable records in `platforms.json` |
 
 ## Files in a product repository
@@ -160,21 +160,29 @@ For the configuration above, assume a test cites `spec[verify ui.navigation.comp
 
 ## Commands
 
+[Install Cumulus](README.md#look-up-a-term-or-a-statement) 0.15 or later to run these commands. Add `--json` to any command for machine-readable output.
+
+The [pinned Python checker](README.md#run-the-pinned-python-checker) uses the product’s locked revision.
+
+If a Python diagnostic suggests `vapor-spec find` for a missing ID, use `cumulus spec find` with words from the rule.
+
 | Command | Run in | Does |
 | --- | --- | --- |
-| `vapor-spec build [--check] [--editorial]` | This repository | Writes `index.json`. With `--check`, compares the file with a fresh build and reports totals on success without writing it |
-| `vapor-spec check [--diff-base REF] [--all] [--json]` | Either | Checks entries and the index here. In a product repository, runs the checks below. `--all` expands grouped text. `--json` emits a single object |
-| `vapor-spec terms` | Either | Lists terms with their retired names and refused synonyms |
-| `vapor-spec show ID_OR_TERM` | Either | Prints a term or statement. Resolves retired names and former IDs |
-| `vapor-spec find WORDS` | Either | Returns terms and statements matching all search words, ignoring case |
-| `vapor-spec status [--proposed] [--json]` | Either | Lists statements and their components here. In products, lists local states and verification locations. `--proposed` selects proposed terms and statements |
-| `vapor-spec sync INDEX_JSON --commit SHA` | Product root | Copies the index into `.spec/` and writes the lock without looking up the commit |
-| `vapor-spec platforms [--table \| --check] [--feature ID] [--platform ID]` | This repository | Prints the inventory as a Markdown table by default. `--check` validates the inventory and prints totals |
-| `vapor-spec uses [NAME] [--lines]` | Product repository | Lists counted uses by file, largest count first. `--lines` prints the location and identifier for each use |
-| `vapor-spec ledger --init` or `--tighten` | Product repository | Records missing names or lowers recorded counts. Both modes add verified statements in scope |
-| `vapor-spec rollup [--spec-root DIR] [--critical] [--accepted] [--component COMP] [--require-verified] [--json] REPO [REPO ...]` | Either | Aggregates statement coverage, pin alignment, and critical verification across product repositories. `--require-verified` exits 1 when a declared component in scope is unverified |
+| `cumulus spec build [--check] [--editorial]` | This repository | Writes `index.json`. With `--check`, compares the file with a fresh build and reports totals on success without writing it |
+| `cumulus spec check [--diff-base REF] [--verify-pin DIR] [--all \| --summary]` | Either | Checks entries and the index here. In a product repository, runs the checks below. Only products accept `--verify-pin` |
+| `cumulus spec terms` | Either | Lists terms with their retired names and refused synonyms |
+| `cumulus spec show ID_OR_TERM` | Either | Prints a term or statement. Resolves retired names and former IDs |
+| `cumulus spec find WORDS...` | Either | Returns terms and statements matching all search words, ignoring case |
+| `cumulus spec status [--proposed]` | Either | Lists statements and their components here. In products, lists local states and verification locations. `--proposed` selects proposed terms and statements |
+| `cumulus spec sync INDEX_JSON --commit SHA` | Product root | Copies the index into `.spec/` and writes the lock without looking up the commit |
+| `cumulus spec platforms [--table \| --check] [--feature ID] [--platform ID]` | This repository | Prints the inventory as a Markdown table by default. `--check` validates the inventory and prints totals |
+| `cumulus spec uses [NAME] [--lines]` | Product repository | Lists counted uses by file, largest count first. `--lines` prints the location and identifier for each use |
+| `cumulus spec ledger (--init \| --tighten)` | Product repository | Records missing names or lowers recorded counts. Both modes add verified statements in scope |
+| `cumulus spec rollup [--spec-root DIR] [--critical] [--accepted] [--component NAME] [--require-verified] REPO [REPO ...]` | Either | Aggregates statement coverage and pin alignment across product repositories. In Git worktrees, only tracked files contribute markers. `--require-verified` exits 1 when a selected statement lacks verification in a declared component |
 
-In a product, a lock digest mismatch makes `ledger` and the default `status` exit 2. `status --proposed` reads the index without comparing its digest. Use `check` to verify the pin.
+In a product, a lock digest mismatch makes `ledger` and the default `status` exit 2. `status --proposed` reads the index without comparing its digest.
+
+Use `cumulus spec check --verify-pin DIR` in the product to compare its index with the locked commit in a trusted local clone of vapor-spec at `DIR`. The default check compares the local index with the digest in the lock.
 
 ### Product errors
 
@@ -191,6 +199,8 @@ In a product, a lock digest mismatch makes `ledger` and the default `status` exi
 `check` reports accepted statements in scope without `impl` and implemented statements in scope without `verify`. It flags implementations of proposals, new verifications, and missing pointers on verified statements for required kinds other than `test` and `none`. Other reports cover refused synonyms, counts below the ledger, skipped files, and unused exceptions.
 
 For groups of more than three accepted statements without implementations or more than three refused synonyms, text output shows the count and three examples. `check --all` expands those groups. `check --json` includes each report item.
+
+`cumulus spec check --summary` counts advisory items and keeps each error and fix. With `--json`, it returns `reportCounts` in place of `report`. Choose either `--summary` or `--all`.
 
 The text summary gives the first 12 hex digits of both the pinned commit and the index SHA-256. It lists the file count, retired name counts, ledger limits, and nonzero exception counts. The JSON summary includes full hashes. An input error can stop the check before a summary is available.
 

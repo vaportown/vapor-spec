@@ -279,6 +279,8 @@ cumulus spec uses account --lines
 <!-- claim[cli.rollup] -->
 From the vapor-spec root, pass one or more pinned product checkouts to `rollup` to aggregate statement states across the suite. Outside the spec repository, pass `--spec-root` or omit it to compare against the first product's pinned index.
 
+Add new files that cite rules to Git before running `rollup`. In a Git worktree, it reads markers from tracked files only.
+
 ```sh
 cumulus spec rollup --critical --require-verified ../vapor ../vapor-mac
 ```

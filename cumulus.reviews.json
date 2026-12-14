@@ -2,8 +2,8 @@
   "ci.pin": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "The README printed a full action pin at bafa013e. The action forwards the requested base or the pull request base. Raising the account count from 0 to 1 passed without a base. The locked wrapper and Rust check both rejected it with a base. The wrapper also rejected a changed index. Restoring it passed. CiCheckTest passed on Python 3.9.6 and 3.14.6.",
-    "fingerprint": "a87b9018af935c5adb9ac68012224f241a36bc76cb5795242be7219a4fa6063c"
+    "evidence": "At 5246625, the README step named the full commit. The action uses the supplied base or pull request base. In sibling clones, the locked wrapper and Rust check rejected a rise from 0 to 1 with a base. The wrapper rejected a changed index before the product check. Restoring the copy passed. CiCheckTest passed.",
+    "fingerprint": "28885fa8507eec75adc0757e6fa0d51494fccdbc15a281221da7c0be4df2b654"
   },
   "ci.platforms": {
     "assessment": "supported",
@@ -20,14 +20,14 @@
   "cli.diff": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "At bafa013e the Rust and Python checks rejected a drop from revision 2 to 1 only with the base. The summary kept the fix. At 7be7103, a Git tree with session.title.generated at 3 and HEAD at 2 showed why the supplied base matters. Reading HEAD, returning no baseline, or dropping the version comparison made Python pass. Rust rejected all three. Restored Python rejected the downgrade. In 16 job result pairs, only two successes passed Required. Python 3.9 and 3.14 each passed 18 history and lock tests.",
-    "fingerprint": "cf6c51ef8bc2919e84d5bb5f66deaf867e5aab85e4a3b64f428d1b7971fa2be6"
+    "evidence": "At 5246625, an index matched to a revision change from 2 to 1 passed both bare checks. Both CI commands rejected the change against the base. The Rust summary kept the fix. A revision 3 Git tree against HEAD at 2 failed until Python read HEAD instead, skipped the baseline, or dropped the version check. Rust rejected all three. Required rejected failure and skip. The history tests and product JSON comparisons covered the first pin, scope, verification, digest, and count changes.",
+    "fingerprint": "75b5e1446ef26dd5f78bd838bb1e4d686f323d6c68eeebcab910a9e085538dff"
   },
   "cli.editorial": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Reworded trail.identity.one-per-session in a copy of 96dcc8c. Cumulus build rejected the changed wording at version 1 without writing. Build with --editorial retained the previous hash 0437847444ab. Both tools accepted the resulting index and specification.",
-    "fingerprint": "b77dec9a2765f0581f6517541048e7dbc33726d1c59233d77979af2efc776da8"
+    "evidence": "Reworded trail.identity.one-per-session at version 1 in a copy of 5246625. Both builds refused to write. Cumulus 0.15 build --editorial kept the old hash 0437847444ab. Both tools accepted the result. Build and SpecDiffBase passed.",
+    "fingerprint": "93ca46faf77b85d901bbba26493a7b79fae543cff9904b1d313ebb1dfaf261dd"
   },
   "cli.evidence": {
     "assessment": "supported",
@@ -43,15 +43,15 @@
   },
   "cli.groups": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "At 33008c2 the product check and check --all represented the same 176 missing implementations as check --json. The grouping function kept three items separate and folded four for both report kinds. Report tests passed.",
-    "fingerprint": "d0acf0ce1bfb54afd14182d9d55b98c2109f8aa035999beee8eed5a8130e03a9"
+    "date": "2026-12-14",
+    "evidence": "Report passed the short and long group cases. At 5246625 the two tools agreed on the default text and check --all in a product. The full JSON contained 176 missing implementations and five refused synonyms. Cumulus 0.15 summary counts matched both groups. Combining --all and --summary exited 2.",
+    "fingerprint": "debf289c59d9a19a5bd48c4202fcdd07b68098fcb2b197c0bb8f10a0752d1d20"
   },
   "cli.ledger": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "A sample product had three tracked uses of account and a fourth in an untracked file. Cumulus ledger --init recorded three. Check rejected four, a second initialization did not raise the count, and --tighten lowered it to two after the rename. Ledger tests passed.",
-    "fingerprint": "b9e90acce42ff72ed03683b3fa5063cd888e8ab1162c3cb863700546fb3ae23f"
+    "evidence": "In a product at 5246625, ledger --init recorded three tracked uses of account. Check rejected a fourth untracked use. Adding its file and rerunning --init kept the count at three. After two removals --tighten lowered it to two. Both modes together exited 2. Ledger and ProductExamples passed.",
+    "fingerprint": "871b7113ea4ec283e93608c1a9089b43846aaf3695ae38efc9bacc7a919dabb7"
   },
   "cli.names": {
     "assessment": "supported",
@@ -62,8 +62,8 @@
   "cli.native": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Setup 43c55711 installed Cumulus 0.15.0 from 615b4107. The Apple silicon SHA-256 starts 7fb39264798d. At bafa013e, the trail lookup and scripts/check-native-spec.sh matched Python 3.9.6 and 3.14.6. A changed lookup failed the comparison with exit 1. A failed build propagated exit 42.",
-    "fingerprint": "dd2c7518e1c79927a135e21a742e9a58a708351eb77eed9c17b6bcbb373b1652"
+    "evidence": "Setup 43c55711 and the tap agreed on Cumulus 0.15.0 at 615b4107 and Apple silicon digest 7fb39264798d. All 11 command names and flag sets matched help. Each produced JSON in a spec or product checkout at 5246625. The trail lookup and scripts/check-native-spec.sh passed with Python 3.9.6 and 3.14.6. A different lookup exited 1 and a failed build propagated 42.",
+    "fingerprint": "943f2178a72aff52ca33c8712e3783481777a94ab9754fca49de234e590d9af0"
   },
   "cli.package": {
     "assessment": "supported",
@@ -74,26 +74,26 @@
   "cli.platforms": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Cumulus 0.13 and Python agreed on the offline counts and both README filters at 96dcc8c. JSON contained 624 cells across 39 features and 16 platforms, including 16 mobile cells, all seven displayed states, and empty evidence lists for Requested and Unverified.",
-    "fingerprint": "0fab3e7a3637e6d0a39186d878e9ec06f7eb8251875df1a7edd5a6e0a2010abb"
+    "evidence": "At 5246625, both tools agreed on platforms --check, the full table, the Windows column, and the mobile row. Compared 624 JSON cells with the evidence records and tier function. All seven labels matched, including 140 Requested and 400 Unverified cells with empty evidence. Combining --table and --check exited 2.",
+    "fingerprint": "63fe4c3e445b11b7fc4b01b9e9e2bccfa59549744ec46ed0570a006f82714855"
   },
   "cli.queries": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Rust and Python agreed on terms, show account, the former ID decision.approval.terminal-only, and find PLAN NOTE. The two fuel rules resolved to vapor-trail-ui.md line 226 and trail.md line 130. A changed product copy supplied its own definition path. Queries passed.",
-    "fingerprint": "8b5291d162ef19fdf6507a244f98fea9138dcb8e3f9c2731d145f1ce5a4b6700"
+    "evidence": "At 5246625 both tools agreed on terms, show account, decision.approval.terminal-only, and eight matches for find PLAN NOTE. Fuel rules resolved to vapor-trail-ui.md line 226 and trail.md line 130. A product lookup followed a changed index path. An unknown citation suggested vapor-spec find in Python and cumulus spec find in Rust. Queries passed.",
+    "fingerprint": "40a9751d3acf63749756464ffa8b0e619b6eda51a7543e853c011cd66fa79a0a"
   },
   "cli.report": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "ExitCodes.test_json_envelope and PinnedSpec passed. A future marker produced gate 2, a location, and a product summary with 40 commit digits and 64 digest digits. A malformed ledger returned mode error without a summary.",
-    "fingerprint": "c0e9f427682c133bc3db3ed0e91a2534ef6614463ae7cccc006240547fa3045e"
+    "date": "2026-12-14",
+    "evidence": "ExitCodes.test_json_envelope passed. At 5246625 an unknown marker reported gate 2 at b.md line 1. Cumulus 0.15 check --summary --json preserved the error and fix, replacing the report with counts of 176 and 5. Passing and failing reports used full hashes in JSON and 12 digits in text. Removing the index returned 2 without a summary.",
+    "fingerprint": "9e0c26d13081f97b545e7353c291b615fce5d704c9d70c2fa50d1a92a9e9c4d1"
   },
   "cli.rollup": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Compared Cumulus 0.13 and Python in two sample products with --critical, --accepted, --component core, and --require-verified in text and JSON. Results matched for success and missing verification. A missing product returned 2. The sibling checkouts reported the same pin drift and unverified critical statements with exit 1. Rollup tests passed.",
-    "fingerprint": "0f04f03ffdc424033a8459a341168dbf736f9ed1fcc40caa6ff01ad069457514"
+    "evidence": "Compared Rust and Python rollup text and JSON for two differently pinned products at 5246625. With --critical --accepted --component core --require-verified, 25 matching markers in untracked files yielded 0 verified and exit 1. Adding those files to Git yielded 25 verified and exit 0. A missing checkout exited 2. RollupTests passed.",
+    "fingerprint": "d54241c4502856fd5f65113f0ff859b3f696ec5f2d34aa9b9c2e6f05a2686978"
   },
   "cli.scan": {
     "assessment": "supported",
@@ -110,26 +110,26 @@
   "cli.status": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Compared parsed status and status --proposed JSON from both tools in the spec and product. A verify marker alone reported verified for core. After changing the digest, Cumulus status returned 2 while the proposed list matched Python and remained readable.",
-    "fingerprint": "7dfcefc8fab6348f47526aec6f493bffec05e778c7b113e2d2941d31f1feeeff"
+    "evidence": "At 5246625 the specification and product status JSON matched Python in both modes. A verify marker without impl reported verified for core. A wrong digest made status and ledger exit 2 while status --proposed returned the original list.",
+    "fingerprint": "6a5f9d5fd1025bd82703ce0718b94df6d7d29be5ae3e014c23796f34f3879e00"
   },
   "cli.sync": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Cumulus 0.13 and the packaged Python tool copied identical bytes from 96dcc8c and wrote matching commit, UTC date, and SHA-256 fields. Sync accepted an unknown full SHA and rejected a short SHA with exit 2. Checking the unknown pin against the clone returned 2.",
-    "fingerprint": "a050941c7da8ff8ac99b22e3565c684b8e0d102d4bde165d74f4bc762727e388"
+    "evidence": "Cumulus 0.15 sync and the Python zipapp produced matching index bytes and lock fields at 5246625 on 2026-12-14. The SHA-256 starts 00bbc207241c. An unknown full commit copied successfully but --verify-pin exited 2. A short commit failed with exit 2 and left the lock intact.",
+    "fingerprint": "f332333b8745c2b1d0cb29412c8b38e5ca632ef20da7b2d9817ea94649e7a3d6"
   },
   "cli.totals": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "At 96dcc8c, both build --check commands and index.json agreed on 135 terms and 1495 statements. Cumulus returned 1 for a stale index in a copy and preserved its bytes.",
-    "fingerprint": "24dfa30126f4e4e61ba897c849085a15a89bf1a2543ec57a43a8d287dd2edc9e"
+    "evidence": "At 5246625, Cumulus 0.15 and Python build --check agreed with index.json on 135 terms and 1495 statements. Both returned 1 on an extra newline and preserved the changed bytes.",
+    "fingerprint": "150c8051a35b640c8cbbdac851899f4b60f868f3f50fde9417e525775f77fdbb"
   },
   "cli.uses": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "The glossary records account as a retired name for harness. In the sample checkout both tools reported two uses in a.md before the single uses in b.md and untracked.md. The lines view identified a.md lines 1 and 2 and line 1 in both other files.",
-    "fingerprint": "fce523e13c0a01f4e3498ea1f5c75de12cd345dec9aa35a8ddf6a77fdd43867a"
+    "evidence": "At 5246625 the glossary lists account under harness. Rust and Python uses listed two occurrences in a.md before the single occurrences in b.md and extra.md. The lines view identified lines 1 and 2 in a.md and line 1 in the other two files.",
+    "fingerprint": "abedfcaf214c99ba6249d0eb8f59b9240671c7a405dc2e23bced9f25dcadc2af"
   },
   "cli.verification": {
     "assessment": "supported",
@@ -140,8 +140,8 @@
   "cli.verify.pin": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Chose 96dcc8c on main with no local edits. Both checks passed in a fresh clone of the sample product. A different index with the same commit and a matching local digest passed the default check. Git comparison rejected it with exit 1. The edited trust instruction reopened only cli.verify.pin.",
-    "fingerprint": "82b666350be490502aa06b1fb70f673f5837e53f5734394a9585e18a9046319e"
+    "evidence": "Using 5246625 and a disposable product, a valid index with a different definition path and matching local checksum passed the default check. Cumulus 0.15 check --verify-pin failed with exit 1. Restoring the original bytes passed. The same flag in the spec checkout returned 2.",
+    "fingerprint": "f18c7f3fc3ef298f484822daa08ad51c9a69786b80e1bd8fc75972ad22732f2e"
   },
   "review.scope": {
     "assessment": "supported",
@@ -169,9 +169,9 @@
   },
   "spec.entries": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "EntryStructure, EntrySyntax, and the invalid UTF-8 test passed. The parser accepted a leading byte order mark, ignored fenced samples, and rejected an indented marker and a field outside an entry.",
-    "fingerprint": "60edb9146917680132013d1575ac2f517ef15e609120d1f1c1edf69a53f1c5ff"
+    "date": "2026-12-14",
+    "evidence": "EntryStructure, EntrySyntax, and the non-UTF-8 test passed. In a copy of 5246625 both build --check commands accepted a leading byte order mark and a fenced sample. An indented marker, an out-of-place field, and invalid bytes each returned 2 with the input path.",
+    "fingerprint": "13eea28a62476b4311b2a239241e229379dd7a96faa7a95509bc812fc6057615"
   },
   "spec.examples": {
     "assessment": "supported",
