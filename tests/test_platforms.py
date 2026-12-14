@@ -105,6 +105,33 @@ class PlatformTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "architecture"):
                 platforms.validate(matrix)
 
+    def test_apps_distinguish_distribution_from_preview_and_terminal_tests(self):
+        # spec[verify platform.tier.one-table]
+        # Keep newer releases from hiding a misplaced preview or hosted test.
+        coverage = copy.deepcopy(self.matrix)
+        coverage["evidence"] = [p for p in coverage["evidence"] if p["id"] in {
+            "apps-mac", "apps-terminal", "apps-windows", "apps-android-build",
+            "apps-android-emulator", "apps-ios-simulator",
+        }]
+        for target, label, receipt in (
+            ("mac", "Released", "apps-mac"),
+            ("mac-intel", "Released", "apps-mac"),
+            ("linux-gnu", "Released", "apps-terminal"),
+            ("linux-musl", "Released", "apps-terminal"),
+            ("linux-arm", "Released", "apps-terminal"),
+            ("windows-x64", "Built and tested", "apps-windows"),
+            ("android-arm64", "Build checked", "apps-android-build"),
+            ("android-emu", "Emulator run", "apps-android-emulator"),
+            ("ios-sim", "Simulator run", "apps-ios-simulator"),
+        ):
+            with self.subTest(target=target):
+                table = platforms.table(coverage, "apps", target)
+                self.assertIn(label, table)
+                self.assertIn(f"[{receipt}]", table)
+        for target in ("windows-arm", "android", "ios", "web"):
+            with self.subTest(target=target):
+                self.assertNotIn("Evidence scope", platforms.table(coverage, "apps", target))
+
     def test_android_kotlin_compiles_for_arm64_without_certifying_phone_execution(self):
         self.assertIn("Build checked", platforms.table(self.matrix, "sdk", "android-arm64"))
         self.assertIn("Requested", platforms.table(self.matrix, "sdk", "android"))
