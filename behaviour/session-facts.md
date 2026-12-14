@@ -98,11 +98,11 @@ A new model family MUST reach every surface through data, with no code change.
 - applies: trail, core
 - evidence: test
 
-spec[session.model.effort-recorded]
-Vapor MUST record the effort of each model call it can observe, on Vapor's effort scale, and MUST record an effort it cannot observe as unknown.
+spec[session.model.effort-recorded+2]
+Vapor MUST record each observable model call's effort on Vapor's seven-step absolute scale (`minimal`, `low`, `medium`, `high`, `xhigh`, `max`, and `persistent`, with thinking off as step zero), and MUST record an unobservable effort as unknown.
 - status: proposed
 - source: decisions/1009-effort-on-one-absolute-scale.md
-- applies: trail
+- applies: trail, core
 - evidence: test
 
 ## Prices and fuel
@@ -135,12 +135,13 @@ Vapor MUST price fuel with no network, from the snapshot shipped with its releas
 - applies: trail, core
 - evidence: test
 
-spec[fuel.price.quarantine]
-Vapor MUST NOT apply a fetched price snapshot that sets a vendor price to zero, removes a model in recent use, or changes a price several times over, until the person accepts it.
+spec[fuel.price.quarantine+2]
+Before replacing the last valid price snapshot, Vapor MUST apply deterministic `models.dev` snapshot sanity bounds that quarantine any snapshot containing a zero or negative vendor rate, a 100x or greater price spike or drop, or the removal of a model in recent use, keeping the last valid snapshot active and marking unknown newly released models as unpriced until a valid snapshot or person override arrives.
 - status: proposed
 - source: decisions/1010-prices-dated-by-turn.md
 - applies: trail, core
 - evidence: test
+- critical: yes
 
 spec[fuel.price.refresh-no-data]
 A price refresh MUST NOT send any session data or model id.
@@ -228,33 +229,3 @@ Vapor MUST answer one session's stats from a store of fifty thousand sessions wi
 - source: decisions/1012-stats-spread-from-sketches.md
 - applies: core
 - evidence: budget
-
-## Progress and waiting
-
-spec[session.progress.due-witness]
-Vapor MUST identify the outstanding action, attempt, expected result, applicable deadline, and source of evidence before classifying its runnable time as overdue.
-- status: proposed
-- source: decisions/1015-observe-an-outstanding-action.md
-- applies: core, trail
-- evidence: test
-
-spec[session.progress.coverage]
-Vapor MUST count known runnable time, overdue runnable time, expected person and external waits, and unknown coverage separately, scoped to the same action and monotonic clock epoch.
-- status: proposed
-- source: decisions/1015-observe-an-outstanding-action.md
-- applies: core, trail
-- evidence: test
-
-spec[session.progress.reconnect]
-A reader MUST use a current observation to resume after a gap, preserve uncertainty about the missing interval, and count a repeated observation at most once.
-- status: proposed
-- source: decisions/1015-observe-an-outstanding-action.md
-- applies: core, trail
-- evidence: test
-
-spec[session.progress.no-effect]
-Observing an overdue action MUST NOT itself authorize an answer, another model call, a retry, or a change to session permissions.
-- status: proposed
-- source: decisions/1015-observe-an-outstanding-action.md
-- applies: core, trail
-- evidence: test

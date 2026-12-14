@@ -126,10 +126,11 @@ A model run MUST reserve capacity and a bounded amount of Fuel before dispatch. 
 
 spec[mission.system.rex]
 When a system run needs a Rex pane, Vapor MUST label it with the purpose and source mission, retain unfinished or paused work, and close only that run's pane after it has confirmed a terminal result and persisted the receipt.
-- status: proposed
+- status: retired
 - source: decisions/0914-system-missions-for-derived-work.md
 - applies: core, mac
-- evidence: journey
+- evidence: none
+- note: Retired: derived system-mission helper calls run headlessly in isolated directories without opening Rex panes (decision 0914).
 
 spec[mission.system.receipt]
 The local receipt of a system run MUST distinguish the source revision, purpose, selection policy, model, outcome, and actual priced usage or the reason usage is unknown. Receipts for comparison MUST omit prompts, summaries, answers, private labels, paths, provider identifiers for people, and credentials.

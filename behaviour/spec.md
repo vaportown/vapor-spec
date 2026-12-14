@@ -23,23 +23,23 @@ Text published by vapor-spec MUST NOT hold private names, machine paths, or owne
 
 ## The spec pin
 
-Each product repository carries a spec pin: the built spec, the compact glossary, and the tool, with the release and digests they came from. In CI the tool runs from the release itself, so a pull request cannot change the check it is held to.
-
-This is the planned form. Today's format, in `FORMAT.md`, pins the built index with the spec commit and one digest, and keeps scan rules and exceptions in the product repository. `FORMAT.md` lists the change, which lands when the owner accepts these statements.
+Each product repository carries a commit-pinned spec configuration in `.spec/`: `.spec/index.json` (a byte-exact copy of `index.json` built at one `vapor-spec` commit), `.spec/lock.json` (`commit`, `date`, and `sha256`), `.spec/repo.json` (components, scan rules, reasoned exceptions, and evidence pointers), and `.spec/ledger.json`. In CI, `tool/ci-check.sh` compares `.spec/index.json` against the locked `vapor-spec` commit and runs `vapor-spec check` from that commit, so a pull request cannot alter the check it is held to.
 
 spec[spec.pin.present]
 Every product repository MUST carry a spec pin.
 - status: proposed
 - source: decisions/0802-pin-a-release-and-check-every-change.md
-- applies: core, mac, browser, web, trail, forum, ui, guides
+- applies: core, mac, windows, linux, ios, android, browser, web, trail, forum, ui, guides
 - evidence: test
 
-spec[spec.pin.release-tool]
-In CI, the check MUST run the tool from the vapor-spec release that the spec pin names, never the copy the pull request carries.
+spec[spec.pin.commit-tool+2]
+In CI, the check MUST verify `.spec/index.json` against the exact vapor-spec commit named in `.spec/lock.json` and MUST run `vapor-spec check` from that spec commit rather than a copy carried by the pull request.
 - status: proposed
 - source: decisions/0802-pin-a-release-and-check-every-change.md
-- applies: core, mac, browser, web, trail, forum, ui, guides
+- applies: core, mac, windows, linux, ios, android, browser, web, trail, forum, ui, guides
 - evidence: test
+- critical: yes
+- was: spec.pin.release-tool
 
 ## The check
 
@@ -49,7 +49,7 @@ spec[spec.check.required]
 In every product repository, a pull request MUST NOT merge unless the check passed on it.
 - status: proposed
 - source: decisions/0802-pin-a-release-and-check-every-change.md
-- applies: core, mac, browser, web, trail, forum, ui, guides
+- applies: core, mac, windows, linux, ios, android, browser, web, trail, forum, ui, guides
 - evidence: test
 - critical: yes
 
@@ -57,7 +57,7 @@ spec[spec.check.every-change]
 The check MUST run on every pull request, including one that changes only documents.
 - status: proposed
 - source: decisions/0802-pin-a-release-and-check-every-change.md
-- applies: core, mac, browser, web, trail, forum, ui, guides
+- applies: core, mac, windows, linux, ios, android, browser, web, trail, forum, ui, guides
 - evidence: test
 
 spec[spec.check.offline]

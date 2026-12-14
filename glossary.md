@@ -637,20 +637,12 @@ The setting that lets session content and data classed as content pass through t
 - since: 2026-12-07
 - source: decisions/0606-content-through-trail-reads.md
 
-term[decision point]
-A named moment at which Vapor asks plugins to allow, deny, or change something before it happens, in a fixed order and under a deadline.
-- status: proposed
-- since: 2026-12-07
-- source: decisions/0207-plugins-observe-decide-provide.md
-- never: interceptor, gate
-- note: Plugins of the current protocol advise at hook points instead (decision 1802).
-
 term[hook point]
 A named, synchronous place where the daemon asks at most one provider for advice under a deadline, and falls back to the built-in answer.
 - status: proposed
 - since: 2026-12-09
 - source: decisions/1802-hook-points-and-one-plugin-protocol.md
-- note: A decision point asks several plugins in a fixed order; a hook point asks at most one provider for advice. Plugins of the current protocol advise at hook points. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot.
+- note: Plugins of the current protocol advise at hook points, replacing the earlier multi-plugin decision-point model of superseded decision 0207. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot.
 
 ## Routing and ultra mode
 
@@ -1021,13 +1013,12 @@ The layer on vapor-ui that renders sessions from trails: rich summaries of agent
 - never: trail-ui, chat UI
 
 term[spec pin]
-The copy of one vapor-spec release that a product repository carries: the built spec, the compact glossary, and the tool, with the release and digests they came from.
+The commit-pinned copy of vapor-spec that a product repository carries in `.spec/index.json` alongside `.spec/lock.json` (`commit`, `date`, and `sha256`), verified in CI against that exact spec commit.
 - status: proposed
 - since: 2026-12-07
 - source: decisions/0802-pin-a-release-and-check-every-change.md
 - never: vendored spec
 - note: Qualified on purpose: a bare "pin" could also mean the vapor-ui revision that a repository follows.
-- note: This is the planned form. Today's format pins the built index with the spec commit and one digest; `FORMAT.md` lists the change.
 
 term[name check]
 The check in the vapor-spec tool that counts every remaining use of a retired name in a repository and fails when a count rises above the ledger.

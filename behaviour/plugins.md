@@ -61,22 +61,23 @@ A plugin MUST be able to take part in triggers: to observe the events that trigg
 spec[plugin.capability.query]
 A plugin MUST be able to provide a named query that a view binds to, and Vapor MUST obtain its result only by asking the plugin through the plugin protocol.
 - status: proposed
-- source: decisions/0207-plugins-observe-decide-provide.md
+- source: decisions/1802-hook-points-and-one-plugin-protocol.md
 - applies: core, plugins, ui
 - evidence: test
 
-spec[plugin.decide.deadline]
-If a plugin does not answer a decision point before its deadline, Vapor MUST continue with the built-in answer, and MUST deny when the decision point protects a permission.
+spec[plugin.hook.deadline+2]
+If a plugin does not answer a hook point before its deadline, Vapor MUST continue with the built-in answer, and MUST deny when the hook point protects a permission.
 - status: proposed
-- source: decisions/0207-plugins-observe-decide-provide.md
+- source: decisions/1802-hook-points-and-one-plugin-protocol.md
 - applies: core, plugins
 - evidence: test, budget
 - critical: yes
+- was: plugin.decide.deadline
 
 spec[plugin.trigger.proposed]
 A trigger that a plugin proposes MUST stay disabled until a person enables it, and from then on it MUST belong to that person.
 - status: proposed
-- source: decisions/0207-plugins-observe-decide-provide.md
+- source: decisions/1802-hook-points-and-one-plugin-protocol.md
 - applies: core, plugins
 - evidence: test
 - critical: yes
@@ -87,7 +88,7 @@ A trigger that a plugin proposes MUST stay disabled until a person enables it, a
 spec[plugin.permission.scopes]
 A plugin MUST be able to do only what the person granted it.
 - status: proposed
-- source: decisions/0207-plugins-observe-decide-provide.md
+- source: decisions/1802-hook-points-and-one-plugin-protocol.md
 - applies: core, plugins
 - evidence: test
 - critical: yes
@@ -95,7 +96,7 @@ A plugin MUST be able to do only what the person granted it.
 spec[plugin.permission.never-silent]
 Vapor MUST NOT let a plugin read trails or answer notifications unless the person approved that permission by name.
 - status: proposed
-- source: decisions/0207-plugins-observe-decide-provide.md
+- source: decisions/1802-hook-points-and-one-plugin-protocol.md
 - applies: core, plugins
 - evidence: test
 - critical: yes

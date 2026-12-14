@@ -14,7 +14,7 @@ Vapor keeps a price book of dated snapshots in the trail index. Each snapshot co
 
 Each turn is priced by the newest usable snapshot in effect at its start, and every call in the turn uses that snapshot. Prices are the vendor's own API list prices at the standard tier, never a subscription route, which a catalog lists at zero. When no snapshot at the turn's start has the model, the earliest later one that has it is used and the turn is marked late.
 
-A fetched snapshot is quarantined, not used, when it drops a vendor price to zero, changes a price more than five times, or removes a model a recent trail used. A person can release it or add an override that takes effect from its own date.
+Before replacing the last known-good snapshot, `vapor-trail-core` validates every fetched `models.dev` snapshot against deterministic sanity bounds (`fuel.price.quarantine+2`): a snapshot is quarantined and rejected from automatic activation when it introduces a zero or negative vendor rate, a `>= 100x` spike or drop on an existing model's rate, or removes a model used by a recent trail. While quarantined, the last valid snapshot stays active and unknown newly released models are recorded as `unpriced` with a reason rather than guessed (`fuel.price.unpriced`), so a corrupted upstream feed can neither halt sessions for phantom 100x fuel spikes nor make paid turns appear free. A person can inspect and release a quarantined snapshot or add a dated local override.
 
 ## Alternatives
 

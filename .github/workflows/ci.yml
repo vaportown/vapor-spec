@@ -55,7 +55,7 @@ jobs:
         if: matrix.python == '3.14'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/check-platform-evidence.py
+        run: python3 scripts/check-platform-evidence.py --lock platforms.lock.json
       - name: The single-file tool is reproducible and runs alone
         run: |
           python3 tool/package.py

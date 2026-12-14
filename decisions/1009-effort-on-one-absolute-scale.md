@@ -10,7 +10,7 @@ Effort is how hard a model is asked to think. Clients name it differently: Claud
 
 ## Decision
 
-Vapor stores effort as a step on the router's scale: `minimal`, `low`, `medium`, `high`, `xhigh`, and `max` are steps 1 to 6, the same on every model. Thinking turned off is step 0. An effort Vapor cannot observe is null, never a default. A token budget maps to a step through the model catalog (decision 1007). Codex's `ultra` level is stored as step 6 and marked parallel, because Vapor treats it as ultra mode, not as effort (decision 0407). A turn's effort is the highest step among its main-lane calls, marked mixed when they differ.
+Vapor stores effort as a step on the router's seven-step absolute scale: `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, and `persistent` are steps 1 to 7, the same on every model. Thinking turned off is step 0. An effort Vapor cannot observe is null, never a default. A token budget maps to a step through the model catalog (decision 1007). Codex's `ultra` level is marked parallel under ultra mode rather than an eighth effort step (decision 0407). A turn's effort is the highest step among its main-lane calls, marked mixed when they differ. Every wrapped session exports `VAPOR_SESSION_ID` as its sole session-identity environment variable (decisions 0100, 0110, and 0805), dropping legacy `VAPOR_AGENT_SESSION_ID` so trail adapters, effort attribution, and session commands join on one identifier.
 
 Beside the stored step, the read contract also gives `levels`, the number of effort levels the model offers, and `level`, the observed effort's position among them. Both are computed from the step and the catalog, so a surface can draw effort relative to the model without a second stored value.
 

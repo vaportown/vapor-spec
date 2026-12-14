@@ -108,6 +108,14 @@ A component that is neither an adapter nor the current fuel meter MUST NOT read 
 - applies: trail, core, tui, mac, ios, trail-ui
 - evidence: test
 
+spec[trail.meter.in-process]
+The daemon MUST price live and settled session usage in-process through the shared zero-I/O trail library crate rather than spawning a subprocess per event or tick, while keeping the standalone trail CLI on the same crate and price basis for export and inspection.
+- status: proposed
+- source: decisions/0109-vapor-trail-stays-one-settling-meter.md
+- applies: trail, core
+- evidence: test, budget
+- critical: yes
+
 ## Fuel
 
 Fuel is computed from stored usage counts and a named price basis. The daemon reads the client's own files as a session runs, so a running session has a fuel figure that no caller can supply.

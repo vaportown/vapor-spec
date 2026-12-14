@@ -436,15 +436,15 @@ A chat edit MUST change a mission only when the person accepts the proposed chan
 - evidence: test
 - critical: yes
 
-spec[mission.edit.guarded]
-An accepted chat edit MUST change only the fields its proposal named, and MUST be refused if any of those fields changed since the proposal.
+spec[mission.edit.guarded+2]
+An accepted chat edit MUST apply as a person-locked definition patch against the expected definition version rather than mutating running mission state mid-step, and MUST be refused if the definition changed since the proposal.
 - status: proposed
 - source: decisions/1110-mission-edit-returns-a-proposal.md
 - applies: core
 - evidence: test
 
-spec[mission.edit.metered]
-The fuel of each chat edit call MUST be metered, capped per call, shown in the conversation, and counted as overhead against the mission, never as a session.
+spec[mission.edit.metered+2]
+Each chat edit call MUST run under the UI helper cap of 3 fuel and 60 seconds rather than the mission's remaining fuel budget, even when the mission has no fuel budget or has spent its budget. Its fuel MUST be shown in the edit view and recorded as overhead, never as a session.
 - status: proposed
 - source: decisions/1110-mission-edit-returns-a-proposal.md
 - applies: core, mac

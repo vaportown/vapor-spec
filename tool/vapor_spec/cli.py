@@ -467,6 +467,28 @@ def cmd_ledger(args, cwd, out) -> int:
     return 0
 
 
+def cmd_rollup(args, cwd, out) -> int:
+    from .rollup import compute_rollup, format_rollup_text
+
+    root, kind = find_root(cwd)
+    inferred_spec = root if kind == "spec" else None
+    payload = compute_rollup(
+        repo_args=args.repos,
+        cwd=cwd,
+        spec_root=args.spec_root,
+        inferred_spec_root=inferred_spec,
+        critical_only=args.critical,
+        accepted_only=args.accepted,
+        component_filter=args.component,
+        require_verified=args.require_verified,
+    )
+    if args.json:
+        out.write(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    else:
+        out.write(format_rollup_text(payload, critical_only=args.critical, require_verified=args.require_verified))
+    return 0 if payload["ok"] else 1
+
+
 class _Parser(argparse.ArgumentParser):
     def error(self, message):
         self.print_usage(sys.stderr)
@@ -520,6 +542,17 @@ def parser() -> argparse.ArgumentParser:
     g.add_argument("--init", action="store_true", help="write the ledger, or add names it lacks")
     g.add_argument("--tighten", action="store_true", help="lower stored counts to the current ones")
     s.set_defaults(func=cmd_ledger)
+
+    s = sub.add_parser("rollup", help="aggregate statement coverage and verification across product repositories")
+    s.add_argument("--spec-root", metavar="DIR", help="path to the vapor-spec repository")
+    s.add_argument("--critical", action="store_true", help="include only statements marked critical: yes")
+    s.add_argument("--accepted", action="store_true", help="include only accepted statements")
+    s.add_argument("--component", metavar="COMP", help="include only statements applying to COMP")
+    s.add_argument("--require-verified", action="store_true",
+                   help="exit 1 when any selected statement is not verified in its declared components")
+    s.add_argument("--json", action="store_true", help="print deterministic JSON")
+    s.add_argument("repos", metavar="REPO", nargs="+", help="product repository checkouts with .spec/")
+    s.set_defaults(func=cmd_rollup)
     return p
 
 

@@ -141,6 +141,14 @@ The daemon MUST restart into a pending update only after 60 seconds with no live
 - applies: core
 - evidence: test
 
+spec[update.daemon.quiesce-effects]
+Before restarting into an update or on a person-requested restart, the daemon MUST enter a draining mode that refuses new mission steps, persists in-flight unconfirmed effects as `unknown` so recovery cannot repeat non-idempotent side effects, and releases or hands over its listening sockets and store locks cleanly before the new process binds them.
+- status: proposed
+- source: decisions/1401-signed-releases-and-idle-restarts.md
+- applies: core
+- evidence: test, model
+- critical: yes
+
 ## The feature list
 
 The daemon already publishes its feature list under the second route version, which is the list that `naming.compat.features` requires. Decision 1401 adds the update fields to that same route, and `naming.compat.no-feature-list` covers a daemon that predates it.
@@ -156,7 +164,7 @@ spec[update.install.locked-binary]
 On an operating system that forbids overwriting a running executable, a direct self-update MUST verify the signed release manifest and artifact digest, refuse directory junctions and reparse points, unpack into a versioned directory, and switch via an immutable launcher pointer rather than overwriting a mapped binary in place.
 - status: proposed
 - source: decisions/2600-windows-desktop-app-and-packaging.md
-- applies: core
+- applies: core, windows
 - evidence: test
 - critical: yes
 
@@ -164,6 +172,6 @@ spec[update.apps.desktop-channels]
 A desktop app installed directly MUST update only from a signed release manifest or signed platform appcast, and a desktop app installed by a package manager or store MUST NOT replace its own files.
 - status: proposed
 - source: decisions/2600-windows-desktop-app-and-packaging.md
-- applies: core, ui
+- applies: core, ui, mac, windows, linux
 - evidence: test
 - critical: yes

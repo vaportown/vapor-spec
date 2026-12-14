@@ -40,6 +40,7 @@ class PlatformTests(unittest.TestCase):
 
         with patch.object(audit, "read", return_value={"evidence": [proof]}), \
                 patch.object(audit.sys, "argv", [script.name]), \
+                patch.object(audit, "sleep_backoff", lambda _attempt: None), \
                 patch.object(audit.subprocess, "run", side_effect=gh), \
                 contextlib.redirect_stdout(io.StringIO()):
             audit.main()
@@ -247,3 +248,160 @@ class PlatformTests(unittest.TestCase):
                         {"steps": [{"name": s, "conclusion": "skipped"} for s in proof["steps"]]}]:
             with self.assertRaises(ValueError):
                 audit.check_job(dict(job, **changes), proof)
+
+    def test_non_job_endpoints_retry_transient_gateway_errors_with_backoff(self):
+        source_proof = next(p for p in self.matrix["evidence"] if p["kind"] == "source")
+        pinned_path, head_path = audit.endpoint(source_proof)
+        encoded = base64.b64encode(source_proof["symbol"].encode("utf-8")).decode("ascii")
+        blob = {"type": "file", "content": encoded}
+        sleeps = []
+        responses = {pinned_path: [502, 503, blob], head_path: [504, blob]}
+
+        def gh(command, **kwargs):
+            self.assertEqual(command[:2], ["gh", "api"])
+            response = responses[command[2]]
+            if isinstance(response, list):
+                response = response.pop(0)
+            if isinstance(response, int):
+                raise subprocess.CalledProcessError(1, command, stderr=f"gh: Server Error (HTTP {response})\n")
+            return subprocess.CompletedProcess(command, 0, stdout=json.dumps(response))
+
+        with patch.object(audit, "read", return_value={"evidence": [source_proof]}), \
+                patch.object(audit.sys, "argv", [script.name]), \
+                patch.object(audit.time, "sleep", side_effect=sleeps.append), \
+                patch.object(audit.subprocess, "run", side_effect=gh), \
+                contextlib.redirect_stdout(io.StringIO()):
+            audit.main()
+        self.assertEqual(sorted(sleeps), [1.0, 1.0, 2.0])
+
+        release_proof = next(p for p in self.matrix["evidence"] if p["kind"] == "release" and "archive" not in p)
+        tag_path, latest_path = audit.endpoint(release_proof)
+        tag = release_proof["tag"]
+        release_body = {
+            "immutable": True,
+            "tag_name": tag,
+            "draft": False,
+            "prerelease": False,
+            "assets": [
+                {"name": a.format(tag=tag, version=tag.lstrip("v")), "size": 64, "state": "uploaded"}
+                for a in release_proof["assets"]
+            ],
+        }
+        self.verify_responses(release_proof, {tag_path: [502, release_body], latest_path: [503, 504, release_body]})
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.verify_responses(release_proof, {tag_path: 404, latest_path: release_body})
+
+    def test_write_lock_and_lock_skip_historical_calls_while_running_live_checks(self):
+        job_proof = copy.deepcopy(next(p for p in self.matrix["evidence"] if p["id"] == "local-file-import"))
+        source_proof = copy.deepcopy(next(p for p in self.matrix["evidence"] if p["kind"] == "source"))
+        sdk_proof = copy.deepcopy(next(p for p in self.matrix["evidence"] if p["id"] == "apple-sdk"))
+        proofs = [job_proof, source_proof, sdk_proof]
+
+        job_path, = audit.endpoint(job_proof)
+        archive = sdk_proof["archive"]
+        archive_job_proof = dict(archive, id=sdk_proof["id"], repo=sdk_proof["repo"],
+                                 name=archive["name_of_job"], kind="compile")
+        archive_job_path, = audit.endpoint(archive_job_proof)
+        pinned_src, head_src = audit.endpoint(source_proof)
+        tag_rel, latest_rel = audit.endpoint(sdk_proof)
+
+        def make_job(p):
+            return {
+                "id": p["job"], "run_id": p["run"], "head_sha": p["sha"], "name": p["name"],
+                "status": "completed", "conclusion": "success", "labels": [p["runner"]],
+                "steps": [{"name": s, "conclusion": "success"} for s in p["steps"]],
+            }
+
+        src_blob = {"type": "file", "content": base64.b64encode(source_proof["symbol"].encode()).decode()}
+        tag = sdk_proof["tag"]
+        sdk_release = {
+            "immutable": True,
+            "tag_name": tag,
+            "draft": False,
+            "prerelease": False,
+            "assets": [
+                {
+                    "name": a.format(tag=tag, version=tag.lstrip("v")),
+                    "size": 128,
+                    "state": "uploaded",
+                    "digest": "sha256:" + archive["sha256"],
+                }
+                for a in sdk_proof["assets"]
+            ],
+        }
+
+        with tempfile.TemporaryDirectory() as temp:
+            lock_path = Path(temp) / "platforms.lock.json"
+            full_responses = {
+                job_path: make_job(job_proof),
+                archive_job_path: make_job(archive_job_proof),
+                pinned_src: src_blob,
+                head_src: src_blob,
+                tag_rel: sdk_release,
+                latest_rel: sdk_release,
+            }
+            called_write = []
+            downloads_write = []
+
+            def gh_write(command, **kwargs):
+                called_write.append(command[2])
+                return subprocess.CompletedProcess(command, 0, stdout=json.dumps(full_responses[command[2]]))
+
+            with patch.object(audit, "read", return_value={"evidence": proofs}), \
+                    patch.object(audit.sys, "argv", [script.name, "--write-lock", str(lock_path)]), \
+                    patch.object(audit, "download_and_check_archive", side_effect=lambda *a: downloads_write.append(a)), \
+                    patch.object(audit.subprocess, "run", side_effect=gh_write), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                audit.main()
+
+            self.assertEqual(len(downloads_write), 1)
+            self.assertEqual(set(called_write), set(full_responses))
+            saved = json.loads(lock_path.read_text(encoding="utf-8"))
+            self.assertEqual(saved["format"], 1)
+            self.assertEqual(sorted(saved["evidence"]), sorted(p["id"] for p in proofs))
+
+            # Under --lock, only mutable default-branch source and /releases/latest run, and no pinned SDK zip downloads.
+            called_locked = []
+            downloads_locked = []
+            live_only = {head_src: src_blob, latest_rel: sdk_release}
+
+            def gh_locked(command, **kwargs):
+                path = command[2]
+                if path not in live_only:
+                    raise AssertionError(f"unexpected historical API call under --lock: {path}")
+                called_locked.append(path)
+                return subprocess.CompletedProcess(command, 0, stdout=json.dumps(live_only[path]))
+
+            with patch.object(audit, "read", return_value={"evidence": proofs}), \
+                    patch.object(audit.sys, "argv", [script.name, "--lock", str(lock_path)]), \
+                    patch.object(audit, "download_and_check_archive", side_effect=lambda *a: downloads_locked.append(a)), \
+                    patch.object(audit.subprocess, "run", side_effect=gh_locked), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                audit.main()
+
+            self.assertEqual(downloads_locked, [])
+            self.assertEqual(set(called_locked), {head_src, latest_rel})
+
+            # Live checks still catch regressions on main HEAD or latest release even when --lock is active.
+            broken_head = {"type": "file", "content": base64.b64encode(b"removed").decode()}
+            with self.assertRaisesRegex(ValueError, "symbol"), \
+                    patch.object(audit, "read", return_value={"evidence": proofs}), \
+                    patch.object(audit.sys, "argv", [script.name, "--lock", str(lock_path)]), \
+                    patch.object(audit.subprocess, "run", side_effect=lambda cmd, **kw: subprocess.CompletedProcess(
+                        cmd, 0, stdout=json.dumps({head_src: broken_head, latest_rel: sdk_release}[cmd[2]]))), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                audit.main()
+
+            # Mutating or adding a proof in platforms.json without refreshing platforms.lock.json fails closed.
+            mutated = copy.deepcopy(proofs)
+            mutated[0]["steps"].append("Extra step")
+            with self.assertRaisesRegex(ValueError, "--write-lock"), \
+                    patch.object(audit, "read", return_value={"evidence": mutated}), \
+                    patch.object(audit.sys, "argv", [script.name, "--lock", str(lock_path)]):
+                audit.main()
+
+            added = copy.deepcopy(proofs) + [dict(job_proof, id="added-proof")]
+            with self.assertRaisesRegex(ValueError, "--write-lock"), \
+                    patch.object(audit, "read", return_value={"evidence": added}), \
+                    patch.object(audit.sys, "argv", [script.name, "--lock", str(lock_path)]):
+                audit.main()

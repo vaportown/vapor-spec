@@ -14,6 +14,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 from urllib.parse import quote
@@ -21,6 +22,9 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tool"))
 from vapor_spec.platforms import JOB_TYPES, read  # noqa: E402
+
+LOCK_FORMAT = 1
+BACKOFF_SECONDS = (1.0, 2.0)
 
 
 def check_release(body, repo, asset_names, archive=None):
@@ -62,8 +66,16 @@ def check_archive(path, archive):
 def download_and_check_archive(repo, tag, archive):
     with tempfile.TemporaryDirectory() as temp:
         downloaded = Path(temp) / "sdk.zip"
-        subprocess.run(["gh", "release", "download", "--repo", "vaportown/" + repo,
-                        "--pattern", archive["name"], "--output", str(downloaded), "--", tag], check=True)
+        command = ["gh", "release", "download", "--repo", "vaportown/" + repo,
+                   "--pattern", archive["name"], "--output", str(downloaded), "--", tag]
+        for attempt in range(len(BACKOFF_SECONDS) + 1):
+            try:
+                subprocess.run(command, check=True, capture_output=True, text=True)
+                break
+            except subprocess.CalledProcessError as exc:
+                if attempt == len(BACKOFF_SECONDS) or not gateway_error(exc):
+                    raise
+                sleep_backoff(attempt)
         check_archive(downloaded, archive)
 
 
@@ -92,6 +104,54 @@ def endpoint(proof):
         path = repo + "/contents/" + quote(proof["path"], safe="/")
         return [path + "?ref=" + proof["sha"], path]
     return []
+
+
+def live_endpoints(proof, locked=False):
+    if not locked:
+        return endpoint(proof)
+    repo = "repos/vaportown/" + proof.get("repo", "")
+    if proof["kind"] == "release":
+        return [repo + "/releases/latest"]
+    if proof["kind"] == "source":
+        return [repo + "/contents/" + quote(proof["path"], safe="/")]
+    return []
+
+
+def fingerprint(proof):
+    canonical = json.dumps(proof, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
+def verify_lock(lock_path, proofs):
+    refresh = f"python3 scripts/check-platform-evidence.py --write-lock {lock_path}"
+    if not lock_path.is_file():
+        raise ValueError(f"{lock_path}: lock file is missing; run {refresh}")
+    try:
+        data = json.loads(lock_path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        raise ValueError(f"{lock_path}: invalid JSON ({exc}); run {refresh}") from exc
+    if not isinstance(data, dict) or data.get("format") != LOCK_FORMAT or not isinstance(data.get("evidence"), dict):
+        raise ValueError(f"{lock_path}: unsupported lock format; run {refresh}")
+    recorded = data["evidence"]
+    by_id = {p["id"]: p for p in proofs}
+    for ident, proof in by_id.items():
+        entry = recorded.get(ident)
+        if not isinstance(entry, dict) or entry.get("kind") != proof["kind"] or entry.get("sha256") != fingerprint(proof):
+            raise ValueError(f"{ident}: missing or out-of-date lock entry in {lock_path}; run {refresh}")
+    stale = sorted(set(recorded) - set(by_id))
+    if stale:
+        raise ValueError(f"{stale[0]}: stale lock entry in {lock_path}; run {refresh}")
+
+
+def write_lock(lock_path, proofs):
+    payload = {
+        "format": LOCK_FORMAT,
+        "evidence": {
+            proof["id"]: {"kind": proof["kind"], "sha256": fingerprint(proof)}
+            for proof in sorted(proofs, key=lambda p: p["id"])
+        },
+    }
+    lock_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def check_testflight(processing, upload, run, ref, manifest, proof):
@@ -148,14 +208,29 @@ def gateway_error(exc):
     return re.search(r"\(HTTP (502|503|504)\)\s*\Z", exc.stderr or "")
 
 
+def sleep_backoff(attempt):
+    time.sleep(BACKOFF_SECONDS[attempt])
+
+
+def fetch_with_retry(path):
+    for attempt in range(len(BACKOFF_SECONDS) + 1):
+        try:
+            return fetch(path)
+        except subprocess.CalledProcessError as exc:
+            if attempt == len(BACKOFF_SECONDS) or not gateway_error(exc):
+                raise
+            sleep_backoff(attempt)
+
+
 def jobs_page(path):
     # A gateway can also time out on a page of the run listing.
-    for attempt in range(3):
+    for attempt in range(len(BACKOFF_SECONDS) + 1):
         try:
             return fetch(path)[1]
         except subprocess.CalledProcessError as exc:
-            if attempt == 2 or not gateway_error(exc):
+            if attempt == len(BACKOFF_SECONDS) or not gateway_error(exc):
                 raise
+            sleep_backoff(attempt)
 
 
 def listed_job(path, job_id):
@@ -183,10 +258,12 @@ def listed_job(path, job_id):
 
 def fetch_evidence(request):
     path, run = request
+    if run is None:
+        return fetch_with_retry(path)
     try:
         return fetch(path)
     except subprocess.CalledProcessError as exc:
-        if run is None or not gateway_error(exc):
+        if not gateway_error(exc):
             raise
     # Only the transport changes. The caller checks the same job, runner, and steps.
     actions, job = path.rsplit("/jobs/", 1)
@@ -198,36 +275,47 @@ def main():
     parser.add_argument("--sdk-archive", type=Path, help="also verify the bytes of the published SDK locally")
     parser.add_argument("--recheck-testflight-logs", action="store_true",
                         help="also match the saved observations against GitHub's time-limited logs")
+    lock_group = parser.add_mutually_exclusive_group()
+    lock_group.add_argument("--lock", type=Path,
+                            help="verify immutable evidence fingerprints against a committed lock and run live HEAD and latest-release checks")
+    lock_group.add_argument("--write-lock", type=Path,
+                            help="verify every evidence record live against GitHub and write the deterministic lock file")
     args = parser.parse_args()
     matrix = read(ROOT)
     proofs = matrix["evidence"]
+    locked = args.lock is not None
+    if locked:
+        verify_lock(args.lock, proofs)
     archives = [p for p in proofs if "archive" in p]
     if args.sdk_archive and len(archives) != 1:
         parser.error("--sdk-archive needs exactly one declared SDK")
     archive_jobs = []
     for proof in archives:
         archive = proof["archive"]
-        archive_jobs.append(dict(archive, id=proof["id"], repo=proof["repo"],
-                                 name=archive["name_of_job"], kind="compile"))
+        if not locked:
+            archive_jobs.append(dict(archive, id=proof["id"], repo=proof["repo"],
+                                     name=archive["name_of_job"], kind="compile"))
         if args.sdk_archive:
             check_archive(args.sdk_archive, archive)
-        else:
+        elif not locked:
             download_and_check_archive(proof["repo"], proof["tag"], archive)
+    active_proofs = proofs if locked else proofs + archive_jobs
     paths = {}
-    for proof in proofs + archive_jobs:
-        for path in endpoint(proof):
+    for proof in active_proofs:
+        for path in live_endpoints(proof, locked=locked):
             run = proof["run"] if proof["kind"] in JOB_TYPES and "/actions/jobs/" in path else None
             if paths.setdefault(path, run) != run:
                 raise ValueError(path + ": conflicting pinned runs")
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         results = dict(pool.map(fetch_evidence, sorted(paths.items())))
-    for proof in proofs + archive_jobs:
+    for proof in active_proofs:
         if proof["kind"] == "testflight":
-            check_testflight(*(results[path] for path in endpoint(proof)), proof)
+            if not locked:
+                check_testflight(*(results[path] for path in endpoint(proof)), proof)
             if args.recheck_testflight_logs:
                 recheck_testflight_logs(proof)
             continue
-        for path in endpoint(proof):
+        for path in live_endpoints(proof, locked=locked):
             body = results[path]
             if proof["kind"] == "release":
                 if "/releases/tags/" in path and body["tag_name"] != proof["tag"]:
@@ -248,6 +336,8 @@ def main():
                     raise ValueError(proof["id"] + ": source no longer contains the declared symbol")
             else:
                 check_job(body, proof)
+    if args.write_lock:
+        write_lock(args.write_lock, proofs)
     print("Verified %d unique API responses against %d evidence records." % (len(paths), len(proofs)))
 
 

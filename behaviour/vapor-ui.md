@@ -170,12 +170,13 @@ The daemon MUST refuse a view edit that carries no token Vapor issued.
 - evidence: test
 - critical: yes
 
-spec[ui.edit.origin-from-token]
-The daemon MUST record the origin of a view edit from the caller's token, and MUST NOT take an agent or plugin origin from the caller's own claim.
+spec[ui.edit.origin-from-token+2]
+The daemon MUST record a view edit's origin from verified ingress credentials rather than the caller's claim. A person origin requires either a same-host local token whose peer process lies outside every session's process tree, or an isolated paired-surface or device credential.
 - status: proposed
 - source: decisions/0503-agent-edits-are-proposals.md
 - applies: core
 - evidence: test
+- critical: yes
 
 spec[ui.proposal.default]
 An edit from a caller that holds a session or plugin token MUST enter as a proposal unless the person has turned on live edits for that view.
@@ -187,14 +188,14 @@ An edit from a caller that holds a session or plugin token MUST enter as a propo
 - note: Turning agent edits into proposals by default narrows `ui.region.redesign`. The owner decides.
 - note: These apply to the person's regions and Field layouts; a mission's own views change under its evolve setting (decision 1804).
 
-spec[ui.proposal.person-applies]
-The daemon MUST refuse to apply a proposal, turn on live edits, reset a region or page, or delete a view for a caller that holds a session or plugin token.
+spec[ui.proposal.person-applies+2]
+The daemon MUST refuse to apply a proposal, turn on live edits, reset a region or page, or delete a view unless the caller authenticates as the person through a peer-verified local token outside every session's process tree or an isolated paired-surface or device credential.
 - status: proposed
 - source: decisions/0503-agent-edits-are-proposals.md
 - applies: core
 - evidence: test
 - critical: yes
-- note: An agent that reads the person's local token file acts as the person, inside the trust boundary of the person's user. This statement covers every agent and plugin on the normal path.
+- note: Same-host session subprocesses cannot escalate by dropping `VAPOR_SESSION_TOKEN` and reading `local-token`, while Flatpak, WSL 2, and remote paired surfaces authenticate through their isolated paired credentials without same-host peer-PID lookup.
 
 spec[ui.screens.fixed+2]
 Approval and attention cards, prompt composers, sign-in, permission, confirmation, onboarding, and Settings MUST be drawn by fixed native shell code. They MUST NOT be exposed as malleable regions or altered by a view description.

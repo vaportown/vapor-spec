@@ -2,7 +2,7 @@
 
 ## Status
 
-proposed
+superseded by 2500
 
 ## Context
 

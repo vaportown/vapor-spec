@@ -1,4 +1,4 @@
-# 0802. Pin a release in each repository and check every change against it
+# 0802. Pin a spec commit in each repository and check every change against it
 
 ## Status
 
@@ -6,24 +6,25 @@ proposed
 
 ## Context
 
-Checks must run offline on a laptop and in every CI image the repositories use, including a Swift container with Python and little else. The spec pin, the ledger, and the tool sit in the product repository, so a pull request can change them, and nobody can review a diff of a packaged tool. The org treats an immutable GitHub Release as the canonical artifact. Some repositories skip their checks for documents-only changes, and two have no required check at all.
+Checks must run offline on a laptop and in every CI image the repositories use, using only the Python standard library. Because `.spec/` sits inside each product repository, a pull request could otherwise alter `.spec/index.json` without moving the lock, raise retired-name counts, or add silent exclusions. At the same time, storing every product repository's file-path scan rules and reasoned exceptions centrally inside `vapor-spec` would require cross-repository spec commits whenever a product renames or reorganizes local files.
 
 ## Decision
 
-Each product repository carries a spec pin: the built index, a compact glossary, and the tool as one reproducible zipapp, with the release tag and their digests in a lock file. In CI, a step before the check downloads the three files from the release the lock names and runs the downloaded tool, and the check fails when a pinned copy differs from the release. Scan rules and exceptions are recorded in vapor-spec and reach a product repository only inside the released index. With a diff base, a stored count may rise only when the same change moves the pin to a release that newly retires that name, and the pin only moves forward.
+Each product repository carries a commit-pinned spec configuration in `.spec/`: `.spec/index.json` (a byte-exact copy of `index.json` built at one `vapor-spec` commit), `.spec/lock.json` (`commit`, UTC `date`, and `sha256` of `.spec/index.json`), `.spec/repo.json` (the repository's declared components, scan rules, reasoned exceptions, and evidence pointers), and `.spec/ledger.json` (retired-name ceilings that may only fall and protected verified statements).
 
-The check runs first in the job that always runs in each repository, inside the required check. A repository without a required check gains one and its ruleset before its pin counts as enforced.
+In CI (through the `vaportown/vapor-spec` composite action and `tool/ci-check.sh`), the step reads `commit` from `.spec/lock.json`, fetches that exact commit from `vapor-spec`, compares `.spec/index.json` byte-for-byte against that commit's `index.json`, and runs `vapor-spec check --diff-base` using `tool/vapor_spec` from that spec commit rather than any copy carried by the pull request (`spec.pin.commit-tool+2`). Scan rules and reasoned exceptions remain in each product repository's `.spec/repo.json` (`naming.rename.exception-home` is retired), where `check --diff-base` audits every added exclusion, narrowed include list, removed verification, or new exception name-and-path pair on pull requests. With `--diff-base`, a recorded ledger count may never rise, and changing `.spec/index.json` under the same spec commit fails Gate 1.
+
+The check runs on every pull request (including documentation-only changes) in the job that always runs, inside the required `Required` check.
 
 ## Alternatives
 
 - **Trust the pinned copy.** Any pull request could replace it.
+- **Store every product repository's scan rules and exceptions only inside the released index.** Forces a two-repository dance for local path reorganizations when `check --diff-base` already flags every `.spec/repo.json` scope or exception change in the product pull request.
 - **Restrict the pin folder with a ruleset or code owners.** Path rules and code-owner reviews depend on plan and visibility settings, and the owner reviews no pull requests.
-- **Check out vapor-spec in CI, use a submodule, or install from a package registry.** The first gives local runs nothing, the suite uses no submodules, and a registry adds an install step to every CI image.
-- **A separate workflow with its own required check, or a reusable workflow.** The org rule is one required check, and the step is two lines.
+- **A separate workflow with its own required check.** The org rule is one `Required` check per repository.
 
 ## Consequences
 
-- CI needs one download step and a token that can read public releases.
-- Each tool version adds about 100 KB to each repository's history.
-- `FORMAT.md` and the tool describe today's form: a pin of the built index with the spec commit and one digest, and scan rules and exceptions in each product repository's `.spec/repo.json`. This decision changes both, and `FORMAT.md` lists the change as planned until the owner accepts it.
-- An edit to the workflow step itself remains possible. It is a readable diff, and the scheduled run on each main branch with the release tool reports any count above the ledger.
+- CI verifies the pinned `.spec/index.json` bytes and runs `tool/vapor_spec` from the locked `vapor-spec` commit without checking binary `.pyz` archives into every product repository.
+- `FORMAT.md` documents the shipped `.spec/lock.json` (`commit`, `date`, `sha256`) and `.spec/repo.json` workflow directly, and `naming.rename.exception-home` is retired.
+- An edit to a product repository's workflow step or `.spec/repo.json` exceptions remains a small, readable diff surfaced in code review and by `check --diff-base`.

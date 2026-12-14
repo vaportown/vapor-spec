@@ -102,12 +102,13 @@ The program language MUST refuse an array of property names as the replacer of i
 - applies: core
 - evidence: test
 
-spec[program.language.one-id]
-Vapor MUST accept only the current program language id, and MUST check it when a program is saved, when it is loaded, and when a step is replayed.
+spec[program.language.one-id+2]
+Vapor MUST accept only the current program language id when saving a new or edited program, while mapping persisted legacy `js2/*` language ids onto the current QuickJS-NG engine during load and replay so existing missions can validate and cut over without bricking.
 - status: proposed
 - source: decisions/1706-charge-built-ins-by-operand-length.md
 - applies: core
 - evidence: test
+- critical: yes
 
 spec[program.backstop.retried]
 A step that the worker's wall-clock bound ends MUST be recorded as ended by that bound, MUST be retried at most a fixed number of times, and then its mission MUST pause with a Decision for the person.
@@ -225,8 +226,8 @@ Vapor MUST run only program bytes whose hash matches the mission's pinned defini
 - applies: core
 - evidence: test
 
-spec[program.engine.cut-over]
-After an engine change, Vapor MUST NOT step a mission's program under the new engine until its stored steps replay the same, or the person approves.
+spec[program.engine.cut-over+2]
+After an engine change, Vapor MUST step a mission's program under the new engine once its retained stored steps replay with the same results, when the mission has zero prior executed program steps, or when the person approves.
 - status: proposed
 - source: decisions/1705-run-twice-and-replay.md
 - applies: core

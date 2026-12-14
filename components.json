@@ -3,7 +3,10 @@
     "core": {"repositories": ["vaportown/vapor"], "is": "The daemon, the wrapper, the CLI, and the store"},
     "tui": {"repositories": ["vaportown/vapor"], "is": "The terminal UI"},
     "mac": {"repositories": ["vaportown/vapor-mac"], "is": "The Mac app: main window and menu bar"},
+    "windows": {"repositories": ["vaportown/vapor-windows", "vaportown/vapor"], "is": "The Windows app and Windows host services"},
+    "linux": {"repositories": ["vaportown/vapor"], "is": "The Linux desktop app and Linux host services"},
     "ios": {"repositories": ["vaportown/vapor-mac"], "is": "The iOS app"},
+    "android": {"repositories": ["vaportown/vapor-android", "vaportown/vapor"], "is": "The Android app"},
     "browser": {"repositories": ["vaportown/vapor-browser"], "is": "Vapor Browser"},
     "web": {"repositories": ["vaportown/vaportown"], "is": "vapor.town: the site, the relay, and the registry"},
     "trail": {"repositories": ["vaportown/vapor-trail", "vaportown/vapor"], "is": "Trails: the record of each session and its fuel"},
@@ -14,5 +17,5 @@
     "guides": {"repositories": ["vaportown/.github"], "is": "The org style guides and shared repository instructions"},
     "spec": {"repositories": ["vaportown/vapor-spec"], "is": "This repository and its tool"}
   },
-  "areas": ["platform", "naming", "onboarding", "routing", "ui", "markdown", "plugin", "spec", "helper", "summary", "settings", "search", "update", "vocabulary", "evolve", "describe", "list", "placement", "transfer", "limits", "view", "sync", "crypto", "identity", "files", "writing", "compose", "library"]
+  "areas": ["platform", "naming", "onboarding", "routing", "ui", "markdown", "plugin", "spec", "helper", "summary", "settings", "search", "update", "vocabulary", "evolve", "describe", "list", "placement", "transfer", "limits", "view", "sync", "crypto", "identity", "files", "writing", "compose", "library", "health"]
 }
