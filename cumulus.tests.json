@@ -671,6 +671,55 @@
       "expect": ["cli.diff"],
       "expectBroken": ["cli.diff"]
     },
+    "diff.base-uses-head": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "\"show\", \"%s:index.json\" % ref",
+      "after": "\"show\", \"HEAD:index.json\"",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
+    "diff.base-skipped": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "return validate_index(data, \"index.json@%s\" % ref)",
+      "after": "return None",
+      "expect": ["cli.diff"],
+      "expectBroken": ["cli.diff"]
+    },
+    "diff.base-control": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "\"\"\"Every rule of the spec repository.",
+      "after": "\"\"\"Every check in the spec repository.",
+      "expect": [],
+      "expectBroken": []
+    },
+    "diff.base-statements": {
+      "path": "tool/vapor_spec/index.py",
+      "before": "base = baseline.get(\"statements\", {}) if has_baseline else {}",
+      "after": "base = {}",
+      "expect": ["cli.diff"],
+      "expectBroken": ["cli.diff"]
+    },
+    "diff.base-statement-id": {
+      "path": "tool/vapor_spec/index.py",
+      "before": "old = base.get(stmt.id)",
+      "after": "old = None",
+      "expect": ["cli.diff", "cli.editorial"],
+      "expectBroken": ["cli.diff"]
+    },
+    "diff.version-decrease": {
+      "path": "tool/vapor_spec/index.py",
+      "before": "if stmt.version < old_version:",
+      "after": "if False and stmt.version < old_version:",
+      "expect": ["cli.diff", "cli.editorial"],
+      "expectBroken": []
+    },
+    "diff.gate-if-optional": {
+      "path": ".github/workflows/ci.yml",
+      "before": "if: always()",
+      "after": "if: always()\n    continue-on-error: true",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
     "diff.python-history": {
       "path": ".github/workflows/ci.yml",
       "before": "python3 tool/vapor_spec check --diff-base \"$BASE_SHA\"",
@@ -706,6 +755,55 @@
       "expect": ["cli.diff", "review.scope"],
       "expectBroken": ["cli.diff", "review.scope"]
     },
+    "diff.gate-optional": {
+      "path": ".github/workflows/ci.yml",
+      "before": "      - name: Every blocking job passed",
+      "after": "      - name: Every blocking job passed\n        continue-on-error: true",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-skipped": {
+      "path": ".github/workflows/ci.yml",
+      "before": "      - name: Every blocking job passed",
+      "after": "      - name: Every blocking job passed\n        if: false",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-tail": {
+      "path": ".github/workflows/ci.yml",
+      "before": "          done\n",
+      "after": "          done\n        continue-on-error: true\n",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-job-tail": {
+      "path": ".github/workflows/ci.yml",
+      "before": "          done\n",
+      "after": "          done\n    continue-on-error: true\n",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-early": {
+      "path": ".github/workflows/ci.yml",
+      "before": "needs: [check, hygiene]",
+      "after": "needs: [check, hygiene]\n    continue-on-error: true",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-skip-job": {
+      "path": ".github/workflows/ci.yml",
+      "before": "if: always()",
+      "after": "if: false",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-no-exit": {
+      "path": ".github/workflows/ci.yml",
+      "before": "              exit 1",
+      "after": "              exit 0",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
     "diff.required-result": {
       "path": ".github/workflows/ci.yml",
       "before": "if [ \"$result\" != success ]; then",
@@ -720,10 +818,31 @@
       "expect": ["cli.diff"],
       "expectBroken": ["cli.diff"]
     },
-    "diff.required-control": {
+    "diff.required-timeout": {
       "path": ".github/workflows/ci.yml",
       "before": "timeout-minutes: 2",
       "after": "timeout-minutes: 3",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-before-timeout": {
+      "path": ".github/workflows/ci.yml",
+      "before": "timeout-minutes: 2",
+      "after": "continue-on-error: true\n    timeout-minutes: 2",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.gate-after-timeout": {
+      "path": ".github/workflows/ci.yml",
+      "before": "timeout-minutes: 2",
+      "after": "timeout-minutes: 2\n    continue-on-error: true",
+      "expect": ["cli.diff", "review.scope"],
+      "expectBroken": []
+    },
+    "diff.required-control": {
+      "path": ".github/workflows/ci.yml",
+      "before": "name: Repository hygiene\n    runs-on: ubuntu-24.04\n    timeout-minutes: 5",
+      "after": "name: Repository hygiene\n    runs-on: ubuntu-24.04\n    timeout-minutes: 6",
       "expect": [],
       "expectBroken": []
     },

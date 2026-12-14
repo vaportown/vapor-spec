@@ -20,8 +20,8 @@
   "cli.diff": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "At bafa013e, lowering session.title.generated from revision 2 to 1 in both the rule and index passed both bare checks. Against the base, the two Python versions and Cumulus 0.15.0 returned exit 1 at line 404. The Rust summary kept the fix. Restoring the version passed. Both steps rejected a missing pull request base. The Python step on push and manual runs matched the bare command. Product JSON agreed before and after a digest change. Both Python versions passed 18 tests covering history and locked checks.",
-    "fingerprint": "cbaaea358f8cbc209f947ef2436606fa0684afbfd6e561b0fa764cab5124de95"
+    "evidence": "At bafa013e the Rust and Python checks rejected a drop from revision 2 to 1 only with the base. The summary kept the fix. At 7be7103, a Git tree with session.title.generated at 3 and HEAD at 2 showed why the supplied base matters. Reading HEAD, returning no baseline, or dropping the version comparison made Python pass. Rust rejected all three. Restored Python rejected the downgrade. In 16 job result pairs, only two successes passed Required. Python 3.9 and 3.14 each passed 18 history and lock tests.",
+    "fingerprint": "cf6c51ef8bc2919e84d5bb5f66deaf867e5aab85e4a3b64f428d1b7971fa2be6"
   },
   "cli.editorial": {
     "assessment": "supported",
@@ -146,8 +146,8 @@
   "review.scope": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "With Cumulus 0.15.0 and two commits at bafa013e, a paragraph split, a withdrawn path, and an identical move outside the registry each exited 1. Registering the new path passed. A move with edits listed the old path without failing. Changing a heading stayed quiet. All 284 cases passed. The commands stayed covered across blank lines. The changes-only report omitted an edited README passage and an expired review. Both modes flagged a rule version change.",
-    "fingerprint": "f249ee9205b21ca7cd0a05a5d7b2743966821ce5483de143f7afb91228519151"
+    "evidence": "Cumulus 0.15.0 with two levels of history caught a split, a withdrawn path, and a unique identical move. Registering the new path passed. A move with edits listed the old path without failing. The changes-only report omitted an edited passage and an expired review. All 301 cases passed. Making the last step optional before or after its command or skipping Required on either side of its timeout reopened both reviews. Changing the hygiene timeout stayed quiet. The parsed workflow matched 7be7103.",
+    "fingerprint": "c75f7b8728fd48e1fb5e8d1c67aaeb72af86b6d640d62c134ddf4109b48b2297"
   },
   "spec.apps": {
     "assessment": "supported",
