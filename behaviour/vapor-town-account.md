@@ -154,3 +154,11 @@ The iOS app MUST decide what it shows about buying from the App Store storefront
 - applies: ios
 - evidence: test
 - critical: yes
+
+spec[vapor-pro.android.play-neutral]
+The Google Play Android app MUST be free on every storefront, MUST NOT offer an in-app purchase, MUST require signing in with a vapor.town account, and MUST NOT show a price, purchase wording, or an external link to buy on any storefront unless enrolled in an approved Google Play external-link program.
+- status: proposed
+- source: decisions/2604-android-native-app-and-mobile-qualification.md
+- applies: web
+- evidence: test
+- critical: yes

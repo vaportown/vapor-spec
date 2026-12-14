@@ -10,7 +10,7 @@ Two people want to use the same app for their separate collections. They also wa
 
 ## Decision
 
-Extend [the app definition in decision 1310](1310-work-views-and-reusable-definitions.md) to support a shared space as a source. Keep one personal Field per person. Keep each shared space separate from the [public web Forum](1305-web-forum-is-a-separate-store.md).
+Extend [the app definition in decision 1310](1310-work-views-and-reusable-definitions.md) to support a shared space as a source. Keep one personal Field per person, and keep each shared space separate from every personal Field and from other shared spaces.
 
 Let a person inspect an app before choosing any records. For each installation, ask which collection to use. Limit reads to what the app requests, the person allows, and the source permits at the time of the read. A second collection requires a separate choice. The host controls writes.
 

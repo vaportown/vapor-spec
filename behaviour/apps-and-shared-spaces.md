@@ -64,8 +64,8 @@ Each person MUST choose whether to apply a new release. Applying it MUST preserv
 
 ## Join a shared space
 
-spec[shared-space.separate]
-A shared space MUST keep its members and records separate from every personal Field, other shared spaces, and the public web Forum.
+spec[shared-space.separate+2]
+A shared space MUST keep its members and records separate from every personal Field and from other shared spaces.
 - status: proposed
 - source: decisions/1311-apps-and-shared-spaces.md
 - applies: core, web

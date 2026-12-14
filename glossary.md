@@ -796,7 +796,7 @@ A reusable interface to records in a person's Field or a shared space. The perso
 - source: decisions/1311-apps-and-shared-spaces.md
 
 term[shared space]
-An invite-only space with its own members and post history. Its records live apart from each person's Field and the public web Forum.
+An invite-only space with its own members and post history. Its records live apart from each person's Field.
 - status: proposed
 - since: 2026-12-13
 - source: decisions/1311-apps-and-shared-spaces.md
