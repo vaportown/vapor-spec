@@ -152,8 +152,8 @@
   "spec.apps": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Compared README.md lines 36 and 147 against decisions 1311 and 1312 and behaviour/apps-and-shared-spaces.md (app.native.local+2 with default app-bound space local=true and agent_visibility=hidden, app.definition.portable+2, app.install.binding, app.revision.signed+2, app.revision.proposal, and shared-space.membership, all proposed); ran python3 -B -m unittest discover -s tests -p test_shared_spaces.py (4 tests OK).",
-    "fingerprint": "775876ae30ede564b5d187bfee3d568849b307aec6a02c6c66a1c58a0fe50b27"
+    "evidence": "Compared README.md lines 43 and 156 against decisions 1311 and 1312 and cumulus spec show output for shared space, app.native.local+3 (isolated on-device app store or app-bound core shape-record space with local=true and agent_visibility=hidden), app.install.binding, app.revision.signed+3 (format-pinned Ed25519 in vapor-app-release-v1/vapor-app-proposal-v1 and algorithm-tagged .vpkg signatures), app.revision.proposal, and shared-space.membership (all proposed). Ran python3 -B -m unittest discover -s tests -p test_shared_spaces.py -v (4 tests OK), verifying separate collection binding and invitation-gated membership.",
+    "fingerprint": "feea5800d56a83c902150f3f3fa0615b62c131347fed1e27f1826afef4d5e22f"
   },
   "spec.concepts": {
     "assessment": "supported",
