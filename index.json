@@ -198,14 +198,14 @@
         "test"
       ],
       "file": "behaviour/apps-and-shared-spaces.md",
-      "hash": "sha256:16cff71f55732b97a4cdc0e1afee8e13b07a4a1dadfd7fe78c6e00a349bacc89",
+      "hash": "sha256:97ecdbd8f1c83ef911afa777e11e40f327a2ef24805a8d73eaf1099294255a0c",
       "line": 7,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1312-native-apps.md",
       "status": "proposed",
-      "text": "Creating an app by name or adding a reviewed design for the first time MUST start an empty app on the device. Its default collection MUST create an app-bound space in the core shape-record store with `local = true` and `agent_visibility = hidden` until the person opts into sync or binds another space. A native client MUST let the person add an item and reopen the app without choosing storage, opening a browser, signing in, or connecting a host.",
-      "version": 2,
+      "text": "Creating an app by name or adding a reviewed design for the first time MUST start an empty app on the device. Its default collection MUST live in an isolated on-device app store or app-bound core shape-record space with `local = true` and `agent_visibility = hidden` until the person opts into sync or binds another space. A native client MUST let the person add an item and reopen the app without choosing storage, opening a browser, signing in, or connecting a host.",
+      "version": 3,
       "was": []
     },
     "app.revision.proposal": {
@@ -246,14 +246,14 @@
         "test"
       ],
       "file": "behaviour/apps-and-shared-spaces.md",
-      "hash": "sha256:aa9b9ad1ff2115e1e1259fccf473a3b3b3d60bd19072e28f42387645a66a5dcc",
+      "hash": "sha256:590089b52ca614ee5b4d69ba84fe4f89bc3606cde62c8ae62cb2552378bc71d2",
       "line": 44,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1311-apps-and-shared-spaces.md",
       "status": "proposed",
-      "text": "A release MUST bind the publisher, app identifier, version, definition, and reuse terms under an algorithm-tagged public key and signature (`ed25519:...` or `mldsa65:...`), and a proposed edit MUST likewise carry algorithm-tagged contributor keys and signatures. A reader MUST reject untagged keys or signatures and MUST reject a different release claiming the same publisher, identifier, and version.",
-      "version": 2,
+      "text": "A release MUST bind the publisher, app identifier, version, definition, and reuse terms under a verifiable signature (either format-pinned Ed25519 in `vapor-app-release-v1` or algorithm-tagged `ed25519:...` and `mldsa65:...` keys and signatures in `.vpkg` bundles), and a proposed edit MUST likewise bind its contributor key and signature (`vapor-app-proposal-v1` or algorithm-tagged `.vpkg`). A reader MUST reject unknown formats, untagged `.vpkg` keys or signatures, and any different release claiming the same publisher, identifier, and version.",
+      "version": 3,
       "was": []
     },
     "app.revision.update": {
