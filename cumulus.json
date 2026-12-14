@@ -6,7 +6,7 @@
       "maxAgeDays": 365,
       "statement": "Cumulus runs the spec commands in Rust. CI compares the local index, rule lookup, platform reports, and product checks with the Python tool.",
       "sources": [
-        {"path": ".github/workflows/ci.yml", "line": "uses: vaportown/cumulus@e8c89aa43fce460f4b4edba1c39fe33a9004172b # v0.14.0", "url": "https://github.com/vaportown/cumulus/releases/tag/v0.14.0"},
+        {"path": ".github/workflows/ci.yml", "line": "uses: vaportown/cumulus@43c55711116632afcaa6f7d65463e7020d6dd1f5 # v0.15.0", "url": "https://github.com/vaportown/cumulus/releases/tag/v0.15.0"},
         {"path": ".github/workflows/ci.yml", "line": "run: bash scripts/check-native-spec.sh"},
         {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Compare native spec checks with the Python tool", "end": "- name: Verify the repository"}},
         {"path": "scripts/check-native-spec.sh", "line": "set -euo pipefail"},
@@ -311,11 +311,13 @@
     },
     "ci.pin": {
       "maxAgeDays": 365,
-      "statement": "The vapor-spec action and local Python wrapper compare the pinned bytes and use the tool from the spec commit named by the product lock.",
+      "statement": "The vapor-spec action and local Python wrapper compare the pinned bytes and run the checker at the commit named in the product lock. The action passes the pull request base unless the caller supplies another revision.",
       "sources": [
-        {"path": "action.yml", "range": {"start": "VAPOR_SPEC_BASE: ${{ inputs.base || github.event.pull_request.base.sha }}", "end": "sh \"$GITHUB_ACTION_PATH/tool/ci-check.sh\" \"$VAPOR_SPEC_BASE\""}},
+        {"path": "action.yml", "range": {"start": "using: composite", "end": "sh \"$GITHUB_ACTION_PATH/tool/ci-check.sh\" \"$VAPOR_SPEC_BASE\""}},
         {"path": "tool/ci-check.sh", "range": {"start": "LOCK=.spec/lock.json", "end": "REMOTE=https://github.com/vaportown/vapor-spec.git"}},
-        {"path": "tool/ci-check.sh", "range": {"start": "COMMIT=$(python3 -c 'import json, sys", "end": "python3 \"$WORK/tool/vapor_spec\" check"}}
+        {"path": "tool/ci-check.sh", "range": {"start": "COMMIT=$(python3 -c 'import json, sys", "end": "python3 \"$WORK/tool/vapor_spec\" check"}},
+        {"path": "action.yml", "line": "default: ''"},
+        {"path": "tool/ci-check.sh", "line": "set -eu"}
       ],
       "targets": [
         {"path": "README.md", "quote": "Review and commit"},
@@ -327,7 +329,7 @@
         {"path": "README.md", "quote": "- uses: vaportown/vapor-spec@"}
       ],
       "terms": ["ci-check.sh", "pin the spec", "spec commit"],
-      "review": "Run CiCheckTest and the local command with a sibling clone. Confirm the generated action step includes the full commit and an edit to the pinned copy fails before checking the product."
+      "review": "Run CiCheckTest and the local command with a sibling clone. Check that the action uses the supplied base or the pull request base, and that the wrapper passes it to the locked checker. Confirm the generated step includes the full commit and changing the pinned index fails before checking the product."
     },
     "cli.citations": {
       "maxAgeDays": 365,
@@ -389,7 +391,7 @@
     },
     "cli.diff": {
       "maxAgeDays": 365,
-      "statement": "A base comparison rejects a higher ledger limit or changed digest at the same commit and reports scope and statement changes.",
+      "statement": "On pull requests, the Rust and Python checks compare statements with the base and reject lower versions. In a product, a base comparison rejects a higher ledger limit or changed digest at the same commit and reports changes to scope and statements.",
       "sources": [
         {"path": "scripts/check-native-spec.sh", "range": {"start": "git add -- .spec/index.json .spec/lock.json .spec/ledger.json .spec/repo.json", "end": "compare check --diff-base \"$base\" --json"}},
         {"path": "scripts/check-native-spec.sh", "line": "expect_failure 1 check --diff-base \"$base\" --json"},
@@ -401,7 +403,16 @@
         {"path": "tool/vapor_spec/cli.py", "line": "s.add_argument(\"--diff-base\", metavar=\"REF\", help=\"compare with REF: list added lines that raise a count\")"},
         {"path": "tool/vapor_spec/check.py", "range": {"start": "def check_lock(root: str):", "end": "return [], lock"}},
         {"path": "tool/vapor_spec/check.py", "range": {"start": "more, review = compare_with_base(root, diff_base, lock, index, ledger, ledger_text, state.cfg)", "end": "report += review"}},
-        {"path": "tool/vapor_spec/check.py", "range": {"start": "def compare_with_base(root: str, ref: str, lock: dict, index: dict, ledger: dict, ledger_text: str, cfg: RepoConfig):", "end": "return problems, report"}}
+        {"path": "tool/vapor_spec/check.py", "range": {"start": "def compare_with_base(root: str, ref: str, lock: dict, index: dict, ledger: dict, ledger_text: str, cfg: RepoConfig):", "end": "return problems, report"}},
+        {"path": ".github/workflows/ci.yml", "line": "pull_request:"},
+        {"path": ".github/workflows/ci.yml", "line": "fetch-depth: 0"},
+        {"path": ".github/workflows/ci.yml", "line": "fetch-depth: 2"},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Check the specification", "end": "- name: Check the central feature and platform inventory"}},
+        {"path": ".github/workflows/ci.yml", "line": "python3 tool/vapor_spec check --diff-base \"$BASE_SHA\""},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Compare statement versions with the pull request base", "end": "- name: Find lost passages and excluded documents"}},
+        {"path": ".github/workflows/ci.yml", "line": "run: cumulus spec check --diff-base \"$SPEC_REF\" --summary"},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "Required:", "end": "needs: [check, hygiene]"}},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "RESULTS: ${{ join(needs.*.result, ' ') }}", "end": "done"}}
       ],
       "targets": [
         {"path": "README.md", "quote": "The product checks]"},
@@ -414,10 +425,11 @@
         {"path": "FORMAT.md", "quote": "A retired name exceeds", "context": "line"},
         {"path": "FORMAT.md", "quote": "In this repository, `check --diff-base"},
         {"path": "FORMAT.md", "quote": "the comparison reports pin"},
-        {"path": "FORMAT.md", "quote": "review new exception name"}
+        {"path": "FORMAT.md", "quote": "review new exception name"},
+        {"path": "AGENTS.md", "quote": "For a pull request, run", "context": "line"}
       ],
       "terms": ["--diff-base", "recorded count"],
-      "review": "Run scripts/check-native-spec.sh. Compare the Rust and Python JSON reports and exit codes before and after changing a product digest under the same commit. Run the spec diff, first pin, and changed scope tests. Check reported additions, removed verifications, and same-commit digest and count failures against a Git base."
+      "review": "Lower a statement version in a disposable checkout and match the index to it. Compare both CI commands with and without the base. Check that the summary keeps the error and fix. Run scripts/check-native-spec.sh. Compare the Rust and Python JSON reports and exit codes before and after changing a product digest under the same commit. Run the spec diff, first pin, and changed scope tests. Check reported additions, removed verifications, and same-commit digest and count failures against a Git base."
     },
     "cli.scan": {
       "maxAgeDays": 365,
@@ -601,19 +613,24 @@
     },
     "review.scope": {
       "maxAgeDays": 365,
-      "statement": "The affected command includes passage edits and due reviews. CI tests the saved edits and requires evidence for each claim. On pull requests, matching text that loses its last claim fails the coverage check.",
+      "statement": "The affected command includes passage edits and due reviews. CI tests the saved edits and requires evidence for each claim. Coverage fails on pull requests when matching text loses its last claim or a tracked document leaves the registry. It recognizes a staged move by a unique pair of identical files.",
       "sources": [
-        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Set up Cumulus", "end": "run: cumulus check --require-reviews --summary"}},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Set up Cumulus", "end": "- name: Compare statement versions with the pull request base"}},
+        {"path": ".github/workflows/ci.yml", "line": "run: cumulus check --require-reviews --summary"},
         {"path": ".github/workflows/ci.yml", "line": "fetch-depth: 2"},
         {"path": ".github/workflows/ci.yml", "line": "pull_request:"},
-        {"path": ".github/workflows/ci.yml", "line": "run: cumulus coverage --since \"$BASE\" --fail-on-loss"},
-        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Find passages that lost their last claim", "end": "- name: Compare native spec checks with the Python tool"}},
+        {"path": ".github/workflows/ci.yml", "line": "run: cumulus coverage --since \"$BASE\" --fail-on-loss --fail-on-exclusion"},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Find lost passages and excluded documents", "end": "- name: Compare native spec checks with the Python tool"}},
         {"path": "cumulus.tests.json", "pointer": "/cases/doc.lookup-runtime"},
-        {"path": "cumulus.tests.json", "pointer": "/cases/show.new-version"}
+        {"path": "cumulus.tests.json", "pointer": "/cases/show.new-version"},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "Required:", "end": "needs: [check, hygiene]"}},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "RESULTS: ${{ join(needs.*.result, ' ') }}", "end": "done"}}
       ],
       "targets": [
         {"path": "AGENTS.md", "quote": "Install [Cumulus]", "context": "line"},
-        {"path": "AGENTS.md", "quote": "cumulus affected"},
+        {"path": "AGENTS.md", "quote": "cumulus affected", "context": "line"},
+        {"path": "AGENTS.md", "quote": "cumulus candidates", "context": "line"},
+        {"path": "AGENTS.md", "quote": "cumulus coverage --since", "context": "line"},
         {"path": "AGENTS.md", "quote": "Inspect the source and each passage", "context": "line"},
         {"path": "AGENTS.md", "quote": "In `show.new-version`", "context": "line"},
         {"path": "AGENTS.md", "quote": "run `cumulus record", "context": "line"},
@@ -622,7 +639,7 @@
         {"path": "AGENTS.md", "quote": "cumulus check"},
         {"path": "README.md", "quote": "[Cumulus]", "context": "line"}
       ],
-      "review": "Use the minimum Cumulus release and compare it with the CI pin. Probe each command and the minimum version separately. The minimum version and setup pin also affect cli.native. Write the proposed review map to a temporary file and confirm the input stays intact. Compare the README probe with doc.lookup-runtime on disk. Try show.new-version separately in a disposable checkout. Compare affected with and without --changes-only. Age the lookup review and repeat. In a checkout with two levels of history, separate an instruction from its marker. Compare the result with a registered rename and an unrelated heading change. Restore the files and run the CI commands."
+      "review": "Use the minimum Cumulus release and compare it with the CI pin. Probe each command and the minimum version separately. The minimum version and setup pin also affect cli.native. Write the proposed review map to a temporary file and confirm the input stays intact. Compare the README probe with doc.lookup-runtime on disk. Try show.new-version separately in a disposable checkout. Compare affected with and without --changes-only. Age the lookup review and repeat. In a checkout with two levels of history, separate an instruction from its marker. Withdraw a tracked path. Stage an exact move, register the new path, and compare an edited move and an unrelated heading change. Check exclusions and unregistered paths separately. Restore the files and run the CI commands."
     },
     "spec.apps": {
       "maxAgeDays": 365,

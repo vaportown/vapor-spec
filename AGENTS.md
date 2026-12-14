@@ -28,7 +28,7 @@ Use the Rust CLI in Cumulus to read Vapor requirements, check product citations,
 
 ## Look up a rule and check its use
 
-Install [Cumulus](https://github.com/vaportown/cumulus) 0.14 or later for repository checks. Run these examples from the vapor-spec root. The last command compares the two sibling product checkouts against this specification.
+Install [Cumulus](https://github.com/vaportown/cumulus) 0.15 or later for repository checks. Run these examples from the vapor-spec root. The last command compares the two sibling product checkouts against this specification.
 
 ```sh
 cumulus spec show trail.identity.one-per-session
@@ -42,7 +42,9 @@ From a product root, run `cumulus spec check --verify-pin ../vapor-spec` with th
 
 ## Verification commands
 
-Run these before every pull request. CI runs the same commands.
+For a pull request, run `cumulus spec check --diff-base origin/main --summary`. Substitute the pull request base if it differs. CI runs the comparison in Rust and Python. Both catch a version decrease even when the statement and index agree.
+
+Run these commands before every pull request.
 
 ```sh
 bash scripts/check-native-spec.sh
@@ -61,7 +63,7 @@ Run these commands from the repository root. Replace `origin/main` with the pull
 ```sh
 cumulus affected --since origin/main --selectors
 cumulus candidates --uncovered
-cumulus coverage --since origin/main --fail-on-loss
+cumulus coverage --since origin/main --fail-on-loss --fail-on-exclusion
 ```
 
 <!-- claim[review.scope] -->
@@ -71,7 +73,10 @@ cumulus coverage --since origin/main --fail-on-loss
 A blank line can separate an instruction from its claim. On pull requests, `coverage` compares the registered documents at the base with the proposed files. With `--fail-on-loss`, Cumulus exits 1 when matching text loses its last claim. Restore its marker or selector and save a case for the separated instruction.
 
 <!-- watch[review.scope] -->
-Add `--json` to the coverage command. Inspect `unregistered` paths even when the check passes. A rename lists the old path. Verify that the new path is registered. Inspect new text and rewrites in the diff.
+With `--fail-on-exclusion`, a tracked document that leaves the registry fails the check. A staged move outside the registry also fails when the old and new files have identical contents and form a unique pair.
+
+<!-- watch[review.scope] -->
+Add `--json` to the coverage command. Inspect `unregistered` paths even when the check passes. A rename lists the old path. If the move includes edits, check the new path against `documents` and read the diff.
 
 <!-- watch[review.scope] -->
 Try `doc.lookup-runtime` in memory to see which claim depends on the Python requirement in the README.
