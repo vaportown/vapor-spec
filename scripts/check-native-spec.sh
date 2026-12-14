@@ -54,9 +54,22 @@ compare check --json
 compare uses account --lines
 compare rollup --spec-root "$root" --critical --json .
 
+# Keep the four product files as a Git tree before changing the index.
+git add -- .spec/index.json .spec/lock.json .spec/ledger.json .spec/repo.json
+base=$(git write-tree)
+compare check --diff-base "$base" --json
+
 # A matching local checksum cannot establish which commit supplied the file.
 sed 's|"file": "behaviour/trail.md"|"file": "behaviour/other.md"|' ../index.json > ../changed.json
 cumulus spec sync ../changed.json --commit "$revision"
 cumulus spec check > /dev/null
 expect_failure 1 check --verify-pin "$root"
 grep -Fq "differs from the index at $revision" "$work/report"
+
+# Both tools must reject a changed digest under the same spec commit.
+expect_failure 1 check --diff-base "$base" --json
+grep -Fq "under the same spec commit" "$work/report"
+status=0
+python3 "$root/tool/vapor_spec" check --diff-base "$base" --json > "$work/python" || status=$?
+test "$status" = 1
+diff -u "$work/python" "$work/report"

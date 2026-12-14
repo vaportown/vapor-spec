@@ -19,9 +19,9 @@
   },
   "cli.diff": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "SpecDiffBase, PinnedSpec, and LedgerHistory passed. A changed index at the same commit and a raised count failed. Scope, exception, and verification changes appeared in the report. The first pin listed its initial limits.",
-    "fingerprint": "a10b29016762fe7232e651d77c89d4b06a93f53c1a6cc79dc203eece4b3a8a7c"
+    "date": "2026-12-14",
+    "evidence": "At 62f6bc8 Rust and Python produced identical JSON for a product Git tree before and after a changed index with the same spec commit. Both exited 0 then 1. The locked wrapper also rejected the changed index. All 15 focused tests passed, including the first pin, a higher ledger count, scope changes, and removed verifications.",
+    "fingerprint": "132881416c57aa1f72192e8b276b72c92cf4e4a24fb7de2b20e9154a6956bedf"
   },
   "cli.editorial": {
     "assessment": "supported",
@@ -62,8 +62,8 @@
   "cli.native": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Setup 5433546 installed Cumulus 0.13.0. Its Apple silicon SHA-256 starts 7bf20b9f54ff and matches the tap formula. The fixed comparisons passed at 96dcc8c. An incorrect lookup stopped the script with exit 1 and a failed native command propagated exit 42. Python 3.9 and 3.14 returned the same rule as Rust.",
-    "fingerprint": "278f028459d56c0d124cc57fcb87fbaa59fa392c7c90eaeebc5dcd5dff1d35ff"
+    "evidence": "Setup e8c89aa4 installed 0.14.0 from f9291e11. Its Apple silicon digest starts b302caa6f51d. At 62f6bc8 the native comparisons passed with Python 3.9 and 3.14. A wrong lookup and an altered failure report each stopped the script with exit 1. A command failure propagated exit 42.",
+    "fingerprint": "944b411f8445f6d434856f676ff962d5a96c4fd1e1e5e471edff8166eb1143a7"
   },
   "cli.package": {
     "assessment": "supported",
@@ -146,8 +146,8 @@
   "review.scope": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Ran affected --since origin/main --selectors and the 233 saved edits. Changing the comparison base instruction reopened only review.scope. A heading change had no effect. In the 96dcc8c fixture, --changes-only excluded a text edit and an expired review. A version bump broke both cli.show.trail and cli.citations in both modes.",
-    "fingerprint": "ed8370dd7bb163f1e2b85a5bc4fbfd03cdf9089dce1144a61e035bda892bf5cd"
+    "evidence": "With a depth of two, 0.14.0 found three gaps at 777f98a against 96dcc8c and none at 62f6bc8. Splitting an instruction exited 1. A registered rename listed the old path and exited 0. A heading change passed. The 248 cases passed. The changes-only report omitted a README edit and an expired review. Both modes flagged the rule version change.",
+    "fingerprint": "b46a324889064188067f755ddbcffd1aa1456f512e4371c9203780de11474be5"
   },
   "spec.apps": {
     "assessment": "supported",

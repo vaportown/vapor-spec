@@ -160,14 +160,14 @@
       "path": "README.md",
       "before": "A local checksum can match",
       "after": "A local checksum cannot match",
-      "expect": ["cli.verify.pin"]
+      "expect": ["cli.diff", "cli.verify.pin"]
     },
     "native.agent-verify": {
       "kind": "document",
       "path": "AGENTS.md",
       "before": "with the locked commit in the sibling clone",
       "after": "without the locked commit in the sibling clone",
-      "expect": ["cli.verify.pin"]
+      "expect": ["cli.diff", "cli.verify.pin"]
     },
     "native.agent-lookup": {
       "kind": "document",
@@ -566,6 +566,48 @@
       "after": "if not state.verify.get(sid):",
       "expect": ["cli.ledger"]
     },
+    "diff.product-base": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "base=$(git write-tree)",
+      "after": "base=$(git rev-parse HEAD)",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
+    "diff.native-exit": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "expect_failure 1 check --diff-base \"$base\" --json",
+      "after": "expect_failure 0 check --diff-base \"$base\" --json",
+      "expect": ["cli.diff"],
+      "expectBroken": ["cli.diff"]
+    },
+    "diff.reference-exit": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "test \"$status\" = 1",
+      "after": "test \"$status\" = 0",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
+    "diff.reference-report": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "diff -u \"$work/python\" \"$work/report\"",
+      "after": "diff -u \"$work/report\" \"$work/report\"",
+      "expect": ["cli.diff"],
+      "expectBroken": ["cli.diff"]
+    },
+    "diff.base-instructions": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "Use `--diff-base REF` to compare with the pull request base.",
+      "after": "Use `--diff-base HEAD` to compare with the pull request base.",
+      "expect": ["cli.diff", "cli.verify.pin"]
+    },
+    "diff.fixture-note": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "Keep the four product files",
+      "after": "Keep these product files",
+      "expect": [],
+      "expectBroken": []
+    },
     "diff.higher-limit": {
       "path": "tool/vapor_spec/check.py",
       "before": "if count > before:",
@@ -931,8 +973,8 @@
     "review.minimum": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "0.13 or later",
-      "after": "0.12 or later",
+      "before": "0.14 or later",
+      "after": "0.13 or later",
       "expect": ["cli.native", "review.scope"]
     },
     "review.explain": {
@@ -1046,6 +1088,69 @@
       "after": "run: cumulus check --summary",
       "expect": ["review.scope"],
       "expectBroken": ["review.scope"]
+    },
+    "review.coverage-depth": {
+      "path": ".github/workflows/ci.yml",
+      "before": "fetch-depth: 2",
+      "after": "fetch-depth: 1",
+      "expect": ["review.scope"],
+      "expectBroken": ["review.scope"]
+    },
+    "review.coverage-event": {
+      "path": ".github/workflows/ci.yml",
+      "before": "if: github.event_name == 'pull_request'",
+      "after": "if: github.event_name == 'push'",
+      "expect": ["review.scope"],
+      "expectBroken": []
+    },
+    "review.coverage-base": {
+      "path": ".github/workflows/ci.yml",
+      "before": "BASE: ${{ github.event.pull_request.base.sha }}",
+      "after": "BASE: ${{ github.sha }}",
+      "expect": ["review.scope"],
+      "expectBroken": []
+    },
+    "review.coverage-loss": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: cumulus coverage --since \"$BASE\" --fail-on-loss",
+      "after": "run: cumulus coverage --since \"$BASE\"",
+      "expect": ["review.scope"],
+      "expectBroken": ["review.scope"]
+    },
+    "review.coverage-control": {
+      "path": ".github/workflows/ci.yml",
+      "before": "name: Repository hygiene",
+      "after": "name: Repository checks",
+      "expect": [],
+      "expectBroken": []
+    },
+    "review.coverage-command": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus coverage --since origin/main --fail-on-loss",
+      "after": "cumulus coverage --since HEAD",
+      "expect": ["review.scope"]
+    },
+    "review.coverage-status": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "exits 1 when matching text loses its last claim",
+      "after": "exits 0 when matching text loses its last claim",
+      "expect": ["review.scope"]
+    },
+    "review.coverage-rename": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "A rename lists the old path.",
+      "after": "A rename always fails the check.",
+      "expect": ["review.scope"]
+    },
+    "review.coverage-evidence": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "require current evidence for every claim",
+      "after": "accept expired evidence for every claim",
+      "expect": ["review.scope"]
     },
     "review.after": {
       "path": ".github/workflows/ci.yml",

@@ -28,7 +28,7 @@ Use the Rust CLI in Cumulus to read Vapor requirements, check product citations,
 
 ## Look up a rule and check its use
 
-Install [Cumulus](https://github.com/vaportown/cumulus) 0.13 or later. Run these examples from the vapor-spec root. The last command compares the two sibling product checkouts against this specification.
+Install [Cumulus](https://github.com/vaportown/cumulus) 0.14 or later for repository checks. Run these examples from the vapor-spec root. The last command compares the two sibling product checkouts against this specification.
 
 ```sh
 cumulus spec show trail.identity.one-per-session
@@ -61,10 +61,17 @@ Run these commands from the repository root. Replace `origin/main` with the pull
 ```sh
 cumulus affected --since origin/main --selectors
 cumulus candidates --uncovered
+cumulus coverage --since origin/main --fail-on-loss
 ```
 
 <!-- claim[review.scope] -->
 `affected` lists changes to selected sources and pending reviews, including edited passages and reviews that came due. Add `--changes-only` to isolate source changes and their dependents.
+
+<!-- watch[review.scope] -->
+A blank line can separate an instruction from its claim. On pull requests, `coverage` compares the registered documents at the base with the proposed files. With `--fail-on-loss`, Cumulus exits 1 when matching text loses its last claim. Restore its marker or selector and save a case for the separated instruction.
+
+<!-- watch[review.scope] -->
+Add `--json` to the coverage command. Inspect `unregistered` paths even when the check passes. A rename lists the old path. Verify that the new path is registered. Inspect new text and rewrites in the diff.
 
 <!-- watch[review.scope] -->
 Try `doc.lookup-runtime` in memory to see which claim depends on the Python requirement in the README.
@@ -82,7 +89,7 @@ Expect exit 0 and `cli.show.trail` in `document`. If you save the edit, `affecte
 2. Run the documented command in its intended repository. For a command that writes files, use a disposable product checkout. Compare its output, exit status, and side effects with the documentation.
 3. Keep a breaking edit and an unrelated control in [cumulus.tests.json](cumulus.tests.json) when changing a selector. Predict the affected claims before running `cumulus test`. Use a `"kind":"document"` case to change a qualifier beside a quote. Keep the quote intact. In `show.new-version`, raising the trail rule’s version breaks both the lookup and the citation. List both claims in `expectBroken`.
 4. After verifying the claim, run `cumulus record ID supported --evidence 'Command, inputs, and observed result' > review.next.json`. Inspect the diff before replacing `cumulus.reviews.json`. Redirecting to the input file would erase it.
-5. Run both CI checks. The first tests simulated edits. The second requires current evidence for every claim.
+5. Run the saved edits and require current evidence for every claim.
 
 ```sh
 cumulus test
