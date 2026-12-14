@@ -51,8 +51,8 @@ A plugin that takes part in routing MUST NOT cause the router to choose an offer
 
 Some choices need a person: an offer that bills beyond the plan, or a move to a more costly model set. Vapor works out who asked from how the request arrived, because an agent inside a session can reach every local route a person can.
 
-spec[routing.caller.derived]
-Vapor MUST decide whether a routing request came from a person, an agent, or Vapor itself from the path the request arrived by, and MUST NOT take it from the request's content.
+spec[routing.caller.derived+2]
+Vapor MUST derive whether a request came from a person, an agent, or Vapor itself from verified ingress credentials rather than request content. Same-host local-token requests over a Unix socket or loopback TCP MUST also verify that the peer process lies outside every session's process tree, while cryptographically or OS-isolated paired-surface credentials authenticate the person without same-host peer-process lookup.
 - status: proposed
 - source: decisions/0402-who-asked-from-ingress.md
 - applies: core
@@ -118,12 +118,12 @@ If grading fails or passes its deadline, the router MUST still start the session
 - evidence: test
 - note: The default rule is `routing.rule.default`.
 
-spec[routing.grade.fuel-counted]
-When the router grades work for a mission, the fuel the grader used MUST count toward that mission's fuel.
+spec[routing.grade.fuel-counted+2]
+Interactive session launches MUST default to deterministic sub-millisecond zero-I/O grading with zero model calls. Metered model grading MUST run only for opted-in ambiguous background mission dispatches through a launch plan, and its fuel MUST count toward that mission's fuel.
 - status: proposed
-- source: decisions/0912-local-models-internal.md
+- source: decisions/0405-launch-plan-replaces-argv-patterns.md
 - applies: core, trail
-- evidence: test
+- evidence: test, budget
 
 ## Rules and model sets
 
@@ -199,13 +199,13 @@ The plan note MUST be passed as context to the chosen harness with the first pro
 - applies: core
 - evidence: test, journey
 
-spec[routing.plan-note.envelope]
-Vapor context MUST sit inside one envelope with a versioned opening line and a closing line, placed before the person's prompt.
+spec[routing.plan-note.envelope+2]
+Vapor MUST store the plan note as structured trail metadata rather than prepending it to interactive prompt text by default, injecting a Vapor context envelope into prompt text only on a switch or resume continuation or when requested. Whenever Vapor context is placed in a prompt, it MUST sit inside one versioned opening and closing envelope before the person's prompt so trail adapters decode it apart from the person's words.
 - status: proposed
 - source: decisions/0404-plan-note-in-first-prompt.md
 - applies: core, trail
 - evidence: test
-- note: Trail adapters decode the envelope as context that Vapor wrote, so the trail never counts it as the person's prompt.
+- note: Storing the plan note out of interactive first-prompt text by default narrows `routing.plan-note.passed` so client transcripts and terminal echoes stay clean; the owner decides.
 
 ## Stored routing decisions
 

@@ -28,12 +28,20 @@ Two provider logins of one provider on one host MUST be two harnesses, each with
 - applies: core
 - evidence: test
 
-spec[harness.model.recorded]
-A harness MUST be recorded as a client, a configuration folder, and the provider login it is signed in to, and MUST name its provider.
+spec[harness.model.recorded+2]
+A harness MUST be recorded with its provider, its client, its provider login, and either an isolated configuration folder or a managed or exclusive host slot.
 - status: proposed
 - source: decisions/0002-harness-provider-client-vendor.md
 - applies: core
 - evidence: test
+
+spec[harness.slot.exclusive-switching]
+An exclusive-slot switch MUST enter an atomic switching state bounded by a 30-second lease watchdog, MUST verify that only the switching session holds an active lease on that slot before stopping the original client, and on any post-stop switch failure or daemon restart MUST recover by continuing or pausing the session rather than stranding the slot.
+- status: proposed
+- source: decisions/0002-harness-provider-client-vendor.md
+- applies: core
+- evidence: test, model
+- critical: yes
 
 spec[harness.quota.shared-meters]
 When two harnesses are signed in to one provider login, Vapor MUST treat that login's usage meters as shared by both.
@@ -132,12 +140,13 @@ A switch of a session in a mission MUST stay within that mission's limits, whoev
 
 A switch reaches the running session through a stored command, which later carries other commands such as a fuel stop.
 
-spec[session.commands.durable]
-A command sent to a running session MUST be stored until the session reports its result or the command expires.
+spec[session.commands.durable+2]
+Every running wrapped session, whether standalone or in a mission, MUST receive `Vapor:` notices, rotations, manual switches, fuel stops, and inline answers through one ordered, durable wrapper inbox stored until the wrapper reports the outcome or the command expires. Every typed inbox payload MUST validate under `typed-prompt.refuse-control` by refusing invalid or spoofed-prefix messages as a whole rather than stripping characters or prefixes, and delivery MUST verify an active lease and an idle prompt screen.
 - status: proposed
 - source: decisions/0408-manual-switch-in-the-rotation-machine.md
 - applies: core
-- evidence: test
+- evidence: test, model
+- critical: yes
 
 spec[session.switch.unsupported-refused]
 When a session cannot receive commands, Vapor MUST refuse a switch request for it with a reason and MUST NOT store the request.

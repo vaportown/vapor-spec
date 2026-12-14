@@ -22,5 +22,5 @@ The primer is a fixed text of about a hundred words, the same in every launch of
 
 - The primer costs about a hundred and fifty input tokens on each turn of every session Vapor starts.
 - The primer is not text in the person's prompt, so trail adapters need no change to keep it out of the person's prompts.
-- A per-session value, such as the trail id, cannot go in the primer. It goes in the session's environment.
-- The plan note, which differs per session, stays in front of the first prompt (decision 0404).
+- A per-session value, such as `VAPOR_SESSION_ID` (the sole session-identity environment variable) or the trail id, cannot go in the primer. It goes in the session's environment.
+- The plan note, which differs per session, is stored in trail metadata and wrapped in a prompt envelope only on switch or resume or when requested (decision 0404).

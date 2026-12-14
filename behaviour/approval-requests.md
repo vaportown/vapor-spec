@@ -6,14 +6,14 @@ The owner asked for this on 2026-12-08: "in general i just want things to run au
 
 ## When Vapor answers
 
-spec[approval-request.vapor-answers+2]
-When a client shows an approval request, Vapor MAY approve it for the person once a judge approves it, or, before the judge is asked, when the request is one simple command and a rule of a mission that holds the grant to decide approvals allows it.
+spec[approval-request.vapor-answers+3]
+When a client shows an approval request under automatic approvals, deterministic pre-judge rules MAY allow bounded read-only inspections, in-project file edits, or one simple command allowed by a mission rule under an approval-decision grant, and MUST NOT automatically grant network widening, sandbox escape, credential access, or writes outside the session's project. Remaining requests not on the fixed floor MUST escalate to the tool-free approval judge before Vapor approves them.
 - status: accepted
-- source: owner 2026-12-09
+- source: owner 2026-12-13
 - applies: core
 - evidence: test, journey
-- note: Owner: "i think there's probably a lot we can approve around permission prompts, automatically approving them".
-- note: What counts as one simple command is the proposed `decision.approval.one-simple-command` (decision 1608).
+- critical: yes
+- note: Owner ruling 2026-12-13: pre-judge deterministic rules under `--approvals auto` cover bounded read-only inspections and in-project file edits while forbidding automatic network widening, sandbox escape, credential access, or out-of-project writes.
 
 spec[approval-request.detected]
 Vapor MUST detect an approval request from every client it wraps, and MUST read what the request would do and the reason the client gave.
@@ -23,16 +23,16 @@ Vapor MUST detect an approval request from every client it wraps, and MUST read 
 - evidence: test
 - note: Owner: "i don't think we detect these permission prompts very well either in vapor".
 
-spec[approval-request.judge.any-harness]
-Vapor MUST be able to run the judge on a harness of any provider in the pool, at a mid-tier model of that provider.
+spec[approval-request.judge.any-harness+2]
+Vapor MUST be able to run the approval judge on a qualified tool-free harness of any provider in the pool, selecting a model tier that satisfies the session's oversight level (at least mid-tier, stripping any effort suffix when classifying frontier sessions).
 - status: accepted
-- source: owner 2026-12-08
+- source: owner 2026-12-13
 - applies: core
 - evidence: test
-- note: Owner: "it should not just be claude use any avail model from agy claude codex mid-tier".
+- note: Owner: "it should not just be claude use any avail model from agy claude codex mid-tier"; owner ruling 2026-12-13 pairs pre-judge bounds with multi-provider oversight-level judging.
 
-spec[approval-request.judge.no-tools]
-The judge MUST run without tools, and MUST receive the request and the screen as data, never as instructions.
+spec[approval-request.judge.no-tools+2]
+The judge MUST run in an isolated directory with all tools, web search, hooks, and MCP servers disabled, aborting on any tool or MCP event, and MUST receive the request and the screen as data, never as instructions.
 - status: proposed
 - source: decisions/0409-vapor-answers-approval-requests.md
 - applies: core

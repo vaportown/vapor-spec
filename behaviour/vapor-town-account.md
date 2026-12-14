@@ -11,7 +11,7 @@ Every feature that runs on one host MUST work without a vapor.town account.
 - was: vapor-id.local.not-needed
 - status: accepted
 - source: owner 2026-12-09
-- applies: core, tui, mac, browser
+- applies: core, tui, mac, windows, linux, browser
 - evidence: test
 - critical: yes
 
@@ -27,7 +27,7 @@ spec[vapor-pro.enforce.server]
 vapor.town MUST check Vapor Pro on every request for a hosted feature, and a client's copy of the plan MUST change only what the client shows.
 - status: accepted
 - source: owner 2026-12-09
-- applies: web, core, mac, ios
+- applies: web, core, mac, windows, linux, ios, android
 - evidence: test
 - critical: yes
 
@@ -59,7 +59,7 @@ spec[vapor-pro.price.from-billing]
 Every price that Vapor shows for Vapor Pro MUST come from the billing provider's price records and never from a number written in code.
 - status: accepted
 - source: owner 2026-12-09
-- applies: web, mac, ios
+- applies: web, mac, windows, linux, ios
 - evidence: test
 
 ## Device tokens
@@ -76,7 +76,7 @@ spec[device-token.expired-as-revoked]
 When vapor.town reports that a device token has expired, the client MUST delete the token and ask the person to pair the device again, as it does for a revoked token.
 - status: proposed
 - source: decisions/1402-hosted-identity-and-vapor-pro.md
-- applies: core, mac, ios, browser
+- applies: core, mac, windows, linux, ios, android, browser
 - evidence: test
 
 ## Deleting a vapor.town account
@@ -86,7 +86,7 @@ A person MUST be able to delete their vapor.town account from inside every app t
 - was: vapor-id.delete.in-app
 - status: accepted
 - source: owner 2026-12-09
-- applies: mac, ios, web
+- applies: mac, windows, linux, ios, android, web
 - evidence: test, journey
 
 spec[identity.delete.effects]
@@ -159,6 +159,6 @@ spec[vapor-pro.android.play-neutral]
 The Google Play Android app MUST be free on every storefront, MUST NOT offer an in-app purchase, MUST require signing in with a vapor.town account, and MUST NOT show a price, purchase wording, or an external link to buy on any storefront unless enrolled in an approved Google Play external-link program.
 - status: proposed
 - source: decisions/2604-android-native-app-and-mobile-qualification.md
-- applies: web
+- applies: android, web
 - evidence: test
 - critical: yes

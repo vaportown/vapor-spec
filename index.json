@@ -5,6 +5,7 @@
     "describe",
     "evolve",
     "files",
+    "health",
     "helper",
     "identity",
     "library",
@@ -30,6 +31,13 @@
     "writing"
   ],
   "components": {
+    "android": {
+      "is": "The Android app",
+      "repositories": [
+        "vaportown/vapor-android",
+        "vaportown/vapor"
+      ]
+    },
     "browser": {
       "is": "Vapor Browser",
       "repositories": [
@@ -59,6 +67,12 @@
       "is": "The iOS app",
       "repositories": [
         "vaportown/vapor-mac"
+      ]
+    },
+    "linux": {
+      "is": "The Linux desktop app and Linux host services",
+      "repositories": [
+        "vaportown/vapor"
       ]
     },
     "mac": {
@@ -111,6 +125,13 @@
       "is": "vapor.town: the site, the relay, and the registry",
       "repositories": [
         "vaportown/vaportown"
+      ]
+    },
+    "windows": {
+      "is": "The Windows app and Windows host services",
+      "repositories": [
+        "vaportown/vapor-windows",
+        "vaportown/vapor"
       ]
     }
   },
@@ -337,16 +358,16 @@
         "test"
       ],
       "file": "behaviour/approval-requests.md",
-      "hash": "sha256:37e4dcf988ce4548c76a385bab37450b5de61d46de4ea05a182b96b9e19cc842",
+      "hash": "sha256:9955285ef0702b7d5667a3c2761e3463438a101f85848a6fecf39623f1e21e0e",
       "line": 26,
       "note": [
-        "Owner: \"it should not just be claude use any avail model from agy claude codex mid-tier\"."
+        "Owner: \"it should not just be claude use any avail model from agy claude codex mid-tier\"; owner ruling 2026-12-13 pairs pre-judge bounds with multi-provider oversight-level judging."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-08",
+      "source": "owner 2026-12-13",
       "status": "accepted",
-      "text": "Vapor MUST be able to run the judge on a harness of any provider in the pool, at a mid-tier model of that provider.",
-      "version": 1,
+      "text": "Vapor MUST be able to run the approval judge on a qualified tool-free harness of any provider in the pool, selecting a model tier that satisfies the session's oversight level (at least mid-tier, stripping any effort suffix when classifying frontier sessions).",
+      "version": 2,
       "was": []
     },
     "approval-request.judge.no-tools": {
@@ -359,14 +380,14 @@
         "test"
       ],
       "file": "behaviour/approval-requests.md",
-      "hash": "sha256:2369a0d16675962154ed6772e2f9dedb22479c2759c2a7463b97be8bdc693b14",
+      "hash": "sha256:a280b3e98fe91ba4837a2c6c185c32dfb3f5c0578a667d507604cda40f913f9c",
       "line": 34,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0409-vapor-answers-approval-requests.md",
       "status": "proposed",
-      "text": "The judge MUST run without tools, and MUST receive the request and the screen as data, never as instructions.",
-      "version": 1,
+      "text": "The judge MUST run in an isolated directory with all tools, web search, hooks, and MCP servers disabled, aborting on any tool or MCP event, and MUST receive the request and the screen as data, never as instructions.",
+      "version": 2,
       "was": []
     },
     "approval-request.judge.permissive": {
@@ -486,7 +507,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:e20ecd9e91b205d471010c612e285397fd6cef5eae695eacaf24ed524bd9fcb5",
-      "line": 124,
+      "line": 125,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1806-one-rule-for-each-limit.md",
@@ -542,24 +563,23 @@
       "applies": [
         "core"
       ],
-      "critical": false,
+      "critical": true,
       "editorial": [],
       "evidence": [
         "test",
         "journey"
       ],
       "file": "behaviour/approval-requests.md",
-      "hash": "sha256:15181ba8316767019e7f1f3db4cf069dd310de872bfe9914b222ec16d0b88d58",
+      "hash": "sha256:c7f4dd42cf1b3ec5688f7eaf0c841a81ebdc79b29dfaf0e1bcb1c28ef048d0be",
       "line": 9,
       "note": [
-        "Owner: \"i think there's probably a lot we can approve around permission prompts, automatically approving them\".",
-        "What counts as one simple command is the proposed `decision.approval.one-simple-command` (decision 1608)."
+        "Owner ruling 2026-12-13: pre-judge deterministic rules under `--approvals auto` cover bounded read-only inspections and in-project file edits while forbidding automatic network widening, sandbox escape, credential access, or out-of-project writes."
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-09",
+      "source": "owner 2026-12-13",
       "status": "accepted",
-      "text": "When a client shows an approval request, Vapor MAY approve it for the person once a judge approves it, or, before the judge is asked, when the request is one simple command and a rule of a mission that holds the grant to decide approvals allows it.",
-      "version": 2,
+      "text": "When a client shows an approval request under automatic approvals, deterministic pre-judge rules MAY allow bounded read-only inspections, in-project file edits, or one simple command allowed by a mission rule under an approval-decision grant, and MUST NOT automatically grant network widening, sandbox escape, credential access, or writes outside the session's project. Remaining requests not on the fixed floor MUST escalate to the tool-free approval judge before Vapor approves them.",
+      "version": 3,
       "was": []
     },
     "claim.act-bound-enforced": {
@@ -1170,34 +1190,34 @@
         "test"
       ],
       "file": "behaviour/client-programs.md",
-      "hash": "sha256:a69abec7e29f449e6ae3c9e6de750362f6c9252683e739b4e8b95b4768debb44",
+      "hash": "sha256:0a32a721124024fd2b7c93c835605b6915898beb4288218a0532ad86162adca9",
       "line": 23,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
       "status": "proposed",
-      "text": "Vapor MUST refuse every command from a client program that is not on the closed allow-list for client programs, when the grant is given and when the command is admitted.",
-      "version": 1,
+      "text": "Every `/v2` vocabulary request MUST pass both the command catalogue's caller-kind check for the authenticated principal and the principal's grant check. Vapor MUST refuse any command outside the closed allow-list for client programs when the grant is given and when the command is admitted.",
+      "version": 2,
       "was": []
     },
     "client-program.cursor-no-silent-skip": {
       "applies": [
         "core"
       ],
-      "critical": false,
+      "critical": true,
       "editorial": [],
       "evidence": [
         "test"
       ],
       "file": "behaviour/client-programs.md",
-      "hash": "sha256:e50b42d29cc1a33bec7e937590821bf32a43293e413082566c8de48ed4335f0c",
+      "hash": "sha256:205512145cf003a5c84cb460e7bcb5b6ca766b005aa0dd09f232bfed56cfa914",
       "line": 124,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
       "status": "proposed",
-      "text": "An event subscription MUST resume from its cursor after either side restarts, and MUST report a gap or a new log instead of skipping it.",
-      "version": 1,
+      "text": "Event reads on `/v2/events` MUST require authentication, filter rows to the caller's grant scope, and advance the returned cursor past scanned watermark rows even when zero rows match that filter. A resuming subscription MUST continue from its cursor after either side restarts and report a gap or a new event sequence instead of skipping it.",
+      "version": 2,
       "was": []
     },
     "client-program.death-no-effect": {
@@ -1211,7 +1231,7 @@
       ],
       "file": "behaviour/client-programs.md",
       "hash": "sha256:98a48ba8271fb8adeb92c1c8d63f6844c1ed2ec6151a56ef38e5f0df15bb0aee",
-      "line": 139,
+      "line": 140,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
@@ -1251,7 +1271,7 @@
       ],
       "file": "behaviour/client-programs.md",
       "hash": "sha256:6caf3d4597abb69d883d21dbb772d907a57cc8038aab6f3846ab41115c37d86a",
-      "line": 163,
+      "line": 164,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
@@ -1291,7 +1311,7 @@
       ],
       "file": "behaviour/client-programs.md",
       "hash": "sha256:6ff38f1ed39c89803bea33927176a478d183547d9e75d04c4c281236d435c383",
-      "line": 155,
+      "line": 156,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
@@ -1311,7 +1331,7 @@
       ],
       "file": "behaviour/client-programs.md",
       "hash": "sha256:703ba8533f5193f2e29f0c55fa26f89bf0ce07290ca7fb7a923f49eacb5bec18",
-      "line": 177,
+      "line": 178,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -1330,14 +1350,14 @@
         "test"
       ],
       "file": "behaviour/client-programs.md",
-      "hash": "sha256:1a64ae33cb0b0cbd0abcfb20a8f7a80b0189e95680c7b65b4864927ae9e8b107",
-      "line": 185,
+      "hash": "sha256:b69d5b2c83ad8635e39d8285815678ab5157059198ea2c97822ad5cf46ae7b40",
+      "line": 186,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
       "status": "proposed",
-      "text": "When the MCP surface runs inside a session, it MUST act as that session, under that session's grant.",
-      "version": 1,
+      "text": "When a session calls `/v2` routes or runs the MCP surface, it MUST act as that session under its current mission's grant, dynamically resolving or minting its current or ephemeral mission capability through `POST /v2/missions/self` (or on `POST /v2/missions`) across live session moves.",
+      "version": 2,
       "was": []
     },
     "client-program.never-blocks-daemon": {
@@ -1351,7 +1371,7 @@
       ],
       "file": "behaviour/client-programs.md",
       "hash": "sha256:94f30ce271da75166b4ea51e8ce3a11d714af56d3bcb26a36c3daee96da66072",
-      "line": 131,
+      "line": 132,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
@@ -1411,7 +1431,7 @@
       ],
       "file": "behaviour/client-programs.md",
       "hash": "sha256:53dc50d438b4fa4cd3911cba53ca35e5ac5a949c7ebb06aee2bc686839fd715e",
-      "line": 170,
+      "line": 171,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
@@ -1431,7 +1451,7 @@
       ],
       "file": "behaviour/client-programs.md",
       "hash": "sha256:faf0b58bcb11a64591cb01de46eca48b5fafd9c5514f48afd602f798ea103713",
-      "line": 146,
+      "line": 147,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
@@ -1540,6 +1560,26 @@
       "source": "owner 2026-12-09",
       "status": "accepted",
       "text": "Vapor MUST show a client program's secret once and MUST store only a hash of it, and requests MUST carry a short-lived token instead of the secret.",
+      "version": 1,
+      "was": []
+    },
+    "client-program.session-token-durable": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/client-programs.md",
+      "hash": "sha256:c56b603011f70abedca790083d26f40333235d41227559730ded64df8955da3b",
+      "line": 194,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1707-client-programs-act-under-their-own-grant.md",
+      "status": "proposed",
+      "text": "Vapor MUST persist each active session token in the daemon store only as a token id and secret hash across daemon restarts, and MUST revoke it when the session ends.",
       "version": 1,
       "was": []
     },
@@ -2524,6 +2564,7 @@
     },
     "crypto.android.keystore-hardware": {
       "applies": [
+        "android",
         "core"
       ],
       "critical": true,
@@ -2545,7 +2586,10 @@
     "crypto.at-rest.aes256": {
       "applies": [
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "core"
       ],
       "critical": false,
@@ -2609,6 +2653,7 @@
       "applies": [
         "core",
         "ios",
+        "android",
         "web"
       ],
       "critical": true,
@@ -2652,7 +2697,10 @@
       "applies": [
         "core",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "web"
       ],
       "critical": true,
@@ -2675,7 +2723,10 @@
       "applies": [
         "core",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "web"
       ],
       "critical": true,
@@ -2896,28 +2947,6 @@
       "version": 1,
       "was": []
     },
-    "decision.approval.terminal-only": {
-      "applies": [
-        "core",
-        "mac",
-        "ios"
-      ],
-      "critical": true,
-      "editorial": [],
-      "evidence": [
-        "test"
-      ],
-      "file": "behaviour/decisions-and-grants.md",
-      "hash": "sha256:57fcfac98c738c19703fac939d8d1bf437c0ba994c84ab0403b1be02186dac94",
-      "line": 116,
-      "note": [],
-      "replaced-by": null,
-      "source": "decisions/1505-one-decision-record.md",
-      "status": "proposed",
-      "text": "The person stage of an approval MUST be answered only in the session's terminal.",
-      "version": 1,
-      "was": []
-    },
     "decision.approval.verdict-only": {
       "applies": [
         "core"
@@ -2937,6 +2966,35 @@
       "text": "Under the review approvals mode, no rule MUST answer an approval request, and the judge's verdict MUST only be recorded.",
       "version": 1,
       "was": []
+    },
+    "decision.approval.verified-surface": {
+      "applies": [
+        "core",
+        "mac",
+        "windows",
+        "linux",
+        "ios",
+        "android",
+        "tui",
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/decisions-and-grants.md",
+      "hash": "sha256:599c7a9a443fc94f770934259e0a7a8c6085fb45720daad8bb8c0d9503ccb73d",
+      "line": 116,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1505-one-decision-record.md",
+      "status": "proposed",
+      "text": "The person stage of an approval MUST be answered either in the session's terminal or as \"allow once\" or \"decline\" from a person-authenticated paired Vapor surface that displays the full parsed command or action text and binds the submission to the Decision id and request digest verified on reread. Standing approval-policy changes MUST remain local to the host.",
+      "version": 2,
+      "was": [
+        "decision.approval.terminal-only"
+      ]
     },
     "decision.deadline-safe": {
       "applies": [
@@ -3309,7 +3367,10 @@
       "applies": [
         "core",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": false,
@@ -3360,7 +3421,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:51956d21b61d5f7cc339bf2410e934e5dbaa1c03bf397263fbc9a4e99936fe2c",
-      "line": 506,
+      "line": 514,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -3380,7 +3441,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:fb6188b1e573a5d31aa68efe8ebd3e1debb750fa359ffe6aedff8c3ec7273937",
-      "line": 513,
+      "line": 521,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -3401,7 +3462,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:0ca97622b6d204ad7678f033cc3896ec1e756358faf1c2f9698cef7943af1b90",
-      "line": 670,
+      "line": 678,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -3422,7 +3483,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:9537fe3956d633de4190f1f49e345689670a393dc07fbc27aef2b5e46e406e10",
-      "line": 654,
+      "line": 662,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -3443,7 +3504,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:25580f82ccb76c0fece09ecdb2ef7ab65eaebe0a8221cea9a80496ea2d2ad7c8",
-      "line": 662,
+      "line": 670,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -3463,7 +3524,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:0aae24e36d915cfe760604a26d8f4fd55a93b88bae6614362d847a9eecb559d1",
-      "line": 647,
+      "line": 655,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -3484,7 +3545,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:952cb907d8f63544e8a38b729c04416959a4c00ecc50f63617b11e4448b9b597",
-      "line": 685,
+      "line": 693,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -3505,7 +3566,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:8b242bc55d127899e3038250feb99c3a00a40c2ea098bb8d4e4a2bffe752f1e2",
-      "line": 677,
+      "line": 685,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1404-end-to-end-sealed-personal-sync.md",
@@ -3525,7 +3586,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:b6c8ce5962d6c471c99dd95ff4ed5d705fbe18b3b0cf96cd1d51bc570ee2cc75",
-      "line": 692,
+      "line": 700,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -3546,7 +3607,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:83866f85a4ceaf58db3f3bc244d7f009713fbb914049e86448ace84d705f75a1",
-      "line": 640,
+      "line": 648,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -6144,7 +6205,10 @@
         "core",
         "forum",
         "mac",
-        "ios"
+        "windows",
+        "linux",
+        "ios",
+        "android"
       ],
       "critical": true,
       "editorial": [],
@@ -6167,7 +6231,10 @@
         "core",
         "forum",
         "mac",
-        "ios"
+        "windows",
+        "linux",
+        "ios",
+        "android"
       ],
       "critical": true,
       "editorial": [],
@@ -6190,7 +6257,10 @@
         "core",
         "forum",
         "mac",
-        "ios"
+        "windows",
+        "linux",
+        "ios",
+        "android"
       ],
       "critical": true,
       "editorial": [],
@@ -6198,14 +6268,14 @@
         "test"
       ],
       "file": "behaviour/forum.md",
-      "hash": "sha256:5cda86110e6f88dc405a231a276504ea4d88755aa9f6322bf056d1527e0cb7ea",
+      "hash": "sha256:08191deb855bacd33f91d8eecb8f6a9b332a9c55797790d54c53aac5c03b6d19",
       "line": 486,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1314-app-signing-key-isolation-and-registration.md",
       "status": "proposed",
-      "text": "The daemon MUST NOT accept a work-request public key registration authenticated only by the local token file; registration MUST be verified by OS peer code-signing identity on the same host's Unix socket or through the signed device-group record.",
-      "version": 1,
+      "text": "The daemon MUST NOT accept a work-request public key registration authenticated only by the local token file or by Windows peer-process Authenticode checks alone. Registration MUST be verified by Hardened-Runtime peer code-signing identity on macOS, by TPM-backed Windows Hello key attestation (`KeyCredentialManager`) with Secure-Desktop (`CredentialUIBroker`) user presence on Windows, or through the signed device-group record.",
+      "version": 2,
       "was": []
     },
     "forum.compat.v1-routes": {
@@ -7876,7 +7946,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:bf088a7b9511f7e919a274be6bd734c5a5b49ac267e92d245cf22b1bfef3b8ca",
-      "line": 139,
+      "line": 147,
       "note": [
         "Owner: fuel is exposed in the CLI \"so that eg agents can use it for routing decisions or self-improvement through transcript analysis.\""
       ],
@@ -7898,7 +7968,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:c0dd11a7b0960e7a93fcd04229db425eb618685bf037e0459e39205a3f7b275b",
-      "line": 199,
+      "line": 207,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0103-fuel-derived-with-a-price-basis.md",
@@ -7921,7 +7991,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:2da706665086db699cf9f6109abd200688b2bdc0659eb40150b9ee66cf66ee70",
-      "line": 131,
+      "line": 139,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -8140,7 +8210,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:5324cb039c658759ff994003ed96196c7fa374b699de66fd9ca2707728e09b20",
-      "line": 163,
+      "line": 171,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0103-fuel-derived-with-a-price-basis.md",
@@ -8201,7 +8271,7 @@
       ],
       "file": "behaviour/session-facts.md",
       "hash": "sha256:77fec239a93d11ecd385cf68a121807fd344cd7b5f564fbc95465bccf2cf3f9c",
-      "line": 153,
+      "line": 154,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1010-prices-dated-by-turn.md",
@@ -8236,20 +8306,20 @@
         "trail",
         "core"
       ],
-      "critical": false,
+      "critical": true,
       "editorial": [],
       "evidence": [
         "test"
       ],
       "file": "behaviour/session-facts.md",
-      "hash": "sha256:29c52008ba5754221fac2364f59b64bd47c465cee45969688509d1e551b096cd",
+      "hash": "sha256:4d1941d1a715e5f780b922ed2732c6529717d18f0aebd245289e5d663e1a6770",
       "line": 138,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1010-prices-dated-by-turn.md",
       "status": "proposed",
-      "text": "Vapor MUST NOT apply a fetched price snapshot that sets a vendor price to zero, removes a model in recent use, or changes a price several times over, until the person accepts it.",
-      "version": 1,
+      "text": "Before replacing the last valid price snapshot, Vapor MUST apply deterministic `models.dev` snapshot sanity bounds that quarantine any snapshot containing a zero or negative vendor rate, a 100x or greater price spike or drop, or the removal of a model in recent use, keeping the last valid snapshot active and marking unknown newly released models as unpriced until a valid snapshot or person override arrives.",
+      "version": 2,
       "was": []
     },
     "fuel.price.refresh-no-data": {
@@ -8263,7 +8333,7 @@
       ],
       "file": "behaviour/session-facts.md",
       "hash": "sha256:208677cdb2c07782d2843c08576e9c5c359537135ce4180cce69d39b6d9d9603",
-      "line": 145,
+      "line": 146,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1010-prices-dated-by-turn.md",
@@ -8283,7 +8353,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:e30bbc01f73e48159bc928e37bd4a5ef9286aadea441d0d8c82aa6943f8d1edc",
-      "line": 170,
+      "line": 178,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0103-fuel-derived-with-a-price-basis.md",
@@ -8368,7 +8438,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:acdadd4fc30705cd0567471d9e18fc7b555b337d69cd337dac5f1e8bed01fa0a",
-      "line": 192,
+      "line": 200,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0103-fuel-derived-with-a-price-basis.md",
@@ -8390,7 +8460,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:72ff21cebaaaeac21c1942258c24e9886c6581a4a6826397c1fc57147f6bf345",
-      "line": 122,
+      "line": 130,
       "note": [
         "Every launch Vapor builds is metered because it comes from one launch plan: `routing.launch.plan`.",
         "A session's fuel excludes helper overhead (`helper.overhead`)."
@@ -8413,7 +8483,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:00b102662f6f34b94403ce7893db3183df4566349c5230504bd5bd5b5dd3568f",
-      "line": 185,
+      "line": 193,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0003-trail-is-the-session-record.md",
@@ -8436,7 +8506,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:f5678fe3223d7991eb7538b2714198a4069bdbe933a41cd3d5341cadd4a51267",
-      "line": 177,
+      "line": 185,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0103-fuel-derived-with-a-price-basis.md",
@@ -8505,7 +8575,7 @@
       ],
       "file": "behaviour/session-facts.md",
       "hash": "sha256:3ae3c20f92ec2e339705b55844192e01a1956381e3b4ce388fa28811ce81243f",
-      "line": 167,
+      "line": 168,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1011-active-time-as-union.md",
@@ -8525,7 +8595,7 @@
       ],
       "file": "behaviour/session-facts.md",
       "hash": "sha256:f25f841350fb6bf48cbef3e4d7e10f494b117ffbd94dd51697eaae8b2d7e01e3",
-      "line": 160,
+      "line": 161,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -8546,7 +8616,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:3c74f9a9312add7cd0f57b443791414e3185e18892e476e8fe23512a580ab957",
-      "line": 147,
+      "line": 155,
       "note": [
         "This is the unit Vapor Trail already publishes, stored as integer microfuel. The owner defines fuel as a normalized cost and has not ruled on the unit."
       ],
@@ -8568,7 +8638,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:9fa0f0307f503462d5ca6ad5171c0d64bda625ee9db6dd2969d9cf3e0b905060",
-      "line": 155,
+      "line": 163,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0103-fuel-derived-with-a-price-basis.md",
@@ -8588,7 +8658,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:27b010a58ed7bed0db81349d5446664c3e1c2f2161c69d54dac60a0db7f09221",
-      "line": 172,
+      "line": 173,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1508-grants-only-narrow.md",
@@ -8609,7 +8679,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:36d9739b63dc82d664dd8ea25671ee29bbb30750e4ef8d80606cde337aceca8f",
-      "line": 149,
+      "line": 150,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1508-grants-only-narrow.md",
@@ -8629,7 +8699,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:c22ca72cc894da571d240d2060a69bb466493475f1e4ba1f67a22fe3af56bf86",
-      "line": 164,
+      "line": 165,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1508-grants-only-narrow.md",
@@ -8649,7 +8719,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:f5c41890f565fbd105f150f3c32c83e9cc6397069216565756859808737a5176",
-      "line": 156,
+      "line": 157,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1508-grants-only-narrow.md",
@@ -8669,7 +8739,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:307953e1b15828eadc6b52017076f898889f86ecf593b08338e4dfb9f8fef10c",
-      "line": 187,
+      "line": 188,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1508-grants-only-narrow.md",
@@ -8689,7 +8759,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:7db1aacba29a693b3bb77aad894e6d3db441f7575ea0656b1f2ed9541aee5fcd",
-      "line": 135,
+      "line": 136,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1508-grants-only-narrow.md",
@@ -8710,7 +8780,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:0e117c85f0b019e6c2fd0ac8c1e57a670270fc054ddbc294e8eb2978bf558016",
-      "line": 142,
+      "line": 143,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -8730,7 +8800,7 @@
       ],
       "file": "behaviour/decisions-and-grants.md",
       "hash": "sha256:1d50f737185ef703f1f64fb9e8d8429766d9a559c3bd9467d7423f17aa419aff",
-      "line": 180,
+      "line": 181,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-09",
@@ -8750,7 +8820,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:c5a68052c41cf27cf2f0b8d2205d94b42083de9cc0299727b4a340e8e2ec2de1",
-      "line": 46,
+      "line": 54,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0002-harness-provider-client-vendor.md",
@@ -8770,7 +8840,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:75dcb22565170d075048b84c2801a9b48d40305b94065e0646d185581161993f",
-      "line": 68,
+      "line": 76,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0002-harness-provider-client-vendor.md",
@@ -8790,7 +8860,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:a2ff8378e0b18e4b574a1466de860831816b130a0f26e4775eac20c6c48ac8fb",
-      "line": 53,
+      "line": 61,
       "note": [
         "Forum relations, routing decisions, and mission settings store harness ids."
       ],
@@ -8833,14 +8903,14 @@
         "test"
       ],
       "file": "behaviour/harnesses.md",
-      "hash": "sha256:5eacb3bd10478fafac15284617b2ef71c9480be3c75dadbed7f9b8f6af0c85aa",
+      "hash": "sha256:959382acc715602bdeb11c8439de59fa1b87ae48c6274111db40558efee48950",
       "line": 31,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0002-harness-provider-client-vendor.md",
       "status": "proposed",
-      "text": "A harness MUST be recorded as a client, a configuration folder, and the provider login it is signed in to, and MUST name its provider.",
-      "version": 1,
+      "text": "A harness MUST be recorded with its provider, its client, its provider login, and either an isolated configuration folder or a managed or exclusive host slot.",
+      "version": 2,
       "was": []
     },
     "harness.provider.grouping": {
@@ -8906,7 +8976,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:23be6672b3193a93ba11a20734326c499fb52eb3be48404b81b0ba963a70bd19",
-      "line": 38,
+      "line": 46,
       "note": [
         "The owner wrote that \"each account controls a different harness\". Letting several harnesses share one provider login departs from that one-to-one reading and waits on the owner."
       ],
@@ -8930,12 +9000,61 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:30144f93ed802ee960122716fb480c72b86e9714a89627434e1839fbc171063b",
-      "line": 61,
+      "line": 69,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0002-harness-provider-client-vendor.md",
       "status": "proposed",
       "text": "When a provider refuses a harness because of a per-device limit, Vapor MUST show that state apart from a usage limit and MUST NOT wait for it to end.",
+      "version": 1,
+      "was": []
+    },
+    "harness.slot.exclusive-switching": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/harnesses.md",
+      "hash": "sha256:799285668767a7deebc9135f4a744ebc1e85ee35055382a71ef621f63ac0e23d",
+      "line": 38,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0002-harness-provider-client-vendor.md",
+      "status": "proposed",
+      "text": "An exclusive-slot switch MUST enter an atomic switching state bounded by a 30-second lease watchdog, MUST verify that only the switching session holds an active lease on that slot before stopping the original client, and on any post-stop switch failure or daemon restart MUST recover by continuing or pausing the session rather than stranding the slot.",
+      "version": 1,
+      "was": []
+    },
+    "health.autonomy.decided-reviews": {
+      "applies": [
+        "core",
+        "trail",
+        "ui",
+        "mac",
+        "windows",
+        "linux",
+        "ios",
+        "android",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/health.md",
+      "hash": "sha256:664f16fa9f69b2a379120130cabbacaddf627343960640b2d54f9f60e809a11a",
+      "line": 14,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2500-health-from-observed-outcomes.md",
+      "status": "proposed",
+      "text": "Autonomy MUST be reported as the share of decided automatic approval reviews resolved without involving a person, shown alongside its numerator, denominator, active approvals mode, and unavailable evidence, counting each approval request once and measuring decision latency separately from time waiting on the person.",
       "version": 1,
       "was": []
     },
@@ -9042,6 +9161,69 @@
       "version": 1,
       "was": []
     },
+    "health.intervals.active-union": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/health.md",
+      "hash": "sha256:e25b73d1947f6cba8f20dcfb87ed90ae6654fa319a2701c1f7c68df8339144df",
+      "line": 21,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2500-health-from-observed-outcomes.md",
+      "status": "proposed",
+      "text": "Session and mission Health durations MUST compose over the union of multi-lane active working intervals (`session.stats.active-time`), separating observed tool activity, model generation intervals, and unclassified work rather than inferring stall or throughput from terminal repaint or terminal idle time.",
+      "version": 1,
+      "was": []
+    },
+    "health.lifecycle.stages": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/health.md",
+      "hash": "sha256:485ba869224b29cef0159a492f9352ca005e4a9c657cced7dc45eb3db834c721",
+      "line": 28,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2500-health-from-observed-outcomes.md",
+      "status": "proposed",
+      "text": "Installation Health MUST measure dispatch stages (submission, admission, pane or wrapper attachment, and first model output) and switch stages separately, counting a switch as successful only with evidence of continuation and never dividing by zero.",
+      "version": 1,
+      "was": []
+    },
+    "health.local.bounded-records": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/health.md",
+      "hash": "sha256:876bdd19198f844e00de18494edf4dbecfd8482351823fbe0a3f806b8a8a4dc6",
+      "line": 35,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2500-health-from-observed-outcomes.md",
+      "status": "proposed",
+      "text": "Local development Health measurements MUST remain off until enabled on the host, store only bounded numeric records and fixed labels without prompts or replayable payloads, start a fresh window on build changes, and remain independent of telemetry and routing grades.",
+      "version": 1,
+      "was": []
+    },
     "health.measurement.content": {
       "applies": [
         "core"
@@ -9061,6 +9243,98 @@
       "text": "Development samples MUST be bounded and MUST exclude prompts, answers, command arguments, paths, credentials, and private reasoning.",
       "version": 1,
       "was": []
+    },
+    "health.progress.coverage": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/health.md",
+      "hash": "sha256:a6600a590a8b248138279ab1736b4aa444f26b7938a1c634f2b8d98cfdca8db6",
+      "line": 53,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2500-health-from-observed-outcomes.md",
+      "status": "proposed",
+      "text": "Vapor MUST count known runnable time, overdue runnable time, expected person and external waits, and unknown coverage separately, scoped to the same action and monotonic clock epoch.",
+      "version": 1,
+      "was": [
+        "session.progress.coverage"
+      ]
+    },
+    "health.progress.due-witness": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/health.md",
+      "hash": "sha256:8b58b8b5821c4956239ea2264d384326b430ed615ac051a3c48d2be4cb218c36",
+      "line": 45,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2500-health-from-observed-outcomes.md",
+      "status": "proposed",
+      "text": "Vapor MUST identify the outstanding action, attempt, expected result, applicable deadline, and source of evidence before classifying its runnable time as overdue.",
+      "version": 1,
+      "was": [
+        "session.progress.due-witness"
+      ]
+    },
+    "health.progress.no-effect": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/health.md",
+      "hash": "sha256:b135725a7b2d30d2409d86a41be82641bcffb795be848641b51307928509b5ec",
+      "line": 69,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2500-health-from-observed-outcomes.md",
+      "status": "proposed",
+      "text": "Observing an overdue action MUST NOT itself authorize an answer, another model call, a retry, or a change to session permissions.",
+      "version": 1,
+      "was": [
+        "session.progress.no-effect"
+      ]
+    },
+    "health.progress.reconnect": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/health.md",
+      "hash": "sha256:22a10c88b6dca80620404719b6ec643c52ba56aaf7509642c30517f1ac0b8363",
+      "line": 61,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2500-health-from-observed-outcomes.md",
+      "status": "proposed",
+      "text": "A reader MUST use a current observation to resume after a gap, preserve uncertainty about the missing interval, and count a repeated observation at most once.",
+      "version": 1,
+      "was": [
+        "session.progress.reconnect"
+      ]
     },
     "health.review.outcomes": {
       "applies": [
@@ -9106,6 +9380,34 @@
       "version": 1,
       "was": []
     },
+    "health.scope.denominated": {
+      "applies": [
+        "core",
+        "trail",
+        "ui",
+        "mac",
+        "windows",
+        "linux",
+        "ios",
+        "android",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/health.md",
+      "hash": "sha256:b09096a0a07d0256d9ff451cf99c05dbd53cc1fd7666a485a94adb7f67d479b7",
+      "line": 7,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2500-health-from-observed-outcomes.md",
+      "status": "proposed",
+      "text": "Every Health reading MUST state its scope (session, mission, harness, installation, or host), observation window, and sample or host count, ranking blocked or overdue work ahead of historical percentiles and treating zero recent samples as an observation gap rather than healthy operation.",
+      "version": 1,
+      "was": []
+    },
     "health.session.work": {
       "applies": [
         "core"
@@ -9137,7 +9439,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:289744cb37a0c21e3a9748f99f8b9098a7335fc857aad6725c018c3dac9a1139",
-      "line": 608,
+      "line": 616,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -9157,7 +9459,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:470474cdcbb4be06dccaaf9970bdf7bba050d6003958a0f97db8aa9978731152",
-      "line": 566,
+      "line": 574,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -9177,7 +9479,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:f4831d388953bc055f9649a6550f9fb2a0ab829daf776531a9b3ca61fd567377",
-      "line": 573,
+      "line": 581,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -9197,7 +9499,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:878f90614f166f0c8657f458342c13442befb144c2d5fae6252051fc471bde7f",
-      "line": 594,
+      "line": 602,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -9218,7 +9520,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:5200e763d0f43a90dc76ef96383e7f3310307a02c31b196521c86a8c54375839",
-      "line": 587,
+      "line": 595,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -9239,7 +9541,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:3de03b53c540da771d76433b4d9b2a7ddafa49371640da9f8e4d88dce3c4c2c7",
-      "line": 545,
+      "line": 553,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0909-helper-metered-from-result.md",
@@ -9259,7 +9561,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:f79c4dacd7220bf18f40a1fc70f21c60d15ede94a35312620ec9486fb23b3f5c",
-      "line": 615,
+      "line": 623,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -9278,14 +9580,14 @@
         "test"
       ],
       "file": "behaviour/turns-and-summaries.md",
-      "hash": "sha256:0e79ce10acb2b53fc0b8e827a60ff3e1cb985d0cca862b0091b125ab0a997fa5",
-      "line": 530,
+      "hash": "sha256:ad6c352820af02d3a27d2b9fc27fa1957b83ff70a9688af69252fe96fb2c16e4",
+      "line": 538,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0908-helper-claude-tool-free.md",
       "status": "proposed",
-      "text": "Vapor MUST run a helper call only on a client started with no tools.",
-      "version": 1,
+      "text": "Vapor MUST run a helper call only on a qualified tool-free light-tier launch across Claude (Sonnet), Codex (Terra with web search and MCP servers disabled), or Antigravity (Hydrogen), aborting on any tool or MCP event. Helper selection MUST enforce the session's vendor restriction and MUST skip any exclusive-slot harness while a slot switch is in progress.",
+      "version": 2,
       "was": []
     },
     "helper.not-a-session": {
@@ -9299,14 +9601,14 @@
         "test"
       ],
       "file": "behaviour/turns-and-summaries.md",
-      "hash": "sha256:648a80fdca876ce8576c906d25dc2bbf72947afed8d7a8f9488da9aa5cff0e45",
-      "line": 522,
+      "hash": "sha256:e2915c1b6fd753e72237d085deaf9645e61e332a6d85b69f682a0a31891ce663",
+      "line": 530,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0914-system-missions-for-derived-work.md",
       "status": "proposed",
-      "text": "Vapor MUST keep a helper call out of a person's session list, search results, and usage comparisons by default. A call admitted by a system mission MUST have a labelled run and a derived receipt. Other helper calls MUST NOT create a session, trail, or retained transcript.",
-      "version": 2,
+      "text": "Vapor MUST run derived-text and other helper calls headlessly in isolated directories without opening a Rex pane or requiring manual summary-grant setup when derived text is enabled. Helper calls MUST stay out of the person's session list, search results, and usage comparisons by default, recording only an inspectable derived receipt for system-mission calls and never creating a session, trail, or retained transcript.",
+      "version": 3,
       "was": []
     },
     "helper.one-per-turn": {
@@ -9321,7 +9623,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:e5666138f2c9ae8c4d29ff0328d9335c3b8dc605c2966fd4a83a3a627e0ccda9",
-      "line": 601,
+      "line": 609,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0903-final-digest-one-call.md",
@@ -9342,7 +9644,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:cd2733e2bce5dd1b3a38660ba225c7214a929a097638488ac4d08ef73cfe44b7",
-      "line": 552,
+      "line": 560,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1013-overhead-outside-session-fuel.md",
@@ -9362,7 +9664,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:3582493533b0ba8af252c3a1196414c0c812f1ded533d63efef3a55dd0ae8fd4",
-      "line": 622,
+      "line": 630,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -9382,7 +9684,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:448269df5608e5041d3322baa9a80ee9a372ac6aecdd7f07746e32e3cd0e56e7",
-      "line": 538,
+      "line": 546,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -9402,7 +9704,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:ca351a4743653c461590ae340ea5440a5b0df17130bc958af0d91aefc74f37ad",
-      "line": 559,
+      "line": 567,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -9422,7 +9724,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:d76ce6fe46af7a351e2c8d2ede9c6fa36bd9077ab094e804acbd0e6558fc9bc5",
-      "line": 580,
+      "line": 588,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0910-helper-is-not-a-session.md",
@@ -9442,7 +9744,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:ceb74653948cab94c62c5326dc90dcd1c65296701cb2dbe81476a486558db4bb",
-      "line": 630,
+      "line": 638,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0911-digests-stored-by-default.md",
@@ -9502,7 +9804,10 @@
     "identity.delete.in-app": {
       "applies": [
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "web"
       ],
       "critical": false,
@@ -9556,6 +9861,8 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "browser"
       ],
       "critical": true,
@@ -9692,14 +9999,14 @@
         "test"
       ],
       "file": "behaviour/mission-actors.md",
-      "hash": "sha256:79dc72e6c42615f54d507b70c35b35b5280cb5bc067a7d885a806e753a2a7d46",
+      "hash": "sha256:c4dd5d515f10148b5c1dc2acecc3dbf67b4721cf3d50a37570804266150fc3da",
       "line": 335,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1502-journal-beside-state.md",
       "status": "proposed",
-      "text": "The journal MUST be bounded by stated retention rules and MUST keep every unresolved unknown effect until it is resolved or its mission is deleted.",
-      "version": 1,
+      "text": "The journal MUST be bounded by stated retention rules, MUST retain every unresolved unknown effect until it is resolved or its mission is deleted, and during compaction MUST keep at least the last `N` committed program steps alongside the latest mission snapshot so engine cutover replay has deterministic step history.",
+      "version": 2,
       "was": []
     },
     "journal.step-recorded": {
@@ -11315,14 +11622,14 @@
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:79bd26d6aa5d8ca5d555643cb438d02ba7d55c7493e7866735d5cd871aff8997",
+      "hash": "sha256:af17cd3cc623305d8205f43ddb66fc0a6892913a53f1c48995f3068e060f2d0f",
       "line": 439,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1110-mission-edit-returns-a-proposal.md",
       "status": "proposed",
-      "text": "An accepted chat edit MUST change only the fields its proposal named, and MUST be refused if any of those fields changed since the proposal.",
-      "version": 1,
+      "text": "An accepted chat edit MUST apply as a person-locked definition patch against the expected definition version rather than mutating running mission state mid-step, and MUST be refused if the definition changed since the proposal.",
+      "version": 2,
       "was": []
     },
     "mission.edit.metered": {
@@ -11336,14 +11643,14 @@
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:359a670ac852430830756c0a92f3ae97915aeda31cf4dee78f56acdb7b0c2aa4",
+      "hash": "sha256:cb6b00f60b7bd7db592056b3e94b42744a578fae17166f0be52c9a6db922be6b",
       "line": 446,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1110-mission-edit-returns-a-proposal.md",
       "status": "proposed",
-      "text": "The fuel of each chat edit call MUST be metered, capped per call, shown in the conversation, and counted as overhead against the mission, never as a session.",
-      "version": 1,
+      "text": "Each chat edit call MUST run under the UI helper cap of 3 fuel and 60 seconds rather than the mission's remaining fuel budget, even when the mission has no fuel budget or has spent its budget. Its fuel MUST be shown in the edit view and recorded as overhead, never as a session.",
+      "version": 2,
       "was": []
     },
     "mission.edit.proposal": {
@@ -13298,7 +13605,7 @@
       ],
       "file": "behaviour/work-systems.md",
       "hash": "sha256:71e42b9d1bdc92593786087cb9c614d73f1f1301b11894e52a0387e1b2531832",
-      "line": 134,
+      "line": 135,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0914-system-missions-for-derived-work.md",
@@ -13319,7 +13626,7 @@
       ],
       "file": "behaviour/work-systems.md",
       "hash": "sha256:3bd7c864048765f263114602669ac3dc2905afd8f0f165dade8bb5e1792c4d4c",
-      "line": 141,
+      "line": 142,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0914-system-missions-for-derived-work.md",
@@ -13336,15 +13643,17 @@
       "critical": false,
       "editorial": [],
       "evidence": [
-        "journey"
+        "none"
       ],
       "file": "behaviour/work-systems.md",
       "hash": "sha256:cc81a52ab277f655e0548725abd6aea14e724d21394024338ba7ba0011faeb50",
       "line": 127,
-      "note": [],
+      "note": [
+        "Retired: derived system-mission helper calls run headlessly in isolated directories without opening Rex panes (decision 0914)."
+      ],
       "replaced-by": null,
       "source": "decisions/0914-system-missions-for-derived-work.md",
-      "status": "proposed",
+      "status": "retired",
       "text": "When a system run needs a Rex pane, Vapor MUST label it with the purpose and source mission, retain unfinished or paused work, and close only that run's pane after it has confirmed a terminal result and persisted the receipt.",
       "version": 1,
       "was": []
@@ -13401,7 +13710,7 @@
         "model"
       ],
       "file": "behaviour/missions.md",
-      "hash": "sha256:999ce4ba56cd821c1b62a33d41e0cf5c7ffb5fa23b7e51844331e39a17624b21",
+      "hash": "sha256:bff8762fdfdb5e179357f84ad4f718cde1a9ce728f4791efa468fbba8aea1d7d",
       "line": 249,
       "note": [
         "This is the stop protocol that `session.ultra.fuel-guard` cites.",
@@ -13410,8 +13719,8 @@
       "replaced-by": null,
       "source": "decisions/0307-reserve-and-fuel-stop.md",
       "status": "proposed",
-      "text": "While a session in ultra mode runs under a fuel budget, Vapor MUST interrupt its turn when the projected spend of the session and its lanes reaches the session's reserve.",
-      "version": 1,
+      "text": "While a session in ultra mode runs under a fuel budget, Vapor MUST trigger a graceful turn interrupt with a bounded settlement grace window when observed and projected spend across the session and its lanes reaches the session's reserve, accounting for discrete provider usage reporting increments and recording any post-interrupt overshoot against the next budget refill.",
+      "version": 2,
       "was": []
     },
     "mission.until-check.blocked": {
@@ -13798,7 +14107,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:4baee959c5f907c287fcbb818c504c7525546f2e78157cef79237dc56e7ce228",
-      "line": 239,
+      "line": 240,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0807-old-names-keep-working.md",
@@ -13819,7 +14128,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:6bc5fc475c0640eae844d2e85d3da268f95edffdc8b1a68fc2887fd01eb3904c",
-      "line": 274,
+      "line": 275,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0806-provider-and-vendor-words.md",
@@ -13840,7 +14149,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:f11d7b339dabc31a590eb10c67fb1d8b82f7a60ad5821570fac9db0e830a3388",
-      "line": 307,
+      "line": 308,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0808-storage-follows-the-wire.md",
@@ -13864,7 +14173,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:1023b65757d5a5cd309aecd94d860d20cc40e2e1ce366a4c0cc3631e9b7bd09c",
-      "line": 165,
+      "line": 166,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0803-new-wire-names-beside-frozen-shapes.md",
@@ -13887,7 +14196,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:b5646dfdd106e722964ba0b8144b343369f29035436284058fc174ee3ffb4368",
-      "line": 246,
+      "line": 247,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0807-old-names-keep-working.md",
@@ -13908,7 +14217,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:713e973748f76f147c75ad8eae769585666d51a97a950dfba61eaa73b3ea6c4c",
-      "line": 281,
+      "line": 282,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0806-provider-and-vendor-words.md",
@@ -13929,7 +14238,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:4ec2d0ec332c03ce4731022922cfc5e5ad99a3280a4262e9a920072fca4aef30",
-      "line": 300,
+      "line": 301,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0808-storage-follows-the-wire.md",
@@ -13950,7 +14259,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:9b5fef3678f60e4d2fad81ed74ad5bc96dbc6bb78015de55335464ea8a52cfa5",
-      "line": 158,
+      "line": 159,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0803-new-wire-names-beside-frozen-shapes.md",
@@ -13973,7 +14282,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:36e4a704c392b5fe7698a0a3f5529e4b21369a880e6e6bbae200ddb0ce4f721f",
-      "line": 172,
+      "line": 173,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1401-signed-releases-and-idle-restarts.md",
@@ -13993,7 +14302,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:f3340bf443e139ba190803051ad4ea9e264fa449057b5fbe3460278e1e07a04c",
-      "line": 253,
+      "line": 254,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0807-old-names-keep-working.md",
@@ -14017,7 +14326,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:87c681e1f3237cc01ada659ed125e1c3df6a41a4bcce378d1d65f4164496823e",
-      "line": 193,
+      "line": 194,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0803-new-wire-names-beside-frozen-shapes.md",
@@ -14040,7 +14349,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:acd5a83498ef00dc838fbfeccbbb8817f8b7fb59d8e11f9c198d318663ef9981",
-      "line": 186,
+      "line": 187,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0803-new-wire-names-beside-frozen-shapes.md",
@@ -14062,7 +14371,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:1c8fd5c172808e10ae210f275894f3a2907590df2251f58820cdeea293271c2e",
-      "line": 179,
+      "line": 180,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0803-new-wire-names-beside-frozen-shapes.md",
@@ -14082,14 +14391,14 @@
         "test"
       ],
       "file": "behaviour/naming.md",
-      "hash": "sha256:41e85a70001e8d6a2ca3ef1c00db52752ab92cb152ee4df2f1ddeab44a711776",
-      "line": 260,
+      "hash": "sha256:9c751ec292f48f8851fc9e703ab2266157ec5bf5b99dd19ff0cbba4d3b7a949c",
+      "line": 261,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0807-old-names-keep-working.md",
       "status": "proposed",
-      "text": "A plugin whose manifest names retired events, capabilities, or decision points MUST keep receiving the same events and requests with the same payloads.",
-      "version": 1,
+      "text": "A plugin whose manifest names retired events, capabilities, or hook points MUST keep receiving the same events and requests with the same payloads.",
+      "version": 2,
       "was": []
     },
     "naming.compat.plugin-unknown": {
@@ -14104,7 +14413,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:02598604b04e1005bafc85d8efbc467ed2c2ce735a78a050541e0482099001a1",
-      "line": 267,
+      "line": 268,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0807-old-names-keep-working.md",
@@ -14127,7 +14436,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:ea7d01a2276c34f65c33c70c1e3f4c5fc56360c0a39fbfd756d09124bdecb472",
-      "line": 219,
+      "line": 220,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0804-one-table-for-path-keys.md",
@@ -14150,7 +14459,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:45d0f2e9bdb8f64ac96557ddfa7d2b6e59d24dafcfb29d0fe88b5b890136f6b2",
-      "line": 211,
+      "line": 212,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0804-one-table-for-path-keys.md",
@@ -14173,7 +14482,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:1c20722867d0ec5262e47ec2284c431bc3878b55f90744207159268b8961b675",
-      "line": 227,
+      "line": 228,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0804-one-table-for-path-keys.md",
@@ -14196,7 +14505,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:04d8402c9d121dd7c314f6871d6f9c5280ad16b9da90a3f4d463abdb2be4abf0",
-      "line": 200,
+      "line": 201,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0803-new-wire-names-beside-frozen-shapes.md",
@@ -14220,7 +14529,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:587a10c207627a46bcbf73ff0ed751d50e673bffaadf550ae161370326533de1",
-      "line": 292,
+      "line": 293,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0808-storage-follows-the-wire.md",
@@ -14244,7 +14553,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:0af86c7e031927eb9b7545abc0cdcde331d9759cd1b40764cf54c767d479e7fd",
-      "line": 150,
+      "line": 151,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0803-new-wire-names-beside-frozen-shapes.md",
@@ -14330,7 +14639,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:2d5ae48be4ce5af313d7e69105557a98b69b00bd6f878949a82fc2e454b29b07",
-      "line": 114,
+      "line": 115,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0800-rename-in-layers-into-compatibility-modules.md",
@@ -14352,7 +14661,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:cbe2a9f4c1d9ede449dda29882d1310fdf4124c2e3687ecf963c6827158d2d9a",
-      "line": 107,
+      "line": 108,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0800-rename-in-layers-into-compatibility-modules.md",
@@ -14403,7 +14712,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:fd09f05f5f34638b3e86fbaab702553763419f48a87ddeb2589da33ea841ce0b",
-      "line": 100,
+      "line": 101,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0800-rename-in-layers-into-compatibility-modules.md",
@@ -14451,17 +14760,17 @@
       "critical": false,
       "editorial": [],
       "evidence": [
-        "test"
+        "none"
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:642d68c5bc382606094cfb7b1e0045e242a49f64fcc9cd2f752ae3c42214da0b",
       "line": 92,
       "note": [
-        "Today's format keeps exceptions in each product repository's spec configuration. `FORMAT.md` lists this as a planned change, made when the owner accepts this statement."
+        "Retired by decision 0802: exceptions live in each product repository's `.spec/repo.json` with a required reason and are audited on pull requests by `check --diff-base`."
       ],
-      "replaced-by": null,
+      "replaced-by": "naming.rename.exception-reason",
       "source": "decisions/0802-pin-a-release-and-check-every-change.md",
-      "status": "proposed",
+      "status": "retired",
       "text": "Exceptions to the name check MUST be recorded in vapor-spec and never in a product repository's own files.",
       "version": 1,
       "was": []
@@ -14555,7 +14864,8 @@
     "naming.session.env-id": {
       "applies": [
         "core",
-        "plugins"
+        "plugins",
+        "trail"
       ],
       "critical": false,
       "editorial": [],
@@ -14563,14 +14873,14 @@
         "test"
       ],
       "file": "behaviour/naming.md",
-      "hash": "sha256:04bc2118e8777519ea98b3ce1ea60a85585d1795e7ac2ebb9ef28f9fe23f336d",
-      "line": 139,
+      "hash": "sha256:f9cb93486f5d297a56edad85b207c54e1725e88b72511e184414b179ab6e4b48",
+      "line": 140,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0805-one-session-one-id.md",
       "status": "proposed",
-      "text": "Inside a session that Vapor starts, the session id in the environment MUST equal the id that Vapor's interfaces show for that session.",
-      "version": 1,
+      "text": "Inside every session that Vapor starts, Vapor MUST export `VAPOR_SESSION_ID` as the sole session-identity environment variable set to the id Vapor's interfaces show for that session, without exporting legacy `VAPOR_AGENT_SESSION_ID`.",
+      "version": 2,
       "was": []
     },
     "naming.session.no-round-trip": {
@@ -14584,7 +14894,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:5f9d8a7f0f313783078235bcb4ec21ceefbefbc7d1974934c2bbe287da031fb7",
-      "line": 132,
+      "line": 133,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0805-one-session-one-id.md",
@@ -14608,7 +14918,7 @@
       ],
       "file": "behaviour/naming.md",
       "hash": "sha256:364f88d0bb31977dda09c08bb460fc4880ba6c47220baf68d911a4cdb27ff3bb",
-      "line": 125,
+      "line": 126,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0805-one-session-one-id.md",
@@ -15533,7 +15843,7 @@
       ],
       "file": "behaviour/onboarding.md",
       "hash": "sha256:2bb4120dd192a4ae0a337a52b26a6909afdfb9a063c92d90e2135f12bd62c8ea",
-      "line": 61,
+      "line": 68,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -15546,7 +15856,9 @@
       "applies": [
         "core",
         "tui",
-        "mac"
+        "mac",
+        "windows",
+        "linux"
       ],
       "critical": false,
       "editorial": [],
@@ -15589,6 +15901,8 @@
     "onboarding.harness.first": {
       "applies": [
         "mac",
+        "windows",
+        "linux",
         "tui"
       ],
       "critical": false,
@@ -15599,7 +15913,7 @@
       ],
       "file": "behaviour/onboarding.md",
       "hash": "sha256:072289519b0f8b69c561eda939854eabff7915ae9357006bf0528113814a107f",
-      "line": 43,
+      "line": 50,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -15611,6 +15925,8 @@
     "onboarding.harness.several": {
       "applies": [
         "mac",
+        "windows",
+        "linux",
         "tui"
       ],
       "critical": false,
@@ -15620,12 +15936,40 @@
       ],
       "file": "behaviour/onboarding.md",
       "hash": "sha256:4cb9f3164d4c37c59a60a85167b562f5f0d9ec55a29b98cdc8a217b8b4f2c5b1",
-      "line": 50,
+      "line": 57,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
       "text": "Add Harnesses MUST let a person add more than one harness for a provider that supports several.",
+      "version": 1,
+      "was": []
+    },
+    "onboarding.platform.surfaces": {
+      "applies": [
+        "core",
+        "ui",
+        "mac",
+        "windows",
+        "linux",
+        "ios",
+        "android",
+        "tui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "journey"
+      ],
+      "file": "behaviour/onboarding.md",
+      "hash": "sha256:f620950bbf960a429a093f49e3d21ec8183a27116d03e9449b3abdc6b2458cd3",
+      "line": 39,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0508-onboarding-one-flow-daemon-record.md",
+      "status": "proposed",
+      "text": "Desktop surfaces on macOS, Windows, and Linux MUST run the shared vapor-ui onboarding flow in a full window reconciled with the local or paired daemon through that platform's service manager, while mobile surfaces on iOS and Android MUST onboard by pairing with or signing in to an existing host without requiring a local daemon.",
       "version": 1,
       "was": []
     },
@@ -15640,7 +15984,7 @@
       ],
       "file": "behaviour/onboarding.md",
       "hash": "sha256:3f3fd7c5d825f1e40b6356a1eabb607e784eae672e9c83c18b1665236db2e473",
-      "line": 68,
+      "line": 75,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -15651,7 +15995,9 @@
     },
     "onboarding.shortcut.failure": {
       "applies": [
-        "mac"
+        "mac",
+        "windows",
+        "linux"
       ],
       "critical": false,
       "editorial": [],
@@ -15659,19 +16005,21 @@
         "test"
       ],
       "file": "behaviour/onboarding.md",
-      "hash": "sha256:f4551600dba615c1c555a40a1b2646eb569dbabfe17f6f39a988280f3fdfee0a",
-      "line": 82,
+      "hash": "sha256:ec155455d9081f568478a617df83ba122cd66e4cd702f9f13d8397612ea3b0ed",
+      "line": 89,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0509-global-shortcut-setting.md",
       "status": "proposed",
-      "text": "If the shortcut cannot be registered, the app MUST say so and offer the control that changes it.",
-      "version": 1,
+      "text": "Desktop surfaces that offer a menu bar or system-tray item MUST store the global shortcut per device from vapor-ui's platform default, and if the shortcut cannot be registered or the desktop environment restricts global shortcuts, the app MUST report why and offer the shortcut control or tray click without blocking onboarding.",
+      "version": 2,
       "was": []
     },
     "onboarding.shortcut.setting": {
       "applies": [
-        "mac"
+        "mac",
+        "windows",
+        "linux"
       ],
       "critical": false,
       "editorial": [],
@@ -15681,7 +16029,7 @@
       ],
       "file": "behaviour/onboarding.md",
       "hash": "sha256:429a597345446a8ef9ddcee32d2aa03ed0ae4f708fb6860f8942faec1b9f1505",
-      "line": 75,
+      "line": 82,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -16447,7 +16795,10 @@
     },
     "platform.desktop.appearance-modes": {
       "applies": [
-        "ui"
+        "ui",
+        "mac",
+        "windows",
+        "linux"
       ],
       "critical": false,
       "editorial": [],
@@ -16467,7 +16818,10 @@
     },
     "platform.desktop.native-toolkit": {
       "applies": [
-        "ui"
+        "ui",
+        "mac",
+        "windows",
+        "linux"
       ],
       "critical": false,
       "editorial": [],
@@ -16487,7 +16841,8 @@
     },
     "platform.desktop.portal-files": {
       "applies": [
-        "ui"
+        "ui",
+        "linux"
       ],
       "critical": false,
       "editorial": [],
@@ -16507,7 +16862,9 @@
     },
     "platform.desktop.tray-optional": {
       "applies": [
-        "ui"
+        "ui",
+        "windows",
+        "linux"
       ],
       "critical": false,
       "editorial": [],
@@ -16528,7 +16885,8 @@
     "platform.mobile.device-evidence": {
       "applies": [
         "spec",
-        "ios"
+        "ios",
+        "android"
       ],
       "critical": false,
       "editorial": [],
@@ -16548,7 +16906,9 @@
     },
     "platform.subsystem.authenticated-loopback": {
       "applies": [
-        "core"
+        "core",
+        "windows",
+        "linux"
       ],
       "critical": true,
       "editorial": [],
@@ -16568,7 +16928,9 @@
     },
     "platform.subsystem.separate-host": {
       "applies": [
-        "core"
+        "core",
+        "windows",
+        "linux"
       ],
       "critical": true,
       "editorial": [],
@@ -16592,7 +16954,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser",
         "web"
       ],
@@ -16614,7 +16979,8 @@
     },
     "platform.windows.interactive-service": {
       "applies": [
-        "core"
+        "core",
+        "windows"
       ],
       "critical": false,
       "editorial": [],
@@ -16634,7 +17000,8 @@
     },
     "platform.windows.local-ipc": {
       "applies": [
-        "core"
+        "core",
+        "windows"
       ],
       "critical": true,
       "editorial": [],
@@ -16655,7 +17022,8 @@
     "platform.windows.lpac-sandbox": {
       "applies": [
         "core",
-        "plugins"
+        "plugins",
+        "windows"
       ],
       "critical": true,
       "editorial": [],
@@ -16675,7 +17043,8 @@
     },
     "platform.windows.tree-cleanup": {
       "applies": [
-        "core"
+        "core",
+        "windows"
       ],
       "critical": false,
       "editorial": [],
@@ -16709,7 +17078,7 @@
       "line": 61,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0207-plugins-observe-decide-provide.md",
+      "source": "decisions/1802-hook-points-and-one-plugin-protocol.md",
       "status": "proposed",
       "text": "A plugin MUST be able to provide a named query that a view binds to, and Vapor MUST obtain its result only by asking the plugin through the plugin protocol.",
       "version": 1,
@@ -16727,7 +17096,7 @@
       ],
       "file": "behaviour/plugins.md",
       "hash": "sha256:24f77f755b67e7e7eebe1c0069c6911c54704f3ed169ffd4a07b23a34613cbb1",
-      "line": 105,
+      "line": 106,
       "note": [
         "`naming.compat.plugin-names` covers plugins that use retired names. This statement covers the payload and how it arrives."
       ],
@@ -16738,7 +17107,7 @@
       "version": 1,
       "was": []
     },
-    "plugin.decide.deadline": {
+    "plugin.hook.deadline": {
       "applies": [
         "core",
         "plugins"
@@ -16750,15 +17119,17 @@
         "budget"
       ],
       "file": "behaviour/plugins.md",
-      "hash": "sha256:94d7751fd7e13ac2282a32fc64f69a94d142699547d9d0f3d5bcbf445ab6275b",
+      "hash": "sha256:0cb2a15d51b73941f6579f67dba7a4f6207c0c84d7d08de4ef91b2559138f4bf",
       "line": 68,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0207-plugins-observe-decide-provide.md",
+      "source": "decisions/1802-hook-points-and-one-plugin-protocol.md",
       "status": "proposed",
-      "text": "If a plugin does not answer a decision point before its deadline, Vapor MUST continue with the built-in answer, and MUST deny when the decision point protects a permission.",
-      "version": 1,
-      "was": []
+      "text": "If a plugin does not answer a hook point before its deadline, Vapor MUST continue with the built-in answer, and MUST deny when the hook point protects a permission.",
+      "version": 2,
+      "was": [
+        "plugin.decide.deadline"
+      ]
     },
     "plugin.hook.scoped-provider": {
       "applies": [
@@ -16772,7 +17143,7 @@
       ],
       "file": "behaviour/plugins.md",
       "hash": "sha256:495a5902c694028de7f73a77f33f74b40cf0cb7910b0c7c7023e0221c153cf9d",
-      "line": 125,
+      "line": 126,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1802-hook-points-and-one-plugin-protocol.md",
@@ -16837,7 +17208,7 @@
       ],
       "file": "behaviour/plugins.md",
       "hash": "sha256:9aeba2f373256872fbca9c7aa4be3cb443b2300189805a0590377fd7eaa6cc56",
-      "line": 118,
+      "line": 119,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1802-hook-points-and-one-plugin-protocol.md",
@@ -16861,7 +17232,7 @@
       ],
       "file": "behaviour/plugins.md",
       "hash": "sha256:0b5f2ed269e83cee9192758e7e5dfce9304220dceadeb579b321f62371d92c27",
-      "line": 144,
+      "line": 145,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1310-work-views-and-reusable-definitions.md",
@@ -16882,7 +17253,7 @@
       ],
       "file": "behaviour/plugins.md",
       "hash": "sha256:3c81d153f10c3c6f3a1116254c85c654f228ecf94a94c10872be248a356fb4ca",
-      "line": 159,
+      "line": 160,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1310-work-views-and-reusable-definitions.md",
@@ -16904,7 +17275,7 @@
       ],
       "file": "behaviour/plugins.md",
       "hash": "sha256:cf4843d97bb06e957827a5afe88b33e14777bfe4ac5614de1be931bf3eef6ba0",
-      "line": 152,
+      "line": 153,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1310-work-views-and-reusable-definitions.md",
@@ -16925,10 +17296,10 @@
       ],
       "file": "behaviour/plugins.md",
       "hash": "sha256:5a48c33af27063a76d63aae9cfe93b05d9dc14ec88ae5019f97d57845398d1b1",
-      "line": 95,
+      "line": 96,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0207-plugins-observe-decide-provide.md",
+      "source": "decisions/1802-hook-points-and-one-plugin-protocol.md",
       "status": "proposed",
       "text": "Vapor MUST NOT let a plugin read trails or answer notifications unless the person approved that permission by name.",
       "version": 1,
@@ -16946,10 +17317,10 @@
       ],
       "file": "behaviour/plugins.md",
       "hash": "sha256:12c8250fb780325713a242d4e982cd6cc648a41cbbaa58c15be489babcfc56af",
-      "line": 87,
+      "line": 88,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0207-plugins-observe-decide-provide.md",
+      "source": "decisions/1802-hook-points-and-one-plugin-protocol.md",
       "status": "proposed",
       "text": "A plugin MUST be able to do only what the person granted it.",
       "version": 1,
@@ -17014,7 +17385,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:4139a32b645df13c84c4a022b7bd6e7c7a4bff75be37b7785983bb5383a3cab4",
-      "line": 322,
+      "line": 323,
       "note": [
         "`plugin.isolation.out-of-process` keeps plugin code out of the daemon's process, and `plugin.ui.data-only` makes every contribution data."
       ],
@@ -17040,7 +17411,7 @@
       ],
       "file": "behaviour/plugins.md",
       "hash": "sha256:207c9b445a9b4b5dd21333baa9082403cefdf4cfd742277bcf8509e285c24099",
-      "line": 132,
+      "line": 133,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1808-two-plugin-tiers-and-core-shape-records.md",
@@ -17061,12 +17432,12 @@
       ],
       "file": "behaviour/plugins.md",
       "hash": "sha256:4e9509ee1f7b6a6dadfdb8d774e63944e512ba214f628d8673a78bb360a413f0",
-      "line": 76,
+      "line": 77,
       "note": [
         "Keeping a plugin's triggers off until a person enables them narrows the flexibility the owner asks for in `plugin.trigger.seam`. The owner decides."
       ],
       "replaced-by": null,
-      "source": "decisions/0207-plugins-observe-decide-provide.md",
+      "source": "decisions/1802-hook-points-and-one-plugin-protocol.md",
       "status": "proposed",
       "text": "A trigger that a plugin proposes MUST stay disabled until a person enables it, and from then on it MUST belong to that person.",
       "version": 1,
@@ -17132,7 +17503,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:f0965df60ac11a8c879a04ba5483b952fb9ec3758e27fe0096068b1cbdbd4596",
-      "line": 315,
+      "line": 316,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0504-fixed-shell-and-composed-regions.md",
@@ -17173,7 +17544,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:238ec9b0f960c57636bf5f4a9c07b8dc2b33b1b3aea7b51c431e68e35b274b20",
-      "line": 112,
+      "line": 113,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1706-charge-built-ins-by-operand-length.md",
@@ -17193,7 +17564,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:8b00676f0df84b1994e0bd3985ff65818f581cd2f9a28f42dea398fb45a75711",
-      "line": 221,
+      "line": 222,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -17273,7 +17644,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:bc681ae59277208afa0ca2a83c11b84dc79043cdb3c27afaaacd49704fec8bb8",
-      "line": 166,
+      "line": 167,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1704-one-confined-worker-per-mission.md",
@@ -17293,7 +17664,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:91ef63183d067d89019190ffe48de6404b78cb2eb98c4469a5bc955dd19834f9",
-      "line": 242,
+      "line": 243,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -17313,7 +17684,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:629437149a7daf8ea05715edb1bc5ab3aee047b27429552d52eabc2643da2874",
-      "line": 145,
+      "line": 146,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1704-one-confined-worker-per-mission.md",
@@ -17332,14 +17703,14 @@
         "test"
       ],
       "file": "behaviour/programs.md",
-      "hash": "sha256:9dc3d03b0748cd1f47a70f60ee35e75679b356937eae390ee6350d21f17dfd94",
-      "line": 228,
+      "hash": "sha256:ccef18459e7e4ae4d5f71e1aff1e53306e058bbc4bf6b22da99278a120484b3b",
+      "line": 229,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
       "status": "proposed",
-      "text": "After an engine change, Vapor MUST NOT step a mission's program under the new engine until its stored steps replay the same, or the person approves.",
-      "version": 1,
+      "text": "After an engine change, Vapor MUST step a mission's program under the new engine once its retained stored steps replay with the same results, when the mission has zero prior executed program steps, or when the person approves.",
+      "version": 2,
       "was": []
     },
     "program.errors.entries": {
@@ -17353,7 +17724,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:50fac87101aa538c2d77a7f43c2c61024dafccc0638a31cae639a5c8fb4acbec",
-      "line": 127,
+      "line": 128,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -17393,7 +17764,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:ef00fa05901171ff5709dbb36356e6877895ed1d7c4ca3fb9dd6b8bd9ab041f8",
-      "line": 203,
+      "line": 204,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1704-one-confined-worker-per-mission.md",
@@ -17413,7 +17784,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:0966956e6c1da69fc1a813584cda6b7765f56649d67071b2dfca9f54a94d3d93",
-      "line": 180,
+      "line": 181,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1704-one-confined-worker-per-mission.md",
@@ -17466,20 +17837,20 @@
       "applies": [
         "core"
       ],
-      "critical": false,
+      "critical": true,
       "editorial": [],
       "evidence": [
         "test"
       ],
       "file": "behaviour/programs.md",
-      "hash": "sha256:de18ed880c7ad4f2a29968e90c40249729163c0aec6ca54bfa4cc510894ee085",
+      "hash": "sha256:9798bbb2bceae726eb36c83048460b1dc3f11df6c1b01a5224fc55ceac9675af",
       "line": 105,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1706-charge-built-ins-by-operand-length.md",
       "status": "proposed",
-      "text": "Vapor MUST accept only the current program language id, and MUST check it when a program is saved, when it is loaded, and when a step is replayed.",
-      "version": 1,
+      "text": "Vapor MUST accept only the current program language id when saving a new or edited program, while mapping persisted legacy `js2/*` language ids onto the current QuickJS-NG engine during load and replay so existing missions can validate and cut over without bricking.",
+      "version": 2,
       "was": []
     },
     "program.limits.deterministic": {
@@ -17553,7 +17924,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:6817000944e54823cab465df8b6efb81b68b0385b3b23122294b7d529a5241b4",
-      "line": 120,
+      "line": 121,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1703-output-refused-never-rewritten.md",
@@ -17594,7 +17965,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:611b182b5cbedb7e40b5e05f957f6b7d837fa5f6e3236420e911b4bb822db3f1",
-      "line": 195,
+      "line": 196,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1708-compute-only-worker-confinement.md",
@@ -17614,7 +17985,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:51c00e8857965ade11dd6c253238c0b5dc30226246ec1bb507c54971176b21fd",
-      "line": 235,
+      "line": 236,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -17654,7 +18025,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:5f71cfb9f7a9b4324036d841a967065f5f6e33c9a99e72ef28aa572fc5d05a43",
-      "line": 249,
+      "line": 250,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -17694,7 +18065,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:e80f5680f1a0245f5e5c11ca52205b44cc7972b41215179f74c26c44fc254a8b",
-      "line": 214,
+      "line": 215,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1705-run-twice-and-replay.md",
@@ -17714,7 +18085,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:37b6c3d9ae07663d43cc6c4352196dfb52de8c556c52da16f67302cbd6d2a0c6",
-      "line": 152,
+      "line": 153,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1704-one-confined-worker-per-mission.md",
@@ -17734,7 +18105,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:2d2ce93668d3f204775bd04713e33d6c242c63e841c053a82ffe41ebdf6ed156",
-      "line": 173,
+      "line": 174,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1704-one-confined-worker-per-mission.md",
@@ -17754,7 +18125,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:e3040ff68ffcd3ede96c5d0c886d1cc4fb4e3f6cecfb3ba40c56cbb74bbefbf6",
-      "line": 187,
+      "line": 188,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1708-compute-only-worker-confinement.md",
@@ -17774,7 +18145,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:647c2a0fbcc5e7d98d3e496d4394e3b40c3329df0291f35c1ebdb48ad244e409",
-      "line": 138,
+      "line": 139,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1704-one-confined-worker-per-mission.md",
@@ -17794,7 +18165,7 @@
       ],
       "file": "behaviour/programs.md",
       "hash": "sha256:9a9d13b19627ffef9003261bad4d035f091085d4ec581180ab238692916f9040",
-      "line": 159,
+      "line": 160,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1704-one-confined-worker-per-mission.md",
@@ -17894,14 +18265,14 @@
         "test"
       ],
       "file": "behaviour/routing.md",
-      "hash": "sha256:c8f3092d53e295772a0ef9a1ca9da5723030cb07c52a117f174c8aa72890a4be",
+      "hash": "sha256:2da6ac3a83fd648e80f1c8aad2e53f8e136be23c79ebd6eff4f1a455fdde8f6f",
       "line": 54,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0402-who-asked-from-ingress.md",
       "status": "proposed",
-      "text": "Vapor MUST decide whether a routing request came from a person, an agent, or Vapor itself from the path the request arrived by, and MUST NOT take it from the request's content.",
-      "version": 1,
+      "text": "Vapor MUST derive whether a request came from a person, an agent, or Vapor itself from verified ingress credentials rather than request content. Same-host local-token requests over a Unix socket or loopback TCP MUST also verify that the peer process lies outside every session's process tree, while cryptographically or OS-isolated paired-surface credentials authenticate the person without same-host peer-process lookup.",
+      "version": 2,
       "was": []
     },
     "routing.caller.session-is-agent": {
@@ -18003,7 +18374,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:b1fd826b685c8bb4e6e7da44b762529fbc903112ed3033057a230c5df8ce95b7",
-      "line": 226,
+      "line": 234,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -18045,7 +18416,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:8423a850deebdc084d3448314a918d19d91a8f30268095480955ae3fbb23f431",
-      "line": 233,
+      "line": 241,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0106-routing-decisions-in-the-trail.md",
@@ -18127,17 +18498,18 @@
       "critical": false,
       "editorial": [],
       "evidence": [
-        "test"
+        "test",
+        "budget"
       ],
       "file": "behaviour/routing.md",
-      "hash": "sha256:2de858695f08930dbbef2e2f68d8cc992fc47f43e0e8a9e6903781dd7bb72f07",
+      "hash": "sha256:c3674fa0c09943369811c19192c13a217382d01c1d01aa9722cf9f3efdb33f11",
       "line": 121,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0912-local-models-internal.md",
+      "source": "decisions/0405-launch-plan-replaces-argv-patterns.md",
       "status": "proposed",
-      "text": "When the router grades work for a mission, the fuel the grader used MUST count toward that mission's fuel.",
-      "version": 1,
+      "text": "Interactive session launches MUST default to deterministic sub-millisecond zero-I/O grading with zero model calls. Metered model grading MUST run only for opted-in ambiguous background mission dispatches through a launch plan, and its fuel MUST count toward that mission's fuel.",
+      "version": 2,
       "was": []
     },
     "routing.grade.inspectable": {
@@ -18293,23 +18665,21 @@
         "trail"
       ],
       "critical": false,
-      "editorial": [
-        "sha256:e27d4c43cf94e7bc6e1e644f0ac9b106a1ded2eff1eee196e5cee87afc568542"
-      ],
+      "editorial": [],
       "evidence": [
         "test"
       ],
       "file": "behaviour/routing.md",
-      "hash": "sha256:e49818b4e8029934a4a5b55ab9f3bf759215c8de27eca6a2747c0e16107a1b03",
+      "hash": "sha256:9bf21c1d1c7ffad23732cc64654fadfecd52a0ffc70b90ecc3810a3b4e11c9b3",
       "line": 202,
       "note": [
-        "Trail adapters decode the envelope as context that Vapor wrote, so the trail never counts it as the person's prompt."
+        "Storing the plan note out of interactive first-prompt text by default narrows `routing.plan-note.passed` so client transcripts and terminal echoes stay clean; the owner decides."
       ],
       "replaced-by": null,
       "source": "decisions/0404-plan-note-in-first-prompt.md",
       "status": "proposed",
-      "text": "Vapor context MUST sit inside one envelope with a versioned opening line and a closing line, placed before the person's prompt.",
-      "version": 1,
+      "text": "Vapor MUST store the plan note as structured trail metadata rather than prepending it to interactive prompt text by default, injecting a Vapor context envelope into prompt text only on a switch or resume continuation or when requested. Whenever Vapor context is placed in a prompt, it MUST sit inside one versioned opening and closing envelope before the person's prompt so trail adapters decode it apart from the person's words.",
+      "version": 2,
       "was": []
     },
     "routing.plan-note.passed": {
@@ -20779,20 +21149,21 @@
       "applies": [
         "core"
       ],
-      "critical": false,
+      "critical": true,
       "editorial": [],
       "evidence": [
-        "test"
+        "test",
+        "model"
       ],
       "file": "behaviour/harnesses.md",
-      "hash": "sha256:a64f35c96c00ed3170ebf43bb8447257c287c3c6ea574fa945940fa69dfc81ec",
-      "line": 135,
+      "hash": "sha256:d6b7155d58e0dfbf550d1c62c8491f81b53219d024cca64d549e6d1b39be382a",
+      "line": 143,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0408-manual-switch-in-the-rotation-machine.md",
       "status": "proposed",
-      "text": "A command sent to a running session MUST be stored until the session reports its result or the command expires.",
-      "version": 1,
+      "text": "Every running wrapped session, whether standalone or in a mission, MUST receive `Vapor:` notices, rotations, manual switches, fuel stops, and inline answers through one ordered, durable wrapper inbox stored until the wrapper reports the outcome or the command expires. Every typed inbox payload MUST validate under `typed-prompt.refuse-control` by refusing invalid or spoofed-prefix messages as a whole rather than stripping characters or prefixes, and delivery MUST verify an active lease and an idle prompt screen.",
+      "version": 2,
       "was": []
     },
     "session.content.gone": {
@@ -20933,7 +21304,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:a0b07323f0d43aec7ddfc7ac3115fb11f13fff2527a5c4eb5a49bc7f282c8bcc",
-      "line": 499,
+      "line": 507,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-12",
@@ -21273,7 +21644,8 @@
     },
     "session.model.effort-recorded": {
       "applies": [
-        "trail"
+        "trail",
+        "core"
       ],
       "critical": false,
       "editorial": [],
@@ -21281,14 +21653,14 @@
         "test"
       ],
       "file": "behaviour/session-facts.md",
-      "hash": "sha256:d309587c49726ba44694cc56b00a65989a4b0e7af5c2369ddc00199deaa2d8a4",
+      "hash": "sha256:c0a87e16a843dec492d6ac03a08f5cea58b58efbcafc25ab8b7790f9dfa63b01",
       "line": 101,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1009-effort-on-one-absolute-scale.md",
       "status": "proposed",
-      "text": "Vapor MUST record the effort of each model call it can observe, on Vapor's effort scale, and MUST record an effort it cannot observe as unknown.",
-      "version": 1,
+      "text": "Vapor MUST record each observable model call's effort on Vapor's seven-step absolute scale (`minimal`, `low`, `medium`, `high`, `xhigh`, `max`, and `persistent`, with thinking off as step zero), and MUST record an unobservable effort as unknown.",
+      "version": 2,
       "was": []
     },
     "session.model.family": {
@@ -21766,7 +22138,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:244b534cfec8367b121b2e6ab4acb8f10e0fd7ba9514fbbb601c52615dd3a088",
-      "line": 373,
+      "line": 381,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0105-primer-in-the-first-prompt.md",
@@ -21787,96 +22159,12 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:f7efada8180a0f6d1b1cfcb6bf3ab52d990aa9f51ef59e6f18905d9d20dc862a",
-      "line": 366,
+      "line": 374,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
       "status": "accepted",
       "text": "Vapor MUST give each session it starts enough context about Vapor's concepts, including the session's trail, for the agent to use them.",
-      "version": 1,
-      "was": []
-    },
-    "session.progress.coverage": {
-      "applies": [
-        "core",
-        "trail"
-      ],
-      "critical": false,
-      "editorial": [],
-      "evidence": [
-        "test"
-      ],
-      "file": "behaviour/session-facts.md",
-      "hash": "sha256:a6600a590a8b248138279ab1736b4aa444f26b7938a1c634f2b8d98cfdca8db6",
-      "line": 241,
-      "note": [],
-      "replaced-by": null,
-      "source": "decisions/1015-observe-an-outstanding-action.md",
-      "status": "proposed",
-      "text": "Vapor MUST count known runnable time, overdue runnable time, expected person and external waits, and unknown coverage separately, scoped to the same action and monotonic clock epoch.",
-      "version": 1,
-      "was": []
-    },
-    "session.progress.due-witness": {
-      "applies": [
-        "core",
-        "trail"
-      ],
-      "critical": false,
-      "editorial": [],
-      "evidence": [
-        "test"
-      ],
-      "file": "behaviour/session-facts.md",
-      "hash": "sha256:8b58b8b5821c4956239ea2264d384326b430ed615ac051a3c48d2be4cb218c36",
-      "line": 234,
-      "note": [],
-      "replaced-by": null,
-      "source": "decisions/1015-observe-an-outstanding-action.md",
-      "status": "proposed",
-      "text": "Vapor MUST identify the outstanding action, attempt, expected result, applicable deadline, and source of evidence before classifying its runnable time as overdue.",
-      "version": 1,
-      "was": []
-    },
-    "session.progress.no-effect": {
-      "applies": [
-        "core",
-        "trail"
-      ],
-      "critical": false,
-      "editorial": [],
-      "evidence": [
-        "test"
-      ],
-      "file": "behaviour/session-facts.md",
-      "hash": "sha256:b135725a7b2d30d2409d86a41be82641bcffb795be848641b51307928509b5ec",
-      "line": 255,
-      "note": [],
-      "replaced-by": null,
-      "source": "decisions/1015-observe-an-outstanding-action.md",
-      "status": "proposed",
-      "text": "Observing an overdue action MUST NOT itself authorize an answer, another model call, a retry, or a change to session permissions.",
-      "version": 1,
-      "was": []
-    },
-    "session.progress.reconnect": {
-      "applies": [
-        "core",
-        "trail"
-      ],
-      "critical": false,
-      "editorial": [],
-      "evidence": [
-        "test"
-      ],
-      "file": "behaviour/session-facts.md",
-      "hash": "sha256:22a10c88b6dca80620404719b6ec643c52ba56aaf7509642c30517f1ac0b8363",
-      "line": 248,
-      "note": [],
-      "replaced-by": null,
-      "source": "decisions/1015-observe-an-outstanding-action.md",
-      "status": "proposed",
-      "text": "A reader MUST use a current observation to resume after a gap, preserve uncertainty about the missing interval, and count a repeated observation at most once.",
       "version": 1,
       "was": []
     },
@@ -22189,7 +22477,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:aad0a64cf2f5afa17d68305631da923823ca2ded906abea6a983e1314cc82b72",
-      "line": 212,
+      "line": 221,
       "note": [
         "This holds for sessions in a mission too."
       ],
@@ -22214,7 +22502,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:d68c645512f199e8c91ede2b7728aa61826d2bb0f2c7a75d25aa1cb30da30eff",
-      "line": 227,
+      "line": 236,
       "note": [
         "Inside a mission, `mission.session.limit-pause` applies instead."
       ],
@@ -22236,7 +22524,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:bf60baf2fdf35dfde7a7de41c4ef5c926254be1d6972aad699276ee8c8261456",
-      "line": 220,
+      "line": 229,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0002-harness-provider-client-vendor.md",
@@ -22326,7 +22614,7 @@
       ],
       "file": "behaviour/session-facts.md",
       "hash": "sha256:4018be18faeb0df0205ab15cf8352ae7031bdee56937817caa1e3ea8651f524c",
-      "line": 183,
+      "line": 184,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1011-active-time-as-union.md",
@@ -22347,7 +22635,7 @@
       ],
       "file": "behaviour/session-facts.md",
       "hash": "sha256:e650f1df80fae1887a77f7a760a849fd2c33e4fe4facae97d48437e84e40a301",
-      "line": 197,
+      "line": 198,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -22367,7 +22655,7 @@
       ],
       "file": "behaviour/session-facts.md",
       "hash": "sha256:6ddde9ca355ecf16441ac717cb5c1f8df677100273b2a170e7780b23649de48e",
-      "line": 225,
+      "line": 226,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1012-stats-spread-from-sketches.md",
@@ -22388,7 +22676,7 @@
       ],
       "file": "behaviour/session-facts.md",
       "hash": "sha256:61da2bef93bebe434c8d653a133851493d39bc5ae70c690ff3cd8c75c5b3bd6c",
-      "line": 176,
+      "line": 177,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -22409,7 +22697,7 @@
       ],
       "file": "behaviour/session-facts.md",
       "hash": "sha256:0dbec12223bd9dc06880b996cde7383a61185cb6558f66fd97f2e248201e3fa3",
-      "line": 211,
+      "line": 212,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1012-stats-spread-from-sketches.md",
@@ -22429,7 +22717,7 @@
       ],
       "file": "behaviour/session-facts.md",
       "hash": "sha256:37011a609b8b1518b8e211714cc824ef0340a11edfbbc9e58cfaf9dedcabe0cf",
-      "line": 218,
+      "line": 219,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1012-stats-spread-from-sketches.md",
@@ -22472,7 +22760,7 @@
       ],
       "file": "behaviour/session-facts.md",
       "hash": "sha256:5e64e84c6c3c9fad060cd404451135351f4bc64d027f31736f2828707fc2bd69",
-      "line": 204,
+      "line": 205,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1012-stats-spread-from-sketches.md",
@@ -22515,7 +22803,7 @@
       ],
       "file": "behaviour/session-facts.md",
       "hash": "sha256:5a50c0417176d407abf97fb6db0d42ede73d52c948b2942c2f5c9320a782d4a4",
-      "line": 190,
+      "line": 191,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -22721,7 +23009,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:92335bf0eb93edb1e2e9c728b868a477b6224d790c4eab836bcd3be64b06c88f",
-      "line": 116,
+      "line": 124,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0402-who-asked-from-ingress.md",
@@ -22745,7 +23033,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:dca343d88e811f7bc12bda72f8979750f309d372c62fe60ac7e868fe88773d5b",
-      "line": 344,
+      "line": 352,
       "note": [
         "Owner: \"the trail can also be used as a compact way to transmit context between harnesses when switching, like passing the trail id\". `trail.switch.recorded` records whether context was carried by the trail, by a forked native session, or not at all."
       ],
@@ -22767,7 +23055,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:274829a6ed04b4aea46dabb51b08dcc319a73a16642ecc1f93857defe90b1ad2",
-      "line": 359,
+      "line": 367,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0104-recap-and-trail-id-on-switch.md",
@@ -22788,7 +23076,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:e1cb6e9844209544d2e2a9f77e22b59b10ac2f496560aa004ca05bd87c9e676a",
-      "line": 109,
+      "line": 117,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0408-manual-switch-in-the-rotation-machine.md",
@@ -22812,7 +23100,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:2d9676da26d9d28415805fb5c0359b571af54eee7972ea7b6037573590a77954",
-      "line": 80,
+      "line": 88,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -22832,7 +23120,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:c26bf4c13a626f2bbfd356ecb98697ac6ed5d12ec623b836692bdbb554113981",
-      "line": 124,
+      "line": 132,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0402-who-asked-from-ingress.md",
@@ -22853,7 +23141,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:e16d898a2daa6ca1381bd55f9ee4bbd6331c4b355b1d638d4b0d5cb597b2a01f",
-      "line": 101,
+      "line": 109,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0408-manual-switch-in-the-rotation-machine.md",
@@ -22875,7 +23163,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:9ed85a8f71af8a29709db1b7555c4916f842532ae005302edcbd37eb07d8ba6f",
-      "line": 87,
+      "line": 95,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -22920,7 +23208,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:9d8ea1bb0ba0e50cb889b36bb7efe7f1c0a441acd8fb86e99c4d773c113505b4",
-      "line": 94,
+      "line": 102,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0408-manual-switch-in-the-rotation-machine.md",
@@ -22940,7 +23228,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:e54c0f0d276a69a5cfd3fa6e6d998458f188781e7dd86c87b004add864947041",
-      "line": 142,
+      "line": 151,
       "note": [
         "Sessions started by a release without the command channel cannot receive commands."
       ],
@@ -23112,6 +23400,27 @@
       "source": "owner 2026-12-12",
       "status": "accepted",
       "text": "Vapor MUST generate session titles automatically and MUST NOT offer a way to edit them by hand.",
+      "version": 1,
+      "was": []
+    },
+    "session.title.fallback-scrubbed": {
+      "applies": [
+        "core",
+        "trail"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/turns-and-summaries.md",
+      "hash": "sha256:2afe294b099d062689e8202c09832831a95ed1db10c9eba665093c0ca703c295",
+      "line": 499,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0915-titles-follow-chapters.md",
+      "status": "proposed",
+      "text": "Before storing or syncing any provisional terminal-escape title or first-prompt fallback title while a chapter title is pending or unavailable, Vapor MUST strip control sequences and client prefixes, enforce length bounds, and scrub secrets.",
       "version": 1,
       "was": []
     },
@@ -23638,7 +23947,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:ef059376d0b60c57fdcad23a4a65cb8c41e697a396ab97e819e189532a1a4125",
-      "line": 708,
+      "line": 716,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0912-local-models-internal.md",
@@ -23654,15 +23963,17 @@
       "critical": false,
       "editorial": [],
       "evidence": [
-        "test"
+        "none"
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:f5f84c52c6f4b8c58055912af9066dbbc1888e51ea711c37cb9acbfa586cc1d1",
-      "line": 715,
-      "note": [],
+      "line": 723,
+      "note": [
+        "Retired: dictation and local embeddings use on-demand workers with an idle timeout rather than an always-running `ml.sock` helper process (decision 0912)."
+      ],
       "replaced-by": null,
       "source": "decisions/0912-local-models-internal.md",
-      "status": "proposed",
+      "status": "retired",
       "text": "Removing local models from the settings MUST keep the app's model helper process and its socket running.",
       "version": 1,
       "was": []
@@ -23679,7 +23990,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:113bcb9c79c407c0a59485bf96deb17a4f6e295df6939aea88ec24d15ad9222a",
-      "line": 701,
+      "line": 709,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -23987,6 +24298,10 @@
       "applies": [
         "core",
         "mac",
+        "windows",
+        "linux",
+        "ios",
+        "android",
         "browser",
         "web",
         "trail",
@@ -24054,6 +24369,10 @@
       "applies": [
         "core",
         "mac",
+        "windows",
+        "linux",
+        "ios",
+        "android",
         "browser",
         "web",
         "trail",
@@ -24125,10 +24444,47 @@
       "version": 1,
       "was": []
     },
+    "spec.pin.commit-tool": {
+      "applies": [
+        "core",
+        "mac",
+        "windows",
+        "linux",
+        "ios",
+        "android",
+        "browser",
+        "web",
+        "trail",
+        "forum",
+        "ui",
+        "guides"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/spec.md",
+      "hash": "sha256:e467395c4463a0289e4844ae7deee9c6cc219e0369258e0d16d57215607b6542",
+      "line": 35,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0802-pin-a-release-and-check-every-change.md",
+      "status": "proposed",
+      "text": "In CI, the check MUST verify `.spec/index.json` against the exact vapor-spec commit named in `.spec/lock.json` and MUST run `vapor-spec check` from that spec commit rather than a copy carried by the pull request.",
+      "version": 2,
+      "was": [
+        "spec.pin.release-tool"
+      ]
+    },
     "spec.pin.present": {
       "applies": [
         "core",
         "mac",
+        "windows",
+        "linux",
+        "ios",
+        "android",
         "browser",
         "web",
         "trail",
@@ -24143,39 +24499,12 @@
       ],
       "file": "behaviour/spec.md",
       "hash": "sha256:8a215e1049cec0cbc747d8390a469b352f584724a93a42aacc2a8dc0dd33b60f",
-      "line": 30,
+      "line": 28,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0802-pin-a-release-and-check-every-change.md",
       "status": "proposed",
       "text": "Every product repository MUST carry a spec pin.",
-      "version": 1,
-      "was": []
-    },
-    "spec.pin.release-tool": {
-      "applies": [
-        "core",
-        "mac",
-        "browser",
-        "web",
-        "trail",
-        "forum",
-        "ui",
-        "guides"
-      ],
-      "critical": false,
-      "editorial": [],
-      "evidence": [
-        "test"
-      ],
-      "file": "behaviour/spec.md",
-      "hash": "sha256:8bdda978caad2874b6b89a4c9254e1d8c1d5bbba03178dbbcf10279e423638f5",
-      "line": 37,
-      "note": [],
-      "replaced-by": null,
-      "source": "decisions/0802-pin-a-release-and-check-every-change.md",
-      "status": "proposed",
-      "text": "In CI, the check MUST run the tool from the vapor-spec release that the spec pin names, never the copy the pull request carries.",
       "version": 1,
       "was": []
     },
@@ -24785,7 +25114,7 @@
       ],
       "file": "behaviour/turns-and-summaries.md",
       "hash": "sha256:f7f58e627264e42e034a41ccb90562ba889936df38ca614462a2f9ce03a1f400",
-      "line": 726,
+      "line": 735,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1607-mission-summary-and-sync.md",
@@ -25065,7 +25394,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": false,
@@ -25089,7 +25421,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": false,
@@ -25113,7 +25448,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": true,
@@ -25158,7 +25496,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": false,
@@ -25182,7 +25523,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": true,
@@ -25191,14 +25535,14 @@
         "test"
       ],
       "file": "behaviour/telemetry.md",
-      "hash": "sha256:492e6b056225ba2180e23da8db17c66f7257a7cc2dc77d370cd873d0ca964c67",
+      "hash": "sha256:c08d8c6fc5d07647db9128ff3b397b7cd477d0530b3189b77570da727313811f",
       "line": 43,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1400-telemetry-on-with-a-notice.md",
       "status": "proposed",
-      "text": "While any telemetry override in the environment, the build, or managed preferences is set, a Vapor program MUST send no telemetry, whatever the consent file says.",
-      "version": 1,
+      "text": "While any telemetry override in the environment, the build, or platform enterprise MDM or managed policy settings across macOS, Windows, Linux, iOS, and Android is set, a Vapor program MUST send no telemetry, whatever the consent file says.",
+      "version": 2,
       "was": []
     },
     "telemetry.consent.remote-off": {
@@ -25206,7 +25550,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser",
         "web"
       ],
@@ -25230,7 +25577,10 @@
       "applies": [
         "core",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": true,
@@ -25253,7 +25603,10 @@
       "applies": [
         "core",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": true,
@@ -25277,7 +25630,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser",
         "web"
       ],
@@ -25301,7 +25657,10 @@
       "applies": [
         "core",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": false,
@@ -25325,7 +25684,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser",
         "web"
       ],
@@ -25352,7 +25714,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser",
         "web"
       ],
@@ -25376,7 +25741,10 @@
       "applies": [
         "core",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": true,
@@ -25399,7 +25767,10 @@
       "applies": [
         "core",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser",
         "web"
       ],
@@ -25424,7 +25795,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": true,
@@ -25448,7 +25822,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": false,
@@ -25473,7 +25850,10 @@
       "applies": [
         "core",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": false,
@@ -25499,7 +25879,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser",
         "web"
       ],
@@ -25528,7 +25911,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": false,
@@ -25551,7 +25937,10 @@
       "applies": [
         "core",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": false,
@@ -25699,7 +26088,10 @@
         "core",
         "tui",
         "mac",
+        "windows",
+        "linux",
         "ios",
+        "android",
         "browser"
       ],
       "critical": true,
@@ -25854,7 +26246,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:cda170d349763d3b762c5f5042189cadb3e6ad6c749183c1e66619ee9a1eb82b",
-      "line": 333,
+      "line": 341,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0109-vapor-trail-stays-one-settling-meter.md",
@@ -25875,7 +26267,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:da0c39b4c69339f9c64b66f572c35dcb5747a173e0a8e16ffb34e9dec0711377",
-      "line": 246,
+      "line": 254,
       "note": [
         "A narrowing of the trail as portable session data. The owner decides the default."
       ],
@@ -25897,7 +26289,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:aa598ff6ca8e5a1a4cdb6133459695956371161f1319dd67cdc1a16240d6d6e3",
-      "line": 285,
+      "line": 293,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0102-session-content-stays-by-reference.md",
@@ -25920,7 +26312,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:8c4ddd66b22c000013b63c6e9c38bd15e081d8ec56106a1f6c330f92e986e720",
-      "line": 271,
+      "line": 279,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0102-session-content-stays-by-reference.md",
@@ -25941,7 +26333,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:85aecd63c1bdcaa70544dbbcf7ebb7ff6efd37a1730ad9df7f0712ce059bbfd1",
-      "line": 278,
+      "line": 286,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0102-session-content-stays-by-reference.md",
@@ -25962,7 +26354,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:c1d03cb87d5252ea9fa6b7d2b39ee5457f509988a8cf825dbd98f37e2a39973b",
-      "line": 263,
+      "line": 271,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0102-session-content-stays-by-reference.md",
@@ -25986,7 +26378,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:75155e4d2efb52a84ef90b1cca03e6ab8533d069a5e06e6e47400ff7292d31d0",
-      "line": 293,
+      "line": 301,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0102-session-content-stays-by-reference.md",
@@ -26009,7 +26401,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:b373c9d12f687c4cb232e0258e34691c8259f0cb6f23e65591549a703dcf43fb",
-      "line": 301,
+      "line": 309,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0102-session-content-stays-by-reference.md",
@@ -26032,7 +26424,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:6c2a8d4125e315f2187360733c4ea5f60cf0aacb7fec8b45b1be5556bcf2684a",
-      "line": 255,
+      "line": 263,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0102-session-content-stays-by-reference.md",
@@ -26165,7 +26557,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:6c1d3b2313cd0a0991a7c90cf49b35f7c840fdb2fe16a4bc1b516a9088ccc750",
-      "line": 450,
+      "line": 458,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1000-facts-are-a-trail-projection.md",
@@ -26186,7 +26578,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:42c3dafc1f9ae2f397585cdb17f8ddc1d475fb0b7353d36b1cc85282a01408f9",
-      "line": 442,
+      "line": 450,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1014-error-signature-is-derived-text.md",
@@ -26206,7 +26598,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:67a28e95fc89c1bcfc60ffc9e366b79d545be15b9a2b505e43bbf8ff22e8b8c0",
-      "line": 411,
+      "line": 419,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1000-facts-are-a-trail-projection.md",
@@ -26226,7 +26618,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:a240120cabe3546388197520357a6a8b747f5ec6477133751804a88f71e6b501",
-      "line": 426,
+      "line": 434,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1001-addresses-are-metadata.md",
@@ -26246,7 +26638,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:1ea125201f8aad6ab6be3f5a3ddbbd327fa19c8d0edc8ecc56c3178daef2b404",
-      "line": 404,
+      "line": 412,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -26266,7 +26658,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:308967db280307d3c8565a94810e168cbe30ceb00fd3acd84166f07c67dc7be6",
-      "line": 419,
+      "line": 427,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1000-facts-are-a-trail-projection.md",
@@ -26286,7 +26678,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:fe0357721a51c7bfe423c3492adcecfba019fbb0452b84b214f13bfeee067944",
-      "line": 434,
+      "line": 442,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1000-facts-are-a-trail-projection.md",
@@ -26306,7 +26698,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:4afc21e92b81a4eb6fb7b024eb85f32fa24b63234c26a8e9477b1fdf1c83bd2c",
-      "line": 457,
+      "line": 465,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1000-facts-are-a-trail-projection.md",
@@ -26326,7 +26718,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:27fc5ce8a925580285d28f428437975fefd9d8b4853e891b4029a8d5c0b9e2d4",
-      "line": 547,
+      "line": 555,
       "note": [
         "The forges are listed in decision 1002."
       ],
@@ -26349,7 +26741,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:940499aea5a367a328a9fed22359d0936b06fdb9c3071aa3f9bc7750211c5454",
-      "line": 569,
+      "line": 577,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1003-forge-requests-opt-in.md",
@@ -26370,7 +26762,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:7d0454a1746ff88c66e066dfe72afc8189145d779dac795acf56639131bc1b2b",
-      "line": 555,
+      "line": 563,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1002-recognizers-as-data.md",
@@ -26391,7 +26783,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:f0e124908b1de788b0f7de80c85f16988bf097772ef568cc0f1cbbfe0b8bcbc8",
-      "line": 585,
+      "line": 593,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1003-forge-requests-opt-in.md",
@@ -26411,7 +26803,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:fef9163d0359e9ecb08dfb3329fd7a6731e6d22307ec07def2e7ef31fb5ee89d",
-      "line": 577,
+      "line": 585,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1003-forge-requests-opt-in.md",
@@ -26431,7 +26823,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:69bb0b92ba3efa26c411d6bfb5b81c091fc540bd968bc9cefffea32df89d4fca",
-      "line": 562,
+      "line": 570,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1002-recognizers-as-data.md",
@@ -26452,7 +26844,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:2a1130f20c5e6e7ba38e56992f5cf436c6cad54634a7e099d792ebab90ae4275",
-      "line": 207,
+      "line": 215,
       "note": [
         "Owner: \"perhaps we can eventually automatically estimate fuel cost using trails as a dataset ... make sure the foundations are strong (eg data in trail, seam with routing).\" Decisions 0106 and 0403 hold the fields."
       ],
@@ -26474,7 +26866,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:28c486f89758073757e314f677bda80399a14ff6ec7332042d52adf89eb9c962",
-      "line": 115,
+      "line": 123,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -26623,7 +27015,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:7cbe54ae534c10fc4ca9ae55c4c1ab5c9310fd4f37ba38b3dc95facec3f54cf7",
-      "line": 384,
+      "line": 392,
       "note": [
         "The owner's statement that triggers can bind to these events is `trigger.lifecycle.built-in`."
       ],
@@ -26646,7 +27038,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:5c0a1c70175596a3ec821379051abefcbf6c22eb13c40142877c9b6603981d99",
-      "line": 392,
+      "line": 400,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0107-lifecycle-events-in-the-registry.md",
@@ -26667,7 +27059,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:6ac61bbb122abcaf55238f40af3051df95b44d440ff2d602d12ef2aef05c3566",
-      "line": 524,
+      "line": 532,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1001-addresses-are-metadata.md",
@@ -26687,7 +27079,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:deae8b6c4d91768d94dbf28e67164a455ced07372f269973ae8a4687837347bd",
-      "line": 473,
+      "line": 481,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -26708,7 +27100,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:2615f57c6f8dc0680f0ef9f0f35bcd45e40814eb9bf037def569dfc5907a9bdf",
-      "line": 517,
+      "line": 525,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1000-facts-are-a-trail-projection.md",
@@ -26728,7 +27120,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:34a5abe7e4094136209086649996bb92c94534de8bd5194f521d212e5b7d0627",
-      "line": 480,
+      "line": 488,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -26748,7 +27140,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:71ca491e3182c6b0b89b23585e4e4a6c8e774a93ce48a0f05417d68188f78af1",
-      "line": 487,
+      "line": 495,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1001-addresses-are-metadata.md",
@@ -26768,7 +27160,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:570174b9ac0182c8e45de395c1b459d94dc8bc9a8e96a0fdedfa5b5c9dd533fc",
-      "line": 495,
+      "line": 503,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1002-recognizers-as-data.md",
@@ -26788,7 +27180,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:e9c6c30ef4c6cb4e4e09453ebb7c18364d55cac28fbbbcd5e612f69fcf756528",
-      "line": 502,
+      "line": 510,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1001-addresses-are-metadata.md",
@@ -26808,7 +27200,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:5052ee0b215684ff85e634844552c946f511a7df055c03d45d3212c2708403aa",
-      "line": 466,
+      "line": 474,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-08",
@@ -26829,7 +27221,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:0ea28672cedb5e0e171378c57315c86522267d46cd88c784daa7ef0170ffbef8",
-      "line": 538,
+      "line": 546,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1002-recognizers-as-data.md",
@@ -26849,7 +27241,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:2dd9efe4fa860e41d7ad9b350eda42e710e1b24d81b6fccb77fdd014f9d986f0",
-      "line": 531,
+      "line": 539,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1002-recognizers-as-data.md",
@@ -26869,12 +27261,34 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:e1d3a9a3bf3d18e228d7ef4cf17125d853c107d65f75453ce5614cf3d3655bf3",
-      "line": 509,
+      "line": 517,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1001-addresses-are-metadata.md",
       "status": "proposed",
       "text": "Vapor MUST NOT store an address whose query or shape is known to carry a secret.",
+      "version": 1,
+      "was": []
+    },
+    "trail.meter.in-process": {
+      "applies": [
+        "trail",
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "budget"
+      ],
+      "file": "behaviour/trail.md",
+      "hash": "sha256:593075be661d7a1aa5fdff39bec5ac0a34e188fa7540df87ab61db77e9cc9be3",
+      "line": 111,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0109-vapor-trail-stays-one-settling-meter.md",
+      "status": "proposed",
+      "text": "The daemon MUST price live and settled session usage in-process through the shared zero-I/O trail library crate rather than spawning a subprocess per event or tick, while keeping the standalone trail CLI on the same crate and price basis for export and inspection.",
       "version": 1,
       "was": []
     },
@@ -26890,7 +27304,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:8420a6f0fed76fca142be1002a5c2661fccb613052dc5ac93b26f31f5ec07c68",
-      "line": 312,
+      "line": 320,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0101-trail-is-an-index-plus-decode.md",
@@ -26912,7 +27326,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:9c6b67945d4f7b28fd2f9ca643628bed1803fa7ba2452c2e4a92d6ee17e5e1a9",
-      "line": 319,
+      "line": 327,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0101-trail-is-an-index-plus-decode.md",
@@ -26932,7 +27346,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:3e095062857b6a1f4db0950911bdd2a934b6ede53f11679418d566314e82c29c",
-      "line": 326,
+      "line": 334,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0109-vapor-trail-stays-one-settling-meter.md",
@@ -26954,7 +27368,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:6dd4844aacf86dfe615dba06f653d360b8b92480b3816eb35481784c39c643e6",
-      "line": 352,
+      "line": 360,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0104-recap-and-trail-id-on-switch.md",
@@ -26996,7 +27410,7 @@
       ],
       "file": "behaviour/trail.md",
       "hash": "sha256:5350bf6013c4334513909083d9775f7cd61ac4a7a1758614078ccac40580726f",
-      "line": 215,
+      "line": 223,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0103-fuel-derived-with-a-price-basis.md",
@@ -28784,7 +29198,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:03393eebfeb2b1b3188b9e78831e81773562e22ba8aa2890b3dc53af90fd1891",
-      "line": 192,
+      "line": 201,
       "note": [
         "Zero-width characters stay allowed in text the person or Vapor wrote, because several scripts and emoji sequences need them."
       ],
@@ -28806,7 +29220,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:344863c3e621e0102902ba01f8c39eb31fdf2a98ae761dbe5b1c972f0c7c7671",
-      "line": 185,
+      "line": 194,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1613-typed-prompts-refuse-what-is-not-text.md",
@@ -28826,7 +29240,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:eda4eadfe55b6a1c8002149361399d313bb7a45230e366a96a297941beae6989",
-      "line": 154,
+      "line": 163,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1613-typed-prompts-refuse-what-is-not-text.md",
@@ -28846,7 +29260,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:9d63d0ff48c7d5d55a7c4b2a5e1bf8882dac175a962f92f17435b8119d75b7fe",
-      "line": 201,
+      "line": 210,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1613-typed-prompts-refuse-what-is-not-text.md",
@@ -28866,7 +29280,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:9f008c12cb6005bb8766d848873dcd67852e206face2e33c145e42dbaa5868ae",
-      "line": 162,
+      "line": 171,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1613-typed-prompts-refuse-what-is-not-text.md",
@@ -28886,7 +29300,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:b4c02aa763d6f653e39f2844b1fdc115e02774c1d6b3179bb19480325441d2b0",
-      "line": 170,
+      "line": 179,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1613-typed-prompts-refuse-what-is-not-text.md",
@@ -28906,7 +29320,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:990b29da48e4bd6d8e4c23169fa9e642d9368e90845eb99b8b7dbf27ee5bf788",
-      "line": 177,
+      "line": 186,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1613-typed-prompts-refuse-what-is-not-text.md",
@@ -28931,7 +29345,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:6a0758a09162a22ae30c99f0958dda3e56889f14dde6663dddaae26c75688738",
-      "line": 492,
+      "line": 493,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0511-action-names-and-emphasis.md",
@@ -28953,7 +29367,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:67a8c8584611836fc31a22f73e4c9fec9a0eb204da204c88f545f08850fce63f",
-      "line": 303,
+      "line": 304,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0505-named-queries-and-data-classes.md",
@@ -28976,7 +29390,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:41602c35e3f364ec240a752454901208932a30a518f91b535abbd0c1cf3daccc",
-      "line": 295,
+      "line": 296,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0505-named-queries-and-data-classes.md",
@@ -29002,7 +29416,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:3f34d0e8fa755536acf4efd537d04355ac89e6bf8f08988d7dc59976697782ab",
-      "line": 478,
+      "line": 479,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0511-action-names-and-emphasis.md",
@@ -29048,7 +29462,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:5fe2564fc4738418e85406e51677ff524d6f8589bbb6195f56e7d851d9fc1e52",
-      "line": 379,
+      "line": 380,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-10",
@@ -29074,7 +29488,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:2a08189534dcbf59be6ed83485569e08dbc816259aa7cb683223c977ecc15ba6",
-      "line": 485,
+      "line": 486,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0511-action-names-and-emphasis.md",
@@ -29099,7 +29513,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:6b05ef05aa18573cb0d47f0b1c75232c33653a3dc4f45279167c6cb2f3c9110b",
-      "line": 407,
+      "line": 408,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-10",
@@ -29124,7 +29538,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:5a95d67bfabca923b1622a5c038374096be1339b50fed7dd254bdd598158c777",
-      "line": 400,
+      "line": 401,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-10",
@@ -29237,7 +29651,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:958bebb67938b496df4b03b44b02a06a1d7be8744748c92a809597314a3a8bc7",
-      "line": 428,
+      "line": 429,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-10",
@@ -29284,7 +29698,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:bbdd298eb4035894351b9661049a76a9f14499ed33256c7265552d0ae17a0985",
-      "line": 421,
+      "line": 422,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-10",
@@ -29399,7 +29813,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:2a4d72f84eaad974a215734aa09608ad18af2b71fb31a326d78ee3b2e52837a6",
-      "line": 444,
+      "line": 445,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0510-personal-view-updates-and-selection-sources.md",
@@ -29420,7 +29834,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:106d0b61d12fbd27f056f8722d8a4e0bcc8de868af0e1758e0aae7be31c4bf68",
-      "line": 217,
+      "line": 218,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0504-fixed-shell-and-composed-regions.md",
@@ -29441,7 +29855,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:b10b2cfe2dd26f794cf3b16fab403cb3e19e65f3caee978e480b3e6824de9c1a",
-      "line": 437,
+      "line": 438,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0510-personal-view-updates-and-selection-sources.md",
@@ -29491,7 +29905,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:9a4e2b062960aa9a380b86513ec9d85225c6961dacbbf2547b206a9f9d4f07e3",
-      "line": 372,
+      "line": 373,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-10",
@@ -29504,20 +29918,20 @@
       "applies": [
         "core"
       ],
-      "critical": false,
+      "critical": true,
       "editorial": [],
       "evidence": [
         "test"
       ],
       "file": "behaviour/vapor-ui.md",
-      "hash": "sha256:799a926ce95814c72920f29f0c8b7d1ad2eb2026eef81c9b76dbb57a412aabc7",
+      "hash": "sha256:3749033271db307371895b856292dc53b3c3dd2ea863f50cd2d42edd9e439f50",
       "line": 173,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0503-agent-edits-are-proposals.md",
       "status": "proposed",
-      "text": "The daemon MUST record the origin of a view edit from the caller's token, and MUST NOT take an agent or plugin origin from the caller's own claim.",
-      "version": 1,
+      "text": "The daemon MUST record a view edit's origin from verified ingress credentials rather than the caller's claim. A person origin requires either a same-host local token whose peer process lies outside every session's process tree, or an isolated paired-surface or device credential.",
+      "version": 2,
       "was": []
     },
     "ui.edit.token-required": {
@@ -29557,7 +29971,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:1f1d371f68cd08a231d6ded17c206ebc681ff69f8834fd736a1a12ace8234c72",
-      "line": 499,
+      "line": 500,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0511-action-names-and-emphasis.md",
@@ -29632,7 +30046,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:f737f93c3268a5c40555ecf30bb5908b314b64b0466361d2f63e4f73aa0cee4c",
-      "line": 506,
+      "line": 507,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0511-action-names-and-emphasis.md",
@@ -29652,7 +30066,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:5306002eddd8f08ffc48ad7fc586b51e3876346708238aef91a03aa3098a851c",
-      "line": 224,
+      "line": 225,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0506-live-socket-for-subscriptions.md",
@@ -29986,7 +30400,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:cad44d0d051e14687e489f3194d302bef477af18bea99f941e68760467cc43f0",
-      "line": 180,
+      "line": 181,
       "note": [
         "Turning agent edits into proposals by default narrows `ui.region.redesign`. The owner decides.",
         "These apply to the person's regions and Field layouts; a mission's own views change under its evolve setting (decision 1804)."
@@ -30008,16 +30422,16 @@
         "test"
       ],
       "file": "behaviour/vapor-ui.md",
-      "hash": "sha256:5fb82fd944e1f2c574100d9d470466d959d2624c6bd007677adffd08916998f3",
-      "line": 190,
+      "hash": "sha256:20093b512575b197fa7e8e589a0d84eed4628bea1f84c8282b0685bbbaf0a9e6",
+      "line": 191,
       "note": [
-        "An agent that reads the person's local token file acts as the person, inside the trust boundary of the person's user. This statement covers every agent and plugin on the normal path."
+        "Same-host session subprocesses cannot escalate by dropping `VAPOR_SESSION_TOKEN` and reading `local-token`, while Flatpak, WSL 2, and remote paired surfaces authenticate through their isolated paired credentials without same-host peer-PID lookup."
       ],
       "replaced-by": null,
       "source": "decisions/0503-agent-edits-are-proposals.md",
       "status": "proposed",
-      "text": "The daemon MUST refuse to apply a proposal, turn on live edits, reset a region or page, or delete a view for a caller that holds a session or plugin token.",
-      "version": 1,
+      "text": "The daemon MUST refuse to apply a proposal, turn on live edits, reset a region or page, or delete a view unless the caller authenticates as the person through a peer-verified local token outside every session's process tree or an isolated paired-surface or device credential.",
+      "version": 2,
       "was": []
     },
     "ui.provider.marks": {
@@ -30035,7 +30449,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:209d8f3e89ea5e6d26f641bb47b16e3311d2dc0e1997b5591e65053e9652e26e",
-      "line": 393,
+      "line": 394,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-10",
@@ -30058,7 +30472,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:bfc2ee57706a4e6ba5ae563c5835f5083cb9ce0afb9c0db638b9168a7d8196f4",
-      "line": 274,
+      "line": 275,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0505-named-queries-and-data-classes.md",
@@ -30078,7 +30492,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:de69558bd8f4cdd85c868a0c99a3b420c22a8f3a822dc036af97a9bbfade6688",
-      "line": 243,
+      "line": 244,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0506-live-socket-for-subscriptions.md",
@@ -30099,7 +30513,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:c5cddc88cbd0eb31495491bb39b577528139a86aab528f310f5a2c20bedbdc3e",
-      "line": 258,
+      "line": 259,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0505-named-queries-and-data-classes.md",
@@ -30121,7 +30535,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:dd3be01131ec37a37476d1d6b70ed3b3dbba19374341023d8a254f8efec85be8",
-      "line": 236,
+      "line": 237,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0505-named-queries-and-data-classes.md",
@@ -30146,7 +30560,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:44c8540c8e66f9f6bc5b71f7561b0d69765876425581526f3c45c9219f47460c",
-      "line": 250,
+      "line": 251,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0506-live-socket-for-subscriptions.md",
@@ -30169,7 +30583,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:1e733f133a192697aa182938392cef9bc5451378717dcb2755c16ad1a38faf13",
-      "line": 266,
+      "line": 267,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0505-named-queries-and-data-classes.md",
@@ -30221,7 +30635,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:00875c0a22ac0234b6d9b3771ccb2b90a4d7cf58133371b5f96d950448d49022",
-      "line": 209,
+      "line": 210,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0504-fixed-shell-and-composed-regions.md",
@@ -30246,7 +30660,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:347f6c01427ffc42dfe6bd0cb9ca6f19d7db8678b150e0bf5edd71cd59ebfd14",
-      "line": 330,
+      "line": 331,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0504-fixed-shell-and-composed-regions.md",
@@ -30266,7 +30680,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:cdb98d8445ce9619f301c1430fd012ab68d4e6c6f5c014362a106e6074675046",
-      "line": 282,
+      "line": 283,
       "note": [
         "The test includes a live change to a field outside the public schema, such as a transcript path, and checks that no frame carries its name or value."
       ],
@@ -30314,7 +30728,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:168399c4962ad7e0cf4b8de352215128f80f189c54b4307c38e7352242f3dfb3",
-      "line": 199,
+      "line": 200,
       "note": [
         "Prunes `session.detail.attention_card` and `composer.*` from malleable regions, narrowing `ui.region.redesign`. The owner decides."
       ],
@@ -30389,7 +30803,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:aa8f068df569d5ee18ca1cf55ac74f5bad4bfb45200f63ac080744a2bad76980",
-      "line": 451,
+      "line": 452,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0510-personal-view-updates-and-selection-sources.md",
@@ -30414,7 +30828,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:ea6f3a739c64d414901478012b4831e798b6086dcdae8b8173e371149fe1683c",
-      "line": 459,
+      "line": 460,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0510-personal-view-updates-and-selection-sources.md",
@@ -30462,7 +30876,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:1ce9db8c381fbfd862d0d01107dda1c08933ad69a02730149f9cfb451c00e9ec",
-      "line": 386,
+      "line": 387,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-10",
@@ -30540,7 +30954,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:7da53f443b2adea2c428fdd449c33f22cab8475040e886a391d8866f8211e371",
-      "line": 414,
+      "line": 415,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-10",
@@ -30704,7 +31118,10 @@
     "update.apps.desktop-channels": {
       "applies": [
         "core",
-        "ui"
+        "ui",
+        "mac",
+        "windows",
+        "linux"
       ],
       "critical": true,
       "editorial": [],
@@ -30713,7 +31130,7 @@
       ],
       "file": "behaviour/updates.md",
       "hash": "sha256:ac3de246a0ec1fd7bcf45da677da7f96cdbb6307e6c8d84c574162f3b5bc403f",
-      "line": 163,
+      "line": 171,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2600-windows-desktop-app-and-packaging.md",
@@ -30839,12 +31256,33 @@
       ],
       "file": "behaviour/updates.md",
       "hash": "sha256:1e677cbccbfff9c0e36220d9ffb91e8ebea2fbe580f7487176cba94ba2bb3a69",
-      "line": 148,
+      "line": 156,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1401-signed-releases-and-idle-restarts.md",
       "status": "proposed",
       "text": "The daemon MUST publish any pending update and its count of live sessions beside its feature list.",
+      "version": 1,
+      "was": []
+    },
+    "update.daemon.quiesce-effects": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:2157402d0eb4ad805c4c4fea56a2eb788657167675573e661e571f19b1c13f54",
+      "line": 144,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/1401-signed-releases-and-idle-restarts.md",
+      "status": "proposed",
+      "text": "Before restarting into an update or on a person-requested restart, the daemon MUST enter a draining mode that refuses new mission steps, persists in-flight unconfirmed effects as `unknown` so recovery cannot repeat non-idempotent side effects, and releases or hands over its listening sockets and store locks cleanly before the new process binds them.",
       "version": 1,
       "was": []
     },
@@ -30910,7 +31348,8 @@
     },
     "update.install.locked-binary": {
       "applies": [
-        "core"
+        "core",
+        "windows"
       ],
       "critical": true,
       "editorial": [],
@@ -30919,7 +31358,7 @@
       ],
       "file": "behaviour/updates.md",
       "hash": "sha256:bec307b73f23bc346f280231bab607220e879b1bfe8f8568b52aee8e7cd88249",
-      "line": 155,
+      "line": 163,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2600-windows-desktop-app-and-packaging.md",
@@ -31030,6 +31469,7 @@
     },
     "vapor-pro.android.play-neutral": {
       "applies": [
+        "android",
         "web"
       ],
       "critical": true,
@@ -31053,7 +31493,10 @@
         "web",
         "core",
         "mac",
-        "ios"
+        "windows",
+        "linux",
+        "ios",
+        "android"
       ],
       "critical": true,
       "editorial": [],
@@ -31216,6 +31659,8 @@
       "applies": [
         "web",
         "mac",
+        "windows",
+        "linux",
         "ios"
       ],
       "critical": false,
@@ -31259,7 +31704,10 @@
     "view.browser.links-ephemeral": {
       "applies": [
         "browser",
-        "core"
+        "core",
+        "mac",
+        "windows",
+        "linux"
       ],
       "critical": true,
       "editorial": [],
@@ -31279,7 +31727,10 @@
     },
     "view.browser.native-ui-suppressed": {
       "applies": [
-        "browser"
+        "browser",
+        "mac",
+        "windows",
+        "linux"
       ],
       "critical": true,
       "editorial": [],
@@ -31299,7 +31750,10 @@
     },
     "view.browser.profile-isolated": {
       "applies": [
-        "browser"
+        "browser",
+        "mac",
+        "windows",
+        "linux"
       ],
       "critical": true,
       "editorial": [],
@@ -31329,7 +31783,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:a029ef3171a897743e0fb8c7f65827b8a42444f8f38c3b4e2c62453ed0392164",
-      "line": 348,
+      "line": 349,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1804-views-are-queries-and-layouts.md",
@@ -31350,7 +31804,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:cf0596d72dffb939099eaf9189b97ef13666c9c74dde51641a331ca9c8ef895e",
-      "line": 341,
+      "line": 342,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1804-views-are-queries-and-layouts.md",
@@ -31371,7 +31825,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:b147a06f6d861150f6abbf670b196cec8b799cb6ec839bed9ba72507f34a81fa",
-      "line": 355,
+      "line": 356,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1804-views-are-queries-and-layouts.md",
@@ -31385,7 +31839,10 @@
         "core",
         "browser",
         "mac",
-        "ios"
+        "windows",
+        "linux",
+        "ios",
+        "android"
       ],
       "critical": true,
       "editorial": [],
@@ -31393,19 +31850,22 @@
         "test"
       ],
       "file": "behaviour/platforms.md",
-      "hash": "sha256:c98ce0dbb4baedcb0b1e27697a0b8a0b6fa71a635acd01acb2242a4654218e36",
+      "hash": "sha256:8ed1d67a940f817dfb81a73d0d0b78d630d0247966ee4967ea2ab6f471e01f30",
       "line": 130,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
       "status": "proposed",
-      "text": "Opening or taking control of a remote browser view MUST require a host-issued single-use challenge and a fresh biometric or OS user-verified presence proof binding the host, viewer, target kind and id, mode, transport key, and session description fingerprint.",
-      "version": 1,
+      "text": "Opening or taking control of a remote browser view MUST require a host-issued single-use challenge and a fresh biometric or OS user-verified presence proof binding the host, viewer, target kind and id, mode, and a domain-separated transport digest (`StillsKemTranscriptDigest` on inner-sealed stills sessions or `WebRtcDtlsFingerprint` on WebRTC sessions).",
+      "version": 2,
       "was": []
     },
     "view.remote.input-confined": {
       "applies": [
-        "browser"
+        "browser",
+        "mac",
+        "windows",
+        "linux"
       ],
       "critical": true,
       "editorial": [],
@@ -31428,7 +31888,10 @@
         "core",
         "browser",
         "mac",
-        "ios"
+        "windows",
+        "linux",
+        "ios",
+        "android"
       ],
       "critical": true,
       "editorial": [],
@@ -31457,7 +31920,7 @@
       ],
       "file": "behaviour/vapor-ui.md",
       "hash": "sha256:28e2c9946c0a3cbdb750a5739a70a608adf795ce580cf98845b45ea8f32adcf6",
-      "line": 363,
+      "line": 364,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1804-views-are-queries-and-layouts.md",
@@ -32201,7 +32664,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 782,
+      "line": 774,
       "never": [
         "board"
       ],
@@ -32220,7 +32683,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 812,
+      "line": 804,
       "never": [
         "inspector"
       ],
@@ -32235,7 +32698,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 804,
+      "line": 796,
       "never": [
         "dashboard view",
         "board"
@@ -32253,7 +32716,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 715,
+      "line": 707,
       "never": [
         "board",
         "wiki"
@@ -32284,7 +32747,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 957,
+      "line": 949,
       "never": [],
       "note": [
         "The owner's name for the plan. It waits for the owner to rule on it as a term."
@@ -32363,7 +32826,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 792,
+      "line": 784,
       "never": [],
       "note": [],
       "since": "2026-12-12",
@@ -32394,7 +32857,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 921,
+      "line": 913,
       "never": [
         "dismiss",
         "hide"
@@ -32455,7 +32918,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 851,
+      "line": 843,
       "never": [
         "component library",
         "design system"
@@ -32559,7 +33022,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1039,
+      "line": 1030,
       "never": [
         "legacy module",
         "shim"
@@ -32582,24 +33045,6 @@
       "source": "decisions/2000-connections-keep-credentials-from-sessions.md",
       "status": "proposed",
       "text": "A credential the person stores on one computer, with the hosts it may be sent to and how it authenticates, written by the person and never shown again.",
-      "was": []
-    },
-    "decision point": {
-      "file": "glossary.md",
-      "ignore": [],
-      "kept": null,
-      "line": 640,
-      "never": [
-        "interceptor",
-        "gate"
-      ],
-      "note": [
-        "Plugins of the current protocol advise at hook points instead (decision 1802)."
-      ],
-      "since": "2026-12-07",
-      "source": "decisions/0207-plugins-observe-decide-provide.md",
-      "status": "proposed",
-      "text": "A named moment at which Vapor asks plugins to allow, deny, or change something before it happens, in a fixed order and under a deadline.",
       "was": []
     },
     "definition": {
@@ -32638,7 +33083,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 964,
+      "line": 956,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -32651,7 +33096,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 908,
+      "line": 900,
       "never": [
         "flavor",
         "provider syntax"
@@ -32770,7 +33215,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 772,
+      "line": 764,
       "never": [
         "lock"
       ],
@@ -32885,7 +33330,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 672,
+      "line": 664,
       "never": [
         "score",
         "rating"
@@ -32919,7 +33364,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 915,
+      "line": 907,
       "never": [],
       "note": [],
       "since": "2026-12-08",
@@ -32989,7 +33434,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 763,
+      "line": 755,
       "never": [
         "assignee",
         "claimant"
@@ -33008,10 +33453,10 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 648,
+      "line": 640,
       "never": [],
       "note": [
-        "A decision point asks several plugins in a fixed order; a hook point asks at most one provider for advice. Plugins of the current protocol advise at hook points. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot."
+        "Plugins of the current protocol advise at hook points, replacing the earlier multi-plugin decision-point model of superseded decision 0207. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot."
       ],
       "since": "2026-12-09",
       "source": "decisions/1802-hook-points-and-one-plugin-protocol.md",
@@ -33051,7 +33496,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 977,
+      "line": 969,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -33064,7 +33509,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 887,
+      "line": 879,
       "never": [],
       "note": [
         "A Forum \"work item\" is a post of the work item shape, a different thing."
@@ -33125,7 +33570,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 995,
+      "line": 987,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -33156,7 +33601,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 697,
+      "line": 689,
       "never": [
         "coordinator",
         "orchestrator",
@@ -33274,7 +33719,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 680,
+      "line": 672,
       "never": [
         "tier list",
         "model group",
@@ -33294,7 +33739,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1032,
+      "line": 1023,
       "never": [
         "term lint",
         "vocabulary lint"
@@ -33448,7 +33893,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 664,
+      "line": 656,
       "never": [
         "routing memo",
         "brief"
@@ -33479,7 +33924,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 739,
+      "line": 731,
       "never": [
         "entry",
         "card"
@@ -33561,7 +34006,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 873,
+      "line": 865,
       "never": [
         "suggestion",
         "draft"
@@ -33630,7 +34075,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 819,
+      "line": 811,
       "never": [],
       "note": [
         "Grammar: `reference = kind \"/\" id [ \"#\" fragment ]`. The kind runs to the first slash; an id percent-encodes any `/`, `#`, or `@`; a part or a revision of a thing goes in the fragment (`trail/<id>#<event id>`). `@<host>` is not part of a reference: a search document id appends it, always last, to name the host its row came from.",
@@ -33646,7 +34091,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 858,
+      "line": 850,
       "never": [
         "zone",
         "slot",
@@ -33665,7 +34110,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 748,
+      "line": 740,
       "never": [
         "edge",
         "association"
@@ -33698,7 +34143,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 983,
+      "line": 975,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -33711,7 +34156,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 989,
+      "line": 981,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -33758,7 +34203,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 657,
+      "line": 649,
       "never": [
         "dispatching",
         "scheduling"
@@ -33826,7 +34271,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 932,
+      "line": 924,
       "never": [
         "memory",
         "knowledge base"
@@ -33891,7 +34336,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 901,
+      "line": 893,
       "never": [
         "headline",
         "status line"
@@ -33907,7 +34352,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 756,
+      "line": 748,
       "never": [
         "post type"
       ],
@@ -33922,7 +34367,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 798,
+      "line": 790,
       "never": [],
       "note": [],
       "since": "2026-12-13",
@@ -33935,7 +34380,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 866,
+      "line": 858,
       "never": [
         "breakpoint",
         "form factor"
@@ -33951,7 +34396,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 731,
+      "line": 723,
       "never": [
         "channel",
         "room"
@@ -33969,18 +34414,17 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1023,
+      "line": 1015,
       "never": [
         "vendored spec"
       ],
       "note": [
-        "Qualified on purpose: a bare \"pin\" could also mean the vapor-ui revision that a repository follows.",
-        "This is the planned form. Today's format pins the built index with the spec commit and one digest; `FORMAT.md` lists the change."
+        "Qualified on purpose: a bare \"pin\" could also mean the vapor-ui revision that a repository follows."
       ],
       "since": "2026-12-07",
       "source": "decisions/0802-pin-a-release-and-check-every-change.md",
       "status": "proposed",
-      "text": "The copy of one vapor-spec release that a product repository carries: the built spec, the compact glossary, and the tool, with the release and digests they came from.",
+      "text": "The commit-pinned copy of vapor-spec that a product repository carries in `.spec/index.json` alongside `.spec/lock.json` (`commit`, `date`, and `sha256`), verified in CI against that exact spec commit.",
       "was": []
     },
     "standing work": {
@@ -34000,7 +34444,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 894,
+      "line": 886,
       "never": [],
       "note": [
         "A mission step is a different thing: one commit of a mission. Statements about missions say \"step\" only for that."
@@ -34015,7 +34459,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 835,
+      "line": 827,
       "never": [
         "frontend"
       ],
@@ -34050,7 +34494,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 970,
+      "line": 962,
       "never": [
         "analytics",
         "tracking"
@@ -34066,7 +34510,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 939,
+      "line": 931,
       "never": [
         "mirror",
         "export"
@@ -34082,7 +34526,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 880,
+      "line": 872,
       "never": [
         "transcript view",
         "chat view",
@@ -34198,7 +34642,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 689,
+      "line": 681,
       "never": [
         "swarm mode",
         "parallel mode"
@@ -34216,7 +34660,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 706,
+      "line": 698,
       "never": [
         "lane limit",
         "lane cap"
@@ -34232,7 +34676,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1003,
+      "line": 995,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -34245,7 +34689,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1016,
+      "line": 1008,
       "never": [
         "trail-ui",
         "chat UI"
@@ -34261,7 +34705,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1009,
+      "line": 1001,
       "never": [],
       "note": [
         "Owner: vapor-ui is \"mostly intended for internal modularity\", and outside customization is \"a secondary goal\"."
@@ -34276,7 +34720,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 948,
+      "line": 940,
       "never": [],
       "note": [
         "Owner decision 2026-12-10: the spec calls this identity the \"vapor.town account\". It replaces \"Vapor ID\", which decision 1402 first used and no ruled term records.",
@@ -34309,7 +34753,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 843,
+      "line": 835,
       "never": [
         "view spec",
         "layout file",
@@ -34347,7 +34791,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 827,
+      "line": 819,
       "never": [
         "panel",
         "card",
@@ -34366,7 +34810,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 723,
+      "line": 715,
       "never": [
         "trigger comment"
       ],

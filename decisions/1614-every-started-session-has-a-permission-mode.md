@@ -10,7 +10,7 @@ A session Vapor starts on a mission's behalf runs while no person may be watchin
 
 ## Decision
 
-- Vapor names three modes, narrowest first: ask, reviewed, and full auto. Every child-session template states one, or an ordered list that only narrows. A session the person starts themselves keeps the harness's own settings.
+- Vapor names three client launch modes, narrowest first: `ask`, `reviewed`, and `full auto`. Every child-session template states one, or an ordered list that only narrows. A session the person starts themselves keeps the harness's own settings (`person-default`, adding no client permission flag). These client launch modes stay orthogonal to Vapor's wrapper `--approvals` setting (`auto`, `review`, or `person`, decisions 0409 and 1801), which governs how the wrapper handles prompts that the client still raises.
 - A mode is never widened. A mode the harness does not offer or does not enter is refused, unless the template's own list names a narrower next mode, which is then recorded and shown with a notice. A relaunch keeps the recorded mode and the mission's current grant.
 - No Vapor mode maps to a flag that removes every check. Such a flag is reachable only through the person's own harness settings.
 - A mode wider than the grants is refused at save and at start, a mission's change to itself never widens a child's mode without the person, and a session started at another's request is capped at its asker's mode and at reviewed.

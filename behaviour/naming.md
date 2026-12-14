@@ -91,11 +91,12 @@ Each place where a retired name stays MUST be a recorded exception with a reason
 
 spec[naming.rename.exception-home]
 Exceptions to the name check MUST be recorded in vapor-spec and never in a product repository's own files.
-- status: proposed
+- status: retired
 - source: decisions/0802-pin-a-release-and-check-every-change.md
 - applies: spec
-- evidence: test
-- note: Today's format keeps exceptions in each product repository's spec configuration. `FORMAT.md` lists this as a planned change, made when the owner accepts this statement.
+- evidence: none
+- replaced-by: naming.rename.exception-reason
+- note: Retired by decision 0802: exceptions live in each product repository's `.spec/repo.json` with a required reason and are audited on pull requests by `check --diff-base`.
 
 spec[naming.rename.confined]
 A retired name that a frozen format requires MUST appear only inside the repository's compatibility modules and the frozen fixtures its exceptions list.
@@ -136,11 +137,11 @@ A session that a person starts by hand MUST get its id without a call to the dae
 - applies: core
 - evidence: test
 
-spec[naming.session.env-id]
-Inside a session that Vapor starts, the session id in the environment MUST equal the id that Vapor's interfaces show for that session.
+spec[naming.session.env-id+2]
+Inside every session that Vapor starts, Vapor MUST export `VAPOR_SESSION_ID` as the sole session-identity environment variable set to the id Vapor's interfaces show for that session, without exporting legacy `VAPOR_AGENT_SESSION_ID`.
 - status: proposed
 - source: decisions/0805-one-session-one-id.md
-- applies: core, plugins
+- applies: core, plugins, trail
 - evidence: test
 
 ## Wire formats and routes
@@ -257,8 +258,8 @@ A configuration file that an older daemon reads MUST NOT gain a key that the old
 - applies: core
 - evidence: test
 
-spec[naming.compat.plugin-names]
-A plugin whose manifest names retired events, capabilities, or decision points MUST keep receiving the same events and requests with the same payloads.
+spec[naming.compat.plugin-names+2]
+A plugin whose manifest names retired events, capabilities, or hook points MUST keep receiving the same events and requests with the same payloads.
 - status: proposed
 - source: decisions/0807-old-names-keep-working.md
 - applies: core, plugins

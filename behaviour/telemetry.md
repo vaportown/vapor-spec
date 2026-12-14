@@ -10,14 +10,14 @@ spec[telemetry.consent.default-on]
 Telemetry MUST be on by default.
 - status: accepted
 - source: owner 2026-12-09
-- applies: core, tui, mac, ios, browser
+- applies: core, tui, mac, windows, linux, ios, android, browser
 - evidence: test
 
 spec[telemetry.consent.notice-first]
 A Vapor program MUST NOT send any telemetry event until the telemetry notice has been shown to the person once.
 - status: accepted
 - source: owner 2026-12-09
-- applies: core, tui, mac, ios, browser
+- applies: core, tui, mac, windows, linux, ios, android, browser
 - evidence: test, journey
 - critical: yes
 
@@ -33,18 +33,18 @@ spec[telemetry.consent.opt-out]
 A person MUST be able to turn telemetry off with one command in the CLI and one setting in each app, and the choice MUST hold for every Vapor program on the host.
 - status: accepted
 - source: owner 2026-12-09
-- applies: core, tui, mac, ios, browser
+- applies: core, tui, mac, windows, linux, ios, android, browser
 - evidence: test
 
 ## Overrides
 
-The environment, the build, and a managed macOS preference can each turn telemetry off for one process. Decision 1400 lists them, along with debug output and the switch on vapor.town.
+The environment, the build, and enterprise MDM or OS managed policies across macOS, Windows, Linux, iOS, and Android can each turn telemetry off. Decision 1400 lists them, along with debug output and the switch on vapor.town.
 
-spec[telemetry.consent.overrides]
-While any telemetry override in the environment, the build, or managed preferences is set, a Vapor program MUST send no telemetry, whatever the consent file says.
+spec[telemetry.consent.overrides+2]
+While any telemetry override in the environment, the build, or platform enterprise MDM or managed policy settings across macOS, Windows, Linux, iOS, and Android is set, a Vapor program MUST send no telemetry, whatever the consent file says.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, tui, mac, ios, browser
+- applies: core, tui, mac, windows, linux, ios, android, browser
 - evidence: test
 - critical: yes
 
@@ -52,14 +52,14 @@ spec[telemetry.consent.debug-local]
 While telemetry debug output is turned on, a Vapor program MUST print each event on the host and MUST send none.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, tui, mac, ios, browser
+- applies: core, tui, mac, windows, linux, ios, android, browser
 - evidence: test
 
 spec[telemetry.consent.remote-off]
 When vapor.town turns telemetry off, every Vapor program MUST stop sending, and a program that cannot read that setting MUST keep the last setting it read.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, tui, mac, ios, browser, web
+- applies: core, tui, mac, windows, linux, ios, android, browser, web
 - evidence: test
 
 ## What an event may carry
@@ -70,7 +70,7 @@ spec[telemetry.event.allowlist]
 A Vapor program MUST send only events whose names are on the telemetry allowlist, with only the properties the allowlist names for each event.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, tui, mac, ios, browser, web
+- applies: core, tui, mac, windows, linux, ios, android, browser, web
 - evidence: test
 - critical: yes
 
@@ -78,7 +78,7 @@ spec[telemetry.event.enumerated]
 Every property value in a telemetry event MUST be an enumerated value, a version or build, a duration bucket, a time, a salted hash, the install id, the vapor.town account's opaque id, or the event's own random id. No value MUST be free text, except a crash report's scrubbed message and stack frames under `telemetry.crash.scrubbed` and `telemetry.crash.frames`.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, tui, mac, ios, browser, web
+- applies: core, tui, mac, windows, linux, ios, android, browser, web
 - evidence: test
 - critical: yes
 
@@ -86,7 +86,7 @@ spec[telemetry.event.never-content]
 A telemetry event MUST NOT carry session content, prompts, terminal content, file paths, repository, host, or branch names, command-line argument values, email addresses, names, or credentials.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, tui, mac, ios, browser, web
+- applies: core, tui, mac, windows, linux, ios, android, browser, web
 - evidence: test
 - critical: yes
 
@@ -98,7 +98,7 @@ spec[telemetry.event.no-redaction-keys]
 The telemetry allowlist MUST NOT name any key that the redaction table lists, under any of its names and in any class.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, mac, ios, browser, web
+- applies: core, mac, windows, linux, ios, android, browser, web
 - evidence: test
 - critical: yes
 
@@ -106,7 +106,7 @@ spec[telemetry.event.no-query-results]
 A telemetry event MUST NOT carry a value read from a named query result, whatever the query's data class and whether trail content relay is on or off.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, mac, ios, browser
+- applies: core, mac, windows, linux, ios, android, browser
 - evidence: test
 - critical: yes
 
@@ -118,7 +118,7 @@ spec[telemetry.event.salt-stays]
 The salt that a Vapor program hashes grouping keys with MUST NOT leave the host.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, tui, mac, ios, browser
+- applies: core, tui, mac, windows, linux, ios, android, browser
 - evidence: test
 - critical: yes
 
@@ -126,7 +126,7 @@ spec[telemetry.event.daily-once]
 A Vapor program MUST send its daily active event at most once per day, counted in UTC, for each install.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, mac, ios, browser
+- applies: core, mac, windows, linux, ios, android, browser
 - evidence: test
 
 ## Identity
@@ -136,7 +136,7 @@ While a person is signed in with a vapor.town account, telemetry MUST identify t
 - was: telemetry.identity.vapor-id-only
 - status: accepted
 - source: owner 2026-12-09
-- applies: core, tui, mac, ios, browser, web
+- applies: core, tui, mac, windows, linux, ios, android, browser, web
 - evidence: test
 - critical: yes
 
@@ -144,28 +144,28 @@ spec[telemetry.identity.anonymous]
 While no vapor.town account is signed in, telemetry MUST carry only the install id as its identity and MUST NOT create a person profile.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, tui, mac, ios, browser
+- applies: core, tui, mac, windows, linux, ios, android, browser
 - evidence: test
 
 spec[telemetry.identity.link-once]
 When a person signs in with a vapor.town account, a Vapor program MUST link its install id to the vapor.town account's opaque id once, and then send the opaque id while signed in.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, mac, ios, browser
+- applies: core, mac, windows, linux, ios, android, browser
 - evidence: test
 
 spec[telemetry.identity.sign-out-rotates]
 When a person signs out, a Vapor program MUST replace its install id before it sends another anonymous event.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, mac, ios, browser
+- applies: core, mac, windows, linux, ios, android, browser
 - evidence: test
 
 spec[telemetry.identity.re-enable-rotates]
 When telemetry is turned back on or reset, a Vapor program MUST replace its install id and its salt.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, tui, mac, ios, browser
+- applies: core, tui, mac, windows, linux, ios, android, browser
 - evidence: test
 
 ## Crash reports
@@ -174,7 +174,7 @@ spec[telemetry.crash.frames]
 A crash report MUST carry stack frames as module and function names only, with no absolute path.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, mac, ios, browser
+- applies: core, mac, windows, linux, ios, android, browser
 - evidence: test
 - critical: yes
 
@@ -182,7 +182,7 @@ spec[telemetry.crash.scrubbed]
 Before a crash report leaves the host, its message MUST have home directories, email addresses, and credentials removed, and MUST be cut to the length decision 1400 sets.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, mac, ios, browser
+- applies: core, mac, windows, linux, ios, android, browser
 - evidence: test
 - critical: yes
 
@@ -192,7 +192,7 @@ spec[telemetry.proxy.only-destination]
 A Vapor program MUST send telemetry only to vapor.town and never to the analytics service directly.
 - status: proposed
 - source: decisions/1400-telemetry-on-with-a-notice.md
-- applies: core, tui, mac, ios, browser
+- applies: core, tui, mac, windows, linux, ios, android, browser
 - evidence: test
 - critical: yes
 

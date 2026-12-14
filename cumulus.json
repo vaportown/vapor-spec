@@ -194,20 +194,21 @@
     },
     "ci.platforms": {
       "maxAgeDays": 365,
-      "statement": "CI verifies recorded jobs, source symbols, release assets, and the TestFlight product tag against GitHub.",
+      "statement": "Live verification checks recorded jobs, source symbols, release assets, and the TestFlight product tag against GitHub and writes a SHA-256 lock. CI checks the lock offline and rechecks current default-branch symbols and latest stable releases.",
       "sources": [
         {"path": "scripts/check-platform-evidence.py", "range": {"start": "def check_release(body, repo, asset_names, archive=None):", "end": "def check_archive(path, archive):"}},
         {"path": "scripts/check-platform-evidence.py", "range": {"start": "def check_job(body, proof):", "end": "def recheck_testflight_logs(proof):"}},
         {"path": "scripts/check-platform-evidence.py", "range": {"start": "def recheck_testflight_logs(proof):", "end": "def fetch(path):"}},
         {"path": "scripts/check-platform-evidence.py", "range": {"start": "def main():", "end": "print(\"Verified %d unique API responses against %d evidence records.\" % (len(paths), len(proofs)))"}},
-        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Verify current release assets and exact qualification jobs", "end": "run: python3 scripts/check-platform-evidence.py"}}
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Verify current release assets and exact qualification jobs", "end": "run: python3 scripts/check-platform-evidence.py --lock platforms.lock.json"}}
       ],
       "targets": [
         {"path": "README.md", "quote": "`platforms --check` validates"},
-        {"path": "README.md", "quote": "For TestFlight, the job SHA"}
+        {"path": "README.md", "quote": "For TestFlight, the job SHA"},
+        {"path": "FORMAT.md", "quote": "| `platforms.lock.json`", "context": "line"}
       ],
-      "terms": ["--recheck-testflight-logs", "latest stable releases"],
-      "review": "Inspect the workflow and API comparisons. Run test_platforms.py with wrong job, runner, release, and TestFlight inputs. Distinguish the optional log comparison from routine CI."
+      "terms": ["--recheck-testflight-logs", "latest stable releases", "platforms.lock.json"],
+      "review": "Inspect the workflow, lock fingerprints, and API comparisons. Run test_platforms.py with wrong job, runner, release, TestFlight, and lock inputs. Distinguish --write-lock and --recheck-testflight-logs from routine --lock CI."
     },
     "cli.package": {
       "maxAgeDays": 365,
@@ -511,13 +512,13 @@
     },
     "spec.plans": {
       "maxAgeDays": 365,
-      "statement": "The release-based pin and centrally managed exceptions are proposals. Products use their own configuration and a commit lock.",
+      "statement": "The commit-pinned CI check and lock rules are proposals, and central exception storage is retired. Products keep scan rules and reasoned exceptions in their own .spec/repo.json alongside a commit lock.",
       "sources": [
         {"path": "decisions/0802-pin-a-release-and-check-every-change.md", "range": {"start": "## Status", "end": "## Context"}},
         {"path": "decisions/0802-pin-a-release-and-check-every-change.md", "range": {"start": "## Decision", "end": "## Alternatives"}},
-        {"path": "index.json", "pointer": "/statements/naming.rename.exception-home/status", "equals": "proposed"},
+        {"path": "index.json", "pointer": "/statements/naming.rename.exception-home/status", "equals": "retired"},
         {"path": "index.json", "pointer": "/statements/spec.pin.present/status", "equals": "proposed"},
-        {"path": "index.json", "pointer": "/statements/spec.pin.release-tool/status", "equals": "proposed"},
+        {"path": "index.json", "pointer": "/statements/spec.pin.commit-tool/status", "equals": "proposed"},
         {"path": "tool/vapor_spec/check.py", "line": "REPO_KEYS = (\"components\", \"scan\", \"exceptions\", \"evidence\")"},
         {"path": "tool/vapor_spec/check.py", "line": "LOCK_KEYS = (\"commit\", \"date\", \"sha256\")"}
       ],
@@ -527,8 +528,8 @@
         {"path": "FORMAT.md", "quote": "`spec.pin.present`", "context": "line"},
         {"path": "FORMAT.md", "quote": "Record exceptions in"}
       ],
-      "terms": ["compact glossary", "release-tool", "exception-home"],
-      "review": "Inspect decision 0802 and all three statement statuses. Compare the current lock fields and repo keys with the proposed changes."
+      "terms": ["commit-tool", "exception-home", "spec.pin.present"],
+      "review": "Inspect decision 0802 and all three statement statuses. Compare the lock fields and repo keys with FORMAT.md and check --diff-base."
     },
     "review.scope": {
       "maxAgeDays": 365,
@@ -674,6 +675,23 @@
       ],
       "terms": ["superseded by", "decision record is"],
       "review": "Run Decisions tests with a valid record, a superseded decision, an invalid filename, and missing or misplaced sections."
+    },
+    "cli.rollup": {
+      "maxAgeDays": 365,
+      "statement": "Rollup aggregates statement coverage, pin alignment, and critical verification across product repositories, and --require-verified exits 1 when any selected statement is unverified in its declared components.",
+      "sources": [
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_rollup(args, cwd, out) -> int:", "end": "return 0 if payload[\"ok\"] else 1"}},
+        {"path": "tool/vapor_spec/cli.py", "range": {"start": "s = sub.add_parser(\"rollup\", help=\"aggregate statement coverage and verification across product repositories\")", "end": "s.set_defaults(func=cmd_rollup)"}},
+        {"path": "tool/vapor_spec/rollup.py", "range": {"start": "META_COMPONENTS = frozenset((\"guides\", \"spec\"))", "end": "def _matching_git_head(spec_root: str, expected_sha256: str) -> Optional[str]:"}},
+        {"path": "tool/vapor_spec/rollup.py", "range": {"start": "def compute_rollup(", "end": "return \"\\n\".join(lines) + \"\\n\""}}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "vapor_spec rollup --critical --require-verified"},
+        {"path": "README.md", "quote": "`rollup` reports pin drift"},
+        {"path": "FORMAT.md", "quote": "vapor-spec rollup [--spec-root DIR]", "context": "line"}
+      ],
+      "terms": ["vapor-spec rollup", "--require-verified", "unverified_critical"],
+      "review": "Run test_rollup.py across two disposable product repositories. Compare text and --json outputs for pin drift, --critical, --accepted, --component, and --require-verified exit codes 0, 1, and 2."
     }
   }
 }

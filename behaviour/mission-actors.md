@@ -332,8 +332,8 @@ No step MUST read the journal to decide; the journal MUST be read only to settle
 - applies: core
 - evidence: test
 
-spec[journal.retention]
-The journal MUST be bounded by stated retention rules and MUST keep every unresolved unknown effect until it is resolved or its mission is deleted.
+spec[journal.retention+2]
+The journal MUST be bounded by stated retention rules, MUST retain every unresolved unknown effect until it is resolved or its mission is deleted, and during compaction MUST keep at least the last `N` committed program steps alongside the latest mission snapshot so engine cutover replay has deterministic step history.
 - status: proposed
 - source: decisions/1502-journal-beside-state.md
 - applies: core

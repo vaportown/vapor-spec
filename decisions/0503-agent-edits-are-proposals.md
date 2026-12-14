@@ -1,4 +1,4 @@
-# 0503. Agent edits are proposals, and origin comes from the token
+# 0503. Agent edits are proposals, and origin comes from verified credentials
 
 ## Status
 
@@ -6,23 +6,25 @@ proposed
 
 ## Context
 
-The owner wants an agent to redesign layout while a person uses the app. A layout that moves under the pointer without consent is disorienting, and an agent can be wrong. Today every loopback caller has the person's power, because the default listener needs no token. The events and plugins design issues tokens: the person's local token in a file readable only by the person's user, a wrapper token, a session token exported to each wrapped session's client, and a plugin token.
+The owner wants an agent to redesign layout while a person uses the app. A layout that moves under the pointer without consent is disorienting, and an agent can be wrong. Every view mutation needs an authenticated token, and an agent running under the person's operating-system user must not be able to clear `VAPOR_SESSION_TOKEN`, read the local token file, and apply its own UI proposal as the person. At the same time, sandboxed desktop surfaces (Flatpak), cross-VM host apps (Windows paired to WSL 2), and remote devices cannot use same-OS peer-PID checks.
 
 ## Decision
 
-A view edit needs one of those tokens, and the daemon records the edit's origin from the token, never from what the caller says. The local token is the person. A session token is that session's agent, and a plugin token is that plugin.
+A view edit requires a Vapor-issued credential, and the daemon records the edit's origin from verified ingress credentials (decision 0402), never from what the caller claims:
 
-An edit under a session or plugin token enters as a proposal unless the person has turned on live edits for that view. A person applies or declines a proposal, and applying replays it on the current revision. Under a session or plugin token, the daemon refuses to apply a proposal, turn on live edits, reset a region or page, or delete a view. A Field changes only through its owner's edits, proposals its owner applies, agent edits while live edits are on, or sync from its owner's other hosts.
+- **Person origin** requires either (1) the host's same-OS `local-token` over the Unix socket or Windows loopback TCP listener combined with OS peer-PID verification proving the caller lies outside every session's process tree, or (2) a cryptographically or OS-isolated paired-surface credential (`2601` Flatpak secret-portal app token, `2602` Windows-to-WSL 2 paired host credential, or `1402` hardware-backed remote device key), which authenticates `person` directly without same-OS peer-PID lookup.
+- **Session, plugin, or client-program origin** comes from a session token (or any same-OS request whose peer process lies inside a session's process tree), a plugin token, or a client-program token.
+
+An edit from a session or plugin enters as a proposal unless the person has turned on live edits for that view. Only an authenticated person caller may apply or decline a proposal, turn on live edits, reset a region or page, or delete a view; applying replays the proposal against the current revision. A Field changes only through its person's edits, proposals the person applies, agent edits while live edits are on, or sync from the person's other hosts.
 
 ## Alternatives
 
 - Live edits by default. Fastest, and it surprises the person.
 - Proposals only. It blocks the owner's "while you use it" case for people who want it.
 - Self-declared origin. An agent could apply its own proposal by saying it is the person.
-- Writes with no token count as the person. An agent that dropped its session token would act as the person without reading any file.
+- Trust `local-token` alone without peer-PID verification. A session subprocess running as the same OS user could unset `VAPOR_SESSION_TOKEN`, read `local-token`, and apply its own proposal.
 
 ## Consequences
 
 - A proposal store, a preview overlay, and a replay rule.
-- View routes depend on the token and page guard work of the events and plugins design.
-- An agent that reads the person's local token file acts as the person. The trust boundary is the person's operating system user, and the statements claim no more.
+- Same-OS session subprocesses cannot spoof `person` by reading `local-token`, while Flatpak, WSL 2, and remote paired surfaces authenticate `person` cleanly through their isolated paired credentials.

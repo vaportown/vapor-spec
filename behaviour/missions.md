@@ -246,8 +246,8 @@ A session MUST NOT be able to cancel or delay a stop that Vapor has requested fo
 - critical: yes
 - note: The fuel figure behind a stop is the daemon's alone: `fuel.session.running`.
 
-spec[mission.ultra.guard-in-turn]
-While a session in ultra mode runs under a fuel budget, Vapor MUST interrupt its turn when the projected spend of the session and its lanes reaches the session's reserve.
+spec[mission.ultra.guard-in-turn+2]
+While a session in ultra mode runs under a fuel budget, Vapor MUST trigger a graceful turn interrupt with a bounded settlement grace window when observed and projected spend across the session and its lanes reaches the session's reserve, accounting for discrete provider usage reporting increments and recording any post-interrupt overshoot against the next budget refill.
 - status: proposed
 - source: decisions/0307-reserve-and-fuel-stop.md
 - applies: core

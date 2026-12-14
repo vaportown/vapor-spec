@@ -246,9 +246,21 @@
     },
     "platform.step": {
       "path": ".github/workflows/ci.yml",
-      "before": "run: python3 scripts/check-platform-evidence.py",
+      "before": "run: python3 scripts/check-platform-evidence.py --lock platforms.lock.json",
       "after": "run: python3 tool/vapor_spec platforms --check",
       "expect": ["ci.platforms"]
+    },
+    "platform.lock-hash": {
+      "path": "scripts/check-platform-evidence.py",
+      "before": "entry.get(\"sha256\") != fingerprint(proof)",
+      "after": "entry.get(\"sha256\") == fingerprint(proof)",
+      "expect": ["ci.platforms"]
+    },
+    "platform.backoff-control": {
+      "path": "scripts/check-platform-evidence.py",
+      "before": "time.sleep(BACKOFF_SECONDS[attempt])",
+      "after": "time.sleep(float(BACKOFF_SECONDS[attempt]))",
+      "expect": []
     },
     "platform.step-control": {
       "path": ".github/workflows/ci.yml",
@@ -504,15 +516,15 @@
     },
     "plan.state": {
       "path": "index.json",
-      "before": "\"status\": \"proposed\",\n      \"text\": \"Exceptions to the name check",
+      "before": "\"status\": \"retired\",\n      \"text\": \"Exceptions to the name check",
       "after": "\"status\": \"accepted\",\n      \"text\": \"Exceptions to the name check",
       "expect": ["spec.plans"],
       "expectBroken": ["spec.plans"]
     },
     "plan.direction": {
       "path": "decisions/0802-pin-a-release-and-check-every-change.md",
-      "before": "only inside the released index",
-      "after": "in an optional configuration file",
+      "before": "remain in each product repository's `.spec/repo.json`",
+      "after": "live only inside vapor-spec's central configuration",
       "expect": ["spec.plans"]
     },
     "plan.alternative-control": {
@@ -1298,8 +1310,8 @@
     "doc.proposal-state": {
       "kind": "document",
       "path": "FORMAT.md",
-      "before": "describes two changes awaiting a decision",
-      "after": "describes two accepted changes",
+      "before": "describes two rules awaiting a decision alongside one retired proposal",
+      "after": "describes three accepted rules",
       "expect": [
         "spec.plans"
       ]
@@ -1376,6 +1388,25 @@
       "before": "python3 -m unittest discover -s tests",
       "after": "python3 -m unittest discover -s examples",
       "expect": ["cli.package"]
+    },
+    "rollup.gate": {
+      "path": "tool/vapor_spec/rollup.py",
+      "before": "gate_ok = not require_verified or declared_unverified == 0",
+      "after": "gate_ok = True",
+      "expect": ["cli.rollup"]
+    },
+    "rollup.label-control": {
+      "path": "tool/vapor_spec/rollup.py",
+      "before": "counts[name] = counts.get(name, 0) + 1",
+      "after": "counts[name] = 1 + counts.get(name, 0)",
+      "expect": []
+    },
+    "doc.rollup-exit": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "`--require-verified` exits 1 when any selected statement",
+      "after": "`--require-verified` exits 0 when any selected statement",
+      "expect": ["cli.rollup"]
     }
   }
 }

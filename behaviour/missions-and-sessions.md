@@ -313,7 +313,7 @@ A definition change written on another device MUST be applied by the host only w
 
 ## Permission modes
 
-A permission mode says how a session's harness asks before it acts. Vapor's closed list, from narrowest to widest, is ask, reviewed, and full auto. In ask, the harness asks and Vapor's approvals answer. In reviewed, the harness's own automatic reviewer decides each action within its configured limits. In full auto, the harness does not ask within its own limits. A session the person starts themselves keeps the harness's own settings. Vapor does not offer this yet; the statements below are the design.
+A permission mode says how a session's harness asks before it acts at client launch, and remains orthogonal to Vapor's wrapper `--approvals` policy (`auto`, `review`, or `person`). Vapor's closed list for child-session templates, from narrowest to widest, is `ask`, `reviewed`, and `full auto`. In `ask`, the harness asks and Vapor's wrapper approvals policy handles any resulting prompt. In `reviewed`, the harness's own automatic reviewer decides each action within its configured limits. In `full auto`, the harness does not ask within its own limits. A session the person starts themselves keeps the harness's own settings (`person-default`) with no client permission flag added. Vapor does not offer this yet; the statements below are the design.
 
 spec[session.permissions.explicit]
 Every child-session template MUST state a permission mode.

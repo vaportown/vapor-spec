@@ -1,0 +1,233 @@
+{
+  "evidence": {
+    "android-arm64-kotlin": {
+      "kind": "compile",
+      "sha256": "d97b88c8134d15e41081499766669cbcac411512a1bee1bc768257651ace1c03"
+    },
+    "android-core": {
+      "kind": "emulator",
+      "sha256": "fc001011c1302c5942b3bc47d183eaeb9b086e3c85c9f73f92f9410e8506aeba"
+    },
+    "android-sdk-app-process": {
+      "kind": "emulator",
+      "sha256": "a48ef97088a13b1742dd4deb6c8594d2aafde19557ab739385dc8f86f4ac5a66"
+    },
+    "android-webview": {
+      "kind": "vendor",
+      "sha256": "b49590ce73b31bcbf06ffc89275c6cc887d4aa68621d6f085cb29be1406d93eb"
+    },
+    "apple-sdk": {
+      "kind": "release",
+      "sha256": "495f2e0a5575f626633e86b9622d3739872041ed8d842be0a976b6c4e3b87538"
+    },
+    "apple-webview": {
+      "kind": "vendor",
+      "sha256": "7482acf5fef797db0fdb1ba0263a7b46e579349e08e8135c427e2461aaa126de"
+    },
+    "apps-android-build": {
+      "kind": "compile",
+      "sha256": "f3ce1850f7c6f563fff784bcad70eb88e473e5c775c12aac92c247306078bf97"
+    },
+    "apps-android-emulator": {
+      "kind": "emulator",
+      "sha256": "61b6c24ef45349282c22a4287393daa977193490298b561c2427cdd29ae57af8"
+    },
+    "apps-ios-simulator": {
+      "kind": "simulator",
+      "sha256": "e286cf4b4dd8001a8194f4dd2982eeac8b7d866d7e9e5fe6d7169fe22e9180b0"
+    },
+    "apps-mac": {
+      "kind": "release",
+      "sha256": "31ef0fb346eaf379770f0e2e20c08a8c435a50cdce3663937df7b212da957fea"
+    },
+    "apps-terminal": {
+      "kind": "release",
+      "sha256": "ae6e977f712e8ef195a1b72595da2b79b3b2fe4579b8c8bd9e197b0052b0ab00"
+    },
+    "apps-windows": {
+      "kind": "runtime",
+      "sha256": "d9aabc94da0db14d33c911b3fcfe5ae9623c74589228ba59cdc194f566f946e4"
+    },
+    "browser-app": {
+      "kind": "release",
+      "sha256": "9396c760eb91e0d4115f7f695b782856a204b44303604f4a4068bc26ea29a27a"
+    },
+    "ios-companion": {
+      "kind": "compile",
+      "sha256": "2a3b3f49ccfeb37d96023b0782e3c82844044516543be180113090a4d6035a5b"
+    },
+    "ios-draft-recovery-build": {
+      "kind": "compile",
+      "sha256": "d0a64f48f1c2c4a809e33e4d0978436a121af0e7a877eb9363c25f6b047d9422"
+    },
+    "ios-prompt-history-build": {
+      "kind": "compile",
+      "sha256": "076e075ecdf86e174c5e21b892d3ea979466824472fa536d6d1836ade9cc2b47"
+    },
+    "ios-share-internal-beta": {
+      "kind": "testflight",
+      "sha256": "f0dcfb3f4ae96560571c7299808b33552eab1364ee085fd6819b35a9c8c6fd87"
+    },
+    "ios-share-simulator-build": {
+      "kind": "compile",
+      "sha256": "c818ca21ea162744d4ceca12cd80b2f179c6c23c1ae4e8abfd8918da3838db83"
+    },
+    "launchagent": {
+      "kind": "source",
+      "sha256": "2d0ae18c24dffdb1e3fe3c98bc0152e50a8ea474d4009febcd3a05d1dff79e0a"
+    },
+    "linux-gnu-cli-host-health": {
+      "kind": "runtime",
+      "sha256": "0f9c2b3924602bb289b7fcfe21ed254bba9af224468bb636962d3be7ff8da499"
+    },
+    "linux-host": {
+      "kind": "runtime",
+      "sha256": "97c7abde1f4bd67ab7df76fd0a94d87469c63f395bef40dbfe63cd1ad6e1cca7"
+    },
+    "linux-logind-keep-awake": {
+      "kind": "runtime",
+      "sha256": "b8c1ca0c5e88f93e0247861725b51e1783294123fac2b800e35390b6e893ab89"
+    },
+    "linux-plugin-sandbox": {
+      "kind": "runtime",
+      "sha256": "de300c6c12ee015f73d68358a21b16f4bcfb0c9c2fd94ec6724a3c56f403f0c2"
+    },
+    "local-file-import": {
+      "kind": "runtime",
+      "sha256": "5dac1e2c0c356a187bd6474a37647ebbfa355a84ae2ce2e2e170bf7fa100e994"
+    },
+    "mac-app": {
+      "kind": "release",
+      "sha256": "4854ee13c693f3cb5dab996b61ab6fa56b08a0e504b2d4738189442229087d06"
+    },
+    "mac-appearance": {
+      "kind": "source",
+      "sha256": "5e45df6206fdcb6358c4e96b096c0fcc27c3a16705dd1aa89d7a392e521b1e09"
+    },
+    "mac-awake-and-setup": {
+      "kind": "release",
+      "sha256": "fff4a6a4dea419c17189e96f8fa13b089cca2daaacaa054c6285da5809beb44e"
+    },
+    "mac-draft-recovery": {
+      "kind": "runtime",
+      "sha256": "aec75592af6de081713eb4fe7e072b6e162b4f8669cad8fad0a1d7543b2269c0"
+    },
+    "mac-files-panel": {
+      "kind": "source",
+      "sha256": "ad9a2b6da97374784a9d31c7fb0c517e1f8d25460d87b73931870d22f47104dd"
+    },
+    "mac-plugin-sandbox-source": {
+      "kind": "source",
+      "sha256": "2344453a0f229668489e37c805c08d6c26f76cb536ba99d26da9b4a2f98a717c"
+    },
+    "mac-prompt-history": {
+      "kind": "runtime",
+      "sha256": "06b3c760e70dc2fe8821e9d24658290cb1f01bfe35fe4689abf652c2f43a5edc"
+    },
+    "mac-selected-file-preview": {
+      "kind": "runtime",
+      "sha256": "1e3261fc503c92514e554c131e45f44b08721eaf5028c0e29c92cefccae17aef"
+    },
+    "mac-surface": {
+      "kind": "runtime",
+      "sha256": "8824299275aebc1d2c22d52559cce91f90820da6da380031ce71c89077dd9081"
+    },
+    "mac-voice-source": {
+      "kind": "source",
+      "sha256": "343847459b1351e29291a62cb58846db86fcab967568f4b10116d58c7291fa80"
+    },
+    "rex-desktop": {
+      "kind": "vendor",
+      "sha256": "a65d76ea685ce7f02fd0dd31bf7fde9ec46ea8e2651a5863127e682b0736fb56"
+    },
+    "rex-linux": {
+      "kind": "vendor",
+      "sha256": "64aab58dcf4523b5ac10a87654ab88ea68f3df5adc8b01d2ca8d2c5d30464b81"
+    },
+    "runtime-aarch64-apple-darwin": {
+      "kind": "release",
+      "sha256": "a19c03a468b17e8bb110cd79ea4027d4a8e7691cbcf2b9233ad308d179192dcc"
+    },
+    "runtime-aarch64-unknown-linux-musl": {
+      "kind": "release",
+      "sha256": "8c146d317c9aa24defbf7b74bc37f450576f109a73fe99a8659b2b31add08421"
+    },
+    "runtime-x86-64-unknown-linux-gnu": {
+      "kind": "release",
+      "sha256": "f2cb3fd7e608a23fcec6c3f9f681f751b7a0ca1bf73b106c326c23a8552764fd"
+    },
+    "runtime-x86-64-unknown-linux-musl": {
+      "kind": "release",
+      "sha256": "aeb643c20525dd5877728225fada52c7c2a39cc14f43292785ecc007c588eb1d"
+    },
+    "site-deployment": {
+      "kind": "deployment",
+      "sha256": "36159326dda5f0c5dbb784f63ca6d67d4c06b107be711ae7c5ab7faf471e9ae5"
+    },
+    "systemd": {
+      "kind": "source",
+      "sha256": "946543d7c4c29c77be42a7ca4043abe6aca90ac30efba786ab3132426742bbc5"
+    },
+    "trail-aarch64-apple-darwin": {
+      "kind": "release",
+      "sha256": "e86ce0d56a475350632fb5da77e10730a7442b922a67009de68139ff90b736d6"
+    },
+    "trail-aarch64-unknown-linux-musl": {
+      "kind": "release",
+      "sha256": "89bd80758fada98bf2a42c4529cf2d9e7cf6f77b6452683ef57f2a01c4365843"
+    },
+    "trail-x86-64-unknown-linux-gnu": {
+      "kind": "release",
+      "sha256": "f55263da9b5f4fae942ea5818fc9895b56921a7d19638613b5a7747442eec7a7"
+    },
+    "trail-x86-64-unknown-linux-musl": {
+      "kind": "release",
+      "sha256": "85a398f3ee849ae4b9f24d4da0502bcfe19859fbf184266edc0754d02181636d"
+    },
+    "webkitgtk": {
+      "kind": "vendor",
+      "sha256": "8f2b138f298cfc8f1b7ecb27dc38d4f2dde47e25e38458d6236dd05a75fd25f2"
+    },
+    "webkitgtk-6-compile": {
+      "kind": "compile",
+      "sha256": "56286e3fcaa8dd9cde66dea12aa96d9c5e96a3b85f87e36f4d1d0b08773c2046"
+    },
+    "webkitgtk-sandboxed": {
+      "kind": "runtime",
+      "sha256": "b50be4e38c139cd8d1af6050d982f80099a1261f11f1d59621e5f9f75ae7c163"
+    },
+    "webview2": {
+      "kind": "vendor",
+      "sha256": "41b6419a61177f12aeb2e02219193d76ce84ba6054cd5bc04de6ec1faa0ac585"
+    },
+    "webview2-host": {
+      "kind": "runtime",
+      "sha256": "a29b94dd402ead2ef0af3749ef67571a1c219b1503113593f550e3b802ed24f4"
+    },
+    "windows-cli-host-health": {
+      "kind": "runtime",
+      "sha256": "9704728b08fad1bf9ae27ccc42c8333ad6fbfacdbc8f945470dd2643c2289cce"
+    },
+    "windows-core": {
+      "kind": "runtime",
+      "sha256": "68f21d2d1975cf1011bf69b94b5e8aab804b60c120ae0d7f2aa43db2a0c4df7f"
+    },
+    "windows-host-binaries": {
+      "kind": "compile",
+      "sha256": "7495dc21797c7685264c048f9777e6ec76b8193fa3b9bfa0076e83d626078bfd"
+    },
+    "windows-session-cli": {
+      "kind": "runtime",
+      "sha256": "9f10880fecf180f43076a179a4c044e83ca6813df5a6cef8b5854cd3c88f842f"
+    },
+    "windows-system-keep-awake": {
+      "kind": "runtime",
+      "sha256": "5deb80704c8e087ff1c09938fcb989274f85e71da18ba051e8272e6f0fa8c872"
+    },
+    "windows-terminal": {
+      "kind": "runtime",
+      "sha256": "b731a52fc649b4141f3592c735fdcdbe9f4aebd96b2ab8cbfa67d4f51339f4c3"
+    }
+  },
+  "format": 1
+}

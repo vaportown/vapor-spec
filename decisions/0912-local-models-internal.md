@@ -1,4 +1,4 @@
-# 0912. Local models leave the settings and stay internal
+# 0912. Local models leave the settings and use on-demand workers
 
 ## Status
 
@@ -6,26 +6,23 @@ proposed
 
 ## Context
 
-The Mac app's settings list on-device models with download buttons, and the session namer and the routing grader can use them. Summaries and titles need accuracy that local models do not give reliably, and the settings should not offer what Vapor does not use. Dictation depends on the app's local model process, and the search index may run its embedding model there (decision 1204).
+The Mac app's settings previously listed on-device models with download buttons for session naming and routing grading, backed by an always-running Python `ml.sock` helper process. Summaries and titles need accuracy that small local models do not give reliably, an always-resident Python socket wastes memory and adds cold-probe timeouts to helper and judge paths, and interactive session starts cannot afford multi-second LLM grading latency. Dictation and optional local search embeddings (decision 1204) still use on-device inference when invoked.
 
 ## Decision
 
-The local model list leaves the Mac and iOS settings. The view stays in the app behind an internal flag and shows only in Diagnostics when the flag is set. The app's local model process and its socket keep starting, for dictation, internal uses, and the search embedding model. Nothing the person sees mentions local models.
+The local model list leaves the settings across surfaces. Any diagnostic view stays behind an internal flag, and nothing the person sees in normal settings mentions local models.
 
-The session namer drops its local model step. Titles come from the helper (decision 0907).
+The always-running `ml.sock` helper process is retired (`settings.local-models.helper-kept` retired): dictation and optional local embedding work start an on-demand local worker with an idle timeout instead of keeping a persistent socket open, and judge or helper paths never probe `ml.sock`.
 
-This record also replaces the grader order of decision 0401. The on-device scorer leaves the default order: it stays internal and off. Graders are tried in this order:
-
-1. A helper call, run through the helper runner (decision 0910), which meters it like every other helper call.
-2. The keyword classifier, which always answers.
+The session namer drops its local model step; titles come from chapter-title helper calls (decision 0915) with sanitized fallback titles. Interactive session launches default to deterministic sub-millisecond zero-I/O grading (decision 0405), reserving metered pooled helper-call grading strictly for opted-in ambiguous background mission dispatches.
 
 ## Alternatives
 
-- Delete the local model process. Dictation depends on it.
-- Keep the on-device scorer first in the grader order. Its quality differs by machine, and grades should not depend on a local model for accuracy.
+- Keep `ml.sock` always running. Wastes resident memory when dictation is idle and stalls judge paths on cold socket probes.
+- Run a metered helper call on every interactive session start. Adds multi-second startup latency and background fuel overhead to every prompt.
 
 ## Consequences
 
-- A new person never downloads a local title or icon model.
-- Every grade except the keyword fallback now costs a short metered helper call. Grading keeps its deadline, and a session start never fails because a grader failed.
-- Decision 0401 is superseded by this record.
+- A new person never downloads a local title or icon model, and dictation continues to work through an on-demand worker.
+- Interactive session starts grade in under 1 millisecond with zero I/O, while opted-in background mission LLM grading meters its fuel to that mission.
+- Decision 0401 remains superseded.

@@ -20,8 +20,8 @@ Vapor MUST attribute every request that carries a client program's token to that
 - evidence: test
 - critical: yes
 
-spec[client-program.allow-list]
-Vapor MUST refuse every command from a client program that is not on the closed allow-list for client programs, when the grant is given and when the command is admitted.
+spec[client-program.allow-list+2]
+Every `/v2` vocabulary request MUST pass both the command catalogue's caller-kind check for the authenticated principal and the principal's grant check. Vapor MUST refuse any command outside the closed allow-list for client programs when the grant is given and when the command is admitted.
 - status: proposed
 - source: decisions/1707-client-programs-act-under-their-own-grant.md
 - applies: core
@@ -121,12 +121,13 @@ The client library MUST NOT send again, by itself, a command whose outcome is un
 - applies: core
 - evidence: test
 
-spec[client-program.cursor-no-silent-skip]
-An event subscription MUST resume from its cursor after either side restarts, and MUST report a gap or a new log instead of skipping it.
+spec[client-program.cursor-no-silent-skip+2]
+Event reads on `/v2/events` MUST require authentication, filter rows to the caller's grant scope, and advance the returned cursor past scanned watermark rows even when zero rows match that filter. A resuming subscription MUST continue from its cursor after either side restarts and report a gap or a new event sequence instead of skipping it.
 - status: proposed
 - source: decisions/1707-client-programs-act-under-their-own-grant.md
 - applies: core
 - evidence: test
+- critical: yes
 
 spec[client-program.never-blocks-daemon]
 A step, a session, or a wrapper report MUST NOT wait on a client program.
@@ -182,8 +183,16 @@ The MCP surface MUST be generated from the command catalogue, MUST act under the
 - evidence: test
 - critical: yes
 
-spec[client-program.mcp-session]
-When the MCP surface runs inside a session, it MUST act as that session, under that session's grant.
+spec[client-program.mcp-session+2]
+When a session calls `/v2` routes or runs the MCP surface, it MUST act as that session under its current mission's grant, dynamically resolving or minting its current or ephemeral mission capability through `POST /v2/missions/self` (or on `POST /v2/missions`) across live session moves.
+- status: proposed
+- source: decisions/1707-client-programs-act-under-their-own-grant.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[client-program.session-token-durable]
+Vapor MUST persist each active session token in the daemon store only as a token id and secret hash across daemon restarts, and MUST revoke it when the session ends.
 - status: proposed
 - source: decisions/1707-client-programs-act-under-their-own-grant.md
 - applies: core

@@ -7,9 +7,9 @@
   },
   "ci.platforms": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Reviewed the GitHub qualification lookups and README at b5b7074 with the job-list fallback. The same pinned run, job, source SHA, runner, and successful steps remain required. Nine platform tests passed, including gateway failure, duplicate, mismatch, and missing cases. The live verifier checked 47 GitHub responses against 48 evidence records.",
-    "fingerprint": "a46a99955cf96e0e843eeffc6843c0e2a352dfb637b7c0c2b12b4cae0baf04ba"
+    "date": "2026-12-14",
+    "evidence": "check-platform-evidence.py --write-lock platforms.lock.json verified 56 unique GitHub API responses against 57 evidence records and wrote SHA-256 fingerprints. In CI mode, --lock platforms.lock.json verified all 57 lock fingerprints offline and rechecked 10 live default-branch source and latest-release endpoints. All 12 test_platforms.py tests passed, covering 502/503/504 backoff retries, lock skip of historical jobs and SDK downloads, and fail-closed lock mismatch detection.",
+    "fingerprint": "96c2899aa055f23d080527e30f3d31ae41307de1cda7b3e7af00a032a33b1670"
   },
   "cli.citations": {
     "assessment": "supported",
@@ -67,9 +67,9 @@
   },
   "cli.platforms": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "At 33008c2 platforms --check accepted 36 features, 16 platforms, and 48 evidence records. The README filters returned Windows x86-64 and Mobile app. All ten evidence kinds and both empty-cell states matched the label table.",
-    "fingerprint": "4459a72908a9d751732e82c3a68dc8bee52f698332e6429ec5c8719abb4eb9af"
+    "date": "2026-12-14",
+    "evidence": "platforms --check accepted 39 features, 16 platforms, and 57 evidence records. The README --table --platform windows-x64 and --feature mobile commands returned Windows x86-64 and Mobile app rows, and all evidence tiers and empty-cell labels matched.",
+    "fingerprint": "364b6239206851bca0e315309073e571616d214b054026767fd516a7f22453ff"
   },
   "cli.queries": {
     "assessment": "supported",
@@ -82,6 +82,12 @@
     "date": "2026-12-13",
     "evidence": "ExitCodes.test_json_envelope and PinnedSpec passed. A future marker produced gate 2, a location, and a product summary with 40 commit digits and 64 digest digits. A malformed ledger returned mode error without a summary.",
     "fingerprint": "c0e9f427682c133bc3db3ed0e91a2534ef6614463ae7cccc006240547fa3045e"
+  },
+  "cli.rollup": {
+    "assessment": "supported",
+    "date": "2026-12-14",
+    "evidence": "Ran test_rollup.py (4 tests) and packaged dist/vapor-spec.pyz rollup --help across Python 3.9.6 and 3.15.2. Verified multi-repository aggregation, pin-drift reporting, --critical, --accepted, and --component filters, sorted --json keys, --require-verified exit codes 0 and 1, and exit 2 on duplicate or malformed repositories.",
+    "fingerprint": "acb714968b5e7bb3318d7ce86132fdbc2c443fd44251df4b62b77d96c92f9f11"
   },
   "cli.scan": {
     "assessment": "supported",
@@ -163,9 +169,9 @@
   },
   "spec.plans": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Decision 0802 and the index mark naming.rename.exception-home, spec.pin.present, and spec.pin.release-tool as proposals. The loader accepts exceptions in repo.json and sync writes a commit, date, and index digest.",
-    "fingerprint": "01aec4becabda720ed664b18e9c516cb940ebfe8b8097c855542af4060b7b0f6"
+    "date": "2026-12-14",
+    "evidence": "Inspected decision 0802, FORMAT.md, check.py LOCK_KEYS and REPO_KEYS, and vapor-spec show output: spec.pin.present (v1) and spec.pin.commit-tool+2 (was spec.pin.release-tool) are proposed, and naming.rename.exception-home is retired in favor of per-repository .spec/repo.json exceptions audited by check --diff-base.",
+    "fingerprint": "097b2cab1f5b8f93d851e6b795cc1b1799ca024d22e8495c657044ec62dc84f6"
   },
   "spec.rules": {
     "assessment": "supported",

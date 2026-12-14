@@ -27,13 +27,14 @@ Six nouns, related as follows:
 | provider | The product that sells and meters usage | Claude, Codex, Antigravity |
 | provider login | One sign-in at a provider. It owns the plan, the usage meters, and whether usage is included in the plan | One ChatGPT sign-in |
 | client | The agent program a harness runs | Claude Code, the Codex CLI, the Antigravity CLI; later OpenCode, Hermes, and others |
-| harness | A client, a configuration folder, and the provider login it is signed in to | `claude:work`, `codex:home` |
+| harness | A client, the provider login it is signed in to, and either an isolated configuration folder or a managed or exclusive host slot | `claude:work`, `codex:home`, `agy:default` |
 | pool | All harnesses set up on one machine | |
 
 - Every harness names one provider and one provider login. Several harnesses can share a provider login; they then share its meters.
 - Each harness lists its offers: one model it can run, with that model's vendor, efforts, and billing. Routing chooses among offers.
 - A usage limit marks the provider login limited, and every harness on that login leaves the candidates at once.
 - Vapor starts each client unmodified and never reads, copies, or relays a provider credential.
+- Exclusive-slot harnesses (where `config_dir` is `None` and one host slot serves one active sign-in at a time) guard switches with an atomic `ExclusiveSlotState::Switching` transition bounded by a 30-second lease watchdog, verifying `active_leases == {this_session}` before stopping the original child and recovering on any post-stop switch failure or daemon restart by continuing or pausing the session rather than leaving the slot wedged.
 - Harness ids keep today's strings. When an id changes, the former id stays an alias of the harness for as long as the harness exists.
 - "Provider account" is not used. "Provider login" names the sign-in, and the harness term's retired name stays out of spec text.
 

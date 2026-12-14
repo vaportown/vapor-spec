@@ -12,6 +12,7 @@ The `vapor-spec` tool reads Markdown entries and JSON configuration. A malformed
 | `components.json` | Components and the repositories that implement them |
 | `index.json` | Built from the files above by `vapor-spec build`. Committed |
 | `platforms.json` | Features, targets, and evidence for `vapor-spec platforms` |
+| `platforms.lock.json` | SHA-256 fingerprints of verified immutable records in `platforms.json` |
 
 ## Files in a product repository
 
@@ -171,6 +172,7 @@ For the configuration above, assume a test cites `spec[verify ui.navigation.comp
 | `vapor-spec platforms [--table \| --check] [--feature ID] [--platform ID]` | This repository | Prints the inventory as a Markdown table by default. `--check` validates the inventory and prints totals |
 | `vapor-spec uses [NAME] [--lines]` | Product repository | Lists counted uses by file, largest count first. `--lines` prints the location and identifier for each use |
 | `vapor-spec ledger --init` or `--tighten` | Product repository | Records missing names or lowers recorded counts. Both modes add verified statements in scope |
+| `vapor-spec rollup [--spec-root DIR] [--critical] [--accepted] [--component COMP] [--require-verified] [--json] REPO [REPO ...]` | Either | Aggregates statement coverage, pin alignment, and critical verification across product repositories. `--require-verified` exits 1 when a declared component in scope is unverified |
 
 In a product, a lock digest mismatch makes `ledger` and the default `status` exit 2. `status --proposed` reads the index without comparing its digest. Use `check` to verify the pin.
 
@@ -198,11 +200,11 @@ In this repository, `check --diff-base REF` checks statements against the index 
 
 In a product repository, the comparison reports pin changes when the index digest changes. It also flags removed components or verifications, added exclusions, new include limits, dropped include patterns, and new exception name and path pairs. For the first pin it lists include limits, exclusions, and exceptions.
 
-## Planned changes
+## Pin and exception policy
 
-The [pin proposal](decisions/0802-pin-a-release-and-check-every-change.md) describes two changes awaiting a decision.
+The [pin proposal](decisions/0802-pin-a-release-and-check-every-change.md) describes two rules awaiting a decision alongside one retired proposal.
 
-- `naming.rename.exception-home` would move exceptions into vapor-spec. The proposal would also move scan rules into the index.
-- `spec.pin.present` and `spec.pin.release-tool` would pin the index, compact glossary, and tool from one release, with a digest for each file.
+- `spec.pin.present` and `spec.pin.commit-tool` require each product repository to carry `.spec/index.json` and `.spec/lock.json` (`commit`, `date`, and `sha256`) and run the CI check from that exact spec commit.
+- `naming.rename.exception-home` is retired so scan rules and exceptions stay in each product repository rather than moving into `vapor-spec`.
 
 Record exceptions in `.spec/repo.json` with a reason. Use `check --diff-base REF` to review new exception name and path pairs.

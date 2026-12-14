@@ -59,9 +59,9 @@ Read each cell with its evidence links. The table distinguishes simulator, emula
 | Requested | A requested target without evidence |
 | Unverified | A target with neither a request nor evidence |
 
-`platforms --check` validates the inventory offline. A separate CI step checks release assets, recorded jobs and steps, and source symbols against GitHub. It compares both pinned and latest stable releases, and both pinned and current source.
+`platforms --check` validates the inventory offline. `python3 scripts/check-platform-evidence.py --write-lock platforms.lock.json` checks release assets, recorded jobs and steps, and source symbols against GitHub across both pinned and latest stable releases and both pinned and current source, writing SHA-256 fingerprints for verified records to `platforms.lock.json`. In CI, `--lock platforms.lock.json` verifies every record's fingerprint offline and rechecks current default-branch source symbols and latest stable releases against GitHub.
 
-For TestFlight, the job SHA identifies the workflow on main. The product tag and SHA identify the app that the workflow built. CI checks the tag and project file against the saved version, build, and bundle IDs. While the logs are available, use `python3 scripts/check-platform-evidence.py --recheck-testflight-logs` to compare the saved observations with those logs.
+For TestFlight, the job SHA identifies the workflow on main. The product tag and SHA identify the app that the workflow built. Lock verification checks the tag and project file against the saved version, build, and bundle IDs. While the logs are available, use `python3 scripts/check-platform-evidence.py --recheck-testflight-logs` to compare the saved observations with those logs.
 
 The [core platform ledger](https://github.com/vaportown/vapor/blob/main/scripts/platform-ledger.json) measures platform conditionals in Rust and remains the source for that code check.
 
@@ -167,6 +167,7 @@ Run `python3 tool/vapor_spec status --json` for current status by statement. The
 | [`platforms.md`](behaviour/platforms.md) | Feature coverage and the evidence for a platform |
 | [`files.md`](behaviour/files.md) | Local files, attachments, sharing, and trash |
 | [`work-systems.md`](behaviour/work-systems.md) | Personal work systems, observations, and fuel |
+| [`health.md`](behaviour/health.md) | Health observations for sessions, missions, harnesses, installations, and hosts: autonomy, active-work intervals, outstanding actions, and build windows |
 
 A statement lives in one file, and other files cite its id. An id starts with a glossary term or an area, so `fuel.session.shown` sits with session rendering in `vapor-trail-ui.md` while `fuel.session.every` sits in `trail.md`. `show` and `find` locate an id wherever it lives. Browse the full specification index in [`behaviour/`](behaviour/) and the architecture rationales in [`decisions/`](decisions/).
 
@@ -255,6 +256,17 @@ python3 ../vapor-spec/dist/vapor-spec.pyz uses account --lines
 
 <!-- claim[cli.report] -->
 `check --json` prints one object with `ok`, `exit`, `mode`, `errors`, and `report`. Each error includes `file`, `line`, `message`, `fix`, and `malformed`. When available, `detail` gives more context and `gate` identifies the failed check. A report with `mode` set to `product` also includes `summary` with `pinned`, `files`, and `names`.
+
+### Roll up coverage across repositories
+
+<!-- claim[cli.rollup] -->
+From the vapor-spec root, pass one or more pinned product checkouts to `rollup` to aggregate statement states across the suite. Outside the spec repository, pass `--spec-root` or omit it to compare against the first product's pinned index.
+
+```sh
+python3 tool/vapor_spec rollup --critical --require-verified ../vapor ../vapor-mac
+```
+
+`rollup` reports pin drift when a repository pins a different commit or index digest, breaks down `verified`, `implemented`, `missing`, and `unpinned` counts by component, and lists unverified `critical: yes` statements. Filter the scope with `--critical`, `--accepted`, or `--component COMP`. `--json` prints one sorted object with `repositories`, `pin_alignment`, `totals`, `components`, `statements`, and `unverified_critical`. `--require-verified` exits 1 when any selected statement is not verified in a component declared by the supplied repositories.
 
 ## How a rename works
 

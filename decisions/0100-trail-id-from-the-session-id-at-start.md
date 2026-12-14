@@ -10,7 +10,7 @@ No id joins the daemon's records to the trail index today, and today's session i
 
 ## Decision
 
-A trail id is `tr_` plus 128 bits of a hash over the host id and the session id the wrapper held when the session started. A session found on disk that Vapor did not start hashes its client and root native session id instead. The id is stored with the session's record and never recomputed: later launches, manager turns, and every reader take the stored value. The daemon maps any id of a session it is shown (the record id, an older wrapper's id, or a trail alias) to the trail id, so every route and command that takes a trail id also takes a session id. When a found trail later proves to be part of a session's trail, its id becomes an alias. The function lives in the pure trail crate, which ships before the store.
+A trail id is `tr_` plus 128 bits of a hash over the host id and the session id (`VAPOR_SESSION_ID`, the sole session-identity environment variable; legacy `VAPOR_AGENT_SESSION_ID` is not exported) the wrapper held when the session started. A session found on disk that Vapor did not start hashes its client and root native session id instead. The id is stored with the session's record and never recomputed: later launches, manager turns, and every reader take the stored value. The daemon maps any id of a session it is shown (the record id, an older wrapper's id, or a trail alias) to the trail id, so every route and command that takes a trail id also takes a session id. When a found trail later proves to be part of a session's trail, its id becomes an alias. The function lives in the pure trail crate, which ships before the store.
 
 ## Alternatives
 

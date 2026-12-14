@@ -12,6 +12,8 @@ Today one function emits a launch's flags and another matches the argument list 
 
 A typed launch plan is the one source for a launch: mode (interactive or print with a schema), model, effort, ultra mode settings, a native resume that either forks or continues a native session, one merged settings object, and the first prompt. Each client's code renders the plan to a program, arguments, and environment, and metering is decided from the plan, so every launch Vapor builds is metered. Settings from several features merge into one settings argument, and a key set twice with different values fails the plan.
 
+Interactive session launches default to deterministic sub-millisecond (`< 1 ms`) zero-I/O grading in Rust with zero model calls so startup never blocks on an external helper. Metered LLM grading runs through a helper launch plan only for opted-in ambiguous background mission dispatches, where the grader's fuel is debited directly to that mission's fuel.
+
 ## Alternatives
 
 - **Keep extending the allowlist.** Every new mode repeats the hazard.

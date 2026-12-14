@@ -10,7 +10,7 @@ The program engine checks its limits at polls that come after a fixed number of 
 
 ## Decision
 
-- The program language charges each built-in whose work grows with an operand's length for that work. A call too long for what the step has left ends at the step limit before the built-in does the work, or, where only its result shows the work, just after it, with the same outcome as any step limit. The charges are part of the language, so a change to them needs a new language id, and only the current id is accepted.
+- The program language charges each built-in whose work grows with an operand's length for that work. A call too long for what the step has left ends at the step limit before the built-in does the work, or, where only its result shows the work, just after it, with the same outcome as any step limit. The charges are part of the language, so a change to them needs a new language id: saving a new or edited program accepts only the current language id, while load and replay map persisted legacy `js2/*` language ids onto the current QuickJS-NG engine for replay validation and cutover (`program.language.one-id+2`).
 - The language has no arbitrary-precision integers, because their cost cannot be charged. Its globals hold no constructor for them and no typed array of them, and saving a program whose source holds such a literal is refused.
 - The JSON writer refuses an array of property names as its replacer; a function replacer does the same job and is charged as it runs.
 - For work the step limit cannot charge, the worker's wall-clock stop is its bound. A step that stop ends is recorded as such, retried a fixed number of times, and then its mission pauses with a Decision. It never loops.

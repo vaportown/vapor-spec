@@ -496,6 +496,14 @@ A summary transition MUST preserve focus, announce one result, and avoid interme
 - applies: ui, mac, ios, tui, trail-ui
 - evidence: test, journey
 
+spec[session.title.fallback-scrubbed]
+Before storing or syncing any provisional terminal-escape title or first-prompt fallback title while a chapter title is pending or unavailable, Vapor MUST strip control sequences and client prefixes, enforce length bounds, and scrub secrets.
+- status: proposed
+- source: decisions/0915-titles-follow-chapters.md
+- applies: core, trail
+- evidence: test
+- critical: yes
+
 spec[session.grid.activity]
 The session grid MUST show the latest turn summary and a separate deterministic activity line for work in progress.
 - status: accepted
@@ -519,16 +527,16 @@ Vapor MUST NOT open a needs-you notification from a session summarized after it 
 
 ## The helper call
 
-spec[helper.not-a-session+2]
-Vapor MUST keep a helper call out of a person's session list, search results, and usage comparisons by default. A call admitted by a system mission MUST have a labelled run and a derived receipt. Other helper calls MUST NOT create a session, trail, or retained transcript.
+spec[helper.not-a-session+3]
+Vapor MUST run derived-text and other helper calls headlessly in isolated directories without opening a Rex pane or requiring manual summary-grant setup when derived text is enabled. Helper calls MUST stay out of the person's session list, search results, and usage comparisons by default, recording only an inspectable derived receipt for system-mission calls and never creating a session, trail, or retained transcript.
 - status: proposed
 - source: decisions/0914-system-missions-for-derived-work.md
 - applies: core, trail
 - evidence: test
 - critical: yes
 
-spec[helper.no-tools]
-Vapor MUST run a helper call only on a client started with no tools.
+spec[helper.no-tools+2]
+Vapor MUST run a helper call only on a qualified tool-free light-tier launch across Claude (Sonnet), Codex (Terra with web search and MCP servers disabled), or Antigravity (Hydrogen), aborting on any tool or MCP event. Helper selection MUST enforce the session's vendor restriction and MUST skip any exclusive-slot harness while a slot switch is in progress.
 - status: proposed
 - source: decisions/0908-helper-claude-tool-free.md
 - applies: core
@@ -714,10 +722,11 @@ Dictation MUST keep working after local models leave the settings.
 
 spec[settings.local-models.helper-kept]
 Removing local models from the settings MUST keep the app's model helper process and its socket running.
-- status: proposed
+- status: retired
 - source: decisions/0912-local-models-internal.md
 - applies: mac
-- evidence: test
+- evidence: none
+- note: Retired: dictation and local embeddings use on-demand workers with an idle timeout rather than an always-running `ml.sock` helper process (decision 0912).
 
 ## Mission summaries
 

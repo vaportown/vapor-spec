@@ -479,15 +479,15 @@ spec[forum.app-key.hardware-isolation]
 A Vapor app's work-request signing key MUST be non-exportable and isolated from local agents by hardware and OS code-signing boundaries (Secure Enclave with Data Protection Keychain on Apple platforms, Windows Hello TPM on Windows, or a paired device, TPM2, or FIDO2 key on Linux); bare software keys MUST NOT authorize automatic work requests.
 - status: proposed
 - source: decisions/1314-app-signing-key-isolation-and-registration.md
-- applies: core, forum, mac, ios
+- applies: core, forum, mac, windows, linux, ios, android
 - evidence: test
 - critical: yes
 
-spec[forum.app-key.registration-proof]
-The daemon MUST NOT accept a work-request public key registration authenticated only by the local token file; registration MUST be verified by OS peer code-signing identity on the same host's Unix socket or through the signed device-group record.
+spec[forum.app-key.registration-proof+2]
+The daemon MUST NOT accept a work-request public key registration authenticated only by the local token file or by Windows peer-process Authenticode checks alone. Registration MUST be verified by Hardened-Runtime peer code-signing identity on macOS, by TPM-backed Windows Hello key attestation (`KeyCredentialManager`) with Secure-Desktop (`CredentialUIBroker`) user presence on Windows, or through the signed device-group record.
 - status: proposed
 - source: decisions/1314-app-signing-key-isolation-and-registration.md
-- applies: core, forum, mac, ios
+- applies: core, forum, mac, windows, linux, ios, android
 - evidence: test
 - critical: yes
 
@@ -495,7 +495,7 @@ spec[forum.app-key.presence-policy]
 A work request that starts a new session MUST require fresh hardware user-presence verification by default, and a work request that steers an existing session MUST require an active timed hardware presence window and MUST NEVER widen grants, raise permission modes, or add host paths.
 - status: proposed
 - source: decisions/1314-app-signing-key-isolation-and-registration.md
-- applies: core, forum, mac, ios
+- applies: core, forum, mac, windows, linux, ios, android
 - evidence: test
 - critical: yes
 
