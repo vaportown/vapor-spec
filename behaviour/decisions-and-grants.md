@@ -113,14 +113,22 @@ A rule MUST answer an approval request only when the request is exactly one simp
 - evidence: test
 - critical: yes
 
-spec[decision.approval.verified-surface+2]
-The person stage of an approval MUST be answered either in the session's terminal or as "allow once" or "decline" from a person-authenticated paired Vapor surface that displays the full parsed command or action text and binds the submission to the Decision id and request digest verified on reread. Standing approval-policy changes MUST remain local to the host.
+spec[decision.approval.verified-surface+3]
+At the person stage, an answer outside the session's terminal MUST come from a verified local or paired person choosing “allow once” or “decline”. The app MUST show the full parsed command or action with arguments and bind the answer to the Decision ID and request digest verified on reread.
 - status: proposed
-- source: decisions/1505-one-decision-record.md
+- source: decisions/1114-live-session-controls.md
+- applies: core, mac, windows, linux, ios, android, tui, browser
+- evidence: test, journey
+- critical: yes
+- was: decision.approval.terminal-only
+
+spec[approval-request.policy.host-only]
+Standing approval policy MUST change only on the host. Answering an individual request MUST NOT change that policy.
+- status: proposed
+- source: decisions/1114-live-session-controls.md
 - applies: core, mac, windows, linux, ios, android, tui, browser
 - evidence: test
 - critical: yes
-- was: decision.approval.terminal-only
 
 spec[approval-request.policy.scoped]
 The approvals mode MUST be a scoped setting that applies to a session whoever started it, and an unattended session whose approval request reaches the person MUST wait and show that it waits on every surface.

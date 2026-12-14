@@ -554,3 +554,104 @@ A device MUST remember its most recent model choice and Ultra setting for the ne
 - source: owner 2026-12-10
 - applies: ui, mac, ios, tui
 - evidence: test, journey
+
+## Working with a running session
+
+These requirements apply to every running session, including work started from a terminal or a single prompt. [Decision 1114](../decisions/1114-live-session-controls.md) describes what to verify separately in the window, menu, and mobile app.
+
+spec[session.live.window]
+In the desktop window, the person MUST be able to see live activity, reply, queue a follow-up, steer the current turn, and answer questions and approval requests.
+- status: accepted
+- source: owner 2026-12-14
+- applies: mac, windows, linux
+- evidence: test, journey
+- critical: yes
+
+spec[session.live.menu]
+Without leaving the menu bar or tray, the person MUST be able to see live activity, reply, queue a follow-up, steer, and answer questions and approval requests.
+- status: accepted
+- source: owner 2026-12-14
+- applies: mac, windows, linux
+- evidence: test, journey
+- critical: yes
+
+spec[session.live.phone]
+In the mobile app, the person MUST be able to see live activity, reply, queue a follow-up, steer the current turn, and answer questions and approval requests.
+- status: accepted
+- source: owner 2026-12-14
+- applies: ios, android
+- evidence: test, journey
+- critical: yes
+
+### Activity and replies
+
+spec[session.live.activity]
+While a session works, the app MUST update its activity line from public client signals without a manual refresh. If the only signal is that work continues, the app MUST show that state without guessing the activity.
+- status: proposed
+- source: decisions/1114-live-session-controls.md
+- applies: core, mac, windows, linux, ios, android
+- evidence: test, journey
+
+spec[session.live.reply]
+A reply MUST continue the selected conversation on its owning host. Vapor MUST NOT substitute a new session, a mission wake, or a replacement conversation for the reply.
+- status: proposed
+- source: decisions/1114-live-session-controls.md
+- applies: core, mac, windows, linux, ios, android
+- evidence: test, journey
+- critical: yes
+
+spec[session.live.queue]
+A queued follow-up MUST wait in order for the session's next safe turn. The app MUST distinguish a queued follow-up from one the session received.
+- status: proposed
+- source: decisions/1114-live-session-controls.md
+- applies: core, mac, windows, linux, ios, android
+- evidence: test, journey
+
+spec[session.live.steer]
+Vapor MUST steer a running turn only on the person's explicit choice through a client channel that supports steering that turn. Without that capability or while a menu or permission prompt is open, Vapor MUST refuse steering and preserve the text without queuing it.
+- status: proposed
+- source: decisions/1114-live-session-controls.md
+- applies: core, mac, windows, linux, ios, android
+- evidence: test, journey
+- critical: yes
+
+spec[session.live.question]
+The app MUST offer the choices or text input that the open question specifies. The host MUST deliver the answer only to the asker for the question and revision the person saw.
+- status: proposed
+- source: decisions/1114-live-session-controls.md
+- applies: core, mac, windows, linux, ios, android
+- evidence: test, journey
+- critical: yes
+
+### Delivery and access
+
+spec[session.live.authority]
+Before delivery, the host MUST verify the person and, for a paired device, its current grant for this session and action. Permission to view a session alone MUST NOT authorize a reply or decision.
+- status: proposed
+- source: decisions/1114-live-session-controls.md
+- applies: core, mac, windows, linux, ios, android
+- evidence: test, journey
+- critical: yes
+
+spec[session.live.revocation]
+When a pairing or grant is revoked, the host MUST refuse further delivery under it, including queued actions. The app MUST withdraw affected controls and private text and ignore late replies from that connection.
+- status: proposed
+- source: decisions/1114-live-session-controls.md
+- applies: core, mac, windows, linux, ios, android
+- evidence: test, journey
+- critical: yes
+
+spec[session.live.outcome]
+The app MUST distinguish refusal from an unknown outcome, explain the next step, and keep unsent text for the same authorized person. It MUST show delivery only after the selected session confirms receipt.
+- status: proposed
+- source: decisions/1114-live-session-controls.md
+- applies: core, mac, windows, linux, ios, android
+- evidence: test, journey
+
+spec[session.live.retry]
+After a lost reply, the app MUST check the original request before retrying and reuse its ID. The host MUST apply it at most once and refuse changed content or a stale target.
+- status: proposed
+- source: decisions/1114-live-session-controls.md
+- applies: core, mac, windows, linux, ios, android
+- evidence: test, journey
+- critical: yes
