@@ -150,3 +150,19 @@ The daemon MUST publish any pending update and its count of live sessions beside
 - source: decisions/1401-signed-releases-and-idle-restarts.md
 - applies: core
 - evidence: test
+
+spec[update.install.locked-binary]
+On an operating system that forbids overwriting a running executable, a direct self-update MUST verify the signed release manifest and artifact digest, refuse directory junctions and reparse points, unpack into a versioned directory, and switch via an immutable launcher pointer rather than overwriting a mapped binary in place.
+- status: proposed
+- source: decisions/2600-windows-desktop-app-and-packaging.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[update.apps.desktop-channels]
+A desktop app installed directly MUST update only from a signed release manifest or signed platform appcast, and a desktop app installed by a package manager or store MUST NOT replace its own files.
+- status: proposed
+- source: decisions/2600-windows-desktop-app-and-packaging.md
+- applies: core, ui
+- evidence: test
+- critical: yes

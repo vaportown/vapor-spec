@@ -2388,6 +2388,26 @@
       "version": 1,
       "was": []
     },
+    "crypto.android.keystore-hardware": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/cryptography.md",
+      "hash": "sha256:3bc935a7f32f531e2db84d406bbf010af442cb3b5ab7c5168c2e24125e67929d",
+      "line": 71,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2604-android-native-app-and-mobile-qualification.md",
+      "status": "proposed",
+      "text": "On Android, the device's P-256 presence key MUST be generated in Android Keystore (StrongBox when available, otherwise hardware-backed TEE) and MUST require per-operation Class 3 biometric authentication for every presence proof signature, and device signing keys, box keys, and device tokens MUST be sealed at rest and excluded from Android cloud backup and device-to-device transfer.",
+      "version": 1,
+      "was": []
+    },
     "crypto.at-rest.aes256": {
       "applies": [
         "mac",
@@ -2448,6 +2468,28 @@
       "source": "decisions/1403-post-quantum-transport-and-sealing.md",
       "status": "accepted",
       "text": "Stored passkey records in Vapor Browser and `vapor.town` MUST record the explicit COSE algorithm identifier alongside the public key so post-quantum WebAuthn algorithms can be added without a breaking schema migration.",
+      "version": 1,
+      "was": []
+    },
+    "crypto.push.sealed-wake": {
+      "applies": [
+        "core",
+        "ios",
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/cryptography.md",
+      "hash": "sha256:287a8e32b7623210b12d91c1a1f174882949e9f4912ae132e82001511e2b5144",
+      "line": 79,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2604-android-native-app-and-mobile-qualification.md",
+      "status": "proposed",
+      "text": "Push wake payloads delivered through third-party push networks (APNs or FCM) MUST NOT contain plaintext prompt text, model output, session titles, or file names; user-visible notification content MUST be decrypted on the device from payloads sealed with an epoch-derived symmetric key or fetched over an authenticated hybrid post-quantum TLS 1.3 connection.",
       "version": 1,
       "was": []
     },
@@ -15962,6 +16004,147 @@
       "version": 1,
       "was": []
     },
+    "platform.desktop.appearance-modes": {
+      "applies": [
+        "ui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:9e250ff39ec57517af70e8efd38919373f88d35d05ca36cfb8ae4939af4a4700",
+      "line": 28,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2600-windows-desktop-app-and-packaging.md",
+      "status": "proposed",
+      "text": "A desktop app MUST follow the operating system's light, dark, and high-contrast appearance preferences and map them to the four vapor-ui appearance modes without requiring a restart.",
+      "version": 1,
+      "was": []
+    },
+    "platform.desktop.native-toolkit": {
+      "applies": [
+        "ui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:b354021f8cbccf11a9c0cb58b2e674c253db5bd4d1edda2b77dbeca0ff875d96",
+      "line": 21,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2600-windows-desktop-app-and-packaging.md",
+      "status": "proposed",
+      "text": "Each desktop app MUST render vapor-ui tokens and view descriptions with its platform's native UI toolkit and accessibility tree.",
+      "version": 1,
+      "was": []
+    },
+    "platform.desktop.portal-files": {
+      "applies": [
+        "ui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:82ee6265e4a7e33e59c46ed0336114f275fa492df0b76fa8f9dd715fed07552c",
+      "line": 42,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2601-linux-desktop-app-and-packaging.md",
+      "status": "proposed",
+      "text": "A sandboxed desktop app MUST open and save files through the operating system's file picker portal and MUST NOT require unrestricted access to the person's home folder to attach files or open an app design.",
+      "version": 1,
+      "was": []
+    },
+    "platform.desktop.tray-optional": {
+      "applies": [
+        "ui"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:d36773392cf3e1bfaf5fde212bf576e5680da9bae8e50e4a2304ef75bd189877",
+      "line": 35,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2601-linux-desktop-app-and-packaging.md",
+      "status": "proposed",
+      "text": "When a desktop environment does not provide a system tray host, the desktop app MUST start and keep every session and needs-you action available from its main window and system notifications.",
+      "version": 1,
+      "was": []
+    },
+    "platform.mobile.device-evidence": {
+      "applies": [
+        "spec",
+        "ios"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:78c8cd50c257a1c64f8d8d9ebf4fb2bd03d075c80ebe6a81e30443b3413f0091",
+      "line": 97,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2604-android-native-app-and-mobile-qualification.md",
+      "status": "proposed",
+      "text": "A mobile feature on iOS or Android MUST NOT be marked hardware-qualified from simulator, emulator, or store-processing checks alone; the platform inventory MUST record physical-device evidence naming the device model, OS version, build commit, and verified checks.",
+      "version": 1,
+      "was": []
+    },
+    "platform.subsystem.authenticated-loopback": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:3d6719cd1f21eb82f66336a9f842d1348f473652376146be1981b6c107fe24dc",
+      "line": 57,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2602-wsl2-as-a-separate-linux-host.md",
+      "status": "proposed",
+      "text": "A daemon running in a Linux subsystem on Windows MUST require the same host authentication over loopback connections as over any network connection.",
+      "version": 1,
+      "was": []
+    },
+    "platform.subsystem.separate-host": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:14a381d9ea9ac0d2008ac7fe8e790596f80d8edfd4691be598a1ceeb3c23c2f1",
+      "line": 49,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2602-wsl2-as-a-separate-linux-host.md",
+      "status": "proposed",
+      "text": "A Linux subsystem running on a Windows machine MUST operate as a separate host with its own host identity, local store, and harness pool, and MUST NOT share a database file with a Windows host.",
+      "version": 1,
+      "was": []
+    },
     "platform.tier.one-table": {
       "applies": [
         "spec",
@@ -15985,6 +16168,87 @@
       "source": "owner 2026-12-10",
       "status": "accepted",
       "text": "Vapor MUST keep one central matrix of features and platforms, with the evidence for each qualified capability and the requested coverage that still needs a check.",
+      "version": 1,
+      "was": []
+    },
+    "platform.windows.interactive-service": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:25d682888b2a8faf4ea29d182926d30ceaf42c877f8db4d55b835b9a86a409ae",
+      "line": 72,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2603-windows-host-conpty-service-ipc-and-lpac.md",
+      "status": "proposed",
+      "text": "On Windows, the managed local daemon service MUST run in the person's interactive logon session as a per-user logon schedule without requiring administrator privileges, and MUST NOT install as a Session 0 Windows Service.",
+      "version": 1,
+      "was": []
+    },
+    "platform.windows.local-ipc": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:43bcf34db1caf2bcd144289d55f36377b1504d2b17afdf33e8a38c57e98651e1",
+      "line": 79,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2603-windows-host-conpty-service-ipc-and-lpac.md",
+      "status": "proposed",
+      "text": "On Windows, local daemon IPC MUST bind an OS-assigned ephemeral loopback port, publish its port, bearer token, process id, and start time in an owner-only file that refuses reparse points and AppContainer access, obtain caller process ids with creation-time ancestry checks, and verify server identity before sending requests.",
+      "version": 1,
+      "was": []
+    },
+    "platform.windows.lpac-sandbox": {
+      "applies": [
+        "core",
+        "plugins"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:b0688d40eb48c0ade113994c342ba1bdb699a9eb3dc0f0b03d86701d176d0eeb",
+      "line": 87,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2603-windows-host-conpty-service-ipc-and-lpac.md",
+      "status": "proposed",
+      "text": "On Windows, confined helpers MUST run in a Less Privileged AppContainer with zero network capabilities, Win32k system calls disabled, dynamic code prohibited, and a single-process Job Object, verified from outside the process before it resumes or receives input.",
+      "version": 1,
+      "was": []
+    },
+    "platform.windows.tree-cleanup": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:527089feabc2d4fa0ea71aa302b8905fd2717ca16b845172c8a467de946424d6",
+      "line": 65,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2603-windows-host-conpty-service-ipc-and-lpac.md",
+      "status": "proposed",
+      "text": "On Windows, Vapor MUST attach each wrapped session to a Job Object that terminates the session's entire process tree when the session ends or the wrapper exits, and MUST restore the host console mode and codepage on exit or interrupt.",
       "version": 1,
       "was": []
     },
@@ -23151,14 +23415,14 @@
         "test"
       ],
       "file": "behaviour/apps-and-shared-spaces.md",
-      "hash": "sha256:7f5b19a4dc947977fd58efa2512fc231bedba29da49196129adda4836d9168d4",
+      "hash": "sha256:71fb7e37f74974e495be66d4a49688c726bb1472b8e25f3c58533d2782259c18",
       "line": 67,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1311-apps-and-shared-spaces.md",
       "status": "proposed",
-      "text": "A shared space MUST keep its members and records separate from every personal Field, other shared spaces, and the public web Forum.",
-      "version": 1,
+      "text": "A shared space MUST keep its members and records separate from every personal Field and from other shared spaces.",
+      "version": 2,
       "was": []
     },
     "spec.check.every-change": {
@@ -29728,6 +29992,27 @@
       "version": 1,
       "was": []
     },
+    "update.apps.desktop-channels": {
+      "applies": [
+        "core",
+        "ui"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:ac3de246a0ec1fd7bcf45da677da7f96cdbb6307e6c8d84c574162f3b5bc403f",
+      "line": 162,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2600-windows-desktop-app-and-packaging.md",
+      "status": "proposed",
+      "text": "A desktop app installed directly MUST update only from a signed release manifest or signed platform appcast, and a desktop app installed by a package manager or store MUST NOT replace its own files.",
+      "version": 1,
+      "was": []
+    },
     "update.apps.own-channel": {
       "applies": [
         "mac",
@@ -29914,6 +30199,26 @@
       "version": 1,
       "was": []
     },
+    "update.install.locked-binary": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/updates.md",
+      "hash": "sha256:bec307b73f23bc346f280231bab607220e879b1bfe8f8568b52aee8e7cd88249",
+      "line": 154,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2600-windows-desktop-app-and-packaging.md",
+      "status": "proposed",
+      "text": "On an operating system that forbids overwriting a running executable, a direct self-update MUST verify the signed release manifest and artifact digest, refuse directory junctions and reparse points, unpack into a versioned directory, and switch via an immutable launcher pointer rather than overwriting a mapped binary in place.",
+      "version": 1,
+      "was": []
+    },
     "update.install.newer-only": {
       "applies": [
         "core"
@@ -30011,6 +30316,26 @@
       "source": "owner 2026-12-09",
       "status": "accepted",
       "text": "Vapor Pro MUST count as active while the plan is paid or in trial, and for seven days after a renewal payment fails.",
+      "version": 1,
+      "was": []
+    },
+    "vapor-pro.android.play-neutral": {
+      "applies": [
+        "web"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/vapor-town-account.md",
+      "hash": "sha256:bc235f5662aaeb622c73f28435631565bc3e4f4e2905f3e3f8563fc903ad3ed3",
+      "line": 158,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2604-android-native-app-and-mobile-qualification.md",
+      "status": "proposed",
+      "text": "The Google Play Android app MUST be free on every storefront, MUST NOT offer an in-app purchase, MUST require signing in with a vapor.town account, and MUST NOT show a price, purchase wording, or an external link to buy on any storefront unless enrolled in an approved Google Play external-link program.",
       "version": 1,
       "was": []
     },
@@ -30224,6 +30549,67 @@
       "version": 1,
       "was": []
     },
+    "view.browser.links-ephemeral": {
+      "applies": [
+        "browser",
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:633a9d2344a7a13083a76acd458fd59211c098194118fd9f597055ac173b77b5",
+      "line": 114,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
+      "status": "proposed",
+      "text": "Reading a saved link through Vapor Browser MUST run in an ephemeral browser session that sends no signed-in profile cookies and persists no browsing state.",
+      "version": 1,
+      "was": []
+    },
+    "view.browser.native-ui-suppressed": {
+      "applies": [
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:7f8a229d63fd87382ce0f01ab170aa391ff4589cd2167e205d05b989f67eb2dc",
+      "line": 122,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
+      "status": "proposed",
+      "text": "While a Vapor Browser tab is unattended or remotely controlled, Vapor Browser MUST suppress native script dialogs, context menus, permission prompts, and OS file pickers, forwarding required prompts to the controlling viewer or failing closed.",
+      "version": 1,
+      "was": []
+    },
+    "view.browser.profile-isolated": {
+      "applies": [
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:ca1d798d848de3504540109f066531bd6b98259236f31d4a71d699de1178e5a0",
+      "line": 106,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
+      "status": "proposed",
+      "text": "Each persistent Vapor Browser profile on macOS, Windows, and Linux MUST keep its cookies, storage, cache, and passkeys isolated from other profiles and from the system browser, disable OS autofill and password managers, and serve WebAuthn passkeys only to top-level pages through the profile-scoped passkey bridge.",
+      "version": 1,
+      "was": []
+    },
     "view.contributed.per-kind": {
       "applies": [
         "core",
@@ -30284,6 +30670,72 @@
       "source": "decisions/1804-views-are-queries-and-layouts.md",
       "status": "proposed",
       "text": "A view's parameters MUST be bound only by the host, from the mission, session, or record it is drawn for.",
+      "version": 1,
+      "was": []
+    },
+    "view.remote.biometric-presence": {
+      "applies": [
+        "core",
+        "browser",
+        "mac",
+        "ios"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:c98ce0dbb4baedcb0b1e27697a0b8a0b6fa71a635acd01acb2242a4654218e36",
+      "line": 130,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
+      "status": "proposed",
+      "text": "Opening or taking control of a remote browser view MUST require a host-issued single-use challenge and a fresh biometric or OS user-verified presence proof binding the host, viewer, target kind and id, mode, transport key, and session description fingerprint.",
+      "version": 1,
+      "was": []
+    },
+    "view.remote.input-confined": {
+      "applies": [
+        "browser"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:ee6b810eef6cce7643f42a6a56245beee1b9479b8c2a667f87a41e43ef3a4a7d",
+      "line": 146,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
+      "status": "proposed",
+      "text": "Remote input injected into a host browser tab MUST NOT activate the host application, move the host's key window, read or write the host's clipboard, trigger host menu shortcuts or key bindings, or reach the host's active input method, and MUST end immediately on local takeover or host UI watchdog timeout.",
+      "version": 1,
+      "was": []
+    },
+    "view.remote.stills-sealed": {
+      "applies": [
+        "core",
+        "browser",
+        "mac",
+        "ios"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:9f99622633630808db0eff5fb3ddc0cb8bc9aa2d5cc3db1de0a486b1a9aea343",
+      "line": 138,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
+      "status": "proposed",
+      "text": "JPEG or WebP stills and viewer input carried on the stills rung MUST be encrypted end to end between the viewer and the host browser with authenticated 256-bit encryption derived from a per-view hybrid post-quantum key exchange, binding view id, challenge, direction, and monotonic sequence number so carriers cannot read or replay frames, and viewer-to-host input frames MUST be delivered reliably in order without drop-oldest eviction.",
       "version": 1,
       "was": []
     },
@@ -32646,7 +33098,7 @@
       "since": "2026-12-13",
       "source": "decisions/1311-apps-and-shared-spaces.md",
       "status": "proposed",
-      "text": "An invite-only space with its own members and post history. Its records live apart from each person's Field and the public web Forum.",
+      "text": "An invite-only space with its own members and post history. Its records live apart from each person's Field.",
       "was": []
     },
     "size class": {

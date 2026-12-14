@@ -133,9 +133,9 @@
   },
   "spec.apps": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Decisions 1311 and 1312, app.native.local, app.install.binding, app.revision.signed, app.revision.proposal and shared-space.membership support README lines 36 and 147. Four tests in tests/test_shared_spaces.py passed. The initial app is empty. Other records require a choice and a design does not convey membership.",
-    "fingerprint": "ad4aaddec8218474daab75c33a1197b5da4d488e64957fb82aafcdee9dcf4eb6"
+    "date": "2026-12-14",
+    "evidence": "Compared README.md lines 36 and 147 against decisions 1311 and 1312, behaviour/apps-and-shared-spaces.md, and glossary.md after removing the stale web Forum reference from shared space (decision 1313); unittest test_shared_spaces passes and all rows match.",
+    "fingerprint": "28ec397c7022b2d300ec908d3cd60dcf2fe6b82ddcd6ef75e8a0a6e147a512a8"
   },
   "spec.concepts": {
     "assessment": "supported",

@@ -112,6 +112,26 @@
       "name": "Browser handoff from the app",
       "requested": []
     },
+    "browser-remote-host": {
+      "name": "Host a remote Vapor Browser tab for another device",
+      "requested": [
+        "mac",
+        "windows-x64",
+        "windows-arm",
+        "linux-gnu"
+      ]
+    },
+    "browser-remote-viewer": {
+      "name": "Watch and control a remote Vapor Browser tab",
+      "requested": [
+        "ios",
+        "android",
+        "mac",
+        "windows-x64",
+        "windows-arm",
+        "linux-gnu"
+      ]
+    },
     "engine": {
       "name": "Native browser engine",
       "requested": [
@@ -226,7 +246,16 @@
     },
     "voice": {
       "name": "Speech input",
-      "requested": []
+      "requested": [
+        "mac",
+        "ios",
+        "ios-sim",
+        "android",
+        "android-emu",
+        "linux-gnu",
+        "windows-x64",
+        "windows-arm"
+      ]
     },
     "sessions": {
       "name": "Session list and recovery",
@@ -252,7 +281,13 @@
     },
     "sandbox": {
       "name": "Plugin sandbox",
-      "requested": []
+      "requested": [
+        "mac",
+        "linux-gnu",
+        "linux-arm",
+        "windows-x64",
+        "windows-arm"
+      ]
     },
     "shared-routing": {
       "name": "Shared dispatch routing and safe session rotation",
@@ -1429,6 +1464,56 @@
         "Check iPhone setup, writing, and recovery on a disposable simulator",
         "Save synthetic iPhone checkpoints"
       ]
+    },
+    {
+      "id": "linux-plugin-sandbox",
+      "kind": "runtime",
+      "platforms": [
+        "linux-gnu"
+      ],
+      "features": [
+        "sandbox"
+      ],
+      "detail": "Ubuntu ran the vapor-os Landlock and seccomp sandbox unit tests and the native_helper confinement integration test for Profile::NoNetwork (verifying fd closure, read-only and private-data filesystem bounds, loopback network refusal, process spawn refusal, and EPERM on peer prlimit64). Profile::NetworkClient remains unqualified and disabled, and Profile::ComputeOnly is not yet implemented.",
+      "repo": "vapor",
+      "run": 48608842496,
+      "job": 149375475438,
+      "sha": "56ecaa25b58f15e07545c867d106f3257b2cfd1f",
+      "name": "Fast (Linux fmt + clippy + unit + PBT + DST + budgets)",
+      "runner": "ubuntu-latest",
+      "steps": [
+        "Run workspace tests & enforce performance budgets"
+      ]
+    },
+    {
+      "id": "mac-plugin-sandbox-source",
+      "kind": "source",
+      "platforms": [
+        "mac"
+      ],
+      "features": [
+        "sandbox"
+      ],
+      "detail": "macOS confines Profile::NoNetwork native helpers with sandbox-exec Seatbelt profiles and blocks protected folders, firmlinked Data volume roots, and leading-dash parameter injection; Profile::NetworkClient remains unqualified and disabled.",
+      "repo": "vapor",
+      "sha": "b54c833a11ee9a04bdde1a8ccc0a33eb0ac5cb6b",
+      "path": "crates/vapor-os/src/sandbox.rs",
+      "symbol": "pub fn exec_confined"
+    },
+    {
+      "id": "mac-voice-source",
+      "kind": "source",
+      "platforms": [
+        "mac"
+      ],
+      "features": [
+        "voice"
+      ],
+      "detail": "Vapor for Mac implements on-device 16 kHz dictation with silence hallucination filtering and terminal dictation integration.",
+      "repo": "vapor-mac",
+      "sha": "d752ad66c7696fd1d0066af376d9cea87dcad1dc",
+      "path": "Sources/VaporML/RealtimeDictationEngine.swift",
+      "symbol": "public protocol TranscriberBackend"
     }
   ]
 }

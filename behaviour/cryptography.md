@@ -67,3 +67,19 @@ Stored passkey records in Vapor Browser and `vapor.town` MUST record the explici
 - source: decisions/1403-post-quantum-transport-and-sealing.md
 - applies: browser, web
 - evidence: test
+
+spec[crypto.android.keystore-hardware]
+On Android, the device's P-256 presence key MUST be generated in Android Keystore (StrongBox when available, otherwise hardware-backed TEE) and MUST require per-operation Class 3 biometric authentication for every presence proof signature, and device signing keys, box keys, and device tokens MUST be sealed at rest and excluded from Android cloud backup and device-to-device transfer.
+- status: proposed
+- source: decisions/2604-android-native-app-and-mobile-qualification.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[crypto.push.sealed-wake]
+Push wake payloads delivered through third-party push networks (APNs or FCM) MUST NOT contain plaintext prompt text, model output, session titles, or file names; user-visible notification content MUST be decrypted on the device from payloads sealed with an epoch-derived symmetric key or fetched over an authenticated hybrid post-quantum TLS 1.3 connection.
+- status: proposed
+- source: decisions/2604-android-native-app-and-mobile-qualification.md
+- applies: core, ios, web
+- evidence: test
+- critical: yes
