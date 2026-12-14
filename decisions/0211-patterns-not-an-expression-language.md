@@ -1,4 +1,4 @@
-# 0211. Trigger filters are patterns, with a check program for the rest
+# 0211. Trigger filters are declarative patterns
 
 ## Status
 
@@ -6,16 +6,17 @@ proposed
 
 ## Context
 
-Filters must cover most cases and stay safe to evaluate on every event.
+Filters must cover rule matching without running untrusted or out-of-process code on every event.
 
 ## Decision
 
-A trigger filters events by type, by equality on envelope fields, and by JSON patterns over the event's data. A sandboxed `check` program covers the rest.
+A trigger (rule) filters events declaratively by type, by equality on envelope fields, and by JSON patterns over the event's data (`trigger.match.patterns`). No program or worker predicate runs at rule match time (`trigger.match.check` is retired); stateful program decisions happen inside a mission's `step(state, entry, context)` handler (decision 1701), and check-driven retries use `until-check` definitions (decision 1615).
 
 ## Alternatives
 
-- CEL or a JavaScript predicate. Either covers more in one place, and costs an embedded evaluator on the hot path, a new language for people and agents, and a wider attack surface. A plugin condition can add either later without a change to stored triggers.
+- Running a sandboxed `check` program or JS worker function on rule matching. It pays IPC and worker overhead on event fan-out and duplicates `step(state, entry, context)`.
+- CEL or an embedded expression predicate. It adds an expression language on the hot path and widens the definition surface.
 
 ## Consequences
 
-Some filters need a `check` and pay a process start. The pattern form is data, so a trigger editor and an agent can build it from the type's schema.
+The pattern form is pure data, so the daemon evaluates every rule match in memory with zero worker calls, and editors and agents can build filters directly from the event type's schema.

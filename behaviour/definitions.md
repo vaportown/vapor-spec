@@ -59,8 +59,8 @@ Settings MUST resolve from the global, project, mission, and session scopes, the
 - applies: core
 - evidence: test
 
-spec[settings.resolve.layers]
-Vapor MUST resolve settings over seven ordered layers (built-in defaults, global, project, mission, child template, start arguments, and session overrides), merging objects key by key, replacing any other value whole, and applying every scope's fuel budgets together.
+spec[settings.resolve.layers+2]
+Vapor MUST resolve settings over seven ordered layers (built-in defaults, global, project, mission, child template, start arguments, and session overrides), merging objects key by key, replacing any other value whole, and applying every scope's fuel budgets together except on ephemeral missions under the built-in ephemeral definition with no rules or program of their own.
 - status: proposed
 - source: decisions/1803-settings-over-seven-layers.md
 - applies: core

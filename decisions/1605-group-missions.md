@@ -10,7 +10,7 @@ A person may ask about several things at once and want related sessions that can
 
 ## Decision
 
-A prompt with two to eight list items is offered as one mission with a session per item, split without a model and shown before it is sent. Its sessions read or prompt each other only through grants of their mission, a prompt between sessions arrives only at the receiver's turn boundary and is labelled as from a session, and the answers are shown with their questions. No combining session starts unless the person asks or the definition says so.
+A prompt with two to eight list items is offered as one mission with a session per item, split without a model and shown before it is sent. Its sessions read or prompt each other only through grants of their mission, a prompt between sessions arrives only at the receiver's turn boundary and is labelled as from a session, and the answers are shown with their questions. No combining session starts unless the person asks or the definition says so. Any timer armed through the mission command vocabulary (`timer.set@1`) is one-shot; recurring schedules live exclusively on declarative `MissionSchedule` entries (decision 1707).
 
 ## Alternatives
 

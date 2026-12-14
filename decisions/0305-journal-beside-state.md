@@ -2,7 +2,7 @@
 
 ## Status
 
-proposed
+superseded by 1502
 
 ## Context
 

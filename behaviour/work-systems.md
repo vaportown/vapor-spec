@@ -1,29 +1,41 @@
-# Work systems and Fuel comparisons
+# Workflows and Fuel comparisons
 
-A work system describes how a person does a repeatable job. A library entry can show how to run one using a mission definition. A mission keeps its identity when a session hands work to its successor.
+A workflow describes a reusable procedure a mission can follow for a repeatable job. A workflows library entry shows how to run one using a canonical mission definition, a structurally conforming diagram, and recorded examples. A mission keeps its identity when a session hands work to its successor.
 
-## From a library entry to a running mission
+## From a workflows library entry to a running mission
 
-spec[mission.system.library]
-The work systems library MUST pair each reusable example with its definition or program and a diagram of the work.
+spec[workflow.library]
+The workflows library MUST pair each reusable example with its definition or program and a diagram of the work.
+- was: mission.system.library
 - status: accepted
-- source: owner 2026-12-10
+- source: owner 2026-12-13
 - applies: core, web
 - evidence: test
 
-spec[mission.system.example]
+spec[workflow.example]
 A library entry presented as runnable MUST identify the released host command that runs it and a fixture with an observable result.
+- was: mission.system.example
 - status: proposed
 - source: decisions/2400-personal-work-systems-and-fuel.md
 - applies: core, web
 - evidence: test, journey
 
-spec[mission.system.diagram]
-Every renderer of a system diagram MUST preserve the identities of its steps, the direction of its edges, and the conditions for branches and joins in both graphical and text form.
+spec[workflow.diagram]
+Every renderer of a workflow diagram MUST preserve the identities of its steps, the direction of its edges, and the conditions for branches and joins in both graphical and text form.
+- was: mission.system.diagram
 - status: proposed
 - source: decisions/2400-personal-work-systems-and-fuel.md
 - applies: core, web, mac, ios, tui
 - evidence: test
+
+spec[workflow.package.canonical-definition]
+Every runnable workflow package MUST store its executable definition as canonical JSON under the mission definition, command vocabulary, and grant schemas. Its packaged diagram MUST satisfy deterministic one-to-one structural conformance with every declared step, directed edge, branch or join condition, requested grant, and program command literal, verified offline without a model.
+- status: proposed
+- source: decisions/2400-personal-work-systems-and-fuel.md
+- applies: core, web
+- evidence: test
+- critical: yes
+- note: `vapor-workflow/1` packages carry canonical RFC 8785 `definition/1` JSON (`1504`, `1506`, `1508`), `diagram.json`, and `examples.json`; TOML is accepted only as an authoring input lowered to canonical `definition/1` JSON.
 
 ## Reading Fuel at a glance
 

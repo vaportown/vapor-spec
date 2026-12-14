@@ -6,19 +6,19 @@ proposed
 
 ## Context
 
-A question that Vapor found in an agent's answer (decision 0904) has no client callback to answer. The agent has ended its turn and waits for the next prompt. A person may answer several questions from one turn at once, for example from the menu bar.
+An item that Vapor extracted into a turn's digest `asks` list (decision 0903) has no client callback to answer. The agent has ended its turn and waits for the next prompt. A person may answer several extracted items from one turn inline where the session's summary is shown.
 
 ## Decision
 
-Answers go to the session as its next prompt, through the answer path named `prompt`. Vapor composes one prompt per group, which is one turn, from every item answered in one submission: each item's ask followed by the person's answer. Items the person skipped stay open.
+Answers to extracted digest `asks` go to the session as its next prompt (`needs-you.detected.answer-as-prompt`). Every item extracted from one turn shares that turn's group (`needs-you.item.group`). Vapor composes one prompt per turn group from every item answered in one submission: each item's ask followed by the person's answer. When the person starts a new turn in the session, whether from the terminal or through Vapor, open extracted questions and pending items from earlier turns that were not answered resolve as superseded on the digest (`needs-you.detected.superseded`), while unanswered side-note follow-ups remain available inline without creating `notifications` rows (decision 1510).
 
-The prompt rides the queue of stored commands that the wrapper reads, the same channel a manual switch uses (decision 0408), built once together with the notification records. Delivery waits until the session is ready. While the session works, the answer is queued and the record shows it as queued.
+The composed prompt rides the durable command inbox queue that the wrapper reads at turn boundaries (decisions 0408 and 1613). Delivery waits until the session is idle at a prompt; while the session works, the answer waits in the queue.
 
 ## Alternatives
 
-- Type the answer into the terminal through Rex. Rex is not a control channel, and typing could land in the middle of the agent's output.
+- Type the answer into the terminal through Rex without wrapper coordination. Rex is not a turn-boundary control channel, and typing could land in the middle of the agent's output.
+- Mint a separate `notifications` row per extracted digest item (decisions 0904 and 0905). Superseded by decision 1510 so `notifications` projects active kernel Decisions and pauses without passive digest clutter.
 
 ## Consequences
 
-- This path depends on the command queue. Without it, for an older wrapper or an ended session, the record offers only to open the session.
-- A turn started by an answer gets the ask line `Answer the agent's questions.` in its digest.
+- Inline digest answers depend on the wrapper's command inbox queue; for an ended session without a live wrapper, answering resumes or opens the session.

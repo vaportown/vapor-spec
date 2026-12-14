@@ -260,8 +260,8 @@ Before the computer sleeps, a host MUST void its leases durably and then tell th
 - applies: core
 - evidence: test, model
 
-spec[claim.lock-delay]
-After a forced move, the new host MUST NOT start unattended work until the relay's stamped delay, covering the rest of the old claim holder's lease, has passed on its own clock, unless the person chose to start at once.
+spec[claim.lock-delay+2]
+After a forced move, the new claim holder MUST wait out a lock delay on its own clock before starting unattended work, unless the person chose to start at once. That delay MUST cover the maximum remaining lease plus clock-skew bound across every unparked prior claim holder since the fenced carry.
 - status: proposed
 - source: decisions/1902-one-claim-chain-and-a-lease.md
 - applies: core
@@ -276,10 +276,12 @@ Starting a forced move's work before the old claim holder's lease has run out MU
 
 spec[claim.intent-write-ahead]
 While the relay can be reached, an unattended outside effect MUST NOT start until its intent is accepted by the relay at the claim holder's current claim number.
-- status: proposed
+- status: retired
 - source: decisions/1902-one-claim-chain-and-a-lease.md
 - applies: core
 - evidence: test, model
+- replaced-by: claim.lock-delay
+- note: Retired so unattended outside effects do not block on synchronous WAN intent writes; single-holder fencing relies on durable relay claim versions, transitive lock delays (`claim.lock-delay`), and carry-bound forced-move recovery (decision 1905).
 
 spec[claim.owned-rows-fenced]
 The relay MUST refuse every synced row of a mission written at a claim that is not the current claim holder's, except a report of a result or of an act already done, which starts nothing.
@@ -323,8 +325,8 @@ A host MUST treat an authenticated refusal from the relay as an answer that stop
 - applies: core
 - evidence: test, model
 
-spec[claim.restore-gated]
-A host MUST NOT confirm or act on a claim before the check that its store was not restored or copied has passed, and MUST NOT step a mission from a store older than the relay's newest accepted carry or intent for it.
+spec[claim.restore-gated+2]
+A host MUST NOT confirm or act on a claim before checking that its store was not restored or copied, and MUST gate recovery after a restore strictly on durable relay claim-fence confirmation, the relay's newest accepted carry, and any required lock delay.
 - status: proposed
 - source: decisions/1902-one-claim-chain-and-a-lease.md
 - applies: core
@@ -337,8 +339,8 @@ A computer whose clock may stop while it is suspended, including by default any 
 - applies: core
 - evidence: test
 
-spec[claim.suspicion-voids]
-A host MUST void its leases and confirm online before its next unattended act after a late tick on either clock, a sleep or wake notice, a network change, or a hypervisor resume signal.
+spec[claim.suspicion-voids+2]
+A host MUST void its lease and confirm online before its next unattended act upon a sleep-counting versus calendar-clock suspend jump, a sleep or hypervisor resume notice, lease-expiry overrun, or a peer-reported higher claim version. A network change or a late local scheduling wake alone MUST NOT void an unexpired lease.
 - status: proposed
 - source: decisions/1902-one-claim-chain-and-a-lease.md
 - applies: core
@@ -402,8 +404,8 @@ Every holder of a mission's claim after the first MUST be the target or the rele
 - evidence: model
 - critical: yes
 
-spec[claim.forced-away-served-nothing]
-After a force, the relay MUST serve a displaced holder nothing of that mission on any route except the notice that it was forced away, MUST accept from it only its one late batch, and MUST order every serve of the mission's rows against the force.
+spec[claim.forced-away-served-nothing+2]
+After a force, the relay MUST serve a displaced claim holder nothing of that mission on any route except the notice that it was forced away, and MUST accept from it only a signed dead-letter tenure receipt reporting what committed during its displaced tenure.
 - status: proposed
 - source: decisions/1905-a-forced-move-holds-outside-steps.md
 - applies: core
@@ -511,37 +513,39 @@ A phone MAY show where missions run, answer placement Decisions, and start or fo
 
 ## After a forced move
 
-A forced move takes a mission from a holder that cannot be reached. That holder may still have started outside effects, or read answers, that the new holder never saw. The new holder therefore treats as uncertain what it cannot trace, and holds any step that would act outside the mission until every displaced holder has reported or the person decides. Steps that change only the mission's own state go on. Vapor does not offer this yet; the statements below are the design.
+When every prior holder since the fenced carry parked at that carry, the carried epoch resumes immediately. When a forced move displaces an unparked holder, the person's single forced-move confirmation gesture shows the carry's checkpoint age and binds resumption after the lock delay to the carry hash: carried in-flight outside effects are imported as unknown, overlapping timers wait in the mailbox during the lock delay, and the mission downgrades to paused only if a displaced holder uploads a signed dead-letter tenure receipt showing post-carry steps before resumption fires.
 
-spec[transfer.forced-no-auto-duplicate]
-After a forced move, the new holder MUST NOT carry out automatically any outside effect that an earlier holder since the fenced carry may have started, including one recorded only on that holder, planned before the last carry, or left in flight, or a timer due before the latest lease end of any such holder; each such effect MUST be treated as uncertain until the person or a report from that holder resolves it, and a late report MUST NOT be dropped.
-- status: proposed
-- source: decisions/1905-a-forced-move-holds-outside-steps.md
-- applies: core
-- evidence: test, model
-- critical: yes
-
-spec[transfer.forced-served-entry]
-After a forced move, the new holder MUST ask the person whether to apply or skip a carried answer or mailbox entry that the relay served to any earlier holder during its lease, when stepping it would start an outside effect or reach a child, unless that holder parked cleanly at the fenced carry's revision; otherwise it MUST apply the entry without asking.
+spec[transfer.forced-no-auto-duplicate+2]
+When a forced move is confirmed with automatic resumption after the lock delay, the confirmation gesture MUST show the carry's checkpoint age and bind to the carry hash. The new claim holder MUST import carried in-flight outside effects as unknown so they never repeat automatically, and MUST hold timers overlapping the lock delay in the mailbox until the delay ends.
 - status: proposed
 - source: decisions/1905-a-forced-move-holds-outside-steps.md
 - applies: core, mac, ios, tui
 - evidence: test, model
 - critical: yes
 
-spec[transfer.forced-every-claim]
-A forced import MUST read the intents of every claim from the fenced carry's claim through the forced claim, and an imported unknown effect MUST be resolved by its intent's result reported under any of those claims.
+spec[transfer.forced-served-entry]
+After a forced move, the new holder MUST ask the person whether to apply or skip a carried answer or mailbox entry that the relay served to any earlier holder during its lease, when stepping it would start an outside effect or reach a child, unless that holder parked cleanly at the fenced carry's revision; otherwise it MUST apply the entry without asking.
+- status: retired
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core, mac, ios, tui
+- evidence: test, model
+- critical: yes
+- replaced-by: transfer.forced.dead-letter-pause
+- note: Retired with relay serve-order receipts in favour of carry-hash-bound `resume_after_delay` and dead-letter tenure receipts (decision 1905).
+
+spec[transfer.forced-every-claim+2]
+A forced import MUST accept signed dead-letter tenure receipts for every displaced claim from the fenced carry through the forced claim, and MAY resolve an imported unknown effect from an authenticated outcome in those receipts.
 - status: proposed
 - source: decisions/1905-a-forced-move-holds-outside-steps.md
 - applies: core
 - evidence: test, model
 
-spec[transfer.clean-park-own-tenure]
-A park that reports no unsynced intents MUST be taken to speak only for the parked host's own tenure, so a carried planned effect stays planned only when every holder since the fenced carry parked that way.
+spec[transfer.clean-park-own-tenure+2]
+A park MUST speak only for the parked host's own tenure; when every prior claim holder since the fenced carry parked at that carry, the new claim holder MUST resume the carried mission immediately with no lock delay and keep carried planned effects planned.
 - status: proposed
 - source: decisions/1905-a-forced-move-holds-outside-steps.md
 - applies: core
-- evidence: model
+- evidence: test, model
 
 spec[transfer.import-rekey]
 Every carried planned effect MUST be keyed to the importing host's claim at import, so that no imported effect ever starts under an earlier holder's key.
@@ -553,21 +557,35 @@ Every carried planned effect MUST be keyed to the importing host's claim at impo
 
 spec[transfer.late-batch]
 A displaced holder MUST send its late result and intent reports for the mission as one batch whose item set is fixed when it is built, including a record of every step that consumed a result, and the new holder MUST NOT resolve a row from, or step on, any item of that batch until the whole batch has arrived and been applied at once; the consumption record MUST be what stops a dependent step from being planned twice.
-- status: proposed
+- status: retired
 - source: decisions/1905-a-forced-move-holds-outside-steps.md
 - applies: core
 - evidence: test, model
 - critical: yes
+- replaced-by: transfer.forced.dead-letter-pause
+- note: Retired in favour of signed dead-letter tenure receipts and post-carry pause downgrade (decision 1905).
 
 spec[transfer.late-batch.result-update]
 After its batch is complete, a displaced holder MAY give each item it sent without a result that result once, under the same claim and from the same device, and the relay MUST refuse any second update for that item, any update for an item that carried a result, and any update from another device or claim.
-- status: proposed
+- status: retired
 - source: decisions/1905-a-forced-move-holds-outside-steps.md
 - applies: core
 - evidence: test, model
+- replaced-by: transfer.forced.dead-letter-pause
+- note: Retired with `transfer.late-batch` (decision 1905).
 
 spec[transfer.forced-outside-result]
 After a forced move, a step on a result that did not come in a displaced holder's batch MUST wait, if it would start an outside effect or reach a child, until every holder displaced since the fenced carry has parked cleanly or delivered its complete batch, or until the person is asked, one hour after the force or at once when an outstanding holder's device is removed; a step that changes only the mission's own state MAY proceed.
+- status: retired
+- source: decisions/1905-a-forced-move-holds-outside-steps.md
+- applies: core, mac, ios, tui
+- evidence: test, model
+- critical: yes
+- replaced-by: transfer.forced.dead-letter-pause
+- note: Retired 1-hour split quarantine in favour of carry-hash-bound `resume_after_delay` and pause-on-divergence (decision 1905).
+
+spec[transfer.forced.dead-letter-pause]
+A forced move confirmed to resume after the lock delay MUST resume automatically when the lock delay expires if no displaced claim holder reports post-carry steps. If a displaced claim holder uploads a signed dead-letter tenure receipt reporting steps committed after the bound carry hash before resumption fires, Vapor MUST pause the mission for the person's inspection.
 - status: proposed
 - source: decisions/1905-a-forced-move-holds-outside-steps.md
 - applies: core, mac, ios, tui

@@ -10,7 +10,7 @@ Decision 1610 made a move wait until the old mission had received every earlier 
 
 ## Decision
 
-In the move's transaction, every entry about the session that waits in the old mission's mailbox moves to the new mission's mailbox in log order, keeping its key, sequence, and count. The session's stay in the new mission begins at its first event that has not yet been delivered to a mission, so later events go to the new mission. The old mission is told only that the session left. No move is refused because events about the session are outstanding, so a move applies at once. This is the same hand-over a mission's ending makes to the root supervisor.
+In the move's transaction, every entry about the session that waits in the old mission's mailbox (including entries in `state = 'held'` while the old mission was waiting for fuel or at its parallel-session limit, coalesced by key and subject to per-rule age expiry under decision 1807) moves to the new mission's mailbox in log order, keeping its key, sequence, and count. The session's stay in the new mission begins at its first event that has not yet been delivered to a mission, so later events go to the new mission. The old mission is told only that the session left. No move is refused because events about the session are outstanding, so a move applies at once. This is the same hand-over a mission's ending makes to the root supervisor.
 
 ## Alternatives
 

@@ -364,7 +364,7 @@ term[run]
 A historical term: in the earlier mission design, one stretch of a mission's work, from the wake that opened it to the manager's decision that closed it. Missions no longer have runs.
 - status: proposed
 - since: 2026-12-07
-- source: decisions/0300-run-above-session-start.md
+- source: decisions/1500-missions-are-supervised-actors.md
 - never: pass, execution, cycle
 - note: Earlier interfaces and the CLI say "pass" for one session of a mission. A run is wider: it may hold several sessions, and it stays open while one is paused. The CLI keeps `passes` as an alias of `runs`.
 - note: "Pass" is refused as a synonym and not retired, because it is also a common verb.
@@ -375,7 +375,7 @@ term[wake]
 One recorded reason for a mission to act: a trigger fired, a session ended, a session needs you, fuel returned, a usage limit reset, a timer came due, a person answered, or a person asked the mission to act.
 - status: proposed
 - since: 2026-12-07
-- source: decisions/0301-wake-inbox-before-action.md
+- source: decisions/1500-missions-are-supervised-actors.md
 - never: tick, kick
 - note: The owner's text uses the verb: the manager's job is "to get woken up by the trigger". A trigger's action that delivers to a mission is also named `wake`.
 - note: Since 2026-12-09 a wake is one kind of entry in a mission's mailbox (decision 1500).
@@ -384,9 +384,9 @@ term[part]
 A named share of a mission's work that sessions can be started for. A part can have its own prompt text, effort, and fuel budget.
 - status: proposed
 - since: 2026-12-07
-- source: decisions/0303-manager-chooses-daemon-guarantees.md
+- source: decisions/0306-fuel-budgets-measured-first.md
 - never: stage, node
-- note: The owner's text says "assigning fuel to various components of a workflow". "Component" already names a part of the Vapor product in this repository, and the glossary refuses "workflow" for a mission.
+- note: The owner's text says "assigning fuel to various components of a workflow". "Component" already names a part of the Vapor product in this repository, and `term[workflow]` names a reusable procedure a mission can follow.
 - note: A stored piece of session content is a "piece", a different word. A "step" is one action inside a turn.
 
 term[fuel budget]
@@ -409,7 +409,7 @@ term[journal]
 The append-only record of everything that happened in a mission and why: each wake, decision, session start, stop, timer, and fuel movement.
 - status: proposed
 - since: 2026-12-07
-- source: decisions/0305-journal-beside-state.md
+- source: decisions/1502-journal-beside-state.md
 - never: audit log
 - note: Other journals keep a qualifier, as in "command journal". Interfaces call the list of entries the journal view; "timeline" stays the word for the view of one session.
 

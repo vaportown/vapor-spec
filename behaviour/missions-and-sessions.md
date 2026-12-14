@@ -34,10 +34,10 @@ An ephemeral mission's record and membership MUST be kept as long as its last se
 - applies: core
 - evidence: test
 
-spec[mission.ephemeral.no-fuel-stop]
-The built-in ephemeral definition MUST have no fuel budget.
+spec[mission.ephemeral.no-fuel-stop+2]
+The built-in ephemeral definition MUST have no fuel budget, and an ephemeral mission under it with no rules or program of its own MUST be exempt from global and project fuel budgets unless opted into a governed mission definition.
 - status: proposed
-- source: decisions/1600-every-session-in-a-mission.md
+- source: decisions/1608-what-a-mission-gets-by-default.md
 - applies: core
 - evidence: test
 

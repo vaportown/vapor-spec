@@ -216,10 +216,12 @@ A trigger MUST be able to select events by type, by the session, mission, or har
 
 spec[trigger.match.check+2]
 A rule MAY name a function of its definition's program that decides whether it fires; Vapor MUST run it in the program worker, outside the step's transaction, under the program's deadline and limits.
-- status: proposed
+- status: retired
 - source: decisions/1800-triggers-become-rules.md
 - applies: core, plugins
 - evidence: test
+- replaced-by: trigger.match.patterns
+- note: Retired so rule matching stays zero-code pattern evaluation (`trigger.match.patterns`), while program logic runs inside `step(state, entry, context)` (`program.shape.step`) and check loops use `mission.until-check.declared` (decision 1615).
 
 spec[trigger.match.unknown-type]
 When a trigger names an event type that is neither registered nor a former name, Vapor MUST refuse the trigger and say why.
@@ -238,32 +240,39 @@ A trigger MUST NOT match an event marked legacy unless the trigger names that ma
 
 spec[trigger.condition.outcomes]
 Each condition of a trigger MUST answer allow, defer, or deny, and a deferred firing MUST be evaluated again when the condition can change.
-- status: proposed
+- status: retired
 - source: decisions/0203-loose-schedules-in-the-daemon.md
 - applies: core
 - evidence: test
+- replaced-by: mission.mailbox.held-firings
+- note: Retired pre-mailbox condition queue; rule firings enter `mission_mailbox` (`state = 'held'` while gated) and settle in actor steps.
 
 spec[trigger.condition.harness]
 When a trigger requires a harness with usage left and none has any, Vapor MUST defer the firing until a usage limit resets.
-- status: proposed
+- status: retired
 - source: decisions/0203-loose-schedules-in-the-daemon.md
 - applies: core
 - evidence: test
+- replaced-by: mission.session.limit-pause
+- note: Retired pre-mailbox harness deferral; sessions in a mission pause when no harness is ready (`mission.session.limit-pause`).
 
 spec[trigger.condition.fuel]
 While a mission's fuel budget is spent, a wake from that mission's trigger MUST be recorded and held, and the manager MUST be woken with it when the fuel replenishes.
-- status: proposed
+- status: retired
 - source: decisions/0203-loose-schedules-in-the-daemon.md
 - applies: core
 - evidence: test, model
-- note: The manager still makes the decision that `manager.wake.decides-run` gives it, later. The owner states that a paused session continues when fuel replenishes, which is `mission.session.continues`. Holding the wake is a design choice.
+- replaced-by: mission.mailbox.held-firings
+- note: Retired in favour of holding and coalescing rule firings in `mission_mailbox` (`state = 'held'`) with per-rule age expiry (`rule.expire.undelivered`) while `waiting_fuel`.
 
 spec[trigger.condition.hold]
 When a trigger holds a firing for its conditions, Vapor MUST keep the firing pending until the conditions pass or the hold ends, and MUST record which happened.
-- status: proposed
+- status: retired
 - source: decisions/0210-triggers-are-stored-records.md
 - applies: core
 - evidence: test
+- replaced-by: mission.mailbox.held-firings
+- note: Retired pre-mailbox hold queue; `mission.mailbox.held-firings` and `mission.mailbox.no-loss` govern held mailbox entries.
 
 spec[trigger.flow.debounce]
 When a trigger sets a quiet interval, Vapor MUST merge the events that arrive inside it into one firing that reports how many it merged.
@@ -281,10 +290,12 @@ When a trigger exceeds its rate limit, Vapor MUST merge the excess into the next
 
 spec[trigger.flow.stale]
 When an event is older than a trigger's age limit at the time Vapor evaluates it, the trigger MUST NOT fire and Vapor MUST record why.
-- status: proposed
+- status: retired
 - source: decisions/0210-triggers-are-stored-records.md
 - applies: core
 - evidence: test
+- replaced-by: rule.expire.undelivered
+- note: Replaced by per-rule age expiry on undelivered rule firings (`rule.expire.undelivered`, `rule.expire.recorded`).
 
 spec[trigger.loop.self]
 A trigger MUST NOT fire on an event that its own action caused, unless the person allowed it.
@@ -320,10 +331,10 @@ While a session of a mission is running, a firing of that mission's trigger MUST
 - note: The limits' values and how a start waits for a free slot are proposed (`limits.parallel.waits`) (decision 1608).
 - note: `kept mission` and `group mission` are defined in the glossary; `mission.group.from-list` says how a group mission starts.
 
-spec[trigger.overlap.pending-to-manager+2]
-When a session of a mission that has a manager ends, Vapor MUST wake the manager and tell it how many firings arrived while that session ran, and when.
+spec[trigger.overlap.pending-to-manager+3]
+When a session ends in a mission that has an enabled fallback manager and no rule or program of the mission handles the exit, Vapor MUST wake the manager and tell it how many held or coalesced firings arrived while that session ran, and when.
 - status: accepted
-- source: owner 2026-12-09
+- source: owner 2026-12-13
 - applies: core
 - evidence: test, model
 
@@ -489,13 +500,14 @@ An event MUST NOT grant any permission: a trigger's action runs with what the pe
 - evidence: test
 - critical: yes
 
-spec[trigger.external.payload-opt-in]
-Content received from outside the host MUST reach an agent only when the trigger asks for it, and MUST be marked as outside content.
+spec[trigger.external.payload-opt-in+2]
+Content received from outside the host MUST be stored as a size-bounded, time-bounded artifact passed strictly by reference, MUST NOT be interpolated into prompt templates, and MUST reach an agent only marked as outside content when the session reads that reference under its own grant.
 - status: proposed
 - source: decisions/0204-webhooks-loopback-then-relay.md
 - applies: core
 - evidence: test
 - critical: yes
+- note: Webhook and outside event payloads pass only as `payload_ref` (`rule.deliver.event-by-reference`, `vocabulary.no-event-text-in-prompts`).
 
 spec[trigger.webhook.proof]
 A webhook listener MUST refuse a request that carries neither the listener's token nor a valid signature for it.

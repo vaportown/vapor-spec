@@ -13,8 +13,8 @@ Anything in Vapor that needs an answer MUST be recorded as a Decision with named
 - applies: core
 - evidence: test
 
-spec[decision.named-choices]
-A Decision MUST name its asker, what it is about, and its deadline, MUST offer between one and eight named choices, and its deadline default MUST be a choice that can do no harm the person did not already accept.
+spec[decision.named-choices+2]
+A Decision MUST name its asker, what it is about, and its deadline, MUST offer between one and eight named choices, and its deadline default MUST be a choice that can do no harm the person did not already accept. A question Decision MAY also accept a size-bounded free-text or multi-choice answer payload validated whole against control characters at admission.
 - status: proposed
 - source: decisions/1505-one-decision-record.md
 - applies: core

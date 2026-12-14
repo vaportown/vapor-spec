@@ -140,8 +140,8 @@
   "spec.concepts": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Compared the nine glossary entries, mission.ephemeral.from-prompt (proposed), trail.identity.one-per-session, and decision 1310 (reusable apps lowering from vapor-app-v1 or packaged as data-only .vpkg ViewDescription bundles over core shape records) against README.md lines 28-39; all rows match.",
-    "fingerprint": "eb1f60ded0c596f96715fb225712676a5b1d07f6a4321ac36bf1b420a3371d60"
+    "evidence": "Compared the nine glossary entries, mission.ephemeral.from-prompt (proposed), trail.identity.one-per-session, and decision 1310 (reusable apps as ViewDescription bundles and reusable workflows with canonical RFC 8785 definition/1 JSON and offline 1:1 diagram.json structural conformance) against README.md lines 28-39; ran test_workflow_packages.py and test_workflow_rehearsal.py (17 tests OK).",
+    "fingerprint": "9d9e148a272d516c0f264002aad2d9e4bfda04a5d57cac2a0375a8d7c3e835c3"
   },
   "spec.decisions": {
     "assessment": "supported",
