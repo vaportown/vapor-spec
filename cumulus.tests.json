@@ -1,6 +1,167 @@
 {
   "version": 1,
   "cases": {
+    "native.ci": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: bash scripts/check-native-spec.sh",
+      "after": "run: true",
+      "expect": ["cli.native"],
+      "expectBroken": ["cli.native"]
+    },
+    "native.compare": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "cumulus spec \"$@\" > \"$work/native\"",
+      "after": "python3 \"$root/tool/vapor_spec\" \"$@\" > \"$work/native\"",
+      "expect": ["cli.native"],
+      "expectBroken": []
+    },
+    "native.control": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "Compare fixed examples",
+      "after": "Compare local examples",
+      "expect": [],
+      "expectBroken": []
+    },
+    "native.build": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "compare build --check",
+      "after": "compare build",
+      "expect": ["cli.totals"],
+      "expectBroken": ["cli.totals"]
+    },
+    "native.lookup": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "compare show trail.identity.one-per-session",
+      "after": "compare show trail.identity.unknown",
+      "expect": ["cli.show.trail"],
+      "expectBroken": ["cli.show.trail"]
+    },
+    "native.unknown": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "expect_failure 2 show trail.identity.unknown",
+      "after": "expect_failure 0 show trail.identity.unknown",
+      "expect": ["cli.show.trail"],
+      "expectBroken": ["cli.show.trail"]
+    },
+    "native.find": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "compare find plan note",
+      "after": "compare find plan",
+      "expect": ["cli.queries"],
+      "expectBroken": ["cli.queries"]
+    },
+    "native.status": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "compare status --proposed",
+      "after": "compare status",
+      "expect": ["cli.status"],
+      "expectBroken": ["cli.status"]
+    },
+    "native.platform": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "compare platforms --table --platform windows-x64",
+      "after": "compare platforms --table --platform windows-arm",
+      "expect": ["cli.platforms"],
+      "expectBroken": []
+    },
+    "native.rollup": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "compare rollup --spec-root \"$root\" --critical --json .",
+      "after": "compare rollup --spec-root \"$root\" --json .",
+      "expect": ["cli.rollup"],
+      "expectBroken": ["cli.rollup"]
+    },
+    "native.sync": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "cumulus spec sync ../index.json --commit \"$revision\"",
+      "after": "cumulus spec sync ../index.json --commit main",
+      "expect": ["cli.sync"],
+      "expectBroken": ["cli.sync"]
+    },
+    "native.ledger": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "cumulus spec ledger --init",
+      "after": "cumulus spec ledger --tighten",
+      "expect": ["cli.ledger"],
+      "expectBroken": ["cli.ledger"]
+    },
+    "native.uses": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "compare uses account --lines",
+      "after": "compare uses account",
+      "expect": ["cli.uses"],
+      "expectBroken": ["cli.uses"]
+    },
+    "native.verify": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "cumulus spec check --verify-pin \"$root\" > /dev/null",
+      "after": "cumulus spec check > /dev/null",
+      "expect": ["cli.verify.pin"],
+      "expectBroken": ["cli.verify.pin"]
+    },
+    "native.tamper": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "expect_failure 1 check --verify-pin \"$root\"",
+      "after": "expect_failure 0 check --verify-pin \"$root\"",
+      "expect": ["cli.verify.pin"],
+      "expectBroken": []
+    },
+    "native.doc-version": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "Use Cumulus 0.13 or later",
+      "after": "Use Cumulus 0.12 or later",
+      "expect": ["cli.native"]
+    },
+    "native.doc-readme": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "cumulus spec show trail.identity.one-per-session",
+      "after": "cumulus spec show trail.identity.one-per-session --json",
+      "expect": ["cli.show.trail"]
+    },
+    "native.doc-verify": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "A local checksum can match",
+      "after": "A local checksum cannot match",
+      "expect": ["cli.verify.pin"]
+    },
+    "native.agent-verify": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "with the locked commit in the sibling clone",
+      "after": "without the locked commit in the sibling clone",
+      "expect": ["cli.verify.pin"]
+    },
+    "native.agent-lookup": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus spec show trail.identity.one-per-session",
+      "after": "cumulus spec show trail.identity.one-per-session --json",
+      "expect": ["cli.show.trail"]
+    },
+    "native.agent-rollup": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "If `rollup` exits 1",
+      "after": "If `rollup` exits 0",
+      "expect": ["cli.rollup"]
+    },
+    "native.doc-untracked": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "also scans untracked files",
+      "after": "ignores untracked files",
+      "expect": ["cli.ledger", "cli.scan"]
+    },
+    "native.doc-control": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "## Run the pinned Python checker",
+      "after": "## Run the Python checker",
+      "expect": []
+    },
     "build.swap-totals": {
       "path": "tool/vapor_spec/cli.py",
       "before": "len(index[\"terms\"]), len(index[\"statements\"])))\n        return 0",
@@ -735,9 +896,9 @@
     "review.minimum": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "0.10 or later",
-      "after": "0.9 or later",
-      "expect": ["review.scope"]
+      "before": "0.13 or later",
+      "after": "0.12 or later",
+      "expect": ["cli.native", "review.scope"]
     },
     "review.explain": {
       "kind": "document",
@@ -764,8 +925,8 @@
       "path": ".github/workflows/ci.yml",
       "before": "uses: vaportown/cumulus@",
       "after": "uses: vaportown/cumulus@0",
-      "expect": ["review.scope"],
-      "expectBroken": []
+      "expect": ["cli.native", "review.scope"],
+      "expectBroken": ["cli.native"]
     },
     "review.redirect": {
       "kind": "document",
@@ -1044,8 +1205,8 @@
     "doc.build-flag": {
       "kind": "document",
       "path": "README.md",
-      "before": "sh\npython3 tool/vapor_spec build --check",
-      "after": "sh\npython3 tool/vapor_spec build --write",
+      "before": "sh\ncumulus spec build --check",
+      "after": "sh\ncumulus spec build --write",
       "expect": [
         "cli.totals"
       ]

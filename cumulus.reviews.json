@@ -1,21 +1,21 @@
 {
   "ci.pin": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "At 33008c2 the README command printed the full action pin. The local check passed against the sibling clone and rejected the edited index with exit 1. CiCheckTest also ran the pinned tool after a later commit.",
-    "fingerprint": "a05e3509888a8eed896ebf7f8eddfd737b78d681e2b07a31319198758c107240"
+    "date": "2026-12-14",
+    "evidence": "The README printed the full action pin 96dcc8ce55fc678467c1c36bbda4721e118981eb. The local wrapper read tool and index at that commit. It passed the disposable product, rejected a different index with exit 1, and passed after restoring the copy. CiCheckTest passed.",
+    "fingerprint": "1e7ba2b1db447c376bdec254c2ccf7b59f06996c671af89a1dbdd7a5de2e99b7"
   },
   "ci.platforms": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "check-platform-evidence.py --write-lock platforms.lock.json verified 56 unique GitHub API responses against 57 evidence records and wrote SHA-256 fingerprints. In CI mode, --lock platforms.lock.json verified all 57 lock fingerprints offline and rechecked 10 live default-branch source and latest-release endpoints. All 12 test_platforms.py tests passed, covering 502/503/504 backoff retries, lock skip of historical jobs and SDK downloads, and fail-closed lock mismatch detection.",
-    "fingerprint": "96c2899aa055f23d080527e30f3d31ae41307de1cda7b3e7af00a032a33b1670"
+    "evidence": "Inspected the CI lock step and check-platform-evidence.py at 96dcc8c. The 12 platform tests passed, including the wrong job, host, and release, TestFlight upload and group, historical lookup skips, and changed lock. Native platforms --check read 57 records offline. The Python workflow retains the live GitHub checks.",
+    "fingerprint": "455aa457e9b5981129a6b41444ab984f9d7258316b778d17f91b16648738de92"
   },
   "cli.citations": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "In a product pinned at 33008c2, the README +2 reference failed gate 2 at example.md line 1. The unsuffixed reference and the three naming markers passed. Markers tests covered older versions and renamed IDs. The product example test extracted both README references. With only the future reference present the check failed at gate 2. The corrected reference passed. The cases cover the initial filter and its early return.",
-    "fingerprint": "74fa77c13b76437b6d55c28139461f118f6c8f460aa48e1576402af8de862907"
+    "date": "2026-12-14",
+    "evidence": "In a product pinned at 96dcc8c, the README +2 marker failed at example.md line 1 with exit 1 and a suggestion to cite the unversioned ID. That reference passed. The index lists naming.rename.thorough at version 1. Markers and ProductExamples passed.",
+    "fingerprint": "c2ffe4ac829f1b1b65d0c5fc2daa230e0226c5b723fc72fe6db66131226b0b0e"
   },
   "cli.diff": {
     "assessment": "supported",
@@ -25,15 +25,15 @@
   },
   "cli.editorial": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Rewording trail.identity.one-per-session without a version change failed build in a disposable copy. With --editorial, version 1 kept the previous hash in editorial and recorded a new text hash. Renames and SpecDiffBase passed.",
-    "fingerprint": "1f549c683943918c48667f8d360d784e7dba7be3c74f0232349014484981b72e"
+    "date": "2026-12-14",
+    "evidence": "Reworded trail.identity.one-per-session in a copy of 96dcc8c. Cumulus build rejected the changed wording at version 1 without writing. Build with --editorial retained the previous hash 0437847444ab. Both tools accepted the resulting index and specification.",
+    "fingerprint": "b77dec9a2765f0581f6517541048e7dbc33726d1c59233d77979af2efc776da8"
   },
   "cli.evidence": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "ProductExamples ran the two FORMAT.md JSON blocks against the pinned index. Ledger generation matched, one account use was excepted, and removing find-session failed gates 5 and 6. Evidence tests rejected a directory and an escaping link.",
-    "fingerprint": "e658e28afa5f9e4be21b842ba758124749bda3591d865fc6d67fa0c6c2f71609"
+    "date": "2026-12-14",
+    "evidence": "Replayed the FORMAT.md product example with Cumulus 0.13. The generated ledger matched the example and check passed. Removing find-session failed both the evidence and verification checks (5 and 6). The Python example and Evidence tests passed.",
+    "fingerprint": "86c6e1ab3f13cdf891d40b31abfefe3e3bef55e3edd1b1a0d8039651888a1d16"
   },
   "cli.exit": {
     "assessment": "supported",
@@ -49,9 +49,9 @@
   },
   "cli.ledger": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "ProductExamples regenerated the documented ledger and failed gate 6 after loss of evidence. An untracked use left ledger --tighten unchanged. Ledger and LedgerHistory passed their count and verification cases.",
-    "fingerprint": "7378739fcb10f9962817aac1d49cc59eaa1d84f411e9418145db444fcd8f6b17"
+    "date": "2026-12-14",
+    "evidence": "A sample product had three tracked uses of account and a fourth in an untracked file. Cumulus ledger --init recorded three. Check rejected four, a second initialization did not raise the count, and --tighten lowered it to two after the rename. Ledger tests passed.",
+    "fingerprint": "b9e90acce42ff72ed03683b3fa5063cd888e8ab1162c3cb863700546fb3ae23f"
   },
   "cli.names": {
     "assessment": "supported",
@@ -59,23 +59,29 @@
     "evidence": "The README identifier examples yielded five account uses and two task uses. ProductExamples removed one occurrence by path. Word, ignore, and exception tests passed, including a missing reason at gate 7.",
     "fingerprint": "3ddd029b94e7607f286250e4d4015b83ee2f88a03afd6a5fdb4bcac3143df4a5"
   },
+  "cli.native": {
+    "assessment": "supported",
+    "date": "2026-12-14",
+    "evidence": "Setup 5433546 installed Cumulus 0.13.0. Its Apple silicon SHA-256 starts 7bf20b9f54ff and matches the tap formula. The fixed comparisons passed at 96dcc8c. An incorrect lookup stopped the script with exit 1 and a failed native command propagated exit 42. Python 3.9 and 3.14 returned the same rule as Rust.",
+    "fingerprint": "278f028459d56c0d124cc57fcb87fbaa59fa392c7c90eaeebc5dcd5dff1d35ff"
+  },
   "cli.package": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Python 3.9.6 and 3.15.2 built identical 153,333-byte archives from 09617bd with SHA-256 starting 3774e43f5a5b. The directory, module, and archive printed identical terms. The archive also printed them and the README lookup from a separate product directory. Both Launchers tests passed.",
-    "fingerprint": "e924671d5a06e91658fdf4bdc02822fe5627c3b3d8562db2450c27d5336e5a60"
+    "date": "2026-12-14",
+    "evidence": "Two Python builds from 96dcc8c and the default dist output matched byte for byte (SHA-256 48589500c8b2f984e76f025d2ddaae1b3c1f6049bf3619a9299762e94de1ee56). The isolated zipapp in a pinned product returned the same rule as the directory and module launchers. Launchers passed.",
+    "fingerprint": "6477dbedde060eafa235fb7735082f6576fb43d23e5d22ce59513949d462a4cd"
   },
   "cli.platforms": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "platforms --check accepted 39 features, 16 platforms, and 57 evidence records. The README --table --platform windows-x64 and --feature mobile commands returned Windows x86-64 and Mobile app rows, and all evidence tiers and empty-cell labels matched.",
-    "fingerprint": "364b6239206851bca0e315309073e571616d214b054026767fd516a7f22453ff"
+    "evidence": "Cumulus 0.13 and Python agreed on the offline counts and both README filters at 96dcc8c. JSON contained 624 cells across 39 features and 16 platforms, including 16 mobile cells, all seven displayed states, and empty evidence lists for Requested and Unverified.",
+    "fingerprint": "0fab3e7a3637e6d0a39186d878e9ec06f7eb8251875df1a7edd5a6e0a2010abb"
   },
   "cli.queries": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "At 33008c2 show resolved account and fuel.surface.cli. The two fuel rules pointed to vapor-trail-ui.md and trail.md. Both cases of find plan note returned eight matches. Queries passed for the product pin.",
-    "fingerprint": "bce119d0964fe19268ff7780dcdaa7888c7403ae1f6922a9b96c498dcd311e26"
+    "date": "2026-12-14",
+    "evidence": "Rust and Python agreed on terms, show account, the former ID decision.approval.terminal-only, and find PLAN NOTE. The two fuel rules resolved to vapor-trail-ui.md line 226 and trail.md line 130. A changed product copy supplied its own definition path. Queries passed.",
+    "fingerprint": "8b5291d162ef19fdf6507a244f98fea9138dcb8e3f9c2731d145f1ce5a4b6700"
   },
   "cli.report": {
     "assessment": "supported",
@@ -86,44 +92,44 @@
   "cli.rollup": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Ran test_rollup.py (4 tests) and packaged dist/vapor-spec.pyz rollup --help across Python 3.9.6 and 3.15.2. Verified multi-repository aggregation, pin-drift reporting, --critical, --accepted, and --component filters, sorted --json keys, --require-verified exit codes 0 and 1, and exit 2 on duplicate or malformed repositories.",
-    "fingerprint": "acb714968b5e7bb3318d7ce86132fdbc2c443fd44251df4b62b77d96c92f9f11"
+    "evidence": "Compared Cumulus 0.13 and Python in two sample products with --critical, --accepted, --component core, and --require-verified in text and JSON. Results matched for success and missing verification. A missing product returned 2. The sibling checkouts reported the same pin drift and unverified critical statements with exit 1. Rollup tests passed.",
+    "fingerprint": "0f04f03ffdc424033a8459a341168dbf736f9ed1fcc40caa6ff01ad069457514"
   },
   "cli.scan": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "A scratch product included the 2 MiB file and the file with a NUL after 8192 bytes. It skipped an oversized file, an earlier NUL, and a symlink, counted names in paths, and scanned zero files with an empty include list.",
-    "fingerprint": "894ff521c5125a9905f9bbd3c6eb46e9d973fb6da383e85647c5cbaf0b5a0f5b"
+    "date": "2026-12-14",
+    "evidence": "Rust and Python counted the file at 2 MiB and the file with a zero after the first 8 KiB. They skipped the larger file, earlier zero, symlink, and ignored file. An empty include counted nothing. Check counted an untracked use that ledger --init excluded. Scope tests passed.",
+    "fingerprint": "b0b0208462047105a3aa240153f8891a9b5ec7fb055a6ea1e412849e21b39168"
   },
   "cli.show.trail": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "On Python 3.9.6 and 3.15.2, show trail.identity.one-per-session printed all five README lines. The last points to behaviour/trail.md line 9. Its rule is accepted for trail and core at version 1. Both Readme tests passed.",
-    "fingerprint": "c9acbf84865f558e7edd7f52b8e50f7c066416bebe9a560cafe27e1097490430"
+    "date": "2026-12-14",
+    "evidence": "Cumulus 0.13.0 and Python 3.9 and 3.14 printed the same accepted trail.identity.one-per-session statement, owner source, trail and core components, and behaviour/trail.md line 9 from 96dcc8c. The README output test passed. An unknown lookup returned 2.",
+    "fingerprint": "b09c8d6f012d5e67c2f8b44e668e035ae6ddf697589dd0ed54618eb9d0e20605"
   },
   "cli.status": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "At 33008c2 status --json listed 1413 statements, and --proposed listed 1235 terms and statements. A wrong product digest gave exit 2 for status and ledger, while status --proposed returned the same list and check failed.",
-    "fingerprint": "0a7a38be9de4698216223369ac0f576c7069a563e9b209fc9c3681a29b0bf9cd"
+    "date": "2026-12-14",
+    "evidence": "Compared parsed status and status --proposed JSON from both tools in the spec and product. A verify marker alone reported verified for core. After changing the digest, Cumulus status returned 2 while the proposed list matched Python and remained readable.",
+    "fingerprint": "7dfcefc8fab6348f47526aec6f493bffec05e778c7b113e2d2941d31f1feeeff"
   },
   "cli.sync": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "The README sync command copied the index byte for byte and wrote the full commit, UTC date, and matching SHA-256 beginning ef9b8cc1b5ce. A short SHA failed with exit 2. A syntactically valid unknown SHA passed.",
-    "fingerprint": "2634628f348366980ded576d5ba86fa9dc33a1927c7780eebed03ea117c1b881"
+    "date": "2026-12-14",
+    "evidence": "Cumulus 0.13 and the packaged Python tool copied identical bytes from 96dcc8c and wrote matching commit, UTC date, and SHA-256 fields. Sync accepted an unknown full SHA and rejected a short SHA with exit 2. Checking the unknown pin against the clone returned 2.",
+    "fingerprint": "a050941c7da8ff8ac99b22e3565c684b8e0d102d4bde165d74f4bc762727e388"
   },
   "cli.totals": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "At 09617bd the index has 137 terms and 1,427 statements. The build --check command printed both totals and kept the file intact. In a disposable copy the same command returned 1 on a changed index and preserved the edited bytes.",
-    "fingerprint": "be33a9f5eeb17f295d1c4d545a1a8fdf4ed1f6e2b489591304dd57817032a9bd"
+    "date": "2026-12-14",
+    "evidence": "At 96dcc8c, both build --check commands and index.json agreed on 135 terms and 1495 statements. Cumulus returned 1 for a stale index in a copy and preserved its bytes.",
+    "fingerprint": "24dfa30126f4e4e61ba897c849085a15a89bf1a2543ec57a43a8d287dd2edc9e"
   },
   "cli.uses": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "In a product with five account uses in example.md and one in other.md, uses listed example.md first. The README uses account --lines command returned five locations at example.md line 1 and one at other.md line 1.",
-    "fingerprint": "d72a0b1e8874d46a4913ad3531d19691b0cc9082b5df3ba0bec6165742b51b64"
+    "date": "2026-12-14",
+    "evidence": "The glossary records account as a retired name for harness. In the sample checkout both tools reported two uses in a.md before the single uses in b.md and untracked.md. The lines view identified a.md lines 1 and 2 and line 1 in both other files.",
+    "fingerprint": "fce523e13c0a01f4e3498ea1f5c75de12cd345dec9aa35a8ddf6a77fdd43867a"
   },
   "cli.verification": {
     "assessment": "supported",
@@ -131,11 +137,17 @@
     "evidence": "A verify marker without impl made trail and core both report verified for the same rule. ProductExamples saw verified become missing after removing find-session, with gates 5 and 6 on the following check.",
     "fingerprint": "b05d1496603bf51e7a6e1119433bb6f923480db49c7c5fca17ba969458440576"
   },
+  "cli.verify.pin": {
+    "assessment": "supported",
+    "date": "2026-12-14",
+    "evidence": "Cumulus 0.13 verified the sample product at 96dcc8c. Syncing an altered definition path under that same commit produced a matching local digest and passed the default check. The Git comparison rejected it with exit 1. Restoring the committed bytes passed.",
+    "fingerprint": "e9ff9fa8e0e8c2395de6785adbc74915454afd830187eb6035412c738f3121e8"
+  },
   "review.scope": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Ran the lookup example on 0.10.0 and the CI pin. The runtime requirement reopened cli.show.trail in memory and on disk. The source filter omitted that edit and the aged review. Raising the version reopened both the rule and its citation. Each command and minimum version edit identified review.scope. Recording the decision separately preserved the original. Compared all 200 simulated edits with fresh disk scans using the 0.10.1 release.",
-    "fingerprint": "8194926b12fd236b8ab1644c164e5fa3dd632469bcc5fb9e1490e588ea621d65"
+    "date": "2026-12-14",
+    "evidence": "The 0.13.0 setup and 228 saved edits covered the workflow pin, minimum version, and review commands. The README probe selected only cli.show.trail. In a copy of 96dcc8c, a passage edit and an expired review disappeared with --changes-only. A version bump broke both cli.show.trail and cli.citations in both modes. Batch output went to a separate file.",
+    "fingerprint": "67bddd2d3207e0603321932ab38c9f12c26cb5b225b5790af3d703c569cda18d"
   },
   "spec.apps": {
     "assessment": "supported",
