@@ -8,6 +8,8 @@
       "sources": [
         {"path": ".github/workflows/ci.yml", "line": "uses: vaportown/cumulus@e8c89aa43fce460f4b4edba1c39fe33a9004172b # v0.14.0", "url": "https://github.com/vaportown/cumulus/releases/tag/v0.14.0"},
         {"path": ".github/workflows/ci.yml", "line": "run: bash scripts/check-native-spec.sh"},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Compare native spec checks with the Python tool", "end": "- name: Verify the repository"}},
+        {"path": "scripts/check-native-spec.sh", "line": "set -euo pipefail"},
         {"path": "scripts/check-native-spec.sh", "range": {"start": "compare() {", "end": "diff -u \"$work/python\" \"$work/native\""}},
         {"path": "scripts/check-native-spec.sh", "line": "compare check"},
         {"path": "scripts/check-native-spec.sh", "line": "compare check --json"}
@@ -390,7 +392,8 @@
       "statement": "A base comparison rejects a higher ledger limit or changed digest at the same commit and reports scope and statement changes.",
       "sources": [
         {"path": "scripts/check-native-spec.sh", "range": {"start": "git add -- .spec/index.json .spec/lock.json .spec/ledger.json .spec/repo.json", "end": "compare check --diff-base \"$base\" --json"}},
-        {"path": "scripts/check-native-spec.sh", "range": {"start": "expect_failure 1 check --diff-base \"$base\" --json", "end": "diff -u \"$work/python\" \"$work/report\""}},
+        {"path": "scripts/check-native-spec.sh", "line": "expect_failure 1 check --diff-base \"$base\" --json"},
+        {"path": "scripts/check-native-spec.sh", "range": {"start": "grep -Fq \"differs from the index at $revision\" \"$work/report\"", "end": "diff -u \"$work/python\" \"$work/report\""}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "if baseline_ref:", "end": "return index, problems, report"}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "def statement_changes(old: Optional[dict], new: dict, ref: str) -> List[dict]:", "end": "return report"}},
         {"path": "tool/vapor_spec/cli.py", "line": "index, problems, report = spec_problems(root, baseline_ref=args.diff_base)"},
@@ -602,7 +605,9 @@
       "sources": [
         {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Set up Cumulus", "end": "run: cumulus check --require-reviews --summary"}},
         {"path": ".github/workflows/ci.yml", "line": "fetch-depth: 2"},
-        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Find passages that lost their last claim", "end": "run: cumulus coverage --since \"$BASE\" --fail-on-loss"}},
+        {"path": ".github/workflows/ci.yml", "line": "pull_request:"},
+        {"path": ".github/workflows/ci.yml", "line": "run: cumulus coverage --since \"$BASE\" --fail-on-loss"},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Find passages that lost their last claim", "end": "- name: Compare native spec checks with the Python tool"}},
         {"path": "cumulus.tests.json", "pointer": "/cases/doc.lookup-runtime"},
         {"path": "cumulus.tests.json", "pointer": "/cases/show.new-version"}
       ],

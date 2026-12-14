@@ -8,6 +8,20 @@
       "expect": ["cli.native"],
       "expectBroken": ["cli.native"]
     },
+    "native.optional": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: bash scripts/check-native-spec.sh",
+      "after": "run: bash scripts/check-native-spec.sh\n        continue-on-error: true",
+      "expect": ["cli.native"],
+      "expectBroken": []
+    },
+    "native.errexit": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "set -euo pipefail",
+      "after": "set -uo pipefail",
+      "expect": ["cli.native"],
+      "expectBroken": ["cli.native"]
+    },
     "native.compare": {
       "path": "scripts/check-native-spec.sh",
       "before": "cumulus spec \"$@\" > \"$work/native\"",
@@ -580,6 +594,27 @@
       "expect": ["cli.diff"],
       "expectBroken": ["cli.diff"]
     },
+    "diff.skip-compare": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "grep -Fq \"differs from the index at $revision\" \"$work/report\"",
+      "after": "grep -Fq \"differs from the index at $revision\" \"$work/report\"\nexit 0",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
+    "diff.ignore-status": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "test \"$status\" = 1",
+      "after": "test \"$status\" = 1 || true",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
+    "diff.ignore-report": {
+      "path": "scripts/check-native-spec.sh",
+      "before": "diff -u \"$work/python\" \"$work/report\"",
+      "after": "diff -u \"$work/python\" \"$work/report\" || true",
+      "expect": ["cli.diff"],
+      "expectBroken": ["cli.diff"]
+    },
     "diff.reference-exit": {
       "path": "scripts/check-native-spec.sh",
       "before": "test \"$status\" = 1",
@@ -1088,6 +1123,34 @@
       "after": "run: cumulus check --summary",
       "expect": ["review.scope"],
       "expectBroken": ["review.scope"]
+    },
+    "review.coverage-trigger": {
+      "path": ".github/workflows/ci.yml",
+      "before": "  pull_request:",
+      "after": "  merge_group:",
+      "expect": ["review.scope"],
+      "expectBroken": ["review.scope"]
+    },
+    "review.coverage-optional": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: cumulus coverage --since \"$BASE\" --fail-on-loss",
+      "after": "run: cumulus coverage --since \"$BASE\" --fail-on-loss\n        continue-on-error: true",
+      "expect": ["review.scope"],
+      "expectBroken": []
+    },
+    "review.coverage-ignore-exit": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: cumulus coverage --since \"$BASE\" --fail-on-loss",
+      "after": "run: cumulus coverage --since \"$BASE\" --fail-on-loss || true",
+      "expect": ["review.scope"],
+      "expectBroken": ["review.scope"]
+    },
+    "review.coverage-push-control": {
+      "path": ".github/workflows/ci.yml",
+      "before": "branches: [main]",
+      "after": "branches: [main, maintenance]",
+      "expect": [],
+      "expectBroken": []
     },
     "review.coverage-depth": {
       "path": ".github/workflows/ci.yml",
