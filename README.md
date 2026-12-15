@@ -1,8 +1,10 @@
 # vapor-spec
 
+**Trace a requirement to its test**
+
 vapor-spec links [Vapor](https://vapor.town) requirements to the code and tests that cite them. Cumulus checks those citations and finds names the glossary has retired.
 
-[Glossary](glossary.md) · [Behaviour specs](behaviour/) · [Decision records](decisions/) · [Platform coverage](#platform-coverage) · [Product model](FIELD.md) · [Docs](https://vapor.town/docs)
+[Look up a rule](#look-up-a-term-or-a-statement) · [Ask your agent](#ask-your-agent) · [Glossary](glossary.md) · [Behaviour specs](behaviour/) · [Decision records](decisions/) · [Platform coverage](#platform-coverage) · [Product model](FIELD.md) · [Docs](https://vapor.town/docs)
 
 ## Look up a term or a statement
 
@@ -29,6 +31,28 @@ defined at behaviour/trail.md:9
 ```
 
 The final line points to the definition. [Pin the spec in a product repository](#pin-and-check-a-product-repository) to catch a misspelled ID or a citation to a different version.
+
+### Ask your agent
+
+Follow the rule for a session title from a Vapor checkout to its test. Paste this into a coding agent.
+
+<!-- watch[cli.native,cli.citations] -->
+```text
+Trace one Vapor requirement with https://github.com/vaportown/vapor-spec.
+Reuse Cumulus or follow https://github.com/vaportown/cumulus to install it.
+Work in a Vapor CLI checkout with a .spec pin. If needed, clone
+https://github.com/vaportown/vapor into a temporary directory.
+Leave the original project untouched. Run this at the checkout root.
+cumulus spec show session.title.generated
+Find the implementation and test that cite the returned version.
+Show me the requirement, revision, file paths, and line numbers.
+Explain what the test can verify and what needs human judgment.
+Say whether you ran the test. Do not edit pins, commit, or publish.
+```
+
+A text search finds references. A version check catches a reference to an older rule. A passing test can tell you whether the code rejects a long title. Read the summary to judge whether it captures the chapter.
+
+[Walk through the title example](https://vapor.town/vapor-spec) or [check the citation format](FORMAT.md).
 
 ## How the parts fit
 

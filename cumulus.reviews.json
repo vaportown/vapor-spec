@@ -13,9 +13,9 @@
   },
   "cli.citations": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "In a product pinned at 96dcc8c, the README +2 marker failed at example.md line 1 with exit 1 and a suggestion to cite the unversioned ID. That reference passed. The index lists naming.rename.thorough at version 1. Markers and ProductExamples passed.",
-    "fingerprint": "c2ffe4ac829f1b1b65d0c5fc2daa230e0226c5b723fc72fe6db66131226b0b0e"
+    "date": "2026-12-15",
+    "evidence": "vapor-spec 7122a2a, Cumulus 0.15.0, Vapor 0.7.37. The marker tests passed. A version 2 trail reference against a version 1 pin failed on citation.md line 1 with exit 1. Restoring the version 1 reference passed. Followed session.title.generated version 2 to the implementation and test in digest.rs and ran the test. It rejects a 13-word title. A reviewer judges whether a summary captures the latest chapter.",
+    "fingerprint": "abbf257639ae43a06ce38c067ca61c55302ec38ff5fb87a3b010da8996a8c56b"
   },
   "cli.diff": {
     "assessment": "supported",
@@ -61,9 +61,9 @@
   },
   "cli.native": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "Setup 43c55711 and the tap agreed on Cumulus 0.15.0 at 615b4107 and Apple silicon digest 7fb39264798d. All 11 command names and flag sets matched help. Each produced JSON in a spec or product checkout at 5246625. The trail lookup and scripts/check-native-spec.sh passed with Python 3.9.6 and 3.14.6. A different lookup exited 1 and a failed build propagated 42.",
-    "fingerprint": "943f2178a72aff52ca33c8712e3783481777a94ab9754fca49de234e590d9af0"
+    "date": "2026-12-15",
+    "evidence": "vapor-spec 7122a2a and Cumulus 0.15.0, action 43c55711. Verified the release asset and its SHA-256. Python 3.9 and 3.14 matched the documented trail lookup. The native comparison passed with 0.18.0. An exit error and differing output each stopped the script. Exercised the FORMAT commands with JSON on the spec and a temporary product. Both CLIs also returned version 2 for session.title.generated from the Vapor 0.7.37 pin.",
+    "fingerprint": "47e4ad8cbbcc5e36fd395e30b516ce96bfc0863f0f92d5e67af14d24737762ac"
   },
   "cli.package": {
     "assessment": "supported",

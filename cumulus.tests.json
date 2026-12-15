@@ -337,6 +337,20 @@
       "after": "cumulus spec show trail.identity.one-per-session --json",
       "expect": ["cli.show.trail"]
     },
+    "native.agent-title": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "cumulus spec show session.title.generated",
+      "after": "cumulus spec show session.title.generated --json",
+      "expect": ["cli.citations", "cli.native"]
+    },
+    "native.agent-control": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "Paste this into a coding agent.",
+      "after": "Give this request to your coding agent.",
+      "expect": []
+    },
     "native.doc-trust-step": {
       "kind": "document",
       "path": "README.md",
