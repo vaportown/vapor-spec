@@ -73,18 +73,25 @@ On a Mac, onboarding MUST end by showing the menu bar item and teaching the shor
 - evidence: test, journey
 
 spec[onboarding.shortcut.default+2]
-The default shortcut that opens Vapor on a desktop MUST leave Paste Special and Paste without formatting available in other apps.
+By default, Vapor on a desktop MUST leave Paste Special and Paste without formatting available in other apps.
 - status: accepted
 - source: owner 2026-12-15
 - applies: mac, windows, linux
 - evidence: test
 
 spec[onboarding.shortcut.launcher]
-With no saved preference, Vapor SHOULD request Option-Shift-Space on macOS and Alt-Shift-Space on Windows and Linux where the desktop supports global shortcuts.
+A desktop app MUST register a global shortcut only when the person has chosen one on that device. Updates MUST preserve a saved shortcut or the choice to turn it off.
 - status: proposed
 - source: decisions/0509-global-shortcut-setting.md
 - applies: mac, windows, linux
 - evidence: test
+
+spec[onboarding.shortcut.suggestion]
+On macOS, onboarding and Settings SHOULD offer Option-Space, a shortcut recorder, and the choice to use the menu bar alone.
+- status: proposed
+- source: decisions/0509-global-shortcut-setting.md
+- applies: mac
+- evidence: test, journey
 
 spec[onboarding.shortcut.setting]
 Settings MUST let a person change the shortcut that opens Vapor.
@@ -93,8 +100,8 @@ Settings MUST let a person change the shortcut that opens Vapor.
 - applies: mac, windows, linux
 - evidence: test, journey
 
-spec[onboarding.shortcut.failure+2]
-Desktop surfaces that offer a menu bar or system-tray item MUST store the global shortcut per device from vapor-ui's platform default, and if the shortcut cannot be registered or the desktop environment restricts global shortcuts, the app MUST report why and offer the shortcut control or tray click without blocking onboarding.
+spec[onboarding.shortcut.failure+3]
+If the desktop refuses a shortcut or restricts global shortcuts, Vapor MUST explain the failure and offer another shortcut or the menu bar or tray. Onboarding MUST be able to finish.
 - status: proposed
 - source: decisions/0509-global-shortcut-setting.md
 - applies: mac, windows, linux
