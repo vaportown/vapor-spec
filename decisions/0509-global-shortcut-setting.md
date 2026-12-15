@@ -1,4 +1,4 @@
-# 0509. The global shortcut is a per-device desktop setting with visible fallback
+# 0509. Choose a shortcut for each desktop
 
 ## Status
 
@@ -6,18 +6,22 @@ proposed
 
 ## Context
 
-`Command-Shift-V` opens Vapor from the macOS menu bar, while Windows and Linux desktop surfaces use a system-tray or status-notifier item with platform modifier conventions (`Ctrl-Shift-V`), and some Linux Wayland sessions restrict global shortcuts behind the XDG GlobalShortcuts portal. When registration fails silently, the person cannot tell why the shortcut did nothing. Mobile surfaces (iOS and Android) have no system-wide tray shortcut.
+A global shortcut can take a paste command away from the app where someone is typing. [Google Docs](https://support.google.com/docs/answer/179738) uses Command-Shift-V on Mac and Control-Shift-V on Windows and Linux to paste without formatting.
 
 ## Decision
 
-Each desktop app (macOS, Windows, and Linux) stores its global shortcut binding in device-local preferences: a key code, modifiers, and display string, or an explicit `"none"`. The default per platform lives in `vapor-ui`'s key map (`Command-Shift-V` on macOS, `Ctrl-Shift-V` on Windows and Linux), and the app registers from the stored binding and rebinds without a restart. Settings shows a shortcut recorder with `"Restore default"` and `"None"`. When registration fails or the desktop environment forbids global shortcuts without portal consent, Settings and onboarding report why and offer the shortcut control or system-tray click without blocking onboarding.
+Use the [desktop launcher shortcut](../behaviour/onboarding.md#menu-bar-system-tray-and-shortcut) from the platform key map in `vapor-ui` when the device has no saved preference. Adding Shift to a familiar Space shortcut leaves other launchers’ defaults available. On Linux, the [GlobalShortcuts portal](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.GlobalShortcuts.html) can assign a different shortcut.
+
+Store a chosen key code, modifiers, and display string or an explicit off setting on that device. Preserve the choice across updates. Ask before taking a paste shortcut. Restore default clears the override after registration succeeds.
+
+Apply a change without restarting. If registration fails, keep the last working shortcut and show the failure in Settings. When no shortcut works, show how to open Vapor from the menu bar or system tray and change the shortcut in Settings. Onboarding can finish either way.
 
 ## Alternatives
 
-- Store the binding in the daemon's synced configuration. Modifier keys and desktop-environment support are device-specific.
-- Fail silently when a conflict or Wayland compositor refuses registration. Leaves the shortcut broken with no explanation.
+- [Alfred](https://www.alfredapp.com/help/getting-started/first-5-minutes/) and [Raycast](https://manual.raycast.com/settings) both use Option-Space on Mac. Sharing those keys could open the wrong app.
+- [Spotlight](https://support.apple.com/en-us/102650) uses Command-Space. [Windows](https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows) uses Alt-Space for the active window menu, and [KRunner](https://docs.kde.org/stable_kf6/en/plasma-desktop/plasma-desktop/krunner.html) uses it on KDE Plasma.
+- Syncing one binding across devices could replace a shortcut that works with one the desktop reserves.
 
 ## Consequences
 
-- A shared shortcut-recorder contract across macOS, Windows, and Linux desktop surfaces, skipped cleanly on iOS, Android, and TUI.
-- Platform defaults live in `vapor-ui` key maps so onboarding copy and docs read one source.
+Onboarding and shortcut hints follow the working binding. Another app can use the same keys even when registration succeeds, so Settings lets people change or turn off the shortcut. This decision leaves mobile apps and the terminal out of global shortcut registration.

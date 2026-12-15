@@ -72,11 +72,18 @@ On a Mac, onboarding MUST end by showing the menu bar item and teaching the shor
 - applies: mac
 - evidence: test, journey
 
-spec[onboarding.shortcut.default]
-The default shortcut that opens Vapor from the menu bar MUST be Command-Shift-V.
+spec[onboarding.shortcut.default+2]
+The default shortcut that opens Vapor on a desktop MUST leave Paste Special and Paste without formatting available in other apps.
 - status: accepted
-- source: owner 2026-12-07
-- applies: mac
+- source: owner 2026-12-15
+- applies: mac, windows, linux
+- evidence: test
+
+spec[onboarding.shortcut.launcher]
+With no saved preference, Vapor SHOULD request Option-Shift-Space on macOS and Alt-Shift-Space on Windows and Linux where the desktop supports global shortcuts.
+- status: proposed
+- source: decisions/0509-global-shortcut-setting.md
+- applies: mac, windows, linux
 - evidence: test
 
 spec[onboarding.shortcut.setting]

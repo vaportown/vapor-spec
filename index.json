@@ -16003,7 +16003,9 @@
     },
     "onboarding.shortcut.default": {
       "applies": [
-        "mac"
+        "mac",
+        "windows",
+        "linux"
       ],
       "critical": false,
       "editorial": [],
@@ -16011,14 +16013,14 @@
         "test"
       ],
       "file": "behaviour/onboarding.md",
-      "hash": "sha256:3f3fd7c5d825f1e40b6356a1eabb607e784eae672e9c83c18b1665236db2e473",
+      "hash": "sha256:2718e7e0987eaf0e814c6968e46d7db3f6a723a9b370d60acb63dfbec6338929",
       "line": 75,
       "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-07",
+      "source": "owner 2026-12-15",
       "status": "accepted",
-      "text": "The default shortcut that opens Vapor from the menu bar MUST be Command-Shift-V.",
-      "version": 1,
+      "text": "The default shortcut that opens Vapor on a desktop MUST leave Paste Special and Paste without formatting available in other apps.",
+      "version": 2,
       "was": []
     },
     "onboarding.shortcut.failure": {
@@ -16034,13 +16036,35 @@
       ],
       "file": "behaviour/onboarding.md",
       "hash": "sha256:ec155455d9081f568478a617df83ba122cd66e4cd702f9f13d8397612ea3b0ed",
-      "line": 89,
+      "line": 96,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0509-global-shortcut-setting.md",
       "status": "proposed",
       "text": "Desktop surfaces that offer a menu bar or system-tray item MUST store the global shortcut per device from vapor-ui's platform default, and if the shortcut cannot be registered or the desktop environment restricts global shortcuts, the app MUST report why and offer the shortcut control or tray click without blocking onboarding.",
       "version": 2,
+      "was": []
+    },
+    "onboarding.shortcut.launcher": {
+      "applies": [
+        "mac",
+        "windows",
+        "linux"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/onboarding.md",
+      "hash": "sha256:de3fb9a511d58df153fef712ea4a001b9c4fc4991124685f9073d8fe802e0756",
+      "line": 82,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/0509-global-shortcut-setting.md",
+      "status": "proposed",
+      "text": "With no saved preference, Vapor SHOULD request Option-Shift-Space on macOS and Alt-Shift-Space on Windows and Linux where the desktop supports global shortcuts.",
+      "version": 1,
       "was": []
     },
     "onboarding.shortcut.setting": {
@@ -16057,7 +16081,7 @@
       ],
       "file": "behaviour/onboarding.md",
       "hash": "sha256:429a597345446a8ef9ddcee32d2aa03ed0ae4f708fb6860f8942faec1b9f1505",
-      "line": 82,
+      "line": 89,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
