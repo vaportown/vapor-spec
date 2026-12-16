@@ -1,6 +1,6 @@
 # Vapor launch milestone
 
-**Launch is blocked on automatic session summaries.** A person following several agents needs to see what each is doing, read what changed, and reply without reopening a terminal. The [host implementation reviewed on December 16, 2026](https://github.com/vaportown/vapor/blob/cd66d87cc1dd2e9ec9651c45a10268cefe021e34/crates/vapord/src/summary_policy.rs#L4) stops before unattended model dispatch.
+**Launch still needs live evidence for automatic summaries.** A person following several agents needs to see what each is doing, read what changed, and reply without reopening a terminal. The [host can summarize new conversations after local opt-in](https://github.com/vaportown/vapor/blob/eafc0dfdf3a5c10fbc7beda108e5100dbf1a9ed5/docs/prompt-history.md#automatically-summarize-new-conversations). Check delivery, accuracy and latency on each shipping client before declaring the milestone complete.
 
 ## What the MVP includes
 
@@ -71,16 +71,17 @@ Pin, rename, reorder, resize, collapse, and remove tabs on both a session and a 
 | Files | Follow a chip to a host document, browse its permitted directory, and preview media on iOS | Switch hosts, then revoke access mid-preview. Stop serving stale bytes and keep the source intact |
 | Custom app | Ask for a listening log, inspect it, pin it, and reopen it with the chosen records | Decline a proposed change or remove access. The tab cannot expose inaccessible records |
 
-## Where to start in the code
+## What has been checked
 
-These source observations cover the revisions linked below. Use them to choose the first tests. Refresh the evidence when the implementation changes.
+These are source revisions and synthetic checks from December 16, 2026. Use the linked revisions to reproduce them. A release check also needs the installed client, host and helper versions.
 
-| Starting point | Gap to close |
+| Evidence | What to verify next |
 | --- | --- |
-| [Host summary policy](https://github.com/vaportown/vapor/blob/cd66d87cc1dd2e9ec9651c45a10268cefe021e34/docs/prompt-history.md#observe-future-turns) | Observation records intent. Prove a permitted automatic call, publication, and client refresh before relying on the reader |
-| [Trail input](https://github.com/vaportown/vapor-trail/blob/55339d6f57c5027e90c118d2ff12ad7e67a909df/src/chapters/input.rs#L17-L35) | The text input has a 32 KiB limit. Preserve media and summarize long results within the helper budget |
-| [Mac detail](https://github.com/vaportown/vapor-mac/blob/6ae7749f6dd9590917d02935d7e99e3be6cda1d4/Sources/VaporApp/MainWindow/SessionDetailView.swift#L55-L80) and [mission reader](https://github.com/vaportown/vapor-mac/blob/6ae7749f6dd9590917d02935d7e99e3be6cda1d4/Sources/VaporUI/VaporMissionWorkspace.swift#L417-L455) | Session input precedes local chapters. Mission detail prints the last result and brief in full |
-| [Terminal workspace](https://github.com/vaportown/vapor/blob/cd66d87cc1dd2e9ec9651c45a10268cefe021e34/crates/vapor-tui/src/workspace.rs#L1075-L1099) and [chapter screen](https://github.com/vaportown/vapor/blob/cd66d87cc1dd2e9ec9651c45a10268cefe021e34/crates/vapor-tui/src/ui.rs#L128-L170) | The wide layout draws a list. Opening chapters leaves the workspace and suppresses its Kitty overlay |
-| [Panel layout](https://github.com/vaportown/vapor-mac/blob/6ae7749f6dd9590917d02935d7e99e3be6cda1d4/Sources/VaporMacCore/FieldForum.swift#L89-L101) | Side and sheet layouts still need to move above the title |
+| The [host checks](https://github.com/vaportown/vapor/blob/eafc0dfdf3a5c10fbc7beda108e5100dbf1a9ed5/scripts/test-mission-lifecycle.py) exercise consent, a second chapter, duplicate delivery and an answer arriving after withdrawal. | Compare real model replies with the original turns. Look for invented requests, missed repairs and incorrect chapter breaks. Measure when the first status and summary appear on every client. |
+| [Trail 0.6.10](https://github.com/vaportown/vapor-trail/blob/4ecd36112f5e2aa63b45008e9ea2d11c537275c9/src/chapters/input.rs) separates attachment references from up to 64 KiB of text. | Exercise longer replies, missing files, several media types in one turn and permission changes while a preview is open. |
+| [Mac session detail](https://github.com/vaportown/vapor-mac/blob/6ea47ce187471675e3f1de26790dc6d4644c7b0f/Sources/VaporApp/MainWindow/SessionDetailView.swift) and the [mission reader](https://github.com/vaportown/vapor-mac/blob/6ea47ce187471675e3f1de26790dc6d4644c7b0f/Sources/VaporUI/VaporMissionWorkspace.swift) have conversation controls and compact results. | Switch between a mission and a child with two unsent drafts. Repeat in the menu bar and on a paired phone. |
+| [Terminal journeys](https://github.com/vaportown/vapor/blob/eafc0dfdf3a5c10fbc7beda108e5100dbf1a9ed5/crates/vapor-tui/tests/session_journey.rs) exercise grid resizing, original replies and tab recovery. | Check native input, scrolling and actual media rendering on each terminal platform with and without image support. |
+| [Browser](https://github.com/vaportown/vapor-browser/blob/86223de800c6daff1e1472bf7cc318bcf45bb435/Sources/VaporBrowserCore/SessionArticle.swift) can extract an open article for an explicit save. | Check the resulting reader with a compatible host. A saved address alone has no article text. Test an unreadable page and a PDF with an empty page. Interactive Browser still needs a live connection on Mac and iOS. |
+| [Music](https://github.com/vaportown/vapor-music/blob/7fbface28b140bfc6c07e0a9362a7f944feefc24/test/session-takes.test.mjs) checks the selected score, audio, credits and repeat saves. | Reopen that take in the standalone app, play it on a phone and deliberately share only the selected score on the web. |
 
 Extend existing product replays such as `read-session-chapters`, `missions`, `find-session`, and `read-forum`. Keep synthetic cases repeatable in CI. Collect separate authorized live evidence for provider, device, and transport behavior.
