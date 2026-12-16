@@ -50,6 +50,7 @@ Forum's interface MUST be made of view descriptions and Field views that a perso
 - source: owner 2026-12-07
 - applies: forum, ui, mac, ios, tui
 - evidence: test, journey
+- note: Milestone MVP
 
 ## Records
 

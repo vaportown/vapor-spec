@@ -1,0 +1,28 @@
+{
+  "layout": "sketch",
+  "id": "where-is-my-summary",
+  "ariaLabel": "A session shows public activity while work continues. Once the reply arrives, one permitted call summarizes the turn and chapter. If the summary is late, open the original reply. The sketch has its own preview.",
+  "width": 1260,
+  "height": 604,
+  "items": [
+    { "kind": "pill", "x": 24, "y": 249, "width": 211, "height": 96, "text": "One turn", "size": 37 },
+    { "kind": "arrow", "points": [[165, 235], [185, 123], [240, 78], [334, 78]] },
+    { "kind": "box", "x": 348, "y": 30, "width": 284, "height": 96, "text": "Live activity", "size": 37 },
+    { "kind": "arrow", "points": [[649, 78], [856, 78]] },
+    { "kind": "label", "x": 754, "y": 43, "text": "While working", "size": 27 },
+    { "kind": "pill", "x": 872, "y": 30, "width": 361, "height": 96, "text": "Tracing the turn", "size": 32, "color": "blue" },
+    { "kind": "arrow", "points": [[252, 297], [334, 297]] },
+    { "kind": "box", "x": 348, "y": 249, "width": 284, "height": 96, "text": "Final reply", "size": 37 },
+    { "kind": "arrow", "points": [[649, 278], [739, 278], [741, 235], [856, 235]] },
+    { "kind": "label", "x": 748, "y": 211, "text": "If permitted", "size": 27 },
+    { "kind": "box", "x": 872, "y": 179, "width": 361, "height": 112, "text": "Chapter and turn\nsummaries", "size": 35, "color": "blue" },
+    { "kind": "arrow", "points": [[649, 316], [738, 316], [750, 378], [856, 378]] },
+    { "kind": "label", "x": 747, "y": 400, "text": "If delayed", "size": 27 },
+    { "kind": "pill", "x": 872, "y": 330, "width": 361, "height": 96, "text": "Open original", "size": 36, "color": "purple" },
+    { "kind": "arrow", "points": [[165, 359], [185, 463], [230, 519], [302, 519]] },
+    { "kind": "box", "x": 348, "y": 471, "width": 284, "height": 96, "text": "Attachments", "size": 35, "copies": 2 },
+    { "kind": "arrow", "points": [[649, 519], [856, 519]] },
+    { "kind": "label", "x": 752, "y": 484, "text": "Separately", "size": 27 },
+    { "kind": "pill", "x": 872, "y": 471, "width": 361, "height": 96, "text": "Open the sketch", "size": 35, "color": "blue" }
+  ]
+}

@@ -20,6 +20,7 @@ vapor-trail-ui MUST render every embedded syntax, attachment type, and link type
 - applies: trail-ui, trail, ui
 - evidence: test
 - note: Owner: "support all the various embedded syntax and attachment and link types like any special things that can occur or be found from responses from codex/claude/antigravity".
+- note: Milestone MVP
 
 ## One core on every surface
 

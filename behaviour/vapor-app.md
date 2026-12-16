@@ -1,6 +1,6 @@
 # The Vapor app
 
-The Vapor app's main window shows sessions and missions as a grid of cells. Clicking a cell opens a session or mission panel on the right, and a Field panel can open beside it. The menu bar lists sessions with their summaries and lets the person answer what needs them without leaving it. This file covers the grid, the session panel, the Field panel and how an agent arranges it, project chips, the menu bar, editing a mission by chat, and accessibility.
+The main window shows sessions and missions in a grid. Open a cell to read and reply on the right. A shared panel above the title holds tabs for the selected conversation. The menu bar shows summaries and lets you answer requests in place. See the [launch milestone](../MVP.md) for compact layouts and recovery cases.
 
 ## The grid
 
@@ -10,6 +10,7 @@ The Vapor app's main window MUST show sessions as a grid of cells.
 - source: owner 2026-12-08
 - applies: mac, ios
 - evidence: test, journey
+- note: Milestone MVP
 
 spec[session.grid.cell-content+2]
 A session cell MUST show its automatic title, project, state, model, fuel, and newest turn summary when available. Live activity MUST have a separate line while the session works.
@@ -132,6 +133,7 @@ Missions MUST appear in a section above the sessions in the grid, and clicking o
 - source: owner 2026-12-08
 - applies: mac, ios
 - evidence: test, journey
+- note: Milestone MVP
 
 ## The session panel
 
@@ -141,6 +143,7 @@ Clicking a session cell MUST open the session's timeline in a panel on the right
 - source: owner 2026-12-08
 - applies: mac, ios
 - evidence: journey
+- note: Milestone MVP
 
 spec[session.panel.terminal-button]
 The session panel's header MUST hold a button beside the title that opens the session in Rex, with the tooltip "Open in Rex".
@@ -205,28 +208,33 @@ A data update that animates a number or a bar MUST NOT cause a layout pass of th
 - applies: mac, ios
 - evidence: budget
 
-## The Field panel
+## The shared panel
+
+The Field panel is the internal name for the shared panel. [Panel layout](launch.md#the-shared-panel) replaces the following three retired placements.
 
 spec[field.panel.beside-session]
 The app MUST be able to show a Field panel to the right of the session or mission panel.
-- status: accepted
+- status: retired
 - source: owner 2026-12-08
 - applies: mac, ios
 - evidence: journey
+- replaced-by: field.panel.above-title
 
 spec[field.panel.three-columns]
 When the window is wide enough and the Field panel is open, the grid, the session or mission, and the Field panel MUST open as three columns of equal width.
-- status: accepted
+- status: retired
 - source: owner 2026-12-08
 - applies: mac
 - evidence: test
+- replaced-by: field.panel.above-title
 
 spec[field.panel.bottom-when-narrow]
 When the window is too narrow for three columns, or on a phone, the Field panel MUST show as a bottom panel.
-- status: accepted
+- status: retired
 - source: owner 2026-12-08
 - applies: mac, ios
 - evidence: test
+- replaced-by: field.panel.above-title
 
 spec[ui.panel.resizable]
 Every panel of the main window MUST be resizable, and the sizes MUST be remembered for each session view.
@@ -234,6 +242,7 @@ Every panel of the main window MUST be resizable, and the sizes MUST be remember
 - source: owner 2026-12-08
 - applies: mac
 - evidence: test
+- note: Milestone MVP
 
 spec[field.tab.several]
 The Field panel MUST hold several tabs.
@@ -241,27 +250,31 @@ The Field panel MUST hold several tabs.
 - source: owner 2026-12-08
 - applies: mac, ios, tui
 - evidence: test
+- note: Milestone MVP
 
-spec[field.tab.forum-pinned]
-A session's Field panel MUST have a pinned Forum tab filtered to the session's projects.
+spec[field.tab.forum-pinned+2]
+A session’s default Forum pin MUST open its projects in Forum. A person or authorized agent MUST be able to remove the pin and leave the panel empty.
 - status: accepted
-- source: owner 2026-12-08
+- source: owner 2026-12-16
 - applies: mac, ios, tui, forum
 - evidence: test, journey
+- note: Milestone MVP
 
-spec[field.agent.tabs]
-A session's agent MUST be able to open, focus, and close tabs in its own session's Field panel.
+spec[field.agent.tabs+2]
+Within its authorized session or mission, an agent MUST be able to open, focus, pin, rename, reorder, unpin, and close tabs in that panel.
 - status: accepted
-- source: owner 2026-12-08
-- applies: core
+- source: owner 2026-12-16
+- applies: core, mac, ios, tui
 - evidence: test
+- note: Milestone MVP
 
-spec[field.agent.visibility]
-A session's agent MUST be able to choose whether its Field panel is open when the person views the session.
+spec[field.agent.visibility+2]
+An agent MAY request that its panel open or close. While any pinned tab remains, the panel MUST stay visible when the person views that session or mission, even when collapsed.
 - status: accepted
-- source: owner 2026-12-08
-- applies: core, mac
+- source: owner 2026-12-16
+- applies: core, mac, ios, tui
 - evidence: test
+- note: Milestone MVP
 
 spec[field.agent.own-session-only]
 Under a session token, Vapor MUST refuse a Field panel command for any session other than the token's own.
@@ -271,12 +284,13 @@ Under a session token, Vapor MUST refuse a Field panel command for any session o
 - evidence: test
 - critical: yes
 
-spec[field.agent.instructed]
-Vapor MUST tell a session's agent how to operate the Field panel and to show summaries of its work there.
+spec[field.agent.instructed+2]
+Vapor MUST teach agents how to arrange tabs for a session or mission and how to present work there with Forum pages, diagrams, and links.
 - status: accepted
-- source: owner 2026-12-08
+- source: owner 2026-12-16
 - applies: core
 - evidence: test
+- note: Milestone MVP
 
 spec[field.person.wins]
 When the person and the session's agent disagree about the Field panel's visibility or tabs, the person's choice MUST apply.
@@ -381,6 +395,7 @@ Each menu bar row MUST show the summary of the session's newest response and, wh
 - source: owner 2026-12-08
 - applies: mac
 - evidence: test, journey
+- note: Milestone MVP
 
 spec[session.menu-bar.last-turn]
 When a session's turn has ended, its menu bar row MUST show the summary of that turn and a way to answer what needs the person without leaving the menu bar.
@@ -388,6 +403,7 @@ When a session's turn has ended, its menu bar row MUST show the summary of that 
 - source: owner 2026-12-08
 - applies: mac
 - evidence: test, journey
+- note: Milestone MVP
 
 spec[session.menu-bar.opens-app]
 Clicking a menu bar row MUST open the Vapor app at that session.
@@ -395,6 +411,7 @@ Clicking a menu bar row MUST open the Vapor app at that session.
 - source: owner 2026-12-08
 - applies: mac
 - evidence: journey
+- note: Milestone MVP
 
 spec[needs-you.answer.draft-kept]
 An answer that has not been delivered MUST stay on the device until delivery is confirmed or the person discards it.
@@ -427,6 +444,7 @@ A person MUST be able to edit a mission by chatting with a medium-tier model run
 - source: owner 2026-12-08
 - applies: core, mac, ios, tui
 - evidence: test, journey
+- note: Milestone MVP
 
 spec[mission.edit.proposal]
 A chat edit MUST change a mission only when the person accepts the proposed change.
@@ -504,12 +522,13 @@ Settings MUST explain each option, put commonly used choices first and group adv
 - applies: ui, mac, ios, tui
 - evidence: test, journey
 
-spec[ui.navigation.field-shortcut]
-Command-J MUST toggle the selected session or mission’s Field or Forum panel on an Apple keyboard, including an attached tablet keyboard. The panel MUST appear beside details when space allows and below them at narrower widths.
+spec[ui.navigation.field-shortcut+2]
+Command-J MUST expand or collapse the panel above the selected session or mission title on an Apple keyboard, including an attached tablet keyboard.
 - status: accepted
-- source: owner 2026-12-10
+- source: owner 2026-12-16
 - applies: mac, ios
 - evidence: test, journey
+- note: Milestone MVP
 
 ## Choosing a model
 
@@ -566,6 +585,7 @@ In the desktop window, the person MUST be able to see live activity, reply, queu
 - applies: mac, windows, linux
 - evidence: test, journey
 - critical: yes
+- note: Milestone MVP (mac)
 
 spec[session.live.menu]
 Without leaving the menu bar or tray, the person MUST be able to see live activity, reply, queue a follow-up, steer, and answer questions and approval requests.
@@ -574,6 +594,7 @@ Without leaving the menu bar or tray, the person MUST be able to see live activi
 - applies: mac, windows, linux
 - evidence: test, journey
 - critical: yes
+- note: Milestone MVP (mac)
 
 spec[session.live.phone]
 In the mobile app, the person MUST be able to see live activity, reply, queue a follow-up, steer the current turn, and answer questions and approval requests.
@@ -582,6 +603,7 @@ In the mobile app, the person MUST be able to see live activity, reply, queue a 
 - applies: ios, android
 - evidence: test, journey
 - critical: yes
+- note: Milestone MVP (ios)
 
 ### Activity and replies
 

@@ -802,10 +802,10 @@ A person's own view of their Field on a grid: widgets of different rectangular s
 - note: Owner, 2026-12-07: "Field is the name for one of these flexible malleable user-owned views on top of state." Dashboards, control panels, and infinite canvases are layouts a Field view may take, so those words are not refused.
 
 term[Field panel]
-The panel beside a session or a mission that shows the person's Field in tabs: Forum, Field views, a session's report, and pages a session showed.
+The shared panel above a session or mission title. Its tabs show apps and pages. The interface uses their names and keeps the storage name internal.
 - status: proposed
-- since: 2026-12-08
-- source: decisions/1300-field-is-the-persons-body-of-work.md
+- since: 2026-12-16
+- source: decisions/2700-conversations-and-apps.md
 - never: inspector
 
 term[reference]

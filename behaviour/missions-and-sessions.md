@@ -94,6 +94,7 @@ Turning a session into a mission MUST keep the session's mission, ids, trail, jo
 - source: owner 2026-12-09
 - applies: core, mac, ios, tui
 - evidence: test, journey
+- note: Milestone MVP
 
 spec[mission.move.no-restart]
 Adding a session to another mission MUST NOT restart, interrupt, or type into its harness, except for one note at its next turn boundary when the mission's definition asks for it.
@@ -235,6 +236,7 @@ Missions and sessions MUST be shown in one list.
 - source: owner 2026-12-09
 - applies: mac, ios, tui, core
 - evidence: test, journey
+- note: Milestone MVP
 
 spec[list.sections]
 The list MUST group kept missions, pinned rows, open rows, and ended rows, and a change of state MUST NOT move a row except when it ends.
@@ -256,6 +258,7 @@ The composer MUST let the person send a prompt as a new session, as a new missio
 - source: owner 2026-12-09
 - applies: mac, ios, tui, core
 - evidence: test, journey
+- note: Milestone MVP
 
 spec[list.sessions-command.kept]
 The `vapor sessions` command MUST keep its output and its JSON shape.
@@ -281,6 +284,7 @@ A person MUST be able to start new work in a kept mission by addressing a prompt
 - source: owner 2026-12-09
 - applies: core, mac, ios, tui
 - evidence: test, journey
+- note: Milestone MVP
 
 spec[mission.summary.derived]
 A mission's summary MUST be derived text, kept on its host, synced sealed, and absent when derived text is turned off.
