@@ -44,6 +44,7 @@ The shared panel sits above a session or mission title. It gives you and your ag
 | Browser | A specific Vapor Browser tab | Permission to view or control the tab |
 | Music | A song or take | Private drafts and the decision to share a score |
 | Links | A reading list, article, or PDF passage | Original source, editable Markdown, and summary |
+| Notes | A saved meeting transcript and its meeting details | The prompt draft and permission for an agent to read the note |
 | Files | A directory, document, or media preview | Permission to read the host file and the choice to import a copy |
 
 The [panel proposal](decisions/2700-conversations-and-apps.md#share-a-panel-without-taking-focus) explains how selection, focus, and pin changes interact. A tab refers to content. For example, a Forum post can cite a saved PDF and Links can open it at the cited page. Opening, pinning, or sharing a reference cannot change who can read it. A live browser view stays with Vapor Browser. The Field does not need a copy of its pixels or profile.

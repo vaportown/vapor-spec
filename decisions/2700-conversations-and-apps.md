@@ -66,6 +66,16 @@ The empty panel and the plus control show the same app list. Pair each name with
 
 Keep agent pin changes scoped to the selected subject and grant. A mission may link to work from several sessions. A child agent needs permission to publish into that mission. Pinning cannot grant a reader additional access. Limit churn and let the person’s focus, closure, and order win across reconnects.
 
+### Keep a long meeting in Notes
+
+Offer “Transcribe meeting” alongside dictation. Dictation inserts speech into the draft. A meeting can run across many [local speech segments](2202-on-device-speech-input.md) and exceed the prompt size limit. Keep the draft editable and collect confirmed segments in order under one meeting ID. Show elapsed time and a stop control. If the microphone is unavailable, leave typing available. If capture stops unexpectedly, mark the transcript incomplete and offer to keep or discard it.
+
+On save, keep the text as a [note](2200-local-drafts-and-notes.md) with an editable title, start time, time zone, and duration. The date and time distinguish two meetings called “Design review”. Reuse the same note ID when retrying a lost save.
+
+Treat speech in the transcript as quoted material. A participant can mention a private URL or ask someone to send a message. Saving the transcript should leave that URL out of Links and the request unsent.
+
+Show the destination session before saving. When starting from the menu bar without a selection, offer a session chooser. Open the saved note by ID in that session’s panel. If the person switched views during capture, preserve focus and offer a link to the note. If the session is unavailable, keep the note in Notes and let the person choose another session. Back returns to the list of accessible notes. Opening the tab neither sends a prompt nor grants an agent access to the transcript.
+
 ### Keep the music with the selected take
 
 The unit a person recognizes is a song. Give each saved take a revision and credits. Store generated projects locally by default. Reference the selected project file and revision from the tab. Audio previews are replaceable renders. An unsaved take remains recoverable if saving fails.
