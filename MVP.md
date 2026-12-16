@@ -11,7 +11,9 @@
 | Terminal on macOS, Windows, and Linux | Every Mac screen and feature. Compact sizes follow the menu bar. Wide sizes show the grid and right panel |
 | iOS | Read and steer work on a connected host, including summaries, mission chat, and interactive tabs |
 
-Every conversation has a bottom prompt. The panel above its title holds **Forum, Browser, Music, Links, Files, and agent-created apps**. The Field is the storage model behind them. [How apps use the Field](FIELD.md#apps-in-the-shared-panel)
+Every conversation has a bottom prompt. The panel above its title holds **Forum, Browser, Music, Links, Notes, Files, and agent-created apps**. The Field is the storage model behind them. [How apps use the Field](FIELD.md#apps-in-the-shared-panel)
+
+Start a long meeting transcript from the Mac menu bar prompt, the Mac window, or the iOS app. Saving it keeps the transcript and meeting details in Notes and opens that note in a session. Ordinary dictation continues to edit the prompt. The [meeting proposal](decisions/2700-conversations-and-apps.md#keep-a-long-meeting-in-notes) covers the controls, metadata fields, and recovery.
 
 Native Windows and Linux desktop apps, their tray widgets, Android, and a dedicated visual app builder can follow this milestone. Windows and Linux **terminal** support and agent-created apps are in scope now. Keep supporting host, transport, access, and data protections in force.
 
@@ -65,6 +67,7 @@ Pin, rename, reorder, resize, collapse, and remove tabs on both a session and a 
 | Browser | Have an agent open a tab. Verify WebRTC on the host Mac and an iPhone. Interact, expand, then open the same target in Vapor Browser on Mac | Disconnect or take over locally. Input stops. A still image alone cannot pass the WebRTC check |
 | Music | Keep two generated takes, play one from the panel, edit it in the desktop app, and share the selected score with the web player | Reopen after a failed save and recover the earlier take. Check each client by itself and in pairs |
 | Links | Send a URL twice, add a PDF, save another article explicitly as an agent, edit the Markdown, follow a Forum citation, and search by meaning with filters | Test a draft, an unsolicited agent URL, automatic capture off, failed extraction, and a PDF without text. Back restores the prior view |
+| Notes | Transcribe a meeting longer than a single dictation segment from each entry point. Check terminal parity. Save it and verify the opening, middle, and end in the session’s Notes tab. Reopen it from Notes and compare the meeting details | Deny microphone access, interrupt transcription, and retry a lost save. Check the existing draft and ordinary dictation. Verify which session opened the note and who can read it |
 | Files | Follow a chip to a host document, browse its permitted directory, and preview media on iOS | Switch hosts, then revoke access mid-preview. Stop serving stale bytes and keep the source intact |
 | Custom app | Ask for a listening log, inspect it, pin it, and reopen it with the chosen records | Decline a proposed change or remove access. The tab cannot expose inaccessible records |
 

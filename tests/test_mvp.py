@@ -48,6 +48,14 @@ class LaunchScope(TempDirTest):
             self.assertIn(name, self.scope)
             self.assertTrue(self.rules[name]["critical"], name)
 
+    def test_meeting_notes_cover_the_launch_clients_and_keep_proposals_separate(self):
+        for name in ("app.panel.built-ins", "app.notes.transcribe", "app.notes.save", "app.notes.open"):
+            self.assertLessEqual({"mac", "ios", "tui"}, self.scope[name], name)
+        self.assertIn("core", self.scope["app.notes.save"])
+        for name in ("compose.meeting.separate", "writing.meeting.recovery"):
+            self.assertEqual(self.rules[name]["status"], "proposed")
+            self.assertNotIn(name, self.scope)
+
     def test_old_placements_point_to_the_launch_replacements(self):
         replacements = {
             "field.panel.beside-session": "field.panel.above-title",

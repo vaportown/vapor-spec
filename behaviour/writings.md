@@ -240,3 +240,19 @@ Vapor MUST request microphone permission only after the person activates speech 
 - source: decisions/2202-on-device-speech-input.md
 - applies: tui, ui, mac, ios
 - evidence: test, journey
+
+## Meeting capture
+
+spec[compose.meeting.separate]
+Ordinary dictation MUST edit the draft. Meeting transcription MUST keep confirmed speech separate from the draft across speech segments and MUST NOT send a prompt.
+- status: proposed
+- source: decisions/2700-conversations-and-apps.md
+- applies: mac, ios, tui
+- evidence: test, journey
+
+spec[writing.meeting.recovery]
+Retrying a meeting save after a lost response MUST resolve to the same note. If its destination session is unavailable, Notes MUST keep the saved transcript accessible.
+- status: proposed
+- source: decisions/2700-conversations-and-apps.md
+- applies: core, mac, ios, tui
+- evidence: test, journey

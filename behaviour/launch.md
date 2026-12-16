@@ -149,8 +149,8 @@ The person MUST be able to resize the panel vertically and expand or collapse it
 - evidence: test, journey
 - note: Milestone MVP
 
-spec[app.panel.built-ins]
-The panel MUST offer Forum, Browser, Music, Links, and Files as built-in apps for sessions and missions.
+spec[app.panel.built-ins+2]
+The panel MUST offer Forum, Browser, Music, Links, Notes, and Files as built-in apps for sessions and missions.
 - status: accepted
 - source: owner 2026-12-16
 - applies: ui, mac, ios, tui
@@ -238,6 +238,33 @@ A person MUST be able to keep generated music and use it in the panel, the Vapor
 - status: accepted
 - source: owner 2026-12-16
 - applies: music, core, mac, ios, tui, web
+- evidence: test, journey
+- note: Milestone MVP
+
+## Meeting transcripts in Notes
+
+spec[app.notes.transcribe]
+A person MUST be able to start transcribing a long meeting from the Mac menu bar prompt, the Mac window, or the iOS app.
+- status: accepted
+- source: owner 2026-12-16
+- applies: mac, ios, tui
+- evidence: test, journey
+- note: Milestone MVP
+- note: Terminal support follows ui.terminal.parity.
+
+spec[app.notes.save]
+Vapor MUST let the person save the meeting transcript in Notes with metadata that identifies the meeting.
+- status: accepted
+- source: owner 2026-12-16
+- applies: core, mac, ios, tui
+- evidence: test, journey
+- note: Milestone MVP
+
+spec[app.notes.open]
+When the person saves a meeting transcript, Vapor MUST open the saved note in a session’s Notes tab.
+- status: accepted
+- source: owner 2026-12-16
+- applies: ui, mac, ios, tui
 - evidence: test, journey
 - note: Milestone MVP
 
