@@ -7,6 +7,7 @@
     "linux": {"repositories": ["vaportown/vapor"], "is": "The Linux desktop app and Linux host services"},
     "ios": {"repositories": ["vaportown/vapor-mac"], "is": "The iOS app"},
     "android": {"repositories": ["vaportown/vapor-android", "vaportown/vapor"], "is": "The Android app"},
+    "music": {"repositories": ["vaportown/vapor-music"], "is": "Vapor Music projects, desktop editor, and web player"},
     "browser": {"repositories": ["vaportown/vapor-browser"], "is": "Vapor Browser"},
     "web": {"repositories": ["vaportown/vaportown"], "is": "vapor.town: the site, the relay, and the registry"},
     "trail": {"repositories": ["vaportown/vapor-trail", "vaportown/vapor"], "is": "Trails: the record of each session and its fuel"},

@@ -39,6 +39,7 @@ compare platforms --feature mobile
 expect_failure 2 platforms --table --check
 compare show trail.identity.one-per-session
 compare find plan note
+compare find "Milestone MVP"
 compare status --proposed
 expect_failure 2 show trail.identity.unknown
 

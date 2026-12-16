@@ -18,6 +18,10 @@ Prove the smallest useful change from start to finish before extending it. Try a
 
 Use the Rust CLI in Cumulus to read Vapor requirements, check product citations, and compare coverage across repositories. [`README.md`](README.md) explains the layout, and [`FORMAT.md`](FORMAT.md) is the exact syntax the tool reads.
 
+## Check launch scope
+
+Start with the [MVP milestone](MVP.md). Run `cumulus spec find "Milestone MVP"` for the launch requirements. In a product checkout, check its pin first. A missing rule in an older pin says nothing about current scope. Name the relevant rule and client in the change, then exercise its success and recovery paths. Keep proposed designs separate from accepted requirements.
+
 ## What must stay true
 
 - Keep the Python checker in `tool/vapor_spec/` compatible with Python 3.9 and later using only the standard library. It calls no model, opens no network connection, and reads nothing outside the repository it checks. The pinned [action](action.yml) and [local wrapper](tool/ci-check.sh) run the checker from the product’s locked commit.

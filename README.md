@@ -4,7 +4,7 @@
 
 vapor-spec links [Vapor](https://vapor.town) requirements to the code and tests that cite them. Cumulus checks those citations and finds names the glossary has retired.
 
-[Look up a rule](#look-up-a-term-or-a-statement) · [Ask your agent](#ask-your-agent) · [Glossary](glossary.md) · [Behaviour specs](behaviour/) · [Decision records](decisions/) · [Platform coverage](#platform-coverage) · [Product model](FIELD.md) · [Docs](https://vapor.town/docs)
+[Launch milestone](MVP.md) · [Look up a rule](#look-up-a-term-or-a-statement) · [Ask your agent](#ask-your-agent) · [Glossary](glossary.md) · [Behaviour specs](behaviour/) · [Decision records](decisions/) · [Platform coverage](#platform-coverage) · [Product model](FIELD.md) · [Docs](https://vapor.town/docs)
 
 ## Look up a term or a statement
 
@@ -161,6 +161,7 @@ Run `cumulus spec status --json` for current status by statement. The index reco
 
 | File | Covers |
 | --- | --- |
+| [`launch.md`](behaviour/launch.md) | [MVP scope](MVP.md), automatic summaries, mission chat, the shared panel, and its apps |
 | [`trail.md`](behaviour/trail.md) | Trail ids, trail events, fuel figures, session content and privacy, the recap passed at a switch, lifecycle events, and session facts: links and forge references |
 | [`events-triggers-notifications.md`](behaviour/events-triggers-notifications.md) | The event log, schedules, webhooks, firings, rules that keep failing, input to a running session, notifications, needs you, and answers |
 | [`plugins.md`](behaviour/plugins.md) | Where plugin code runs, declared records, capabilities, triggers, and permissions |

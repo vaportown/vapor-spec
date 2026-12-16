@@ -20,6 +20,7 @@ A session that ran on more than one harness MUST render as one timeline.
 - applies: trail-ui, tui, mac, ios
 - evidence: test, journey
 - note: Owner: "these sessions can switch between harnesses."
+- note: Milestone MVP
 
 spec[session.switch.shown]
 When a session switches harness, its timeline MUST show the switch with both harnesses and the reason.
@@ -35,10 +36,10 @@ A timeline MUST show each routing decision at the point where it applied, and MU
 - applies: trail-ui, tui, mac, ios
 - evidence: test
 
-spec[session.turn.fold+3]
-Chapter summaries expanding to turn summaries, with duration, step count, model, and fuel when known, MUST be the default folded level in the session reader. Expanding a turn MUST show its prompt, Markdown response, attachments, and folded steps when readable locally or via trail content relay, or state why it is unavailable.
+spec[session.turn.fold+4]
+The session reader MUST open on chapter and turn summaries with detailed statistics folded. Expanding a turn MUST reveal its permitted prompt, Markdown response, attachments, and folded steps, or explain why the original is unavailable.
 - status: proposed
-- source: decisions/0913-turns-form-chapters.md
+- source: decisions/2700-conversations-and-apps.md
 - applies: trail-ui, tui, mac, ios
 - evidence: test, journey
 - note: Shows an explicit unavailable state when the device is offline, trail content relay is off, or a by-reference file is gone.
@@ -49,6 +50,8 @@ The session reader MUST show previous chapter summaries, the current chapter sum
 - source: owner 2026-12-10
 - applies: trail-ui, mac, ios, tui
 - evidence: journey
+- critical: yes
+- note: Milestone MVP
 
 spec[session.timeline.original]
 On a desktop with a reachable Rex pane, the session reader MUST offer to open the original session there.

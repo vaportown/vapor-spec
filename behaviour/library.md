@@ -39,6 +39,7 @@ When automatic saving is enabled, Vapor MUST capture eligible links only from se
 - applies: core, mac, ios, tui
 - evidence: test
 - critical: yes
+- note: Milestone MVP
 
 spec[library.capture.persons-writing-only]
 Automatic capture MUST consider only prompts and notes written by the person. A prompt injected by a mission, trigger, another session, or an unattributed command MUST stay out of automatic capture.

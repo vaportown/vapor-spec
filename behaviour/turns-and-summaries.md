@@ -85,6 +85,8 @@ When Vapor summarizes a finished turn, the same call MUST decide whether the tur
 - source: owner 2026-12-10
 - applies: core, trail
 - evidence: test
+- critical: yes
+- note: Milestone MVP
 
 spec[summary.chapter.context]
 The turn summary call MUST receive the running summary of the preceding turns in the current chapter, when one exists.
@@ -132,6 +134,7 @@ While a turn is working, a surface MUST show the newest thinking text of the tur
 - source: owner 2026-12-08
 - applies: trail-ui, mac, tui, ios
 - evidence: test
+- note: Milestone MVP
 
 spec[session.activity.tools-summarized]
 While a turn is working, a surface MUST show a summary of the tools being called.
@@ -139,6 +142,7 @@ While a turn is working, a surface MUST show a summary of the tools being called
 - source: owner 2026-12-08
 - applies: trail-ui, mac, tui, ios
 - evidence: test
+- note: Milestone MVP
 
 spec[session.activity.standard-phrases]
 Vapor MUST describe each tool call with a fixed verb and object for the call's kind, and MUST group consecutive calls of one kind into one phrase with a count.
@@ -227,6 +231,8 @@ Vapor MUST summarize, classify, and extract a final response with a model run th
 - source: owner 2026-12-08
 - applies: core
 - evidence: test
+- critical: yes
+- note: Milestone MVP
 
 spec[summary.final.extract-kinds]
 The extraction MUST find explicit questions to the person, work left undone that waits on the person, and side notes that could be followed up.
@@ -452,6 +458,8 @@ Vapor MUST display the current chapter summary above the latest turn summary whe
 - source: owner 2026-12-12
 - applies: trail-ui, mac, ios, tui
 - evidence: test, journey
+- critical: yes
+- note: Milestone MVP
 
 spec[session.summary.no-flap]
 Vapor MUST NOT change a session summary back to one it replaced within its last three changes.
@@ -467,6 +475,7 @@ When a chapter opens, Vapor MUST generate a title and longer summary for it and 
 - source: owner 2026-12-12
 - applies: core
 - evidence: test
+- note: Milestone MVP
 
 spec[summary.chapter.latest]
 Vapor MUST keep only the latest title and summary for each chapter, preserving the final pair when the chapter closes.
@@ -474,6 +483,7 @@ Vapor MUST keep only the latest title and summary for each chapter, preserving t
 - source: owner 2026-12-12
 - applies: core
 - evidence: test
+- note: Milestone MVP
 
 spec[summary.chapter.boundary-commit]
 Vapor MUST apply both sides of a chapter boundary together against the same validated revisions. A stale result MUST NOT replace a newer one.
@@ -488,6 +498,7 @@ While a summary is pending, the surface MUST keep the permitted original readabl
 - source: owner 2026-12-12
 - applies: mac, ios, tui, trail-ui
 - evidence: test, journey
+- note: Milestone MVP
 
 spec[summary.pending.accessible]
 A summary transition MUST preserve focus, announce one result, and avoid intermediate words. Reduced motion and static surfaces MUST use a stationary status.
@@ -510,6 +521,8 @@ The session grid MUST show the latest turn summary and a separate deterministic 
 - source: owner 2026-12-12
 - applies: ui, mac, ios, tui
 - evidence: test, journey
+- critical: yes
+- note: Milestone MVP
 
 spec[digest.backfill.bounded]
 Vapor MUST summarize sessions that ended before it began summarizing only within a daily fuel cap, and only while no live session waits for a summary.
@@ -730,11 +743,11 @@ Removing local models from the settings MUST keep the app's model helper process
 
 ## Mission summaries
 
-A kept mission's summary keeps its counts and states current per turn, and its text on a schedule.
+A mission can show the latest turn before its longer report changes.
 
-spec[summary.mission.facts]
-When a session's turn ends, Vapor MUST update the counts and states in its mission's summary record; the summary's text MUST be rewritten only on the mission's summary schedule.
+spec[summary.mission.facts+2]
+When a turn ends, Vapor MUST update the mission’s counts and states immediately and show the latest available turn summary. Only the aggregate narrative MAY wait for the mission’s summary schedule.
 - status: proposed
-- source: decisions/1607-mission-summary-and-sync.md
+- source: decisions/2700-conversations-and-apps.md
 - applies: core
 - evidence: test

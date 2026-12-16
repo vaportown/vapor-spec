@@ -6,6 +6,8 @@ proposed
 
 ## Context
 
+For the [launch milestone](../MVP.md), the accepted `view.browser.embedded` requirement takes precedence over the transport order proposed here. The embedded Mac and iOS viewers use WebRTC. Stills can provide a fallback.
+
 Vapor Browser ships on macOS (`WKWebView`) with per-profile storage isolation, a main-frame-only passkey bridge, a Rust CTAP hybrid phone-passkey worker, and a native handoff footer. Expanding to Windows (`WebView2`) and Linux (`WebKitGTK 6.0`) surfaces divergent engine behavior: `WebView2` calls OS-global Windows Hello for WebAuthn and lacks a native file-chooser event, while `WebKitGTK 6.0` lacks complete native WebAuthn, requires `bwrap` sandboxing (which Ubuntu 24.04 AppArmor blocks without a profile and Flatpak replaces with its native sandbox), and GTK4 removed public synthetic `GdkEvent` injection.
 
 At the same time, a person on a phone or second computer needs to watch and control a Vapor Browser tab or sign-in handoff remotely. Maintaining both a cross-platform WebRTC H.264 stack (`str0m` + TURN + per-OS hardware encode/decode + per-OS `CryptoProvider` because `scripts/verify-repo.sh` bans `str0m-rust-crypto`/`aws-lc-rs`) and an inner-sealed `StillsBody` fallback duplicates the entire transport stack for a workload (sign-in handoffs, OAuth popups, 2FA codes, and crisp UI text) where adaptive stills are sharper, simpler, and work through every firewall. Today `crates/vapor-view/src/wire.rs` leaves `StillsBody` uninhabited and caps `MAX_KEY_BYTES` at 160 bytes (too small for 1,216-byte X-Wing keys).
