@@ -59,11 +59,21 @@ Use [Vapor diagrams](https://github.com/vaportown/vapor-diagrams/blob/dae95125b6
 
 ### Keep reading material in Links
 
-Send article links in a session to build a reading list. With automatic saving enabled, capture eligible links from the person’s sent prompts and saved notes. Skip drafts, pasted logs, and generated chatter. An agent that wants you to read an article should explicitly save it and open the saved reference. An agent’s link chip can show metadata and open the reader without adding the article to the library. Offer Save in the reader.
+Send article links in a session to build a reading list. With automatic saving enabled, capture eligible links from the person’s sent prompts and notes they wrote. Keep meeting transcripts out of the reading list. Skip drafts, pasted logs, and generated chatter. An agent that wants you to read an article should explicitly save it and open the saved reference. An agent’s link chip can show metadata and open the reader without adding the article to the library. Offer Save in the reader.
 
 A proposed library record keeps the canonical address, title, publisher, capture time, source reference, visibility, and extraction state. Keep the original separate from cleaned Markdown, the summary, and edits. Retain the source’s narrower visibility and mission scope. Never turn a private or action link into an automatic fetch. A failed extraction leaves the source chip with the reason and a retry action. For a scanned PDF, keep the page preview and report missing text.
 
 A Forum citation such as `vapor://library/example#page-4` illustrates a link to a passage. Open the reader there. Back returns to the exact page, thread, or results that led there. Offer All links independently. Search by words or meaning and narrow by project, source, date, or file type. Show the matching passage and its heading or page. Recheck access before returning results to a person or agent.
+
+### Keep a meeting in Notes
+
+Use dictation to put words into a prompt. Choose **Transcribe a meeting** to keep the conversation separate. Ask everyone first, then choose **Record meeting**. The Apple clients record the microphone. A call playing through headphones may leave out the other speakers.
+
+After stopping, review the transcript and choose **Save to Notes**. Give the meeting a title, check the destination session and choose **Save and open in session**. The note includes the transcript, its source and the available timing details. Saving leaves the prompt alone. A pinned tab gives an agent no permission to read the transcript.
+
+If the save response is lost, use **Retry save and open**. Closing the tab keeps the note. With the 0.7.45 host, press **a** in the terminal’s Notes list to open **All notes**. You can recover a meeting there after removing its session. If no sessions remain, the local person can use [the Notes library command](https://github.com/vaportown/vapor/blob/402da9db5559d2e67ac4e537794d5afaa19f29df/crates/vapor/src/guide.md#meeting-notes). The iPhone keeps its own local copy when you save there. An iPhone save does not transfer the meeting to the Mac.
+
+See the [launch checks](MVP.md#what-has-been-checked) for the versions and the remaining recording and pairing tests.
 
 ### Ask an agent for a reusable app
 
