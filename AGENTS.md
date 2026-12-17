@@ -20,7 +20,7 @@ Use the Rust CLI in Cumulus to read Vapor requirements, check product citations,
 
 ## Check launch scope
 
-Start with the [MVP milestone](MVP.md). Run `cumulus spec find "Milestone MVP"` for the launch requirements. In a product checkout, check its pin first. A missing rule in an older pin says nothing about current scope. Name the relevant rule and client in the change, then exercise its success and recovery paths. Keep proposed designs separate from accepted requirements. Use `python3 scripts/mvp-coverage.py --critical ../vapor ../vapor-mac` to locate evidence gaps. Check the test on each named client before reporting readiness.
+Start with the [MVP milestone](MVP.md). Run `cumulus spec find "Milestone MVP"` for the launch requirements. In a product checkout, check its pin first. A missing rule in an older pin says nothing about current scope. Name the relevant rule and client in the change, then exercise its success and recovery paths. Keep proposed designs separate from accepted requirements. Use `python3 scripts/mvp-coverage.py --critical ../vapor ../vapor-mac` to locate evidence gaps. Review rows with no client marker even when Cumulus reports verified. Use `--require-client-markers` to check for direct markers in the Apple and terminal targets. Replay each named client before reporting readiness.
 
 ## What must stay true
 
