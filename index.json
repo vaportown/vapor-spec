@@ -33348,6 +33348,29 @@
       "version": 1,
       "was": []
     },
+    "view.browser.delegated-sign-in": {
+      "applies": [
+        "browser",
+        "mac",
+        "windows",
+        "linux"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/platforms.md",
+      "hash": "sha256:b55eb8be659b661adaa86fbf03974277c9ae20c1a0d927abaf2128c9a54274bf",
+      "line": 114,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
+      "status": "proposed",
+      "text": "The passkey bridge MAY serve a direct child of the top-level page only with verified origins and that page's explicit permission for WebAuthn sign-in. It MUST show both origins, require the person's explicit approval each time, and withhold the response if either document or its permission changes.",
+      "version": 1,
+      "was": []
+    },
     "view.browser.embedded": {
       "applies": [
         "browser",
@@ -33415,7 +33438,7 @@
       ],
       "file": "behaviour/platforms.md",
       "hash": "sha256:633a9d2344a7a13083a76acd458fd59211c098194118fd9f597055ac173b77b5",
-      "line": 114,
+      "line": 122,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
@@ -33438,7 +33461,7 @@
       ],
       "file": "behaviour/platforms.md",
       "hash": "sha256:7f8a229d63fd87382ce0f01ab170aa391ff4589cd2167e205d05b989f67eb2dc",
-      "line": 122,
+      "line": 130,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
@@ -33487,14 +33510,14 @@
         "test"
       ],
       "file": "behaviour/platforms.md",
-      "hash": "sha256:ca1d798d848de3504540109f066531bd6b98259236f31d4a71d699de1178e5a0",
+      "hash": "sha256:ac441a18c98765e2d4b4c977d44e0cd21e842450e997acbda1de5a8ebbda3b3e",
       "line": 106,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
       "status": "proposed",
-      "text": "Each persistent Vapor Browser profile on macOS, Windows, and Linux MUST keep its cookies, storage, cache, and passkeys isolated from other profiles and from the system browser, disable OS autofill and password managers, and serve WebAuthn passkeys only to top-level pages through the profile-scoped passkey bridge.",
-      "version": 1,
+      "text": "Vapor Browser MUST isolate each persistent profile's cookies, storage, cache, and passkeys from other profiles and the system browser on macOS, Windows, and Linux. It MUST disable OS autofill and password managers, route all passkey operations through the profile's bridge, and reserve creation and silent sign-in for the top-level page.",
+      "version": 2,
       "was": []
     },
     "view.contributed.per-kind": {
@@ -33577,7 +33600,7 @@
       ],
       "file": "behaviour/platforms.md",
       "hash": "sha256:8ed1d67a940f817dfb81a73d0d0b78d630d0247966ee4967ea2ab6f471e01f30",
-      "line": 130,
+      "line": 138,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
@@ -33600,7 +33623,7 @@
       ],
       "file": "behaviour/platforms.md",
       "hash": "sha256:ee6b810eef6cce7643f42a6a56245beee1b9479b8c2a667f87a41e43ef3a4a7d",
-      "line": 146,
+      "line": 154,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
@@ -33626,7 +33649,7 @@
       ],
       "file": "behaviour/platforms.md",
       "hash": "sha256:9f99622633630808db0eff5fb3ddc0cb8bc9aa2d5cc3db1de0a486b1a9aea343",
-      "line": 138,
+      "line": 146,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2605-cross-platform-browser-and-remote-view.md",

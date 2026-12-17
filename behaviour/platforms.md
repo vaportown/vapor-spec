@@ -103,8 +103,16 @@ A mobile feature on iOS or Android MUST NOT be marked hardware-qualified from si
 
 ## Cross-platform browser and remote browser view
 
-spec[view.browser.profile-isolated]
-Each persistent Vapor Browser profile on macOS, Windows, and Linux MUST keep its cookies, storage, cache, and passkeys isolated from other profiles and from the system browser, disable OS autofill and password managers, and serve WebAuthn passkeys only to top-level pages through the profile-scoped passkey bridge.
+spec[view.browser.profile-isolated+2]
+Vapor Browser MUST isolate each persistent profile's cookies, storage, cache, and passkeys from other profiles and the system browser on macOS, Windows, and Linux. It MUST disable OS autofill and password managers, route all passkey operations through the profile's bridge, and reserve creation and silent sign-in for the top-level page.
+- status: proposed
+- source: decisions/2605-cross-platform-browser-and-remote-view.md
+- applies: browser, mac, windows, linux
+- evidence: test
+- critical: yes
+
+spec[view.browser.delegated-sign-in]
+The passkey bridge MAY serve a direct child of the top-level page only with verified origins and that page's explicit permission for WebAuthn sign-in. It MUST show both origins, require the person's explicit approval each time, and withhold the response if either document or its permission changes.
 - status: proposed
 - source: decisions/2605-cross-platform-browser-and-remote-view.md
 - applies: browser, mac, windows, linux
