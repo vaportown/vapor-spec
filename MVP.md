@@ -54,6 +54,30 @@ Use `--require-client-markers` to fail on any gap above or a missing marker in a
 
 A missing marker can mean missing work or missing evidence. Shared tests and external runners may still exercise a client. Inspect the referenced tests and replay the [launch journeys](#what-proves-readiness) on the shipping versions. A marker alone cannot prove a client is ready.
 
+### Split verification across agents
+
+Give each agent a journey and the clients it can run. Start with one real result and one interruption. Keep a single owner for the shared contract and release pins. When two changes touch the same request or reader, replay them together after integration.
+
+| Use `--journey` with | Start with | Then interrupt it |
+| --- | --- | --- |
+| `history` | Follow two chapters and reply | Disconnect during generation, then reopen |
+| `media` | Read the result and its labelled media | Use a terminal without inline rendering |
+| `navigation` | Move focus, change size and check settings | Keep a draft while rows move or permission changes |
+| `controls` | Queue two prompts, steer one turn and answer a request | Change the recipient or lose the acknowledgement |
+| `missions` | Read the latest state and edit by chat | Retry after a competing schedule edit |
+| `panel` | Pin and reorder shared tabs, then try a custom app | Remove a pinned tab from a second client |
+| `forum`, `browser`, `links`, `notes`, `files` | Use the corresponding [panel exercise](#5-share-a-panel) | Run its recovery case on each client |
+| `music` | Follow the same take across the panel, desktop and web | Reopen after an interrupted edit |
+
+Each requirement has one primary journey for dividing the work. The JSON report includes `journey` on every row. Run the full report before release to cover all clients and dependencies. The coverage tests reject unassigned requirements and overlaps.
+
+The `controls` filter covers the Mac window, menu and iPhone. Also check terminal parity under `navigation` and verify the effect at the host using the [live session scenarios](decisions/1114-live-session-controls.md). A client marker cannot establish which turn received a message.
+
+```sh
+python3 scripts/mvp-coverage.py --journey controls --component mac --require-client-markers ../vapor-mac
+python3 scripts/mvp-coverage.py --journey history --json ../vapor ../vapor-mac ../vapor-trail
+```
+
 ## Check a local installation
 
 Run `vapor daemon status` and `vapor --version` on the host. The active daemon can be older than the installed command while sessions are open. Let those sessions finish before testing features that require the new daemon.

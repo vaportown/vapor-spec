@@ -17,10 +17,30 @@ class Coverage(unittest.TestCase):
         module = runpy.run_path(str(Path(ROOT, "scripts", "mvp-coverage.py")))
         self.select = module["select"]
         self.main = module["main"]
+        self.journeys = module["JOURNEYS"]
         self.index = json.loads(Path(ROOT, "index.json").read_text(encoding="utf-8"))
         self.states = {key: {app: "verified" for app in rule["applies"]}
                        for key, rule in self.index["statements"].items() if rule["status"] == "accepted"}
         self.rollup = {"statements": [{"id": name, "components": values} for name, values in self.states.items()]}
+
+    def test_parallel_journeys_cover_the_entire_milestone_once(self):
+        complete = self.select(self.index, self.rollup)
+        work = [row for name in self.journeys for row in self.select(self.index, self.rollup, journey=name)]
+        self.assertCountEqual(work, complete)
+        controls = self.select(self.index, self.rollup, "mac", True, "controls")
+        self.assertEqual({r["id"] for r in controls}, {"session.live.menu", "session.live.window"})
+        self.assertEqual({r["journey"] for r in controls}, {"controls"})
+        with self.assertRaisesRegex(ValueError, "No matching"):
+            self.select(self.index, self.rollup, "ios", journey="unknown")
+
+    def test_unassigned_or_ambiguous_rules_block_even_a_filtered_report(self):
+        self.index["statements"]["new.live.menu"] = self.index["statements"]["session.live.menu"]
+        with self.assertRaisesRegex(ValueError, "new.live.menu"):
+            self.select(self.index, self.rollup, journey="notes")
+        del self.index["statements"]["new.live.menu"]
+        with mock.patch.dict(self.journeys, other=("session.live.menu",)):
+            with self.assertRaisesRegex(ValueError, "session.live.menu"):
+                self.select(self.index, self.rollup, journey="notes")
 
     def test_deferred_desktops_and_android_do_not_count(self):
         self.states["session.live.window"]["windows"] = "unpinned"
@@ -97,3 +117,8 @@ class Coverage(unittest.TestCase):
         self.assertEqual(check("--require-client-markers")[0], 0)
         self.states["session.live.phone"]["ios"] = "missing"
         self.assertEqual(check("--require-client-markers")[0], 1)
+        status, report = check("--journey", "controls", "--require-client-markers", "--json")
+        self.assertEqual(status, 1)
+        rows = json.loads(report)["coverage"]
+        self.assertEqual([(row["id"], row["state"]) for row in rows], [("session.live.phone", "missing")])
+        self.assertEqual(check("--journey", "history", "--require-client-markers")[0], 0)
