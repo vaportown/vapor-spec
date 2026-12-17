@@ -12,7 +12,7 @@ SAMPLE = json.loads((ROOT / "fixtures/session-grid/windows.json").read_text(enco
 
 
 def replay(events, cutoff):
-    main, ended, archive, latest = set(), set(), set(), {}
+    main, ended, archive, latest, questions = set(), set(), set(), {}, {}
     for minute, session, change, *text in events:
         if minute > cutoff:
             break
@@ -25,6 +25,11 @@ def replay(events, cutoff):
             raise ValueError("update outside an open session")
         elif change == "finished":
             latest[session], = text
+            questions.pop(session, None)
+        elif change == "request":
+            questions[session], = text
+        elif change == "working":
+            questions.pop(session, None)
         elif change == "ended":
             ended.add(session)
         elif change == "closed-in-rex":
@@ -32,9 +37,9 @@ def replay(events, cutoff):
         elif change == "archived":
             main.remove(session)
             archive.add(session)
-        elif change not in {"request", "working", "close-unconfirmed"}:
+        elif change != "close-unconfirmed":
             raise ValueError("unknown event")
-    return main - ended, main & ended, archive, latest
+    return main - ended, main & ended, archive, latest, questions
 
 
 class SessionGridTests(unittest.TestCase):
@@ -44,7 +49,8 @@ class SessionGridTests(unittest.TestCase):
         self.assertEqual(minutes, sorted(minutes))
         for snapshot in SAMPLE["snapshots"]:
             with self.subTest(minute=snapshot["minute"]):
-                active, recent, archive, latest = replay(events, snapshot["minute"])
+                active, recent, archive, latest, questions = replay(events, snapshot["minute"])
+                self.assertEqual(questions, snapshot.get("questions", {}))
                 self.assertCountEqual(active, snapshot["active"])
                 self.assertCountEqual(recent, snapshot["recent"])
                 self.assertCountEqual(archive, snapshot["archive"])

@@ -13,7 +13,7 @@ The Vapor app's main window MUST show sessions as a grid of cells.
 - note: Milestone MVP
 
 spec[session.grid.cell-content+3]
-A session cell MUST show its automatic title and state. It MUST show the project, model, fuel, and latest turn summary when available, with live activity on a separate line. In a compact Mac grid, these details MAY appear on selection. The title and state MUST remain visible.
+A session cell MUST show its state, automatic title, and latest permitted turn summary when available. It MUST show live activity on a separate line. If the title is unavailable, the cell MAY show a fallback label. The cell MUST also show the project, model, and fuel when available. Only these three details MAY move to the reader when space is limited on Mac.
 - status: proposed
 - source: decisions/1115-finding-an-open-session.md
 - applies: mac, ios, tui, ui
@@ -99,8 +99,8 @@ A session's pin, order, and archive state MUST survive restarts and agree across
 - applies: core, mac, ios, tui
 - evidence: test
 
-spec[session.marks.order-converges]
-Two devices that hold the same marks records MUST draw the same order.
+spec[session.marks.order-converges+2]
+Two devices with the same marks MUST agree on pins and the relative order of sessions the person positioned.
 - status: proposed
 - source: decisions/1102-rank-by-fractional-keys.md
 - applies: core, mac, ios, tui

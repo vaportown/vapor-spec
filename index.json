@@ -22156,13 +22156,13 @@
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:897a13a136dcd966cfc80448ab40aceb986fd4a49376b3b3a710bdd114a8ea13",
+      "hash": "sha256:4b9aff17ef3ece1f9a9af74e428623fff2995c5b6417583661d497724e4dc77a",
       "line": 15,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1115-finding-an-open-session.md",
       "status": "proposed",
-      "text": "A session cell MUST show its automatic title and state. It MUST show the project, model, fuel, and latest turn summary when available, with live activity on a separate line. In a compact Mac grid, these details MAY appear on selection. The title and state MUST remain visible.",
+      "text": "A session cell MUST show its state, automatic title, and latest permitted turn summary when available. It MUST show live activity on a separate line. If the title is unavailable, the cell MAY show a fallback label. The cell MUST also show the project, model, and fuel when available. Only these three details MAY move to the reader when space is limited on Mac.",
       "version": 3,
       "was": []
     },
@@ -22866,14 +22866,14 @@
         "test"
       ],
       "file": "behaviour/vapor-app.md",
-      "hash": "sha256:5edb16ee0a42a593016f4ec12b27be856c83f0f56c109f0da09921504775d04d",
+      "hash": "sha256:5861bb894d6db3644ec482bdbfb93bfe13d15dc6a1727c15933882009b83fb23",
       "line": 102,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1102-rank-by-fractional-keys.md",
       "status": "proposed",
-      "text": "Two devices that hold the same marks records MUST draw the same order.",
-      "version": 1,
+      "text": "Two devices with the same marks MUST agree on pins and the relative order of sessions the person positioned.",
+      "version": 2,
       "was": []
     },
     "session.marks.synced": {

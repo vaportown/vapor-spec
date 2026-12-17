@@ -12,7 +12,9 @@ A person returning to work may remember the subject or when they last saw a resu
 
 Within the [open sessions](1606-one-list-with-sections.md), place related work together. Offer a view by last activity. Both arrangements leave missions, pins, and positions the person chose in place. Neither rewrites the [saved order](1101-grid-stable-order.md) or rearranges the archive.
 
-Keep a visual cue for each session independent of its title, state, and position. Follow the same session on the same host when the grid changes shape. On smaller cells, move secondary details into the reader. Keep the latest summary distinct from live activity. Opening the reader shows the latest permitted result without starting work. While someone reads an earlier chapter, preserve their place and offer a way back to the latest result.
+Keep the same order when only a session’s state changes. Two devices can use different views of the same sessions. They agree on pins and [manual positions](1102-rank-by-fractional-keys.md) even when the other cells differ.
+
+Keep a visual cue for each session independent of its title, state, and position. Follow the same session on the same host when the grid changes shape. On smaller cells, move the project, model, and fuel into the reader. Keep the latest permitted summary in the grid, with live activity on a separate line. Opening the reader shows the latest permitted result without starting work. While someone reads an earlier chapter, preserve their place and offer a way back to the latest result.
 
 Use permitted information on the device. When grouping by subject is unavailable, keep a stable order and the time view. Losing access removes the affected text and any grouping that would reveal it.
 

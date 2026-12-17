@@ -18,7 +18,7 @@
   ],
   "snapshots": [
     {"minute": 0, "active": ["csv", "sound"], "recent": [], "archive": [], "open": ["csv", "The totals match in euros."]},
-    {"minute": 15, "active": ["csv", "pdf", "sound"], "recent": [], "archive": [], "open": ["pdf", "The totals fit on one page."]},
+    {"minute": 15, "active": ["csv", "pdf", "sound"], "recent": [], "archive": [], "questions": {"sound": "Keep the fade?"}, "open": ["pdf", "The totals fit on one page."]},
     {"minute": 45, "active": ["csv", "pdf"], "recent": ["sound"], "archive": [], "open": ["csv", "The totals match in yen too."]},
     {"minute": 60, "active": ["csv"], "recent": [], "archive": ["sound"], "open": ["csv", "The totals match in yen too."]},
     {"minute": 75, "active": ["csv"], "recent": ["sound"], "archive": [], "open": ["sound", "The loop plays without a click."]}
