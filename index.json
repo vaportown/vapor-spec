@@ -33311,13 +33311,13 @@
         "test"
       ],
       "file": "behaviour/platforms.md",
-      "hash": "sha256:7fe05c38fabd32bde7143b0c5f19e62350794d4683d79b329f81a6de75aa121a",
+      "hash": "sha256:b55eb8be659b661adaa86fbf03974277c9ae20c1a0d927abaf2128c9a54274bf",
       "line": 114,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
       "status": "proposed",
-      "text": "The passkey bridge MAY serve an embedded WebAuthn sign-in only for a direct child with verified origins and explicit permission from its parent. It MUST show both origins, require approval each time, and withhold the response if either document or its permission changes.",
+      "text": "The passkey bridge MAY serve a direct child of the top-level page only with verified origins and that page's explicit permission for WebAuthn sign-in. It MUST show both origins, require the person's explicit approval each time, and withhold the response if either document or its permission changes.",
       "version": 1,
       "was": []
     },
@@ -33460,13 +33460,13 @@
         "test"
       ],
       "file": "behaviour/platforms.md",
-      "hash": "sha256:d06708bb487df865de20363f28886654b607b59f20d3385df9b99f5a76a49a84",
+      "hash": "sha256:ac441a18c98765e2d4b4c977d44e0cd21e842450e997acbda1de5a8ebbda3b3e",
       "line": 106,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2605-cross-platform-browser-and-remote-view.md",
       "status": "proposed",
-      "text": "Vapor Browser MUST isolate each persistent profile's cookies, storage, cache, and passkeys from other profiles and the system browser on macOS, Windows, and Linux. It MUST disable OS autofill and password managers and reserve passkey creation and silent sign-in for the top-level page through the profile's bridge.",
+      "text": "Vapor Browser MUST isolate each persistent profile's cookies, storage, cache, and passkeys from other profiles and the system browser on macOS, Windows, and Linux. It MUST disable OS autofill and password managers, route all passkey operations through the profile's bridge, and reserve creation and silent sign-in for the top-level page.",
       "version": 2,
       "was": []
     },
