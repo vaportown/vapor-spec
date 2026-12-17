@@ -1030,17 +1030,20 @@
       "features": [
         "terminal"
       ],
-      "detail": "The Windows Server 2025 MSVC build ran ten headless terminal session journeys. Interactive ConPTY and Rex pane dispatch have separate qualification.",
+      "detail": "The Windows x86-64 build passed all 134 headless session tests. A separate test ran the extracted debug build with a synthetic session in the Windows pseudoconsole (ConPTY). It opened the reader at 120 columns, entered search at 48 columns, and quit. The preview lacks a signed installer and bundled Trail. Rex pane dispatch and full Mac feature parity remain unverified.",
       "steps": [
-        "Render the terminal session journeys on Windows"
+        "Render the terminal session journeys on Windows",
+        "Stage and extract the Windows terminal preview",
+        "Read an authenticated session and drive the extracted terminal in ConPTY",
+        "Keep the tested Windows terminal preview"
       ],
       "platforms": [
         "windows-x64"
       ],
       "repo": "vapor",
-      "sha": "887c826a6db2ea61b468b712d988acc4eaa26ed2",
-      "job": 149449958142,
-      "run": 48629702868,
+      "sha": "83574d5ff67ecc59f83634d784b29c471e59035d",
+      "job": 154066802663,
+      "run": 49982538257,
       "name": "Shared Rust behaviors on Windows x86-64",
       "runner": "windows-2025"
     },
