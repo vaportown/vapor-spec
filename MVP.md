@@ -37,11 +37,22 @@ From this checkout, point the [coverage check](scripts/mvp-coverage.py) at the p
 ```sh
 python3 scripts/mvp-coverage.py ../vapor ../vapor-mac ../vapor-trail ../vapor-ui ../vapor-browser ../vaportown
 python3 scripts/mvp-coverage.py --critical --component tui --require-verified ../vapor
+python3 scripts/mvp-coverage.py --critical --component ios --require-client-markers ../vapor-mac
 ```
 
 The first command lists gaps by requirement and component, critical first. It follows the milestone’s client limits. A Windows desktop marker cannot satisfy a terminal requirement. A component with no supplied pin stays visible as `unpinned`. The second command exits 1 if any critical terminal requirement lacks a verification marker. Use `--json` for the full list, verification marker locations and repository pins.
 
-Cumulus counts markers. An absent marker can mean missing work or missing evidence. A shared repository can declare several clients and use one test marker for all of them. Open the referenced test, check which clients actually ran it, and replay the [launch journeys](#what-proves-readiness) on the shipping versions before marking a client ready.
+The third command checks the iPhone target. Mac and iOS share a repository, so Cumulus can count a Mac replay for both. The report lists verified rows with no marker in the relevant client separately. For example, a chapter test under `Tests/VaporMacCoreTests` can prove shared logic. A test under `Sources/VaporApp` can exercise the Mac window. Neither shows what happened on iPhone.
+
+Use `--require-client-markers` to fail on any gap above or a missing marker in a selected client target. The JSON field `client_markers` lists the matching locations within the declared repository.
+
+| Client | Where the check looks |
+| --- | --- |
+| Mac | `Sources/VaporApp/` and `Tests/VaporAppTests/` |
+| iOS | `Sources/VaporIOS/` and `ios/` |
+| Terminal | `crates/vapor-tui/` |
+
+A missing marker can mean missing work or missing evidence. Shared tests and external runners may still exercise a client. Inspect the referenced tests and replay the [launch journeys](#what-proves-readiness) on the shipping versions. A marker alone cannot prove a client is ready.
 
 ## Check a local installation
 
@@ -114,10 +125,13 @@ Pin, rename, reorder, resize, collapse, and remove tabs on both a session and a 
 
 ## What has been checked
 
-These checks use synthetic work. The first five rows cover December 17, 2026. Earlier results cover [host 0.7.45](https://github.com/vaportown/vapor/tree/402da9db5559d2e67ac4e537794d5afaa19f29df), [Mac 0.14.58](https://github.com/vaportown/vapor-mac/releases/tag/v0.14.58) and the revisions below. Record the installed client, active host and helper for each live check.
+These checks use synthetic work. The December 17 checks include the published host and changes on main. Earlier results cover [host 0.7.45](https://github.com/vaportown/vapor/tree/402da9db5559d2e67ac4e537794d5afaa19f29df), [Mac 0.14.58](https://github.com/vaportown/vapor-mac/releases/tag/v0.14.58) and the revisions below. Record the installed client, active host and helper for each live check.
 
 | Evidence | What to verify next |
 | --- | --- |
+| [Host 0.7.49](https://github.com/vaportown/vapor/releases/tag/v0.7.49) includes Trail 0.6.12 and [oversized turn recovery](https://github.com/vaportown/vapor/pull/582). The signed manifest, Mac archive and isolated startup passed. | Check the running host version separately. An update can stay staged while sessions are open. Verify the skipped turn and next summary on the active host. |
+| [Terminal activity](https://github.com/vaportown/vapor/pull/587) and [chapter continuity](https://github.com/vaportown/vapor/pull/590) landed after 0.7.49. The Linux terminal received all 60 synthetic events with a 95th percentile under 18 ms across the three harness fixtures. | Check the first update after idle, a long turn and earlier chapter navigation on each shipping platform. Measure the time from the real harness separately. |
+| [Keyboard navigation](https://github.com/vaportown/vapor-mac/pull/452) and [iPhone Mission questions](https://github.com/vaportown/vapor-mac/pull/453) passed the Apple checks. The latter opens a discussion on the selected Mac without starting a Mission pass. | Check the installed Mac with a keyboard and the paired iPhone with touch. Verify the intended conversation when replying, queueing or steering an existing session. |
 | [Trail 0.6.12](https://github.com/vaportown/vapor-trail/releases/tag/v0.6.12) can verify a turn over the size limit without returning its text. The [revision check](https://github.com/vaportown/vapor-trail/blob/e0df04bc9bb4d4633c0aa67519601c9cc83bbdeb/src/chapters/input.rs) covers the entire turn. | Check that the installed host explains the skipped turn, spends no fuel on it and summarizes the next eligible reply. Change a byte in the middle of the large turn and check that the previous result disappears. |
 | The [Windows preview](https://github.com/vaportown/vapor/actions/runs/49982538257/job/154066802663) passed 134 headless session tests. The extracted build opened a reader at 120 columns, entered search at 48 and quit in a Windows pseudoconsole. | Install a signed release with Trail. Verify local history, native media, input, resizing and parity with the Mac. |
 | The [terminal Mission tests](https://github.com/vaportown/vapor/commit/043e85fc057112da3332cdb04d8bac63591bf391) cover separate drafts, uncertain delivery and opening an earlier turn. The [host change](https://github.com/vaportown/vapor/commit/54f10a3affb5d41badfe471d07c1866890563450) keeps a short Mission result separate from the original. | Compare the generated outcome and unanswered question with the original. Change the summary policy with the result open. The preview should disappear without losing the draft. |

@@ -16,6 +16,21 @@ ROOT = Path(__file__).resolve().parents[1]
 STATES = ("verified", "implemented", "missing", "unpinned")
 
 
+# A single Cumulus repository can supply several clients. Keep its rollup
+# intact and show which markers actually live in each client's own targets.
+CLIENT_PATHS = {
+    "mac": ("Sources/VaporApp/", "Tests/VaporAppTests/"),
+    "ios": ("Sources/VaporIOS/", "ios/"),
+    "tui": ("crates/vapor-tui/",),
+}
+
+
+def client_markers(rollup, rule, client):
+    roots = tuple(f"{repo['name']}:{prefix}" for repo in rollup.get("repositories", [])
+                  if client in repo["components"] for prefix in CLIENT_PATHS[client])
+    return sorted(marker for marker in rule.get("verify", []) if marker.startswith(roots))
+
+
 def select(index, rollup, component=None, critical=False):
     rows = {row["id"]: row for row in rollup["statements"]}
     selected = []
@@ -37,7 +52,10 @@ def select(index, rollup, component=None, critical=False):
             state = rows.get(name, {}).get("components", {}).get(target)
             if state not in STATES:
                 raise ValueError(f"Missing or unknown rollup state for {name} on {target}")
-            selected.append(dict(id=name, component=target, state=state, critical=rule["critical"]))
+            result = dict(id=name, component=target, state=state, critical=rule["critical"])
+            if target in CLIENT_PATHS:
+                result["client_markers"] = client_markers(rollup, rows[name], target)
+            selected.append(result)
     if not selected:
         raise ValueError("No matching launch requirements. Check the component or remove --critical.")
     return selected
@@ -51,7 +69,11 @@ def main():
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--require-verified", action="store_true",
                         help="exit 1 for any selected pair without verification, including an unpinned component")
+    parser.add_argument("--require-client-markers", action="store_true",
+                        help="also require verification markers in the selected Mac, iOS and TUI targets")
     args = parser.parse_args()
+    if args.require_client_markers and args.component and args.component not in CLIENT_PATHS:
+        parser.error("--require-client-markers applies to mac, ios and tui")
     try:
         index = json.loads((ROOT / "index.json").read_text(encoding="utf-8"))
         result = subprocess.run(["cumulus", "spec", "rollup", "--spec-root", str(ROOT),
@@ -62,6 +84,7 @@ def main():
     except (OSError, subprocess.SubprocessError, KeyError, ValueError) as error:
         parser.error(str(error))
     gaps = [row for row in selected if row["state"] != "verified"]
+    indirect = [row for row in selected if row["state"] == "verified" and row.get("client_markers") == []]
     if args.json:
         names = {row["id"] for row in selected}
         markers = {row["id"]: row["verify"] for row in rollup["statements"] if row["id"] in names}
@@ -76,9 +99,16 @@ def main():
         print(f"{len(gaps)} of {len(selected)} pairs need evidence. Run the client journeys separately.")
         for row in sorted(gaps, key=lambda r: (not r["critical"], r["id"], r["component"])):
             print("critical" if row["critical"] else "standard", row["id"], row["component"], row["state"], sep="\t")
+        if indirect:
+            print(f"{len(indirect)} verified pairs have no marker in the client target. Inspect the shared evidence.")
+            for row in sorted(indirect, key=lambda r: (not r["critical"], r["id"], r["component"])):
+                print("critical" if row["critical"] else "standard", row["id"], row["component"],
+                      "no client marker", sep="\t")
         for repo in rollup["repositories"]:
             for note in repo["pin_drift"]:
                 print(repo["name"], note, sep="\t")
+    if args.require_client_markers:
+        return int(bool(gaps or indirect))
     return int(args.require_verified and bool(gaps))
 
 
