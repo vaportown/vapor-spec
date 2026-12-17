@@ -71,6 +71,8 @@ Give each agent a journey and the clients it can run. Start with one real result
 
 Each requirement has one primary journey for dividing the work. The JSON report includes `journey` on every row. Run the full report before release to cover all clients and dependencies. The coverage tests reject unassigned requirements and overlaps.
 
+The `controls` filter covers the Mac window, menu and iPhone. Also check terminal parity under `navigation` and verify the effect at the host using the [live session scenarios](decisions/1114-live-session-controls.md). A client marker cannot establish which turn received a message.
+
 ```sh
 python3 scripts/mvp-coverage.py --journey controls --component mac --require-client-markers ../vapor-mac
 python3 scripts/mvp-coverage.py --journey history --json ../vapor ../vapor-mac ../vapor-trail
