@@ -334,6 +334,32 @@ Files MUST let the person browse permitted directories and preview media and doc
 - evidence: test, journey
 - note: Milestone MVP
 
+## Keyboard and touch navigation
+
+spec[ui.focus.prompt]
+A person MUST be able to leave the prompt without sending or losing the draft and immediately use the arrow keys to browse visible sessions. Returning to the prompt MUST restore the draft for its original destination.
+- status: accepted
+- source: owner 2026-12-16
+- applies: ui, mac, ios, tui
+- evidence: test, journey
+- note: Milestone MVP
+
+spec[ui.focus.navigation]
+Grids, lists, and selectors MUST let a person move the visible selection with the arrow keys along the displayed axes. Only the active control may handle a given navigation key. Moving through choices MUST NOT submit a prompt.
+- status: accepted
+- source: owner 2026-12-16
+- applies: ui, mac, ios, tui
+- evidence: test, journey
+- note: Milestone MVP
+
+spec[ui.focus.touch]
+On mobile, a person MUST be able to leave the editor, browse the same choices, and open a result by touch without a hardware keyboard or hover.
+- status: accepted
+- source: owner 2026-12-16
+- applies: ui, ios
+- evidence: test, journey
+- note: Milestone MVP
+
 ## Proposed interaction details
 
 spec[ui.terminal.reflow]
