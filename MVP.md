@@ -77,6 +77,8 @@ Exercise a Codex turn with an image the terminal says it cannot display, a media
 
 Compare the Mac screen and action inventory with each terminal build. Include navigation, search, settings, approvals, and app actions. Check pointer and keyboard paths. Replay compact, wide, short, and live resize cases with a multiline draft, an expanded result, and pinned content. Include both sides of each layout threshold. Inspect labels, accessible values, clipping, chart scales, and redraws. A single-column list beside a reader leaves the wide grid unverified.
 
+In the Mac window, [compare the same sessions over time](fixtures/session-grid/README.md). Find a recent result by subject without setting a filter. Repeat by time, then change the window size while another session finishes. Check which conversation opens and where the draft goes.
+
 ### 4. Steer a mission or one session
 
 Open a daily report and a review with several sessions. Each shows the current outcome, next action, and fuel at a glance. Use a 40 KiB checkpoint containing a question near the end. Read its summary, open the original, and collapse it. Check that the latest outcome updates before a scheduled aggregate runs.

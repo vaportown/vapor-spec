@@ -56,6 +56,13 @@ class LaunchScope(TempDirTest):
             self.assertEqual(self.rules[name]["status"], "proposed")
             self.assertNotIn(name, self.scope)
 
+    def test_mac_grid_uses_the_launch_rules_without_requiring_the_proposed_controls(self):
+        for name in ("session.grid.semantic", "session.grid.keep-finished"):
+            self.assertEqual(self.scope[name], {"mac"})
+        for name in ("session.grid.recent", "session.grid.set-aside"):
+            self.assertEqual(self.rules[name]["status"], "proposed")
+            self.assertNotIn(name, self.scope)
+
     def test_old_placements_point_to_the_launch_replacements(self):
         replacements = {
             "field.panel.beside-session": "field.panel.above-title",

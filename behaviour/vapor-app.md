@@ -12,10 +12,10 @@ The Vapor app's main window MUST show sessions as a grid of cells.
 - evidence: test, journey
 - note: Milestone MVP
 
-spec[session.grid.cell-content+2]
-A session cell MUST show its automatic title, project, state, model, fuel, and newest turn summary when available. Live activity MUST have a separate line while the session works.
+spec[session.grid.cell-content+3]
+A session cell MUST show its automatic title and state. It MUST show the project, model, fuel, and latest turn summary when available, with live activity on a separate line. In a compact Mac grid, these details MAY appear on selection. The title and state MUST remain visible.
 - status: proposed
-- source: decisions/0915-titles-follow-chapters.md
+- source: decisions/1115-finding-an-open-session.md
 - applies: mac, ios, tui, ui
 - evidence: test
 
@@ -134,6 +134,59 @@ Missions MUST appear in a section above the sessions in the grid, and clicking o
 - applies: mac, ios
 - evidence: test, journey
 - note: Milestone MVP
+
+## Finding an open session on Mac
+
+spec[session.grid.semantic]
+The Mac window’s default grid MUST group open sessions by subject, leaving pins and positions the person chose in place. It MUST adapt to the session count and available space without requiring a filter.
+- status: accepted
+- source: owner 2026-12-16
+- applies: mac
+- evidence: test, journey
+- note: Milestone MVP
+
+spec[session.grid.identity]
+The grid MUST keep each session recognizable and preserve the selected session through resizing, reordering, and state changes. Opening it MUST show its latest permitted activity.
+- status: proposed
+- source: decisions/1115-finding-an-open-session.md
+- applies: mac
+- evidence: test, journey
+
+spec[session.grid.recent]
+The grid MUST offer a view by latest activity for open sessions the person has neither pinned nor positioned. Switching views MUST preserve the selection and saved order.
+- status: proposed
+- source: decisions/1115-finding-an-open-session.md
+- applies: mac
+- evidence: test, journey
+
+spec[session.grid.fallback]
+Grouping MUST use only information the person may read. When text or a local model is unavailable, the grid MUST let the person find and open sessions without a model call.
+- status: proposed
+- source: decisions/1115-finding-an-open-session.md
+- applies: mac
+- evidence: test, journey
+
+spec[session.grid.keep-finished]
+The main grid MUST keep a session visible when a turn finishes and let the person reach ended sessions through its history. A client exit or failure alone MUST NOT archive a session or count as an intentional close.
+- status: accepted
+- source: owner 2026-12-16
+- applies: mac
+- evidence: test, journey
+- note: Milestone MVP
+
+spec[session.grid.set-aside]
+If a person sets a session aside, the grid MUST let them bring it back. These actions MUST NOT stop work, close a pane, archive the session, or dismiss a request.
+- status: proposed
+- source: decisions/1115-finding-an-open-session.md
+- applies: mac
+- evidence: test, journey
+
+spec[session.grid.compare]
+Grid evaluations MUST include snapshots of realistic work over time. Each layout under comparison MUST receive the same sessions and updates, limited to what was known at each snapshot.
+- status: accepted
+- source: owner 2026-12-16
+- applies: mac
+- evidence: test, journey
 
 ## The session panel
 
