@@ -47,6 +47,14 @@ Test the [navigation rules](behaviour/launch.md#keyboard-and-touch-navigation) i
 3. Reopen the editor for the original destination. Check the draft and confirm nothing was sent. Repeat after a failed send.
 4. On a phone, finish editing and open row actions by touch. Check the smallest supported width, enlarged text, and screen reader labels. Keep the way back within reach above the keyboard.
 
+### Check a setting after leaving Vapor
+
+Use a test device or a simulated system service to check [settings controlled by the operating system](behaviour/launch.md#settings-controlled-by-the-operating-system).
+
+1. Open Settings with microphone access denied. Grant access outside Vapor and return while an earlier check is still waiting. Release that reply last. Repeat after revoking access. Both the permission row and the next recording action should reflect the latest decision.
+2. On Mac, turn on **Open Vapor at login**. Delay confirmation and try the switch again. Verify one request, a visible pending choice, and the confirmed state. Repeat for turning it off, approval in Login Items, and a failed request.
+3. On iPhone, keep the device registered with the relay and disable notifications in iOS. Check that Vapor explains the block even if a relay update arrives late. Restore access and return. Refreshing any of these views should never trigger a permission prompt or a settings change.
+
 ## What proves readiness
 
 Start with a fresh session on a shipping build. Record the build, client, harness, observed result, and recovery for each check. Link the test or recording to the rule and update [platform evidence](platforms.json) for the specific client. A merged spec, a code citation, and a fixture each answer different questions. None proves a live turn reached a person.
