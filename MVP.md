@@ -30,6 +30,19 @@ The note `Milestone MVP` selects accepted launch requirements across the [behavi
 
 The [interaction proposal](decisions/2700-conversations-and-apps.md) covers the summary glyph, mission targeting, tab conflicts, and Music storage. Those design choices can change while preserving the required outcomes.
 
+## Find missing evidence by client
+
+From this checkout, point the [coverage check](scripts/mvp-coverage.py) at the product checkouts you want to compare. Each needs a `.spec` pin.
+
+```sh
+python3 scripts/mvp-coverage.py ../vapor ../vapor-mac ../vapor-trail ../vapor-ui ../vapor-browser ../vaportown
+python3 scripts/mvp-coverage.py --critical --component tui --require-verified ../vapor
+```
+
+The first command lists gaps by requirement and component, critical first. It follows the milestone’s client limits. A Windows desktop marker cannot satisfy a terminal requirement. A component with no supplied pin stays visible as `unpinned`. The second command exits 1 if any critical terminal requirement lacks a verification marker. Use `--json` for the full list, verification marker locations and repository pins.
+
+Cumulus counts markers. An absent marker can mean missing work or missing evidence. A shared repository can declare several clients and use one test marker for all of them. Open the referenced test, check which clients actually ran it, and replay the [launch journeys](#what-proves-readiness) on the shipping versions before marking a client ready.
+
 ## Check a local installation
 
 Run `vapor daemon status` and `vapor --version` on the host. The active daemon can be older than the installed command while sessions are open. Let those sessions finish before testing features that require the new daemon.
@@ -101,10 +114,15 @@ Pin, rename, reorder, resize, collapse, and remove tabs on both a session and a 
 
 ## What has been checked
 
-These checks use synthetic work. The December 16, 2026 results cover [host 0.7.45](https://github.com/vaportown/vapor/tree/402da9db5559d2e67ac4e537794d5afaa19f29df), [Mac 0.14.58](https://github.com/vaportown/vapor-mac/releases/tag/v0.14.58) and the revisions below. Record the installed client, active host and helper for each live check.
+These checks use synthetic work. The first five rows cover December 17, 2026. Earlier results cover [host 0.7.45](https://github.com/vaportown/vapor/tree/402da9db5559d2e67ac4e537794d5afaa19f29df), [Mac 0.14.58](https://github.com/vaportown/vapor-mac/releases/tag/v0.14.58) and the revisions below. Record the installed client, active host and helper for each live check.
 
 | Evidence | What to verify next |
 | --- | --- |
+| [Trail 0.6.12](https://github.com/vaportown/vapor-trail/releases/tag/v0.6.12) can verify a turn over the size limit without returning its text. The [revision check](https://github.com/vaportown/vapor-trail/blob/e0df04bc9bb4d4633c0aa67519601c9cc83bbdeb/src/chapters/input.rs) covers the entire turn. | Check that the installed host explains the skipped turn, spends no fuel on it and summarizes the next eligible reply. Change a byte in the middle of the large turn and check that the previous result disappears. |
+| The [Windows preview](https://github.com/vaportown/vapor/actions/runs/49982538257/job/154066802663) passed 134 headless session tests. The extracted build opened a reader at 120 columns, entered search at 48 and quit in a Windows pseudoconsole. | Install a signed release with Trail. Verify local history, native media, input, resizing and parity with the Mac. |
+| The [terminal Mission tests](https://github.com/vaportown/vapor/commit/043e85fc057112da3332cdb04d8bac63591bf391) cover separate drafts, uncertain delivery and opening an earlier turn. The [host change](https://github.com/vaportown/vapor/commit/54f10a3affb5d41badfe471d07c1866890563450) keeps a short Mission result separate from the original. | Compare the generated outcome and unanswered question with the original. Change the summary policy with the result open. The preview should disappear without losing the draft. |
+| The [iPhone meeting recovery change](https://github.com/vaportown/vapor-mac/commit/355f16fa76a7a907e0d34a5ff4fbdaa122b28255) keeps a device recording available in All notes after the session closes. | Test a long call, an interruption, changing the selected Mac and signing out. Verify paired access separately from device storage. |
+| [Music 2.12.1](https://github.com/vaportown/vapor-music/releases/tag/v2.12.1) includes the saved take commands. The [web deployment](https://github.com/vaportown/vaportown/actions/runs/49980165153) uses the same package. | Compare the same take in the panel, desktop player and web player. Verify which score the person chose to share and which files stayed private. |
 | The [host checks](https://github.com/vaportown/vapor/blob/402da9db5559d2e67ac4e537794d5afaa19f29df/scripts/test-mission-lifecycle.py) use a fixture helper to exercise consent, a second chapter, duplicate delivery, interruption recovery and an answer arriving after withdrawal. | Compare live model replies with the original turns. Look for invented requests, missed repairs and incorrect chapter breaks. Measure when the first status and summary appear on every client. |
 | [Trail 0.6.11](https://github.com/vaportown/vapor-trail/blob/61910bc82c2666ef51323360b0a088a27b93c58c/src/chapters/input.rs) separates attachment references from up to 64 KiB of text. | Exercise longer replies, missing files, several media types in one turn and permission changes while a preview is open. |
 | [Mac session detail](https://github.com/vaportown/vapor-mac/blob/6ea47ce187471675e3f1de26790dc6d4644c7b0f/Sources/VaporApp/MainWindow/SessionDetailView.swift) and the [mission reader](https://github.com/vaportown/vapor-mac/blob/6ea47ce187471675e3f1de26790dc6d4644c7b0f/Sources/VaporUI/VaporMissionWorkspace.swift) have conversation controls and compact results. | Switch between a mission and a child with two unsent drafts. Repeat in the menu bar and on a paired phone. |
