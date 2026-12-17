@@ -15,6 +15,34 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 STATES = ("verified", "implemented", "missing", "unpinned")
 
+# A launch rule has one primary replay. The milestone in the index remains
+# the only source of scope, priority and platform restrictions.
+JOURNEYS = {
+    "history": ("session.activity", "session.live.freshness", "session.summary", "session.timeline",
+                "session.menu-bar.last-turn", "session.menu-bar.summaries",
+                "summary.chapter", "summary.final", "summary.pending", "summary.reader", "summary.turn"),
+    "media": ("summary.media", "markdown.client"),
+    "navigation": ("session.grid", "session.menu-bar.opens-app", "list", "ui.focus",
+                   "ui.navigation", "ui.settings", "ui.stats", "ui.terminal", "platform.launch"),
+    "controls": ("session.live.menu", "session.live.phone", "session.live.window"),
+    "missions": ("mission", "summary.mission"),
+    "panel": ("app.panel", "field", "session.panel", "ui.panel"),
+    "forum": ("forum",),
+    "browser": ("view.browser",),
+    "links": ("library",),
+    "notes": ("app.notes",),
+    "files": ("files",),
+    "music": ("app.music",),
+}
+
+
+def primary_journey(name):
+    matches = [key for key, prefixes in JOURNEYS.items()
+               if any(name == prefix or name.startswith(prefix + ".") for prefix in prefixes)]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one primary launch journey for {name}, found {matches}")
+    return matches[0]
+
 
 # A single Cumulus repository can supply several clients. Keep its rollup
 # intact and show which markers actually live in each client's own targets.
@@ -31,7 +59,7 @@ def client_markers(rollup, rule, client):
     return sorted(marker for marker in rule.get("verify", []) if marker.startswith(roots))
 
 
-def select(index, rollup, component=None, critical=False):
+def select(index, rollup, component=None, critical=False, journey=None):
     rows = {row["id"]: row for row in rollup["statements"]}
     selected = []
     for name, rule in sorted(index["statements"].items()):
@@ -44,6 +72,9 @@ def select(index, rollup, component=None, critical=False):
         targets = [match[1]] if match[1] else rule["applies"]
         if not targets or not set(targets).issubset(rule["applies"]):
             raise ValueError(f"Invalid launch component for {name}")
+        primary = primary_journey(name)
+        if journey is not None and journey != primary:
+            continue
         if critical and not rule["critical"]:
             continue
         for target in sorted(targets):
@@ -52,12 +83,12 @@ def select(index, rollup, component=None, critical=False):
             state = rows.get(name, {}).get("components", {}).get(target)
             if state not in STATES:
                 raise ValueError(f"Missing or unknown rollup state for {name} on {target}")
-            result = dict(id=name, component=target, state=state, critical=rule["critical"])
+            result = dict(id=name, component=target, state=state, critical=rule["critical"], journey=primary)
             if target in CLIENT_PATHS:
                 result["client_markers"] = client_markers(rollup, rows[name], target)
             selected.append(result)
     if not selected:
-        raise ValueError("No matching launch requirements. Check the component or remove --critical.")
+        raise ValueError("No matching launch requirements. Check the journey, component or --critical filter.")
     return selected
 
 
@@ -65,6 +96,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repos", nargs="+", help="product checkouts with .spec pins")
     parser.add_argument("--component")
+    parser.add_argument("--journey", choices=sorted(JOURNEYS), help="show only one primary launch journey")
     parser.add_argument("--critical", action="store_true")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--require-verified", action="store_true",
@@ -80,7 +112,7 @@ def main():
                                  "--accepted", "--json", *args.repos], stdout=subprocess.PIPE,
                                 check=True, timeout=180)
         rollup = json.loads(result.stdout)
-        selected = select(index, rollup, args.component, args.critical)
+        selected = select(index, rollup, args.component, args.critical, args.journey)
     except (OSError, subprocess.SubprocessError, KeyError, ValueError) as error:
         parser.error(str(error))
     gaps = [row for row in selected if row["state"] != "verified"]
@@ -91,7 +123,7 @@ def main():
         print(json.dumps(dict(repositories=rollup["repositories"], coverage=selected,
                               verification_markers=markers), sort_keys=True))
     else:
-        print("Cumulus markers by requirement and component")
+        print("Cumulus markers by requirement and component" + (f" for {args.journey}" if args.journey else ""))
         print("component", *STATES, sep="\t")
         for name in sorted({row["component"] for row in selected}):
             counts = Counter(row["state"] for row in selected if row["component"] == name)
