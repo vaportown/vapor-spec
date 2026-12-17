@@ -180,6 +180,13 @@ In the Mac grid, session avatars MUST help the person recognize sessions that sh
 - applies: mac
 - evidence: test, journey
 
+spec[session.grid.topics]
+When Map groups open sessions by topic, the Mac grid MUST name each topic and show which sessions belong to it without relying on colour alone.
+- status: accepted
+- source: owner 2026-12-17
+- applies: mac
+- evidence: test, journey
+
 spec[session.grid.silhouette]
 Each session MUST keep its avatar shape when its title, group, or state changes. Related sessions MUST share a colour cue independent of the glyph that shows state.
 - status: proposed
