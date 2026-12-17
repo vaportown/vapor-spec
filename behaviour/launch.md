@@ -360,6 +360,24 @@ On mobile, a person MUST be able to leave the editor, browse the same choices, a
 - evidence: test, journey
 - note: Milestone MVP
 
+## Settings controlled by the operating system
+
+spec[ui.settings.current]
+When Vapor displays a system permission or registration, it MUST check the current system state on opening the view, on return from system settings, and after a request. An older reply MUST NOT override a more recent check. The display MUST distinguish system access from a saved preference or service registration.
+- status: accepted
+- source: owner 2026-12-16
+- applies: ui, mac, ios
+- evidence: test, journey
+- note: Milestone MVP
+
+spec[ui.settings.confirm]
+While a system change is pending, Vapor MUST identify the pending choice and prevent duplicate requests. On completion it MUST show the confirmed state or explain beside the control what still needs approval, failed, or could not be checked. Refreshing the display MUST NOT change a setting or ask for permission.
+- status: accepted
+- source: owner 2026-12-16
+- applies: ui, mac, ios
+- evidence: test, journey
+- note: Milestone MVP
+
 ## Proposed interaction details
 
 spec[ui.terminal.reflow]
