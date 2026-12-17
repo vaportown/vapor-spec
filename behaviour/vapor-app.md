@@ -145,6 +145,55 @@ The Mac window’s default grid MUST group open sessions by subject, leaving pin
 - evidence: test, journey
 - note: Milestone MVP
 
+spec[session.grid.embeddings]
+When a local model and permitted text are available, Map on Mac MUST use on-device embeddings to group open sessions by subject.
+- status: accepted
+- source: owner 2026-12-17
+- applies: mac
+- evidence: test, journey
+
+spec[session.grid.foreground]
+Map MUST use a verified local model, limit the number of open sessions it embeds per pass, and stop this work when the grid leaves the foreground. Foreground grouping MAY run on battery power in Low Power Mode.
+- status: proposed
+- source: decisions/1116-recognizing-related-sessions.md
+- applies: mac
+- evidence: test
+
+spec[session.grid.basis]
+Map MUST indicate whether embeddings contribute to the displayed order. While the model is loading, busy, or unavailable, the grid MUST let the person browse and open sessions without waiting.
+- status: proposed
+- source: decisions/1116-recognizing-related-sessions.md
+- applies: mac
+- evidence: test, journey
+
+spec[session.grid.private]
+The grid MUST keep embeddings and subject colours on the device. When access to text ends, it MUST remove any grouping and colours derived from that text and reject late results.
+- status: proposed
+- source: decisions/1116-recognizing-related-sessions.md
+- applies: mac
+- evidence: test
+
+spec[session.grid.avatar]
+In the Mac grid, session avatars MUST help the person recognize sessions that share a subject.
+- status: accepted
+- source: owner 2026-12-17
+- applies: mac
+- evidence: test, journey
+
+spec[session.grid.silhouette]
+Each session MUST keep its avatar shape when its title, group, or state changes. Related sessions MUST share a colour cue independent of the glyph that shows state.
+- status: proposed
+- source: decisions/1116-recognizing-related-sessions.md
+- applies: mac
+- evidence: test, journey
+
+spec[session.grid.zoom]
+The Mac grid MUST let the person zoom out to see more sessions and zoom in for detail without losing the selection. Each size MUST keep the title, state, latest permitted summary, and separate activity line legible when present.
+- status: proposed
+- source: decisions/1116-recognizing-related-sessions.md
+- applies: mac
+- evidence: test, journey
+
 spec[session.grid.identity]
 The grid MUST keep each session recognizable and preserve the selected session through resizing, reordering, and state changes. Opening it MUST show its latest permitted activity.
 - status: proposed

@@ -171,10 +171,10 @@ A turn MUST be findable by its facts within five seconds of its end, without a f
 - applies: core
 - evidence: test, budget
 
-spec[search.index.battery]
-On battery power, Vapor MUST NOT run embedding backfill, and MUST delay new embeddings while Low Power Mode is on.
+spec[search.index.battery+2]
+On battery power, Vapor MUST NOT backfill embeddings. If Low Power Mode is also on, Vapor MUST delay new embeddings for search and other background work.
 - status: proposed
-- source: decisions/1204-search-local-embedding.md
+- source: decisions/1116-recognizing-related-sessions.md
 - applies: core, mac
 - evidence: test
 
