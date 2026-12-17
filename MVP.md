@@ -38,6 +38,15 @@ On a compatible host, check `vapor history auto-summaries status` or **Automatic
 
 In `vapor tui`, press **1** for Sessions. Press **x** to open or collapse the current original. Press **.** and choose **Read chapters**, then use **←** and **→** to move between chapters. **Enter** expands or collapses a chapter’s turns. Check [meeting capture and recovery](FIELD.md#keep-a-meeting-in-notes) separately from dictation.
 
+### Try the keyboard and touch controls
+
+Test the [navigation rules](behaviour/launch.md#keyboard-and-touch-navigation) in the Mac window, menu bar, terminal, and iOS app. On iOS, repeat the keyboard pass with an attached keyboard.
+
+1. Write a two-line draft. Move the caret, including during text composition. Dismiss a selector, then leave the prompt. Verify each key affects only the active control.
+2. Use arrows to cross a short row and a section boundary. Resize to one column, refresh the list, and reverse direction. Check which item stays visible and which opens on Return.
+3. Reopen the editor for the original destination. Check the draft and confirm nothing was sent. Repeat after a failed send.
+4. On a phone, finish editing and open row actions by touch. Check the smallest supported width, enlarged text, and screen reader labels. Keep the way back within reach above the keyboard.
+
 ## What proves readiness
 
 Start with a fresh session on a shipping build. Record the build, client, harness, observed result, and recovery for each check. Link the test or recording to the rule and update [platform evidence](platforms.json) for the specific client. A merged spec, a code citation, and a fixture each answer different questions. None proves a live turn reached a person.
