@@ -226,7 +226,7 @@
     },
     "windows-terminal": {
       "kind": "runtime",
-      "sha256": "b731a52fc649b4141f3592c735fdcdbe9f4aebd96b2ab8cbfa67d4f51339f4c3"
+      "sha256": "b41f3a64288218c465b80c5b50e5dbdf74f7e8ffe38dfea53e25cf39eadca575"
     }
   },
   "format": 1
