@@ -202,6 +202,7 @@ Run `cumulus spec status --json` for current status by statement. The index reco
 | [`files.md`](behaviour/files.md) | Local files, attachments, sharing, and trash |
 | [`work-systems.md`](behaviour/work-systems.md) | Personal work systems, observations, and fuel |
 | [`health.md`](behaviour/health.md) | Health observations for sessions, missions, harnesses, installations, and hosts: autonomy, active-work intervals, outstanding actions, and build windows |
+| [`presence.md`](behaviour/presence.md) | Presence: the one reading per host, its coarse states, what stays on the host, change events, and waiting |
 
 A statement lives in one file, and other files cite its id. An id starts with a glossary term or an area, so `fuel.session.shown` sits with session rendering in `vapor-trail-ui.md` while `fuel.session.every` sits in `trail.md`. `show` and `find` locate an id wherever it lives. Browse the full specification index in [`behaviour/`](behaviour/) and the architecture rationales in [`decisions/`](decisions/).
 
