@@ -67,31 +67,31 @@ When a harness's id changes, Vapor MUST keep resolving the former id to that har
 - note: Forum relations, routing decisions, and mission settings store harness ids.
 
 spec[harness.id.email-slug-default]
-When Vapor enrolls or imports a new harness whose provider login supplies an email address and the person did not pass an explicit id, Vapor MUST derive the id deterministically as `<prefix>:<slug>` using `claude`, `codex`, or `agy` as `<prefix>`, the lowercased local part and domain without its final top-level label normalized to ASCII letters, digits, and single hyphens as `<slug>`, and `-2`, `-3`, and so on for collisions.
+When Vapor enrolls or imports a new harness whose login gives an email address without an explicit id, Vapor MUST derive `<prefix>:<slug>` using `claude`, `codex`, or `agy` as `<prefix>`. Vapor MUST join the lowercased local part and domain (dropping the final top-level label when a dot is present) with a hyphen, normalize to ASCII letters, digits, and single hyphens with edge hyphens trimmed, and append `-2`, `-3`, and so on on collision.
 - status: proposed
-- source: owner 2026-12-18
-- applies: core, tui, mac
+- source: decisions/0002-harness-provider-client-vendor.md
+- applies: core
 - evidence: test
-- note: Wire and stored provider names remain unchanged; legacy `antigravity:local` harnesses keep resolving without creating duplicates on re-import.
+- note: Wire and stored provider names stay unchanged; legacy `antigravity:local` harnesses keep resolving without creating duplicates on re-import.
 
 spec[harness.id.rename-atomic]
-Renaming a harness MUST atomically re-key active leases, preserve usage meters, readiness, holds, and facets, refuse empty or colliding target ids, and preserve the former id as an alias under `harness.id.alias`.
+Renaming a harness MUST atomically re-key active leases while preserving usage meters, readiness, holds, and facets. Vapor MUST refuse empty, whitespace-containing, or colliding target ids (including existing aliases), treat renaming to the same id as a no-op, and retain the former id as an alias under `harness.id.alias`.
 - status: proposed
-- source: owner 2026-12-18
+- source: decisions/0002-harness-provider-client-vendor.md
 - applies: core
-- evidence: test, model
+- evidence: test
 
 spec[harness.slot.partial-group-limit]
-When an Antigravity harness carries an unexpired session-observed usage limit and a fresh native meter reading (observed strictly after the limit when recorded) shows both five-hour and weekly Gemini windows open while only the third-party model group is exhausted, Vapor MUST lift the harness-level session limit while keeping third-party fallback gated on the third-party meter and leaving operator holds intact.
+When an Antigravity harness carries an unexpired session-observed usage limit and a fresh native meter reading shows both five-hour and weekly Gemini windows not exhausted while only the third-party quota group is exhausted, Vapor MUST lift the harness-level session limit while keeping third-party fallback gated on the third-party meter. When a limit timestamp is recorded, the meter reading MUST be strictly newer, and holds set by a person MUST stay intact.
 - status: proposed
-- source: owner 2026-12-18
+- source: decisions/0002-harness-provider-client-vendor.md
 - applies: core
 - evidence: test
 
 spec[harness.credentials.file-backed-profile]
-When Vapor starts Codex to sign in to or verify an isolated profile folder, Vapor MUST pass `cli_auth_credentials_store="file"` so credentials stay inside that profile folder and never overwrite the host's shared credential store.
+When Vapor starts Codex to sign in to or verify an isolated configuration folder, Vapor MUST pass `cli_auth_credentials_store="file"`. Credentials MUST stay inside that configuration folder and MUST NOT overwrite the host's shared credential store.
 - status: proposed
-- source: owner 2026-12-18
+- source: decisions/0002-harness-provider-client-vendor.md
 - applies: core, mac
 - evidence: test
 - critical: yes
