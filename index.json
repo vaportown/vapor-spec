@@ -16940,6 +16940,26 @@
       "version": 1,
       "was": []
     },
+    "person.presence.away": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:606d6fdbf9aa65b583b4be885d59921dac96f5757f2bd6f443485654c8e5a882",
+      "line": 53,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The state MUST be away while the screen is locked, another login has the console, or no display is on.",
+      "version": 1,
+      "was": []
+    },
     "person.presence.change-event": {
       "applies": [
         "core"
@@ -16950,13 +16970,13 @@
         "test"
       ],
       "file": "behaviour/presence.md",
-      "hash": "sha256:f01d376e52508a97e9d9abefdbcc91c4ff5d967dc182d51b837f1682b2d2f80b",
-      "line": 54,
+      "hash": "sha256:e72a961ce89e6bcdf059225593d7e3484217ded33a2026a93825e35389027adc",
+      "line": 105,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
       "status": "accepted",
-      "text": "When a presence state has held for a settling period and differs from the last one recorded, the daemon MUST record one event with the new state and the time it began.",
+      "text": "When the presence state changes, the daemon MUST record an event with the new state and the time it began.",
       "version": 1,
       "was": []
     },
@@ -16970,13 +16990,73 @@
         "test"
       ],
       "file": "behaviour/presence.md",
-      "hash": "sha256:42bc09abeb1aed204c0b20aac7d17541b381a056d6c9b0bcde7298d2a95a4301",
+      "hash": "sha256:d519643359d4a2ad9ebcf528db8b7fd75041deed66db4eedd5c009a76ed49b39",
       "line": 14,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
       "status": "accepted",
-      "text": "A presence reading MUST NOT name an app, a window title, a process, or a page, and MUST carry only its state, its times, and which signals the host could not read.",
+      "text": "A presence reading MUST NOT name an application, a window title, a process, or a page.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.fields": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:58e555c875539e5331aebfeb10ae204b324080f9496fdb13ad4ebd6164c4e9c5",
+      "line": 22,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "A presence reading MUST carry only its state, the time the state began, the time of the sample, and the probes the host could not read.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.idle": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:1aee38712e1986538047e237267a58966b7119439e5ce9397a12c7ea2f12f40b",
+      "line": 88,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The state MUST be idle once no keyboard, mouse, or trackpad input has arrived for the idle period.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.on-call": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:caf7f827c76c21618c66efe9b04af50cd53f3bada15401c1097fc33c842112eb",
+      "line": 60,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The state MUST be on a call while any program other than Vapor uses a microphone or a camera.",
       "version": 1,
       "was": []
     },
@@ -16990,13 +17070,13 @@
         "test"
       ],
       "file": "behaviour/presence.md",
-      "hash": "sha256:a17a61664236a9a1915af794e2ef74c3812d35343f333231e80ff090290fbfb1",
+      "hash": "sha256:5c64e85468bacc50332573418b21c4d03caf2feea6e4897e16336a692fdc6b26",
       "line": 7,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
       "status": "accepted",
-      "text": "Each host's daemon MUST keep one presence reading for the person at that host and serve it to local clients as a state and the time that state began.",
+      "text": "Each host's daemon MUST keep one presence reading for the person at that host. It MUST serve that reading to local programs as a state and the time the state began.",
       "version": 1,
       "was": []
     },
@@ -17010,13 +17090,53 @@
         "test"
       ],
       "file": "behaviour/presence.md",
-      "hash": "sha256:bf3e2e7cb96021c60069882561643a3555e1db9eb1c0e5af2517477ae5a0c087",
-      "line": 37,
+      "hash": "sha256:0bb73898fb3c79f265cc87bc2b4f66ae8a432621f08af2a34a7dbf285568309a",
+      "line": 46,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2800-person-presence-on-the-host.md",
       "status": "proposed",
-      "text": "The state MUST be the first that holds of away, on a call, sharing the screen, watching, typing, idle, and available.",
+      "text": "The state MUST be the first that holds of unknown, away, on a call, sharing, watching, typing, idle, and available.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.settle": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:4bfe72466c72b936292323d063dba0bfd8e6befb3f01232be08aad359d6cb992",
+      "line": 112,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The daemon MUST record a change only after the new state has held for the settling period, so a brief state records nothing.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.sharing": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:d3b46fc3681fd3e8dd8cf8e06e10b55f7d6de9505361c3043b1531c1a3d939df",
+      "line": 67,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The state MUST be sharing while the operating system's screen sharing serves the host.",
       "version": 1,
       "was": []
     },
@@ -17030,13 +17150,33 @@
         "test"
       ],
       "file": "behaviour/presence.md",
-      "hash": "sha256:1938ad676d37591c91e5967567ae517fbddfe8674a389f28508d10a164392a23",
-      "line": 22,
+      "hash": "sha256:b4d31fb69f090e03bc093942632f17bef5e188a52f185f9f8ae2424f8e83b841",
+      "line": 29,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
       "status": "accepted",
-      "text": "The daemon MUST NOT send a presence reading or its change events to another host or through the relay.",
+      "text": "The daemon MUST NOT serve a presence reading or its change events through the relay or through a listener on another interface.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.typing": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:5b92f4664c5a0fa7a4e36f0c13224e809037e1823c3d3462ab7f6557fae192c4",
+      "line": 81,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The state MUST be typing while the last key press falls within the typing window.",
       "version": 1,
       "was": []
     },
@@ -17051,7 +17191,7 @@
       ],
       "file": "behaviour/presence.md",
       "hash": "sha256:4befbfa96d10c87330a22ec01759d9bad5aef5ffa17760e95c9ed6470009f588",
-      "line": 30,
+      "line": 39,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
@@ -17070,13 +17210,13 @@
         "test"
       ],
       "file": "behaviour/presence.md",
-      "hash": "sha256:70f0409bcf042d0702bf9d11e5b0d35178aea06f432dceeb94e961b9c39dce2b",
-      "line": 44,
+      "hash": "sha256:38a040e3dae2ae1ebc22e0b6e392e0cec62672b5e9ed670c69992e99f71f871b",
+      "line": 95,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2800-person-presence-on-the-host.md",
       "status": "proposed",
-      "text": "When the host cannot read a signal that would make the person busy, the state MUST treat that signal as present, so an unread microphone reads as on a call and never as available.",
+      "text": "While the session is readable, a probe that would make the person busy MUST count as present when the host cannot read it. An unread microphone reads as on a call.",
       "version": 1,
       "was": []
     },
@@ -17090,13 +17230,33 @@
         "test"
       ],
       "file": "behaviour/presence.md",
-      "hash": "sha256:ccf95af9ef44ec4569a36d450d7901cf515579fa3d2b233620153fa52ea0b44a",
-      "line": 61,
+      "hash": "sha256:249e34f7ada5592ca8cfbc61d93ece5b429a40f38c6fcc69aef1a11a446a785f",
+      "line": 119,
       "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-18",
-      "status": "accepted",
-      "text": "A client MAY wait for the presence state to reach one of a set of states, and the wait MUST end at its time limit with the state at that moment.",
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "A local program MAY wait for the state to reach one of a set of states. The wait MUST end at its time limit with the state at that moment.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.watching": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:ab79b331de2526918d21376c450b0f8781982fe3e91e6f6030b0c2c92c3e986c",
+      "line": 74,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The state MUST be watching while a program keeps the display awake the way a video player does. Keep-awake utilities and agents do not count.",
       "version": 1,
       "was": []
     },
@@ -36280,12 +36440,12 @@
       "line": 24,
       "never": [],
       "note": [
-        "Presence describes the person, not an app. It never names the app, window, or process behind a state."
+        "Presence describes the person. It never names the application, window, or process behind a state."
       ],
       "since": "2026-12-18",
       "source": "decisions/2800-person-presence-on-the-host.md",
       "status": "proposed",
-      "text": "What a host can tell about whether its person is free to be interrupted, as one coarse state: away, idle, typing, watching, on a call, sharing the screen, available, or unknown.",
+      "text": "What a host can tell about whether its person is free to be interrupted. It is one coarse state: away, idle, typing, watching, on a call, sharing, available, or unknown.",
       "was": []
     },
     "price basis": {

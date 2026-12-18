@@ -22,11 +22,11 @@ One machine that runs a Vapor daemon, with its own host id. Missions, events, an
 - note: "Machine" stays usable in prose, as in the owner's "on my machine". "Device" means a phone, tablet, or computer that a person signs in on, which may not run a daemon.
 
 term[presence]
-What a host can tell about whether its person is free to be interrupted, as one coarse state: away, idle, typing, watching, on a call, sharing the screen, available, or unknown.
+What a host can tell about whether its person is free to be interrupted. It is one coarse state: away, idle, typing, watching, on a call, sharing, available, or unknown.
 - status: proposed
 - since: 2026-12-18
 - source: decisions/2800-person-presence-on-the-host.md
-- note: Presence describes the person, not an app. It never names the app, window, or process behind a state.
+- note: Presence describes the person. It never names the application, window, or process behind a state.
 
 term[provider]
 A supported AI subscription product whose harnesses Vapor can run: Claude, Codex, or Antigravity. Harnesses are grouped by provider.
