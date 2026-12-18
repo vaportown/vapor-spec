@@ -16940,6 +16940,326 @@
       "version": 1,
       "was": []
     },
+    "person.presence.away": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:606d6fdbf9aa65b583b4be885d59921dac96f5757f2bd6f443485654c8e5a882",
+      "line": 53,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The state MUST be away while the screen is locked, another login has the console, or no display is on.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.change-event": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:0ba34045b55113599b33de8149c0cf2ebce5206aab8b4b510c19aa5fbe3922ec",
+      "line": 105,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-18",
+      "status": "accepted",
+      "text": "When the presence state changes and the new state holds, the daemon MUST record one event with the new state and the time it began.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.coarse": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:d519643359d4a2ad9ebcf528db8b7fd75041deed66db4eedd5c009a76ed49b39",
+      "line": 14,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-18",
+      "status": "accepted",
+      "text": "A presence reading MUST NOT name an application, a window title, a process, or a page.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.fields": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:58e555c875539e5331aebfeb10ae204b324080f9496fdb13ad4ebd6164c4e9c5",
+      "line": 22,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "A presence reading MUST carry only its state, the time the state began, the time of the sample, and the probes the host could not read.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.idle": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:815570f872b1966fec8839f91f0f210f5c733bffd7c25b2f5be2011bebce16a3",
+      "line": 88,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The state MUST be idle while the last keyboard, mouse, or trackpad input is older than the idle period.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.on-call": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:caf7f827c76c21618c66efe9b04af50cd53f3bada15401c1097fc33c842112eb",
+      "line": 60,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The state MUST be on a call while any program other than Vapor uses a microphone or a camera.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.one-reading": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:5c64e85468bacc50332573418b21c4d03caf2feea6e4897e16336a692fdc6b26",
+      "line": 7,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-18",
+      "status": "accepted",
+      "text": "Each host's daemon MUST keep one presence reading for the person at that host. It MUST serve that reading to local programs as a state and the time the state began.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.precedence": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:0bb73898fb3c79f265cc87bc2b4f66ae8a432621f08af2a34a7dbf285568309a",
+      "line": 46,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The state MUST be the first that holds of unknown, away, on a call, sharing, watching, typing, idle, and available.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.settle": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:4bfe72466c72b936292323d063dba0bfd8e6befb3f01232be08aad359d6cb992",
+      "line": 112,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The daemon MUST record a change only after the new state has held for the settling period, so a brief state records nothing.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.sharing": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:d3b46fc3681fd3e8dd8cf8e06e10b55f7d6de9505361c3043b1531c1a3d939df",
+      "line": 67,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The state MUST be sharing while the operating system's screen sharing serves the host.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.stays-on-host": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:b4d31fb69f090e03bc093942632f17bef5e188a52f185f9f8ae2424f8e83b841",
+      "line": 29,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-18",
+      "status": "accepted",
+      "text": "The daemon MUST NOT serve a presence reading or its change events through the relay or through a listener on another interface.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.typing": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:5b92f4664c5a0fa7a4e36f0c13224e809037e1823c3d3462ab7f6557fae192c4",
+      "line": 81,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The state MUST be typing while the last key press falls within the typing window.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.unknown": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:4befbfa96d10c87330a22ec01759d9bad5aef5ffa17760e95c9ed6470009f588",
+      "line": 39,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-18",
+      "status": "accepted",
+      "text": "When a host cannot read the person's session, such as on a platform without a probe or outside a graphical login, the state MUST be unknown.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.unread-is-busy": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:38a040e3dae2ae1ebc22e0b6e392e0cec62672b5e9ed670c69992e99f71f871b",
+      "line": 95,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "While the session is readable, a probe that would make the person busy MUST count as present when the host cannot read it. An unread microphone reads as on a call.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.wait": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:249e34f7ada5592ca8cfbc61d93ece5b429a40f38c6fcc69aef1a11a446a785f",
+      "line": 119,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "A local program MAY wait for the state to reach one of a set of states. The wait MUST end at its time limit with the state at that moment.",
+      "version": 1,
+      "was": []
+    },
+    "person.presence.watching": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/presence.md",
+      "hash": "sha256:f7a4707e838a1550160d8f94e4e9f0d307193ba6a162c3913d22588932907425",
+      "line": 74,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "The state MUST be watching while a program keeps the display awake the way a video player does, and a keep-awake utility or an agent MUST NOT count.",
+      "version": 1,
+      "was": []
+    },
     "placement.capability.discover": {
       "applies": [
         "core"
@@ -34823,7 +35143,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 439,
+      "line": 446,
       "never": [],
       "note": [
         "Written with a capital letter in prose, so that it stays apart from a routing decision or a manager's choice."
@@ -34838,7 +35158,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 774,
+      "line": 781,
       "never": [
         "board"
       ],
@@ -34857,7 +35177,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 804,
+      "line": 811,
       "never": [
         "inspector"
       ],
@@ -34872,7 +35192,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 796,
+      "line": 803,
       "never": [
         "dashboard view",
         "board"
@@ -34890,7 +35210,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 707,
+      "line": 714,
       "never": [
         "board",
         "wiki"
@@ -34908,7 +35228,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 300,
+      "line": 307,
       "never": [],
       "note": [],
       "since": "2026-12-12",
@@ -34921,7 +35241,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 949,
+      "line": 956,
       "never": [],
       "note": [
         "The owner's name for the plan. It waits for the owner to rule on it as a term."
@@ -34936,7 +35256,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 221,
+      "line": 228,
       "never": [
         "injected context"
       ],
@@ -34951,7 +35271,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 312,
+      "line": 319,
       "never": [
         "busy time",
         "wall time"
@@ -34967,7 +35287,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 258,
+      "line": 265,
       "never": [
         "status line"
       ],
@@ -34982,7 +35302,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 199,
+      "line": 206,
       "never": [
         "parser",
         "importer"
@@ -35000,7 +35320,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 784,
+      "line": 791,
       "never": [],
       "note": [],
       "since": "2026-12-12",
@@ -35013,7 +35333,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 612,
+      "line": 619,
       "never": [
         "permission prompt",
         "approval prompt"
@@ -35031,7 +35351,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 913,
+      "line": 920,
       "never": [
         "dismiss",
         "hide"
@@ -35050,7 +35370,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 306,
+      "line": 313,
       "never": [],
       "note": [],
       "since": "2026-12-12",
@@ -35063,7 +35383,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 100,
+      "line": 107,
       "never": [],
       "note": [],
       "since": "2026-12-10",
@@ -35076,7 +35396,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 557,
+      "line": 564,
       "never": [
         "snapshot",
         "export"
@@ -35092,7 +35412,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 843,
+      "line": 850,
       "never": [
         "component library",
         "design system"
@@ -35108,7 +35428,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 162,
+      "line": 169,
       "never": [],
       "note": [],
       "since": "2026-12-10",
@@ -35121,7 +35441,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 537,
+      "line": 544,
       "never": [
         "lock",
         "ownership"
@@ -35137,7 +35457,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 544,
+      "line": 551,
       "never": [],
       "note": [
         "A Forum post's holder is a different thing."
@@ -35152,7 +35472,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 60,
+      "line": 67,
       "never": [
         "agent CLI",
         "vendor CLI"
@@ -35168,7 +35488,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 87,
+      "line": 94,
       "never": [],
       "note": [
         "A client alone is the agent program a harness runs. A client program is never that."
@@ -35183,7 +35503,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 466,
+      "line": 473,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -35196,7 +35516,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1030,
+      "line": 1037,
       "never": [
         "legacy module",
         "shim"
@@ -35212,7 +35532,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 94,
+      "line": 101,
       "never": [],
       "note": [],
       "since": "2026-12-10",
@@ -35225,7 +35545,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 446,
+      "line": 453,
       "never": [
         "config"
       ],
@@ -35240,7 +35560,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 595,
+      "line": 602,
       "never": [
         "banner"
       ],
@@ -35257,7 +35577,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 956,
+      "line": 963,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -35270,7 +35590,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 900,
+      "line": 907,
       "never": [
         "flavor",
         "provider syntax"
@@ -35286,7 +35606,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 265,
+      "line": 272,
       "never": [],
       "note": [
         "A recap is a deterministic rendering of a trail for another harness. A digest is model output for a person."
@@ -35301,7 +35621,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 432,
+      "line": 439,
       "never": [
         "side effect",
         "action"
@@ -35317,7 +35637,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 492,
+      "line": 499,
       "never": [
         "implicit mission",
         "scratch mission"
@@ -35333,7 +35653,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 319,
+      "line": 326,
       "never": [],
       "note": [],
       "since": "2026-12-08",
@@ -35346,7 +35666,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 566,
+      "line": 573,
       "never": [
         "signal"
       ],
@@ -35363,7 +35683,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 479,
+      "line": 486,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -35376,7 +35696,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 325,
+      "line": 332,
       "never": [],
       "note": [],
       "since": "2026-12-10",
@@ -35389,7 +35709,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 764,
+      "line": 771,
       "never": [
         "lock"
       ],
@@ -35406,7 +35726,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 581,
+      "line": 588,
       "never": [
         "execution",
         "invocation"
@@ -35422,7 +35742,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 293,
+      "line": 300,
       "never": [
         "code host",
         "git host"
@@ -35438,7 +35758,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 235,
+      "line": 242,
       "never": [
         "credits",
         "cost units",
@@ -35458,7 +35778,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 392,
+      "line": 399,
       "never": [
         "allowance",
         "fuel cap"
@@ -35476,7 +35796,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 207,
+      "line": 214,
       "never": [],
       "note": [
         "A provider login's quota counters are its \"usage meters\", a different thing."
@@ -35491,7 +35811,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 453,
+      "line": 460,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -35504,7 +35824,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 664,
+      "line": 671,
       "never": [
         "score",
         "rating"
@@ -35522,7 +35842,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 472,
+      "line": 479,
       "never": [
         "permission set",
         "role"
@@ -35538,7 +35858,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 907,
+      "line": 914,
       "never": [],
       "note": [],
       "since": "2026-12-08",
@@ -35551,7 +35871,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 511,
+      "line": 518,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -35568,7 +35888,7 @@
         "\\baccount/(?:read|rateLimits|rateLimitResetCredit|login|logout|updated)\\b"
       ],
       "kept": "\"Account\" stays correct for the vapor.town account and for accounts outside Vapor, such as a GitHub, Stripe, or Apple account. The sign-in at a provider is a \"provider login\".",
-      "line": 33,
+      "line": 40,
       "never": [
         "seat",
         "subscription"
@@ -35592,7 +35912,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 272,
+      "line": 279,
       "never": [
         "background session",
         "side session"
@@ -35608,7 +35928,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 755,
+      "line": 762,
       "never": [
         "assignee",
         "claimant"
@@ -35627,7 +35947,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 640,
+      "line": 647,
       "never": [],
       "note": [
         "Plugins of the current protocol advise at hook points, replacing the earlier multi-plugin decision-point model of superseded decision 0207. A hook point is not a Decision: a Decision may wait for a person, and a dispatch cannot."
@@ -35657,7 +35977,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 531,
+      "line": 538,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -35670,7 +35990,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 969,
+      "line": 976,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -35683,7 +36003,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 879,
+      "line": 886,
       "never": [],
       "note": [
         "A Forum \"work item\" is a post of the work item shape, a different thing."
@@ -35698,7 +36018,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 408,
+      "line": 415,
       "never": [
         "audit log"
       ],
@@ -35715,7 +36035,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 620,
+      "line": 627,
       "never": [
         "classifier",
         "approver"
@@ -35731,7 +36051,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 499,
+      "line": 506,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -35744,7 +36064,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 987,
+      "line": 994,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -35757,7 +36077,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 175,
+      "line": 182,
       "never": [
         "sidechain",
         "branch"
@@ -35775,7 +36095,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 689,
+      "line": 696,
       "never": [
         "coordinator",
         "orchestrator",
@@ -35795,7 +36115,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 551,
+      "line": 558,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -35808,7 +36128,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 425,
+      "line": 432,
       "never": [],
       "note": [
         "The earlier wake inbox of a mission is its mailbox, and a wake is one kind of entry."
@@ -35823,7 +36143,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 354,
+      "line": 361,
       "never": [
         "orchestrator",
         "supervisor",
@@ -35843,7 +36163,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 339,
+      "line": 346,
       "never": [
         "job",
         "automation"
@@ -35861,7 +36181,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 418,
+      "line": 425,
       "never": [
         "tick",
         "iteration"
@@ -35877,7 +36197,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 286,
+      "line": 293,
       "never": [
         "model line",
         "model name"
@@ -35893,7 +36213,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 672,
+      "line": 679,
       "never": [
         "tier list",
         "model group",
@@ -35913,7 +36233,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1023,
+      "line": 1030,
       "never": [
         "term lint",
         "vocabulary lint"
@@ -35929,7 +36249,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 128,
+      "line": 135,
       "never": [
         "provider session",
         "client session"
@@ -35945,7 +36265,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 603,
+      "line": 610,
       "never": [
         "blocked",
         "waiting",
@@ -35965,7 +36285,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 588,
+      "line": 595,
       "never": [
         "alert",
         "toast"
@@ -35981,7 +36301,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 80,
+      "line": 87,
       "never": [
         "route option",
         "model slot"
@@ -35997,7 +36317,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 383,
+      "line": 390,
       "never": [
         "stage",
         "node"
@@ -36016,7 +36336,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 251,
+      "line": 258,
       "never": [
         "blocked",
         "stall"
@@ -36049,7 +36369,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 183,
+      "line": 190,
       "never": [
         "chunk",
         "blob"
@@ -36067,7 +36387,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 656,
+      "line": 663,
       "never": [
         "routing memo",
         "brief"
@@ -36085,7 +36405,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 74,
+      "line": 81,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -36098,7 +36418,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 731,
+      "line": 738,
       "never": [
         "entry",
         "card"
@@ -36113,11 +36433,26 @@
       "text": "One authored entry in Forum. Every reply, work item, question, and decision is a post.",
       "was": []
     },
+    "presence": {
+      "file": "glossary.md",
+      "ignore": [],
+      "kept": null,
+      "line": 24,
+      "never": [],
+      "note": [
+        "Presence describes the person. It never names the application, window, or process behind a state."
+      ],
+      "since": "2026-12-18",
+      "source": "decisions/2800-person-presence-on-the-host.md",
+      "status": "proposed",
+      "text": "What a host can tell about whether its person is free to be interrupted. It is one coarse state: away, idle, typing, watching, on a call, sharing, available, or unknown.",
+      "was": []
+    },
     "price basis": {
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 244,
+      "line": 251,
       "never": [
         "rate card",
         "price version"
@@ -36133,7 +36468,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 214,
+      "line": 221,
       "never": [
         "preamble",
         "preload"
@@ -36149,7 +36484,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 485,
+      "line": 492,
       "never": [
         "script"
       ],
@@ -36164,7 +36499,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 279,
+      "line": 286,
       "never": [
         "workspace",
         "repo group"
@@ -36180,7 +36515,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 865,
+      "line": 872,
       "never": [
         "suggestion",
         "draft"
@@ -36196,7 +36531,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 24,
+      "line": 31,
       "never": [
         "vendor",
         "backend"
@@ -36215,7 +36550,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 50,
+      "line": 57,
       "never": [
         "payer"
       ],
@@ -36234,7 +36569,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 228,
+      "line": 235,
       "never": [
         "handoff bundle"
       ],
@@ -36249,7 +36584,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 811,
+      "line": 818,
       "never": [],
       "note": [
         "Grammar: `reference = kind \"/\" id [ \"#\" fragment ]`. The kind runs to the first slash; an id percent-encodes any `/`, `#`, or `@`; a part or a revision of a thing goes in the fragment (`trail/<id>#<event id>`). `@<host>` is not part of a reference: a search document id appends it, always last, to name the host its row came from.",
@@ -36265,7 +36600,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 850,
+      "line": 857,
       "never": [
         "zone",
         "slot",
@@ -36284,7 +36619,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 740,
+      "line": 747,
       "never": [
         "edge",
         "association"
@@ -36302,7 +36637,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 627,
+      "line": 634,
       "never": [
         "Cloud Relay"
       ],
@@ -36317,7 +36652,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 975,
+      "line": 982,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -36330,7 +36665,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 981,
+      "line": 988,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -36343,7 +36678,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 524,
+      "line": 531,
       "never": [
         "constraint",
         "affinity"
@@ -36359,7 +36694,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 400,
+      "line": 407,
       "never": [
         "allocation",
         "escrow"
@@ -36377,7 +36712,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 649,
+      "line": 656,
       "never": [
         "dispatching",
         "scheduling"
@@ -36393,7 +36728,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 517,
+      "line": 524,
       "never": [
         "status badge"
       ],
@@ -36408,7 +36743,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 459,
+      "line": 466,
       "never": [],
       "note": [
         "A routing rule, which chooses a model set, is a different thing and keeps its qualifier."
@@ -36423,7 +36758,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 363,
+      "line": 370,
       "never": [
         "pass",
         "execution",
@@ -36445,7 +36780,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 924,
+      "line": 931,
       "never": [
         "memory",
         "knowledge base"
@@ -36461,7 +36796,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 168,
+      "line": 175,
       "never": [
         "leg",
         "hop",
@@ -36488,7 +36823,7 @@
         "(?i)\\btask[- ]list[- ]items?\\b|\\bmd-task\\w*"
       ],
       "kept": "\"Task\" stays correct for a unit of work a person or agent takes on in Vapor Forum, and for the language features named Task.",
-      "line": 108,
+      "line": 115,
       "never": [
         "conversation",
         "chat",
@@ -36510,7 +36845,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 893,
+      "line": 900,
       "never": [
         "headline",
         "status line"
@@ -36526,7 +36861,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 748,
+      "line": 755,
       "never": [
         "post type"
       ],
@@ -36541,7 +36876,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 790,
+      "line": 797,
       "never": [],
       "note": [],
       "since": "2026-12-13",
@@ -36554,7 +36889,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 858,
+      "line": 865,
       "never": [
         "breakpoint",
         "form factor"
@@ -36570,7 +36905,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 723,
+      "line": 730,
       "never": [
         "channel",
         "room"
@@ -36588,7 +36923,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1015,
+      "line": 1022,
       "never": [
         "vendored spec"
       ],
@@ -36605,7 +36940,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 505,
+      "line": 512,
       "never": [],
       "note": [],
       "since": "2026-12-09",
@@ -36618,7 +36953,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 886,
+      "line": 893,
       "never": [],
       "note": [
         "A mission step is a different thing: one commit of a mission. Statements about missions say \"step\" only for that."
@@ -36633,7 +36968,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 827,
+      "line": 834,
       "never": [
         "frontend"
       ],
@@ -36650,7 +36985,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 135,
+      "line": 142,
       "never": [
         "swap"
       ],
@@ -36668,7 +37003,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 962,
+      "line": 969,
       "never": [
         "analytics",
         "tracking"
@@ -36684,7 +37019,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 931,
+      "line": 938,
       "never": [
         "mirror",
         "export"
@@ -36700,7 +37035,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 872,
+      "line": 879,
       "never": [
         "transcript view",
         "chat view",
@@ -36717,7 +37052,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 144,
+      "line": 151,
       "never": [
         "transcript",
         "history",
@@ -36737,7 +37072,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 634,
+      "line": 641,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -36750,7 +37085,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 191,
+      "line": 198,
       "never": [
         "trail item",
         "trail record"
@@ -36768,7 +37103,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 574,
+      "line": 581,
       "never": [
         "hook",
         "automation rule"
@@ -36784,7 +37119,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 153,
+      "line": 160,
       "never": [
         "exchange",
         "round"
@@ -36803,7 +37138,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 331,
+      "line": 338,
       "never": [],
       "note": [],
       "since": "2026-12-10",
@@ -36816,7 +37151,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 681,
+      "line": 688,
       "never": [
         "swarm mode",
         "parallel mode"
@@ -36834,7 +37169,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 698,
+      "line": 705,
       "never": [
         "lane limit",
         "lane cap"
@@ -36850,7 +37185,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 995,
+      "line": 1002,
       "never": [],
       "note": [],
       "since": "2026-12-07",
@@ -36863,7 +37198,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1008,
+      "line": 1015,
       "never": [
         "trail-ui",
         "chat UI"
@@ -36879,7 +37214,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 1001,
+      "line": 1008,
       "never": [],
       "note": [
         "Owner: vapor-ui is \"mostly intended for internal modularity\", and outside customization is \"a secondary goal\"."
@@ -36894,7 +37229,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 940,
+      "line": 947,
       "never": [],
       "note": [
         "Owner decision 2026-12-10: the spec calls this identity the \"vapor.town account\". It replaces \"Vapor ID\", which decision 1402 first used and no ruled term records.",
@@ -36911,7 +37246,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 67,
+      "line": 74,
       "never": [
         "model maker",
         "lab"
@@ -36927,7 +37262,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 835,
+      "line": 842,
       "never": [
         "view spec",
         "layout file",
@@ -36946,7 +37281,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 374,
+      "line": 381,
       "never": [
         "tick",
         "kick"
@@ -36965,7 +37300,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 819,
+      "line": 826,
       "never": [
         "panel",
         "card",
@@ -36984,7 +37319,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 715,
+      "line": 722,
       "never": [
         "trigger comment"
       ],
@@ -37001,7 +37336,7 @@
       "file": "glossary.md",
       "ignore": [],
       "kept": null,
-      "line": 347,
+      "line": 354,
       "never": [],
       "note": [
         "A revision describes the steps. The mission holds the state of each run."
