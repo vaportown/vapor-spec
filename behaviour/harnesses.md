@@ -66,6 +66,36 @@ When a harness's id changes, Vapor MUST keep resolving the former id to that har
 - evidence: test
 - note: Forum relations, routing decisions, and mission settings store harness ids.
 
+spec[harness.id.email-slug-default]
+When Vapor enrolls or imports a new harness whose provider login supplies an email address and the person did not pass an explicit id, Vapor MUST derive the id deterministically as `<prefix>:<slug>` using `claude`, `codex`, or `agy` as `<prefix>`, the lowercased local part and domain without its final top-level label normalized to ASCII letters, digits, and single hyphens as `<slug>`, and `-2`, `-3`, and so on for collisions.
+- status: proposed
+- source: owner 2026-12-18
+- applies: core, tui, mac
+- evidence: test
+- note: Wire and stored provider names remain unchanged; legacy `antigravity:local` harnesses keep resolving without creating duplicates on re-import.
+
+spec[harness.id.rename-atomic]
+Renaming a harness MUST atomically re-key active leases, preserve usage meters, readiness, holds, and facets, refuse empty or colliding target ids, and preserve the former id as an alias under `harness.id.alias`.
+- status: proposed
+- source: owner 2026-12-18
+- applies: core
+- evidence: test, model
+
+spec[harness.slot.partial-group-limit]
+When an Antigravity harness carries an unexpired session-observed usage limit and a fresh native meter reading (observed strictly after the limit when recorded) shows both five-hour and weekly Gemini windows open while only the third-party model group is exhausted, Vapor MUST lift the harness-level session limit while keeping third-party fallback gated on the third-party meter and leaving operator holds intact.
+- status: proposed
+- source: owner 2026-12-18
+- applies: core
+- evidence: test
+
+spec[harness.credentials.file-backed-profile]
+When Vapor starts Codex to sign in to or verify an isolated profile folder, Vapor MUST pass `cli_auth_credentials_store="file"` so credentials stay inside that profile folder and never overwrite the host's shared credential store.
+- status: proposed
+- source: owner 2026-12-18
+- applies: core, mac
+- evidence: test
+- critical: yes
+
 spec[harness.readiness.device-limit]
 When a provider refuses a harness because of a per-device limit, Vapor MUST show that state apart from a usage limit and MUST NOT wait for it to end.
 - status: proposed

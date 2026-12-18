@@ -9336,6 +9336,27 @@
       "version": 1,
       "was": []
     },
+    "harness.credentials.file-backed-profile": {
+      "applies": [
+        "core",
+        "mac"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/harnesses.md",
+      "hash": "sha256:4976360989ebe653e2f039b3e2b54bb64ab1e931f2a1bb69800ce744d02de1af",
+      "line": 91,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-18",
+      "status": "proposed",
+      "text": "When Vapor starts Codex to sign in to or verify an isolated profile folder, Vapor MUST pass `cli_auth_credentials_store=\"file\"` so credentials stay inside that profile folder and never overwrite the host's shared credential store.",
+      "version": 1,
+      "was": []
+    },
     "harness.credentials.untouched": {
       "applies": [
         "core"
@@ -9347,7 +9368,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:75dcb22565170d075048b84c2801a9b48d40305b94065e0646d185581161993f",
-      "line": 76,
+      "line": 106,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0002-harness-provider-client-vendor.md",
@@ -9375,6 +9396,51 @@
       "source": "decisions/0002-harness-provider-client-vendor.md",
       "status": "proposed",
       "text": "When a harness's id changes, Vapor MUST keep resolving the former id to that harness for as long as the harness exists.",
+      "version": 1,
+      "was": []
+    },
+    "harness.id.email-slug-default": {
+      "applies": [
+        "core",
+        "tui",
+        "mac"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/harnesses.md",
+      "hash": "sha256:a03af30cc689d38115c826b2e604acd245d9df7fc553561cd377ddc48db5262b",
+      "line": 69,
+      "note": [
+        "Wire and stored provider names remain unchanged; legacy `antigravity:local` harnesses keep resolving without creating duplicates on re-import."
+      ],
+      "replaced-by": null,
+      "source": "owner 2026-12-18",
+      "status": "proposed",
+      "text": "When Vapor enrolls or imports a new harness whose provider login supplies an email address and the person did not pass an explicit id, Vapor MUST derive the id deterministically as `<prefix>:<slug>` using `claude`, `codex`, or `agy` as `<prefix>`, the lowercased local part and domain without its final top-level label normalized to ASCII letters, digits, and single hyphens as `<slug>`, and `-2`, `-3`, and so on for collisions.",
+      "version": 1,
+      "was": []
+    },
+    "harness.id.rename-atomic": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test",
+        "model"
+      ],
+      "file": "behaviour/harnesses.md",
+      "hash": "sha256:20e3cdfc1b24560590c7ab20b8fed8a2f231abfa9bc8d052bd3df49458d81b03",
+      "line": 77,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-18",
+      "status": "proposed",
+      "text": "Renaming a harness MUST atomically re-key active leases, preserve usage meters, readiness, holds, and facets, refuse empty or colliding target ids, and preserve the former id as an alias under `harness.id.alias`.",
       "version": 1,
       "was": []
     },
@@ -9507,7 +9573,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:30144f93ed802ee960122716fb480c72b86e9714a89627434e1839fbc171063b",
-      "line": 69,
+      "line": 99,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0002-harness-provider-client-vendor.md",
@@ -9534,6 +9600,26 @@
       "source": "decisions/0002-harness-provider-client-vendor.md",
       "status": "proposed",
       "text": "An exclusive-slot switch MUST enter an atomic switching state bounded by a 30-second lease watchdog, MUST verify that only the switching session holds an active lease on that slot before stopping the original client, and on any post-stop switch failure or daemon restart MUST recover by continuing or pausing the session rather than stranding the slot.",
+      "version": 1,
+      "was": []
+    },
+    "harness.slot.partial-group-limit": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/harnesses.md",
+      "hash": "sha256:254c26ed428bfb715016f422d3a68b23c217b473f4133776c1a3d1949e789628",
+      "line": 84,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-18",
+      "status": "proposed",
+      "text": "When an Antigravity harness carries an unexpired session-observed usage limit and a fresh native meter reading (observed strictly after the limit when recorded) shows both five-hour and weekly Gemini windows open while only the third-party model group is exhausted, Vapor MUST lift the harness-level session limit while keeping third-party fallback gated on the third-party meter and leaving operator holds intact.",
       "version": 1,
       "was": []
     },
@@ -21985,7 +22071,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:d6b7155d58e0dfbf550d1c62c8491f81b53219d024cca64d549e6d1b39be382a",
-      "line": 143,
+      "line": 173,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0408-manual-switch-in-the-rotation-machine.md",
@@ -23970,7 +24056,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:aad0a64cf2f5afa17d68305631da923823ca2ded906abea6a983e1314cc82b72",
-      "line": 221,
+      "line": 251,
       "note": [
         "This holds for sessions in a mission too."
       ],
@@ -23995,7 +24081,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:d68c645512f199e8c91ede2b7728aa61826d2bb0f2c7a75d25aa1cb30da30eff",
-      "line": 236,
+      "line": 266,
       "note": [
         "Inside a mission, `mission.session.limit-pause` applies instead."
       ],
@@ -24017,7 +24103,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:bf60baf2fdf35dfde7a7de41c4ef5c926254be1d6972aad699276ee8c8261456",
-      "line": 229,
+      "line": 259,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0002-harness-provider-client-vendor.md",
@@ -24504,7 +24590,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:92335bf0eb93edb1e2e9c728b868a477b6224d790c4eab836bcd3be64b06c88f",
-      "line": 124,
+      "line": 154,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0402-who-asked-from-ingress.md",
@@ -24571,7 +24657,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:e1cb6e9844209544d2e2a9f77e22b59b10ac2f496560aa004ca05bd87c9e676a",
-      "line": 117,
+      "line": 147,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0408-manual-switch-in-the-rotation-machine.md",
@@ -24595,7 +24681,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:2d9676da26d9d28415805fb5c0359b571af54eee7972ea7b6037573590a77954",
-      "line": 88,
+      "line": 118,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -24615,7 +24701,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:c26bf4c13a626f2bbfd356ecb98697ac6ed5d12ec623b836692bdbb554113981",
-      "line": 132,
+      "line": 162,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0402-who-asked-from-ingress.md",
@@ -24636,7 +24722,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:e16d898a2daa6ca1381bd55f9ee4bbd6331c4b355b1d638d4b0d5cb597b2a01f",
-      "line": 109,
+      "line": 139,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0408-manual-switch-in-the-rotation-machine.md",
@@ -24658,7 +24744,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:9ed85a8f71af8a29709db1b7555c4916f842532ae005302edcbd37eb07d8ba6f",
-      "line": 95,
+      "line": 125,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-07",
@@ -24703,7 +24789,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:9d8ea1bb0ba0e50cb889b36bb7efe7f1c0a441acd8fb86e99c4d773c113505b4",
-      "line": 102,
+      "line": 132,
       "note": [],
       "replaced-by": null,
       "source": "decisions/0408-manual-switch-in-the-rotation-machine.md",
@@ -24723,7 +24809,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:e54c0f0d276a69a5cfd3fa6e6d998458f188781e7dd86c87b004add864947041",
-      "line": 151,
+      "line": 181,
       "note": [
         "Sessions started by a release without the command channel cannot receive commands."
       ],
@@ -30936,7 +31022,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:03393eebfeb2b1b3188b9e78831e81773562e22ba8aa2890b3dc53af90fd1891",
-      "line": 201,
+      "line": 231,
       "note": [
         "Zero-width characters stay allowed in text the person or Vapor wrote, because several scripts and emoji sequences need them."
       ],
@@ -30958,7 +31044,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:344863c3e621e0102902ba01f8c39eb31fdf2a98ae761dbe5b1c972f0c7c7671",
-      "line": 194,
+      "line": 224,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1613-typed-prompts-refuse-what-is-not-text.md",
@@ -30978,7 +31064,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:eda4eadfe55b6a1c8002149361399d313bb7a45230e366a96a297941beae6989",
-      "line": 163,
+      "line": 193,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1613-typed-prompts-refuse-what-is-not-text.md",
@@ -30998,7 +31084,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:9d63d0ff48c7d5d55a7c4b2a5e1bf8882dac175a962f92f17435b8119d75b7fe",
-      "line": 210,
+      "line": 240,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1613-typed-prompts-refuse-what-is-not-text.md",
@@ -31018,7 +31104,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:9f008c12cb6005bb8766d848873dcd67852e206face2e33c145e42dbaa5868ae",
-      "line": 171,
+      "line": 201,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1613-typed-prompts-refuse-what-is-not-text.md",
@@ -31038,7 +31124,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:b4c02aa763d6f653e39f2844b1fdc115e02774c1d6b3179bb19480325441d2b0",
-      "line": 179,
+      "line": 209,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1613-typed-prompts-refuse-what-is-not-text.md",
@@ -31058,7 +31144,7 @@
       ],
       "file": "behaviour/harnesses.md",
       "hash": "sha256:990b29da48e4bd6d8e4c23169fa9e642d9368e90845eb99b8b7dbf27ee5bf788",
-      "line": 186,
+      "line": 216,
       "note": [],
       "replaced-by": null,
       "source": "decisions/1613-typed-prompts-refuse-what-is-not-text.md",
