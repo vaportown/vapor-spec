@@ -32868,7 +32868,8 @@
         "mac",
         "ios",
         "tui",
-        "browser"
+        "browser",
+        "music"
       ],
       "critical": false,
       "editorial": [
@@ -32881,7 +32882,7 @@
       "hash": "sha256:27d743e7ff344e19bf8454f4f8d506b2bb774b569b518a5449b8c3b05cc60f79",
       "line": 11,
       "note": [
-        "Checked by a test in each repository that its manifest depends on vapor-ui and that its literal count does not rise."
+        "Checked by a test in each repository that its manifest depends on vapor-ui and that its literal count does not rise. Vapor Music is MIT, so its editor carries a copy of the MIT token stylesheet pinned to a vapor-ui commit, and its test compares the copy with the pin. Owner 2026-12-18, on Vapor, Vapor Browser, and Vapor Music: \"make sure we have a good system for sharing ui across these 3 desktop apps\"."
       ],
       "replaced-by": null,
       "source": "owner 2026-12-07",

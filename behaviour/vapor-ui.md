@@ -12,9 +12,9 @@ spec[ui.surfaces.shared]
 Every Vapor surface, including the menu bar, the Mac app, the terminal UI, the iOS app, Vapor Browser, and the surfaces of later Vapor products, MUST take its tokens and shared components from vapor-ui.
 - status: accepted
 - source: owner 2026-12-07
-- applies: ui, mac, ios, tui, browser
+- applies: ui, mac, ios, tui, browser, music
 - evidence: test
-- note: Checked by a test in each repository that its manifest depends on vapor-ui and that its literal count does not rise.
+- note: Checked by a test in each repository that its manifest depends on vapor-ui and that its literal count does not rise. Vapor Music is MIT, so its editor carries a copy of the MIT token stylesheet pinned to a vapor-ui commit, and its test compares the copy with the pin. Owner 2026-12-18, on Vapor, Vapor Browser, and Vapor Music: "make sure we have a good system for sharing ui across these 3 desktop apps".
 
 spec[ui.seam.data]
 Surfaces MUST share tokens, component contracts, view descriptions, and registries as data, and each surface MUST draw them with its own native toolkit.
