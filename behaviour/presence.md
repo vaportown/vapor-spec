@@ -72,7 +72,7 @@ The state MUST be sharing while the operating system's screen sharing serves the
 - evidence: test
 
 spec[person.presence.watching]
-The state MUST be watching while a program keeps the display awake the way a video player does. Keep-awake utilities and agents do not count.
+The state MUST be watching while a program keeps the display awake the way a video player does, and a keep-awake utility or an agent MUST NOT count.
 - status: proposed
 - source: decisions/2800-person-presence-on-the-host.md
 - applies: core
@@ -86,7 +86,7 @@ The state MUST be typing while the last key press falls within the typing window
 - evidence: test
 
 spec[person.presence.idle]
-The state MUST be idle once no keyboard, mouse, or trackpad input has arrived for the idle period.
+The state MUST be idle while the last keyboard, mouse, or trackpad input is older than the idle period.
 - status: proposed
 - source: decisions/2800-person-presence-on-the-host.md
 - applies: core
@@ -103,7 +103,7 @@ While the session is readable, a probe that would make the person busy MUST coun
 ## Changes and waiting
 
 spec[person.presence.change-event]
-When the presence state changes, the daemon MUST record an event with the new state and the time it began.
+When the presence state changes and the new state holds, the daemon MUST record one event with the new state and the time it began.
 - status: accepted
 - source: owner 2026-12-18
 - applies: core

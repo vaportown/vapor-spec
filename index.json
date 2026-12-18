@@ -16970,13 +16970,13 @@
         "test"
       ],
       "file": "behaviour/presence.md",
-      "hash": "sha256:e72a961ce89e6bcdf059225593d7e3484217ded33a2026a93825e35389027adc",
+      "hash": "sha256:0ba34045b55113599b33de8149c0cf2ebce5206aab8b4b510c19aa5fbe3922ec",
       "line": 105,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
       "status": "accepted",
-      "text": "When the presence state changes, the daemon MUST record an event with the new state and the time it began.",
+      "text": "When the presence state changes and the new state holds, the daemon MUST record one event with the new state and the time it began.",
       "version": 1,
       "was": []
     },
@@ -17030,13 +17030,13 @@
         "test"
       ],
       "file": "behaviour/presence.md",
-      "hash": "sha256:1aee38712e1986538047e237267a58966b7119439e5ce9397a12c7ea2f12f40b",
+      "hash": "sha256:815570f872b1966fec8839f91f0f210f5c733bffd7c25b2f5be2011bebce16a3",
       "line": 88,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2800-person-presence-on-the-host.md",
       "status": "proposed",
-      "text": "The state MUST be idle once no keyboard, mouse, or trackpad input has arrived for the idle period.",
+      "text": "The state MUST be idle while the last keyboard, mouse, or trackpad input is older than the idle period.",
       "version": 1,
       "was": []
     },
@@ -17250,13 +17250,13 @@
         "test"
       ],
       "file": "behaviour/presence.md",
-      "hash": "sha256:ab79b331de2526918d21376c450b0f8781982fe3e91e6f6030b0c2c92c3e986c",
+      "hash": "sha256:f7a4707e838a1550160d8f94e4e9f0d307193ba6a162c3913d22588932907425",
       "line": 74,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2800-person-presence-on-the-host.md",
       "status": "proposed",
-      "text": "The state MUST be watching while a program keeps the display awake the way a video player does. Keep-awake utilities and agents do not count.",
+      "text": "The state MUST be watching while a program keeps the display awake the way a video player does, and a keep-awake utility or an agent MUST NOT count.",
       "version": 1,
       "was": []
     },
