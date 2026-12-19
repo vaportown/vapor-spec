@@ -28,6 +28,13 @@ What a host can tell about whether its person is free to be interrupted. It is o
 - source: decisions/2800-person-presence-on-the-host.md
 - note: Presence describes the person. It never names the application, window, or process behind a state.
 
+term[attention]
+The person's readiness to be interrupted at one host, which one program holds at a time. A program asks for it, waits in line, and releases it when it has shown what it needed.
+- status: proposed
+- since: 2026-12-18
+- source: decisions/2801-one-program-holds-the-persons-attention.md
+- note: Attention is the turn to interrupt, not the state of something that needs the person. A session that cannot continue without the person needs you.
+
 term[provider]
 A supported AI subscription product whose harnesses Vapor can run: Claude, Codex, or Antigravity. Harnesses are grouped by provider.
 - status: ruled
