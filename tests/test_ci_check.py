@@ -153,6 +153,12 @@ class CiCheckTest(TempDirTest):
         git(self.product, "rm", "-qf", "README.md")
         code, out = self.run_script("HEAD", require_ledger=True)
         self.assertEqual(code, 0, out)
+        # A skipped binary contributes its path, but no scanned text file.
+        write(self.product, "account.bin", "\0a")
+        write(self.product, ".spec/ledger.json", '{"names":{"account":1}}')
+        git(self.product, "add", "-A")
+        code, out = self.run_script("HEAD", require_ledger=True)
+        self.assertEqual(code, 0, out)
 
     def test_a_broken_base_ledger_is_not_a_first_pin(self):
         git(self.product, "init", "-q")
@@ -172,7 +178,7 @@ class CiCheckTest(TempDirTest):
               "print(json.dumps(report))\n")
         git(self.spec, "commit", "-qam", "replay partial results")
         self.pin(git(self.spec, "rev-parse", "HEAD"))
-        for field in ("files", "names", "sha256", "lower count", "omitted name", "empty with uses"):
+        for field in ("files", "names", "sha256", "lower count", "omitted name", "invalid files"):
             with self.subTest(field=field):
                 code, report = self.check_json(self.product)
                 self.assertEqual(code, 0)
@@ -184,9 +190,8 @@ class CiCheckTest(TempDirTest):
                     write(self.product, ".spec/ledger.json", '{"names":{"account":1}}')
                 elif field == "omitted name":
                     del summary["names"]["account"]
-                elif field == "empty with uses":
-                    summary["files"] = 0
-                    summary["names"]["account"]["excepted"] = 1
+                elif field == "invalid files":
+                    summary["files"] = False
                 else:
                     del summary[field]
                 write(self.product, "report.json", json.dumps(report))

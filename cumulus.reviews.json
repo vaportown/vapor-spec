@@ -2,8 +2,8 @@
   "ci.pin": {
     "assessment": "supported",
     "date": "2026-12-19",
-    "evidence": "Against c164ca2, both product pins passed. Vapor first failed on 130 unrecorded gains. CiCheckTest covers an empty first pin, counts with no files, omitted base counts, simultaneous removal of a marker and a ledger entry, higher and lower counts, incomplete reports, an incorrect digest, and interrupted checks. The default reports gains without requiring them.",
-    "fingerprint": "12fb9b2135e73c45db368fbbe1a4ef0bc8016f39ac5b7e628e79ebf0bac52b16"
+    "evidence": "At c164ca2 with this action, both product pins passed after recording 130 new Vapor entries. CiCheckTest covers a first pin with no text files, a counted binary path, omitted base counts, simultaneous removal of a marker and a ledger entry, higher and lower counts, incomplete reports, an incorrect digest, and interrupted checks. The default reports gains without requiring them.",
+    "fingerprint": "78ec5c42a9b09bea19ab47e6952d3a2d89b23436a56149878a65f750e971a88a"
   },
   "ci.platforms": {
     "assessment": "supported",

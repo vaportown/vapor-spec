@@ -31,7 +31,6 @@ def check_summary(summary, ledger, items):
     for name, row in names.items():
         limit = row["ledger"]
         if (not count(row["count"]) or not count(row["excepted"])
-                or (summary["files"] == 0 and (row["count"] or row["excepted"]))
                 or not (limit is None or count(limit))
                 or limit != ledger.get("names", {}).get(name)):
             raise ValueError(f"inconsistent counts for {name}")
