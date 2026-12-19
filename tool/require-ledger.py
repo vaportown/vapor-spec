@@ -24,13 +24,14 @@ def check_summary(summary, ledger, items):
     index = Path(".spec/index.json").read_bytes()
     names = summary["names"]
     if (summary["pinned"]["sha256"] != hashlib.sha256(index).hexdigest()
-            or not count(summary["files"]) or not summary["files"]
+            or not count(summary["files"])
             or not isinstance(names, dict) or set(names) != retired(json.loads(index))):
         raise ValueError("incomplete product summary")
     lower = set()
     for name, row in names.items():
         limit = row["ledger"]
         if (not count(row["count"]) or not count(row["excepted"])
+                or (summary["files"] == 0 and (row["count"] or row["excepted"]))
                 or not (limit is None or count(limit))
                 or limit != ledger.get("names", {}).get(name)):
             raise ValueError(f"inconsistent counts for {name}")

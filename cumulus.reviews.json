@@ -2,8 +2,8 @@
   "ci.pin": {
     "assessment": "supported",
     "date": "2026-12-19",
-    "evidence": "On c164ca2 with this action, both Trail and Vapor passed with the locked checker. Vapor first failed on 130 missing ledger entries. CiCheckTest covers a first pin, a base without name counts, simultaneous removal of a marker and its ledger entry, higher and lower counts, incomplete reports, an incorrect digest, and interrupted checks. The default reports gains without requiring them.",
-    "fingerprint": "edd56bed836da43d815dc99389241233104ada2ea920ff232fc9e02e59eaf964"
+    "evidence": "Against c164ca2, both product pins passed. Vapor first failed on 130 unrecorded gains. CiCheckTest covers an empty first pin, counts with no files, omitted base counts, simultaneous removal of a marker and a ledger entry, higher and lower counts, incomplete reports, an incorrect digest, and interrupted checks. The default reports gains without requiring them.",
+    "fingerprint": "12fb9b2135e73c45db368fbbe1a4ef0bc8016f39ac5b7e628e79ebf0bac52b16"
   },
   "ci.platforms": {
     "assessment": "supported",
