@@ -125,11 +125,12 @@ The daemon MUST serve attention requests only on its Unix socket and loopback li
 ## Questions by presence
 
 spec[person.ask.away-to-phone]
-When a question's notification is delivered to wherever the person is and the person is away, the daemon MUST deliver it to the phone instead of this host's screen, carrying no text an agent wrote unless the person turned that on.
+When a question's notification is delivered to wherever the person is and the person is away, the daemon MUST deliver it to the phone instead of this host's screen.
 - status: accepted
 - source: owner 2026-12-18
 - applies: core
 - evidence: test
+- note: A phone delivery carries no text an agent wrote unless the person turned that on (`notification.push.no-agent-text`).
 
 spec[person.ask.quiet]
 When a question's notification is delivered to wherever the person is and the person is on a call or sharing, the daemon MUST mark the delivery to show without a window or a sound.
@@ -140,7 +141,7 @@ When a question's notification is delivered to wherever the person is and the pe
 - critical: yes
 
 spec[person.ask.takes-attention]
-When the person is not away, on a call, or sharing, `vapor ask` MUST hold the person's attention before it opens the question.
+When the person is neither away, on a call, nor sharing, `vapor ask` MUST hold the person's attention before it opens the question.
 - status: accepted
 - source: owner 2026-12-18
 - applies: core
