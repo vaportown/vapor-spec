@@ -1,9 +1,9 @@
 {
   "ci.pin": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "At 5246625, the README step named the full commit. The action uses the supplied base or pull request base. In sibling clones, the locked wrapper and Rust check rejected a rise from 0 to 1 with a base. The wrapper rejected a changed index before the product check. Restoring the copy passed. CiCheckTest passed.",
-    "fingerprint": "28885fa8507eec75adc0757e6fa0d51494fccdbc15a281221da7c0be4df2b654"
+    "date": "2026-12-19",
+    "evidence": "At c164ca2 with this action, both product pins passed after recording 130 new Vapor entries. CiCheckTest covers a first pin with no text files, a counted binary path, omitted base counts, simultaneous removal of a marker and a ledger entry, higher and lower counts, incomplete reports, an incorrect digest, and interrupted checks. The default reports gains without requiring them.",
+    "fingerprint": "78ec5c42a9b09bea19ab47e6952d3a2d89b23436a56149878a65f750e971a88a"
   },
   "ci.platforms": {
     "assessment": "supported",

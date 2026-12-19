@@ -19,7 +19,7 @@ if [ ! -f "$LOCK" ]; then
   exit 2
 fi
 
-COMMIT=$(python3 -c 'import json, sys
+COMMIT=$(python3 -I -c 'import json, sys
 value = json.load(open(sys.argv[1])).get("commit", "")
 print(value if isinstance(value, str) else "")' "$LOCK")
 case "$COMMIT" in
@@ -56,8 +56,20 @@ if ! cmp -s "$WORK/index.json" .spec/index.json; then
   exit 1
 fi
 
-if [ -n "${1:-}" ]; then
-  python3 "$WORK/tool/vapor_spec" check --diff-base "$1"
-else
-  python3 "$WORK/tool/vapor_spec" check
-fi
+case "${VAPOR_SPEC_REQUIRE_LEDGER:-false}" in
+  true)
+    # Read the same pinned check as data. No product file is rewritten.
+    python3 -I "$(dirname "$0")/require-ledger.py" "$WORK/tool/vapor_spec" "$COMMIT" "${1:-}"
+    ;;
+  false)
+    if [ -n "${1:-}" ]; then
+      python3 -I "$WORK/tool/vapor_spec" check --diff-base "$1"
+    else
+      python3 -I "$WORK/tool/vapor_spec" check
+    fi
+    ;;
+  *)
+    echo "VAPOR_SPEC_REQUIRE_LEDGER must be true or false" >&2
+    exit 2
+    ;;
+esac
