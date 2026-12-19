@@ -2,8 +2,8 @@
   "ci.pin": {
     "assessment": "supported",
     "date": "2026-12-19",
-    "evidence": "At c164ca2 I ran the revised wrapper on the pinned Trail and Vapor trees. It refused 130 unrecorded Vapor statements, then passed after tightening. CiCheckTest exercised an added marker, a dropped marker with its ledger row, a lower count, a mismatched pin, and a checker that exited early. The action supplies the requested base or the pull request base. The default leaves ledger advisories in the report.",
-    "fingerprint": "3e32c70efb44cda1be380b15d89541d6127242f1833977e79fd48554806fcfc1"
+    "evidence": "On c164ca2 with this action, both Trail and Vapor passed with the locked checker. Vapor first failed on 130 missing ledger entries. CiCheckTest covers a first pin, a base without name counts, simultaneous removal of a marker and its ledger entry, higher and lower counts, incomplete reports, an incorrect digest, and interrupted checks. The default reports gains without requiring them.",
+    "fingerprint": "edd56bed836da43d815dc99389241233104ada2ea920ff232fc9e02e59eaf964"
   },
   "ci.platforms": {
     "assessment": "supported",

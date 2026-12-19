@@ -125,6 +125,70 @@ class CiCheckTest(TempDirTest):
             self.assertEqual(code, 1, out)
             self.assertIn("below the ledger", out)
 
+    def test_a_ledger_without_names_protects_both_kinds_of_progress(self):
+        git(self.product, "init", "-q")
+        write(self.product, "case.rs", "// spec[verify session.fuel.stop+2]\n")
+        write(self.product, ".spec/ledger.json", '{"verified":["session.fuel.stop"]}\n')
+        git(self.product, "add", "-A")
+        git(self.product, "commit", "-qm", "record only verification")
+        code, out = self.run_script("HEAD", require_ledger=True)
+        self.assertEqual(code, 0, out)
+        for source, ledger, message in [
+                ("// removed\n", {}, "session.fuel.stop"),
+                ("// spec[verify session.fuel.stop+2]\n// one account\n",
+                 {"names": {"account": 1}, "verified": ["session.fuel.stop"]}, "account")]:
+            with self.subTest(message=message):
+                write(self.product, "case.rs", source)
+                write(self.product, ".spec/ledger.json", json.dumps(ledger))
+                code, out = self.run_script("HEAD", require_ledger=True)
+                self.assertEqual(code, 1, out)
+                self.assertIn(message, out)
+
+    def test_first_pin_has_no_base_ledger(self):
+        git(self.product, "init", "-q")
+        git(self.product, "commit", "--allow-empty", "-qm", "before the first pin")
+        git(self.product, "add", "-A")
+        code, out = self.run_script("HEAD", require_ledger=True)
+        self.assertEqual(code, 0, out)
+
+    def test_a_broken_base_ledger_is_not_a_first_pin(self):
+        git(self.product, "init", "-q")
+        write(self.product, ".spec/ledger.json", '{"verified":"bad"}')
+        git(self.product, "add", "-A")
+        git(self.product, "commit", "-qm", "incomplete base")
+        write(self.product, ".spec/ledger.json", "{}")
+        code, out = self.run_script("HEAD", require_ledger=True)
+        self.assertEqual(code, 2, out)
+        self.assertIn("base ledger", out)
+
+    def test_partial_or_inconsistent_results_for_the_correct_pin_fail(self):
+        write(self.spec, "tool/vapor_spec/__main__.py",
+              "import json\n"
+              "report = json.load(open('report.json'))\n"
+              "report['summary']['pinned']['commit'] = json.load(open('.spec/lock.json'))['commit']\n"
+              "print(json.dumps(report))\n")
+        git(self.spec, "commit", "-qam", "replay partial results")
+        self.pin(git(self.spec, "rev-parse", "HEAD"))
+        for field in ("files", "names", "sha256", "lower count", "omitted name"):
+            with self.subTest(field=field):
+                code, report = self.check_json(self.product)
+                self.assertEqual(code, 0)
+                summary = report["summary"]
+                if field == "sha256":
+                    summary["pinned"][field] = "0" * 64
+                elif field == "lower count":
+                    summary["names"]["account"]["ledger"] = 1
+                    write(self.product, ".spec/ledger.json", '{"names":{"account":1}}')
+                elif field == "omitted name":
+                    del summary["names"]["account"]
+                else:
+                    del summary[field]
+                write(self.product, "report.json", json.dumps(report))
+                code, out = self.run_script(require_ledger=True)
+                os.remove(os.path.join(self.product, "report.json"))
+                write(self.product, ".spec/ledger.json", "{}")
+                self.assertNotEqual(code, 0, out)
+
     def test_a_missing_report_cannot_pass_the_required_ledger_check(self):
         write(self.spec, "tool/vapor_spec/__main__.py", "print('{}')\n")
         git(self.spec, "commit", "-qam", "no report")
