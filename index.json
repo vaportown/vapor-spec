@@ -17052,14 +17052,14 @@
         "test"
       ],
       "file": "behaviour/attention.md",
-      "hash": "sha256:36d68feff1dfbbc7fba331435f7eb33d7ba71e645b57e4c0b68178b1fa26c91d",
+      "hash": "sha256:0a040112375c9c542668016ec326fa6441c70c05aa93b713bbe8273f8d1b7964",
       "line": 143,
       "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-18",
-      "status": "accepted",
-      "text": "When the person is neither away, on a call, nor sharing, `vapor ask` MUST hold the person's attention before it opens the question.",
-      "version": 1,
+      "source": "decisions/2801-one-program-holds-the-persons-attention.md",
+      "status": "proposed",
+      "text": "When the person is neither away, on a call, nor sharing, `vapor ask` MUST hold the person's attention before it opens the question. When another program keeps the attention past a bounded wait, `vapor ask` MAY open the question if the daemon delivers it without sound or focus.",
+      "version": 2,
       "was": []
     },
     "person.attention.abandoned": {

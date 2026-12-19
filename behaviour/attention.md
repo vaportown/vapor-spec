@@ -140,10 +140,10 @@ When a question's notification is delivered to wherever the person is and the pe
 - evidence: test
 - critical: yes
 
-spec[person.ask.takes-attention]
-When the person is neither away, on a call, nor sharing, `vapor ask` MUST hold the person's attention before it opens the question.
-- status: accepted
-- source: owner 2026-12-18
+spec[person.ask.takes-attention+2]
+When the person is neither away, on a call, nor sharing, `vapor ask` MUST hold the person's attention before it opens the question. When another program keeps the attention past a bounded wait, `vapor ask` MAY open the question if the daemon delivers it without sound or focus.
+- status: proposed
+- source: decisions/2801-one-program-holds-the-persons-attention.md
 - applies: core
 - evidence: test
 
