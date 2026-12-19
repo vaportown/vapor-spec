@@ -16951,7 +16951,7 @@
       ],
       "file": "behaviour/attention.md",
       "hash": "sha256:325398401a89561947e1f7924d0c0964b06bdbe353cff83b6d1931a8c0b60ce9",
-      "line": 157,
+      "line": 179,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
@@ -16971,7 +16971,7 @@
       ],
       "file": "behaviour/attention.md",
       "hash": "sha256:39bf33ea179cc31b1be2888539f328d67e2b6e58c97badbfdf0500b90149c7b3",
-      "line": 165,
+      "line": 187,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2801-one-program-holds-the-persons-attention.md",
@@ -17002,6 +17002,46 @@
       "version": 1,
       "was": []
     },
+    "person.ask.hold-limit": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/attention.md",
+      "hash": "sha256:75a4cbb5b148855eb9671110ed442bf931fdea3aa3a0438811400a1d8856a7e7",
+      "line": 165,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2801-one-program-holds-the-persons-attention.md",
+      "status": "proposed",
+      "text": "`vapor ask` MUST stop extending its hold on the person's attention ten minutes after the hold was granted.",
+      "version": 1,
+      "was": []
+    },
+    "person.ask.open-without-attention": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/attention.md",
+      "hash": "sha256:7c7bb5d507dbe6f442c7811ea91ba58a6c3779c846d1b39bb5dd5a128ce10867",
+      "line": 158,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2801-one-program-holds-the-persons-attention.md",
+      "status": "proposed",
+      "text": "When `vapor ask` does not hold the person's attention after 60 seconds, after the whole `--wait` when that is shorter, or at once with `--no-wait`, it MAY open the question without the attention.",
+      "version": 1,
+      "was": []
+    },
     "person.ask.quiet": {
       "applies": [
         "core"
@@ -17022,6 +17062,26 @@
       "version": 1,
       "was": []
     },
+    "person.ask.quiet-when-held": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/attention.md",
+      "hash": "sha256:821b1f86e1bee74d27ae8725b40009df86026afd85d32dd22859a0d2c46a8a3d",
+      "line": 150,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2801-one-program-holds-the-persons-attention.md",
+      "status": "proposed",
+      "text": "When a question's notification is delivered to wherever the person is and another program holds the person's attention, the daemon MUST mark the delivery to show without a window or a sound.",
+      "version": 1,
+      "was": []
+    },
     "person.ask.release": {
       "applies": [
         "core"
@@ -17033,7 +17093,7 @@
       ],
       "file": "behaviour/attention.md",
       "hash": "sha256:db713986493757a322fd26895eb2c75d90dd8bff02e2fc636f17d5d7a5181885",
-      "line": 150,
+      "line": 172,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2801-one-program-holds-the-persons-attention.md",
@@ -17052,14 +17112,14 @@
         "test"
       ],
       "file": "behaviour/attention.md",
-      "hash": "sha256:0a040112375c9c542668016ec326fa6441c70c05aa93b713bbe8273f8d1b7964",
+      "hash": "sha256:36d68feff1dfbbc7fba331435f7eb33d7ba71e645b57e4c0b68178b1fa26c91d",
       "line": 143,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/2801-one-program-holds-the-persons-attention.md",
-      "status": "proposed",
-      "text": "When the person is neither away, on a call, nor sharing, `vapor ask` MUST hold the person's attention before it opens the question. When another program keeps the attention past a bounded wait, `vapor ask` MAY open the question if the daemon delivers it without sound or focus.",
-      "version": 2,
+      "source": "owner 2026-12-18",
+      "status": "accepted",
+      "text": "When the person is neither away, on a call, nor sharing, `vapor ask` MUST hold the person's attention before it opens the question.",
+      "version": 1,
       "was": []
     },
     "person.attention.abandoned": {
