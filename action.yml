@@ -5,6 +5,10 @@ inputs:
     description: Git ref to compare with. Defaults to the base of the pull request, when there is one.
     required: false
     default: ''
+  require-ledger:
+    description: Require the product to record lower name counts and newly verified statements and keep prior coverage.
+    required: false
+    default: 'false'
 runs:
   using: composite
   steps:
@@ -12,6 +16,7 @@ runs:
       shell: sh
       env:
         VAPOR_SPEC_BASE: ${{ inputs.base || github.event.pull_request.base.sha }}
+        VAPOR_SPEC_REQUIRE_LEDGER: ${{ inputs.require-ledger }}
       run: |
         if [ -n "$VAPOR_SPEC_BASE" ]; then
           git fetch -q --depth 1 origin "$VAPOR_SPEC_BASE"

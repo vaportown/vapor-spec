@@ -1,9 +1,9 @@
 {
   "ci.pin": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "At 5246625, the README step named the full commit. The action uses the supplied base or pull request base. In sibling clones, the locked wrapper and Rust check rejected a rise from 0 to 1 with a base. The wrapper rejected a changed index before the product check. Restoring the copy passed. CiCheckTest passed.",
-    "fingerprint": "28885fa8507eec75adc0757e6fa0d51494fccdbc15a281221da7c0be4df2b654"
+    "date": "2026-12-19",
+    "evidence": "At c164ca2 I ran the revised wrapper on the pinned Trail and Vapor trees. It refused 130 unrecorded Vapor statements, then passed after tightening. CiCheckTest exercised an added marker, a dropped marker with its ledger row, a lower count, a mismatched pin, and a checker that exited early. The action supplies the requested base or the pull request base. The default leaves ledger advisories in the report.",
+    "fingerprint": "3e32c70efb44cda1be380b15d89541d6127242f1833977e79fd48554806fcfc1"
   },
   "ci.platforms": {
     "assessment": "supported",

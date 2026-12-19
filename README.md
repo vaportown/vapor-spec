@@ -274,6 +274,12 @@ The [vapor-spec action](action.yml) runs the Python checker from the commit name
 <!-- claim[ci.pin] -->
 The action fetches the commit named in `.spec/lock.json`, compares its index with the product copy, and runs that commit’s tool. Review changes to the lock because a new pin can change the tool. The local command reads the same files from the sibling clone.
 
+<!-- watch[ci.pin] -->
+To keep gains in a product repository, set `require-ledger: 'true'` under `with` on the action. For the local command, set `VAPOR_SPEC_REQUIRE_LEDGER=true`. Both checks leave the product files untouched.
+
+<!-- watch[ci.pin] -->
+The check fails on an unrecorded lower name count or a newly verified statement. Stage the source and test files, run `cumulus spec ledger --tighten`, and review `.spec/ledger.json`. With a base, removing a verified statement from the ledger also fails. These checks track citations and evidence references. Run the tests they name separately.
+
 ### Fix a broken citation
 
 Cite a rule with `spec[impl naming.rename.thorough]` on its implementation or `spec[verify naming.rename.thorough]` on its test. Use `spec[ref naming.rename.thorough]` for a mention.

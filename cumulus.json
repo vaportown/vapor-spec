@@ -328,7 +328,9 @@
       "sources": [
         {"path": "action.yml", "range": {"start": "using: composite", "end": "sh \"$GITHUB_ACTION_PATH/tool/ci-check.sh\" \"$VAPOR_SPEC_BASE\""}},
         {"path": "tool/ci-check.sh", "range": {"start": "LOCK=.spec/lock.json", "end": "REMOTE=https://github.com/vaportown/vapor-spec.git"}},
-        {"path": "tool/ci-check.sh", "range": {"start": "COMMIT=$(python3 -c 'import json, sys", "end": "python3 \"$WORK/tool/vapor_spec\" check"}},
+        {"path": "tool/ci-check.sh", "range": {"start": "COMMIT=$(python3 -I -c 'import json, sys", "end": "python3 -I \"$WORK/tool/vapor_spec\" check"}},
+        {"path": "tool/require-ledger.py", "range": {"start": "def check(checker, commit, base):", "end": "sys.exit(check(*sys.argv[1:]))"}},
+        {"path": "action.yml", "line": "default: 'false'"},
         {"path": "action.yml", "line": "default: ''"},
         {"path": "tool/ci-check.sh", "line": "set -eu"}
       ],

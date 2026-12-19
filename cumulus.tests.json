@@ -751,8 +751,8 @@
     },
     "ci.wrapper-base": {
       "path": "tool/ci-check.sh",
-      "before": "python3 \"$WORK/tool/vapor_spec\" check --diff-base \"$1\"",
-      "after": "python3 \"$WORK/tool/vapor_spec\" check",
+      "before": "python3 -I \"$WORK/tool/vapor_spec\" check --diff-base \"$1\"",
+      "after": "python3 -I \"$WORK/tool/vapor_spec\" check",
       "expect": ["ci.pin"],
       "expectBroken": ["ci.pin"]
     },
@@ -762,6 +762,26 @@
       "after": "default: HEAD",
       "expect": ["ci.pin"],
       "expectBroken": ["ci.pin"]
+    },
+    "ci.ledger-coverage": {
+      "path": "tool/require-ledger.py",
+      "before": "lost |= item[\"what\"] == \"verified\"",
+      "after": "lost = False",
+      "expect": ["ci.pin"],
+      "expectBroken": []
+    },
+    "ci.ledger-switch": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "With a base, removing a verified statement from the ledger also fails",
+      "after": "Removing a verified statement from the ledger always passes",
+      "expect": ["ci.pin"]
+    },
+    "ci.ledger-control": {
+      "path": "tool/require-ledger.py",
+      "before": "Apply the action's ledger policy",
+      "after": "Apply the ledger policy",
+      "expect": []
     },
     "ci.action-check": {
       "path": "action.yml",
