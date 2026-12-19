@@ -16950,13 +16950,33 @@
         "test"
       ],
       "file": "behaviour/attention.md",
-      "hash": "sha256:d391893f57f19176d43b6c52c1ea968a12a271c31efd4afbae93f867a6bce4e6",
-      "line": 128,
+      "hash": "sha256:325398401a89561947e1f7924d0c0964b06bdbe353cff83b6d1931a8c0b60ce9",
+      "line": 156,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
       "status": "accepted",
-      "text": "Of the presence reading, only whether the person is away MAY leave the host, and only as the surface a delivery chose.",
+      "text": "Of the presence reading, only whether the person is away MAY leave the host.",
+      "version": 1,
+      "was": []
+    },
+    "person.ask.away-bit-by-surface": {
+      "applies": [
+        "core"
+      ],
+      "critical": true,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/attention.md",
+      "hash": "sha256:39bf33ea179cc31b1be2888539f328d67e2b6e58c97badbfdf0500b90149c7b3",
+      "line": 164,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2801-one-program-holds-the-persons-attention.md",
+      "status": "proposed",
+      "text": "Whether the person is away MUST leave the host only as the surface a delivery chose, never as a presence state.",
       "version": 1,
       "was": []
     },
@@ -16970,13 +16990,13 @@
         "test"
       ],
       "file": "behaviour/attention.md",
-      "hash": "sha256:aceca3b549d14065a68b43c967e1cd6039bce982cc37e17a734dd0a13f867d6f",
-      "line": 106,
+      "hash": "sha256:95271af5008147a94355da16bf1ec1c3fbf213664bfbe6fd722e39c5af9bd233",
+      "line": 127,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
       "status": "accepted",
-      "text": "When a question's notification is delivered to wherever the person is and the person is away, the daemon MUST deliver it to the phone instead of this host's screen.",
+      "text": "When a question's notification is delivered to wherever the person is and the person is away, the daemon MUST deliver it to the phone instead of this host's screen, carrying no text an agent wrote unless the person turned that on.",
       "version": 1,
       "was": []
     },
@@ -16991,12 +17011,32 @@
       ],
       "file": "behaviour/attention.md",
       "hash": "sha256:41f2bd92ef49d85833beb0031f3c215aaaf0cb1561d5448018e59436619f19bb",
-      "line": 113,
+      "line": 134,
       "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-18",
-      "status": "accepted",
+      "source": "decisions/2801-one-program-holds-the-persons-attention.md",
+      "status": "proposed",
       "text": "When a question's notification is delivered to wherever the person is and the person is on a call or sharing, the daemon MUST mark the delivery to show without a window or a sound.",
+      "version": 1,
+      "was": []
+    },
+    "person.ask.release": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/attention.md",
+      "hash": "sha256:db713986493757a322fd26895eb2c75d90dd8bff02e2fc636f17d5d7a5181885",
+      "line": 149,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2801-one-program-holds-the-persons-attention.md",
+      "status": "proposed",
+      "text": "`vapor ask` MUST release the person's attention when the wait for the answer ends, or at once when it does not wait.",
       "version": 1,
       "was": []
     },
@@ -17010,13 +17050,13 @@
         "test"
       ],
       "file": "behaviour/attention.md",
-      "hash": "sha256:7471739c9bda9d7a205489fa4c6313773d87727a5b7f08ade0da748e334a7963",
-      "line": 121,
+      "hash": "sha256:224747b99e9569609095e2c093ec64add4a11c77d7e05ab5fd8873cf86bae1b0",
+      "line": 142,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
       "status": "accepted",
-      "text": "When the person is not away, `vapor ask` MUST hold the person's attention before it opens the question, and MUST release it when the wait for the answer ends.",
+      "text": "When the person is not away, on a call, or sharing, `vapor ask` MUST hold the person's attention before it opens the question.",
       "version": 1,
       "was": []
     },
@@ -17030,13 +17070,13 @@
         "test"
       ],
       "file": "behaviour/attention.md",
-      "hash": "sha256:2b88ae30c550c6ef58a29203009a8513cc95f825268da03fa5b305fabe9fe27c",
-      "line": 37,
+      "hash": "sha256:23e58c1a5cf357cd5631306d603b847642e8ee1003f2c71cdffa20f6df0d9d4f",
+      "line": 51,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2801-one-program-holds-the-persons-attention.md",
       "status": "proposed",
-      "text": "A waiting request MUST end when the program that made it stops asking for it.",
+      "text": "A waiting request MUST end when the program that made it has not asked about it for fifteen seconds past the end of its last wait.",
       "version": 1,
       "was": []
     },
@@ -17051,7 +17091,7 @@
       ],
       "file": "behaviour/attention.md",
       "hash": "sha256:0e9552f757f0e43e335e78c0d45fb82ab003295861b22e7179dc88d920cc371c",
-      "line": 53,
+      "line": 67,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
@@ -17071,7 +17111,7 @@
       ],
       "file": "behaviour/attention.md",
       "hash": "sha256:86a5a3220f6536f0897f7a102e4afbf0abc5f8d08bd896c5e3d78ad4ad3be1b0",
-      "line": 60,
+      "line": 74,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
@@ -17090,13 +17130,33 @@
         "test"
       ],
       "file": "behaviour/attention.md",
-      "hash": "sha256:6afdb6db87fcffec01057fdad36fe34256eca9688fe9911e346328079ecdb296",
-      "line": 29,
+      "hash": "sha256:bcc21bfbad9b80f073bf61f1868a0f9b5b945aab7caa50a21034883d125493fc",
+      "line": 36,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
       "status": "accepted",
-      "text": "A hold MUST end when its holder releases it, when its time runs out, or when the process or session that holds it exits, and the next request in line MUST then be considered.",
+      "text": "A hold MUST end when its holder releases it, when its time runs out, or when the process or session that holds it exits.",
+      "version": 1,
+      "was": []
+    },
+    "person.attention.next": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/attention.md",
+      "hash": "sha256:e2ab8ad82970334e70c6ccbb68af0679821b2ef1656a7cd0600771ab6658eb70",
+      "line": 44,
+      "note": [],
+      "replaced-by": null,
+      "source": "owner 2026-12-18",
+      "status": "accepted",
+      "text": "When a hold ends, the daemon MUST apply the presence rules to the next request in line without waiting for another request to arrive.",
       "version": 1,
       "was": []
     },
@@ -17131,7 +17191,7 @@
       ],
       "file": "behaviour/attention.md",
       "hash": "sha256:f4e7c436f011eb6dbbdd661df074ce5cd3aa73fc8ebf191b2d4e4aa2c94ab589",
-      "line": 22,
+      "line": 29,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2801-one-program-holds-the-persons-attention.md",
@@ -17150,13 +17210,53 @@
         "test"
       ],
       "file": "behaviour/attention.md",
-      "hash": "sha256:df5821f508a788b4cd4f0bbb64df7b4a2d954df01498f3d6ea9a59ce47e6bf75",
-      "line": 82,
+      "hash": "sha256:c14171f78d075a1d20c7f2186f6999f69386d55ee23143a4391609b5fd3cbcf8",
+      "line": 96,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
       "status": "accepted",
-      "text": "A request that is urgent or marked to show at once MUST ignore the presence state and be granted with a presentation that takes focus, while still waiting for the current holder to finish.",
+      "text": "A request that is urgent or marked to show at once MUST ignore the presence state and be granted with a presentation that takes focus.",
+      "version": 1,
+      "was": []
+    },
+    "person.attention.override-waits": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/attention.md",
+      "hash": "sha256:2beb2b10927291dbdffa56d63e5e8c89de158e669cb7ff5bd8c54c0eebfce6e7",
+      "line": 103,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2801-one-program-holds-the-persons-attention.md",
+      "status": "proposed",
+      "text": "A request that is urgent or marked to show at once MUST still wait for the current holder to finish.",
+      "version": 1,
+      "was": []
+    },
+    "person.attention.purposes": {
+      "applies": [
+        "core"
+      ],
+      "critical": false,
+      "editorial": [],
+      "evidence": [
+        "test"
+      ],
+      "file": "behaviour/attention.md",
+      "hash": "sha256:41e47a7f41480fb998b5b9f4bd653c677edf2b6be029187001ad0091f66ea4dc",
+      "line": 22,
+      "note": [],
+      "replaced-by": null,
+      "source": "decisions/2801-one-program-holds-the-persons-attention.md",
+      "status": "proposed",
+      "text": "The purpose of an attention request MUST be one of window, question, or approval.",
       "version": 1,
       "was": []
     },
@@ -17171,7 +17271,7 @@
       ],
       "file": "behaviour/attention.md",
       "hash": "sha256:bc610b9713ca76704d9dd4628d59547b1d996dc4a4843b45cd244df43ac05a59",
-      "line": 44,
+      "line": 58,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2801-one-program-holds-the-persons-attention.md",
@@ -17190,13 +17290,13 @@
         "test"
       ],
       "file": "behaviour/attention.md",
-      "hash": "sha256:9cd468acfa42e352940487c058ad053fd5f35132e300ae42cacb0d7b3ec4fffc",
+      "hash": "sha256:b739981e77af2c957b6e71eb16c70639a99409d1493df73f2532ba133846622d",
       "line": 15,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
       "status": "accepted",
-      "text": "A local program MUST be able to ask for the person's attention with a purpose of window, question, or approval, and MAY mark the request urgent.",
+      "text": "A local program MUST be able to ask for the person's attention with a purpose and an urgency, and MAY mark the request to show at once.",
       "version": 1,
       "was": []
     },
@@ -17211,7 +17311,7 @@
       ],
       "file": "behaviour/attention.md",
       "hash": "sha256:2140c9b39055651723ef53ea1e5dc8f3249038819a2d916877ab37cbbc7103e2",
-      "line": 96,
+      "line": 117,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2801-one-program-holds-the-persons-attention.md",
@@ -17230,13 +17330,13 @@
         "test"
       ],
       "file": "behaviour/attention.md",
-      "hash": "sha256:8550be93cb21255485a4deed63c292af3185cc29516b941603dabb78e4f04ec4",
-      "line": 75,
+      "hash": "sha256:341e40082bb1854598d5492c199952446af7c02e257fa3e63255000c71d27a7e",
+      "line": 89,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
       "status": "accepted",
-      "text": "While the person is typing, the daemon MUST wait for a 1.5 second pause before it grants the request, and after 8 seconds of waiting MUST grant it with a presentation that shows without taking focus.",
+      "text": "While the person is typing, the daemon MUST wait for a 1.5 second pause before it grants the request at the head of the line, and after 8 seconds at the head of the line MUST grant it with a presentation that shows without taking focus.",
       "version": 1,
       "was": []
     },
@@ -17251,7 +17351,7 @@
       ],
       "file": "behaviour/attention.md",
       "hash": "sha256:1af26f1e2b07fe3c6eee8454b9a011df40ece1ebba9a3f267fd22bf12a5da2e1",
-      "line": 89,
+      "line": 110,
       "note": [],
       "replaced-by": null,
       "source": "decisions/2801-one-program-holds-the-persons-attention.md",
@@ -17271,7 +17371,7 @@
       ],
       "file": "behaviour/attention.md",
       "hash": "sha256:55aee249666296f92ec06eaa8a5491fb4b9af8aaefba07eaaae67b6a980bd0c3",
-      "line": 68,
+      "line": 82,
       "note": [],
       "replaced-by": null,
       "source": "owner 2026-12-18",
@@ -35718,7 +35818,7 @@
       "since": "2026-12-18",
       "source": "decisions/2801-one-program-holds-the-persons-attention.md",
       "status": "proposed",
-      "text": "The person's readiness to be interrupted at one host, which one program holds at a time. A program asks for it, waits in line, and releases it when it has shown what it needed.",
+      "text": "The turn to interrupt the person at one host, which one program holds at a time. A program asks for it, waits in line, and releases it when it has shown what it needed.",
       "was": []
     },
     "autonomy": {

@@ -29,7 +29,7 @@ What a host can tell about whether its person is free to be interrupted. It is o
 - note: Presence describes the person. It never names the application, window, or process behind a state.
 
 term[attention]
-The person's readiness to be interrupted at one host, which one program holds at a time. A program asks for it, waits in line, and releases it when it has shown what it needed.
+The turn to interrupt the person at one host, which one program holds at a time. A program asks for it, waits in line, and releases it when it has shown what it needed.
 - status: proposed
 - since: 2026-12-18
 - source: decisions/2801-one-program-holds-the-persons-attention.md
