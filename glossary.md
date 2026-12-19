@@ -30,10 +30,11 @@ What a host can tell about whether its person is free to be interrupted. It is o
 
 term[attention]
 The turn to interrupt the person at one host, which one program holds at a time. A program asks for it, waits in line, and releases it when it has shown what it needed.
-- status: proposed
-- since: 2026-12-18
-- source: decisions/2801-one-program-holds-the-persons-attention.md
+- status: ruled
+- since: 2026-12-19
+- source: owner 2026-12-19
 - note: Attention is the turn to interrupt, not the state of something that needs the person. A session that cannot continue without the person needs you.
+- note: The owner kept both words on 2026-12-19. "Needs you" names what waits on the person. "Attention" names the turn a program takes to show it. Use each only in its own sense.
 
 term[provider]
 A supported AI subscription product whose harnesses Vapor can run: Claude, Codex, or Antigravity. Harnesses are grouped by provider.
@@ -621,6 +622,7 @@ The state of a session, mission, or request that cannot continue until a person 
 - source: owner 2026-12-07
 - never: blocked, waiting, attention
 - note: Shown as "Needs you" in interfaces.
+- note: A program that has something that needs you takes the person's attention to show it. The state is never called attention (owner 2026-12-19).
 - note: Since 2026-12-08 it also covers side notes in a response that could be followed up. Vapor lists them as passive needs-you notifications that do not count toward the needs-you count (proposed, decision 0905).
 
 term[approval request]
