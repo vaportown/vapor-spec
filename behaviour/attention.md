@@ -146,6 +146,29 @@ When the person is neither away, on a call, nor sharing, `vapor ask` MUST hold t
 - source: owner 2026-12-18
 - applies: core
 - evidence: test
+- note: person.ask.open-without-attention proposes an exception to this rule.
+
+spec[person.ask.quiet-when-held]
+When a question's notification is delivered to wherever the person is and another program holds the person's attention, the daemon MUST mark the delivery to show without a window or a sound.
+- status: proposed
+- source: decisions/2801-one-program-holds-the-persons-attention.md
+- applies: core
+- evidence: test
+- critical: yes
+
+spec[person.ask.open-without-attention]
+As an exception to `person.ask.takes-attention`, when `vapor ask` does not hold the person's attention after 60 seconds, after the whole `--wait` when that is shorter, or at once with `--no-wait`, it MAY open the question without the attention.
+- status: proposed
+- source: decisions/2801-one-program-holds-the-persons-attention.md
+- applies: core
+- evidence: test
+
+spec[person.ask.hold-limit]
+`vapor ask` MUST stop extending its hold on the person's attention ten minutes after the hold was granted.
+- status: proposed
+- source: decisions/2801-one-program-holds-the-persons-attention.md
+- applies: core
+- evidence: test
 
 spec[person.ask.release]
 `vapor ask` MUST release the person's attention when the wait for the answer ends, or at once when it does not wait.
