@@ -10,7 +10,7 @@ The Mac app's settings previously listed on-device models with download buttons 
 
 ## Decision
 
-The local model list leaves the settings across surfaces. Any diagnostic view stays behind an internal flag, and nothing the person sees in normal settings mentions local models.
+The local model list leaves the settings across surfaces. Diagnostic views stay behind an internal flag. [Decision 0916](0916-local-summary-backup.md) allows Settings to explain the local summary backup. The model list and downloads stay hidden.
 
 The always-running `ml.sock` helper process is retired (`settings.local-models.helper-kept` retired): dictation and optional local embedding work start an on-demand local worker with an idle timeout instead of keeping a persistent socket open, and judge or helper paths never probe `ml.sock`.
 
