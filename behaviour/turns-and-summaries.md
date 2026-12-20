@@ -226,7 +226,7 @@ Vapor MUST shorten a final response to a word limit, classify its outcome, and e
 - evidence: test
 
 spec[summary.final.harness-model+2]
-Vapor MUST summarize, classify and extract a final response through a harness. For automatic summaries, if Sonnet cannot start, Vapor MUST consider only the backups the person enabled, in order of Codex, Antigravity and local Ollama. Only that last option MAY run a local model directly on the same host. Once a call may have been sent, Vapor MUST NOT send the turn to another helper.
+Vapor MUST use a harness to summarize, classify and extract a final response except for the last local backup described here. For automatic summaries, if Sonnet cannot start, Vapor MUST consider only the backups the person enabled, in order of Codex, Antigravity and local Ollama. Only that last option MAY run a local model directly on the same host. Once a call may have been sent, Vapor MUST NOT send the turn to another helper.
 - status: accepted
 - source: decisions/0916-local-summary-backup.md
 - applies: core

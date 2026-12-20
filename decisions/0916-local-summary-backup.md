@@ -22,7 +22,7 @@ Waiting for a free subscription alone leaves some hosts idle even when an eligib
 
 ## Consequences
 
-The host accepts the name `opencode` for compatibility. Settings can label this destination and explain how it works without listing installed models or offering downloads. This clarifies the scope of [decision 0912](0912-local-models-internal.md). Choosing a backup does not add a new source of conversations or change a pinned model.
+The current host offers backups only with all three conversation sources, automatic Sonnet selection and low effort. The host accepts the name `opencode` for compatibility. Settings can label this destination and explain how it works without listing installed models or offering downloads. This clarifies the scope of [decision 0912](0912-local-models-internal.md). Choosing a backup does not add a new source of conversations or change a pinned model.
 
 The same authorization, redaction, single-attempt and fuel limits apply. A verified local call records zero fuel. If no selected helper qualifies, the original response remains available and the host can wait for capacity.
 

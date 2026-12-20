@@ -27388,12 +27388,14 @@
         "core"
       ],
       "critical": true,
-      "editorial": [],
+      "editorial": [
+        "sha256:88620ba0a51eb381f3cbbb8a25fba2b5f3db6a28c96bd139606776698f1cdde0"
+      ],
       "evidence": [
         "test"
       ],
       "file": "behaviour/turns-and-summaries.md",
-      "hash": "sha256:88620ba0a51eb381f3cbbb8a25fba2b5f3db6a28c96bd139606776698f1cdde0",
+      "hash": "sha256:b8c0a9501c8d9223d8e0b81b9ce78b7a22a31d9f5951998bde1d9e56ff8d0a02",
       "line": 228,
       "note": [
         "Milestone MVP"
@@ -27401,7 +27403,7 @@
       "replaced-by": null,
       "source": "decisions/0916-local-summary-backup.md",
       "status": "accepted",
-      "text": "Vapor MUST summarize, classify and extract a final response through a harness. For automatic summaries, if Sonnet cannot start, Vapor MUST consider only the backups the person enabled, in order of Codex, Antigravity and local Ollama. Only that last option MAY run a local model directly on the same host. Once a call may have been sent, Vapor MUST NOT send the turn to another helper.",
+      "text": "Vapor MUST use a harness to summarize, classify and extract a final response except for the last local backup described here. For automatic summaries, if Sonnet cannot start, Vapor MUST consider only the backups the person enabled, in order of Codex, Antigravity and local Ollama. Only that last option MAY run a local model directly on the same host. Once a call may have been sent, Vapor MUST NOT send the turn to another helper.",
       "version": 2,
       "was": []
     },
