@@ -10109,14 +10109,14 @@
         "model"
       ],
       "file": "behaviour/turns-and-summaries.md",
-      "hash": "sha256:5200e763d0f43a90dc76ef96383e7f3310307a02c31b196521c86a8c54375839",
+      "hash": "sha256:74c39e6f19ededf5f475cfd7c538d5fb72bc797e93883d9cd8b5d021adcc5597",
       "line": 608,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0910-helper-is-not-a-session.md",
+      "source": "decisions/0916-local-summary-backup.md",
       "status": "proposed",
-      "text": "A helper call MUST hold a lease on its harness while it runs.",
-      "version": 1,
+      "text": "A helper call through a harness MUST hold a lease on that harness while it runs. The local Ollama backup MUST verify permission and reserve the turn before inference.",
+      "version": 2,
       "was": []
     },
     "helper.metered": {
@@ -10170,14 +10170,14 @@
         "test"
       ],
       "file": "behaviour/turns-and-summaries.md",
-      "hash": "sha256:ad6c352820af02d3a27d2b9fc27fa1957b83ff70a9688af69252fe96fb2c16e4",
+      "hash": "sha256:d7bad9c43a422bfde5aca2857e41427f079b4ae601d7714dbd4e7d1a32b63e9b",
       "line": 551,
       "note": [],
       "replaced-by": null,
-      "source": "decisions/0908-helper-claude-tool-free.md",
+      "source": "decisions/0916-local-summary-backup.md",
       "status": "proposed",
-      "text": "Vapor MUST run a helper call only on a qualified tool-free light-tier launch across Claude (Sonnet), Codex (Terra with web search and MCP servers disabled), or Antigravity (Hydrogen), aborting on any tool or MCP event. Helper selection MUST enforce the session's vendor restriction and MUST skip any exclusive-slot harness while a slot switch is in progress.",
-      "version": 2,
+      "text": "Vapor MUST run a helper call only on a qualified tool-free light-tier launch through Claude (Sonnet), Codex (Terra with web search and MCP servers disabled), Antigravity (Hydrogen) or the local Ollama backup allowed by summary.final.harness-model. Vapor MUST abort on a tool or MCP event, enforce the session's vendor restriction and skip any exclusive-slot harness during a slot switch. The local backup MUST connect only over loopback and MUST NOT launch OpenCode or use OpenRouter.",
+      "version": 3,
       "was": []
     },
     "helper.not-a-session": {
@@ -10273,14 +10273,14 @@
         "test"
       ],
       "file": "behaviour/turns-and-summaries.md",
-      "hash": "sha256:448269df5608e5041d3322baa9a80ee9a372ac6aecdd7f07746e32e3cd0e56e7",
+      "hash": "sha256:268acf3d13fcffd1dc1e167a9bc6166de383153a455cc8c9eb8947abd42671e6",
       "line": 559,
       "note": [],
       "replaced-by": null,
-      "source": "owner 2026-12-08",
+      "source": "decisions/0916-local-summary-backup.md",
       "status": "accepted",
-      "text": "A helper call for summaries or titles MUST use a model from the small-tier model set.",
-      "version": 1,
+      "text": "A helper call for summaries or titles MUST use a model from the small-tier model set. Only for the last automatic summary backup, this set MAY include verified local Ollama weights of at most eight billion parameters already installed on the host. Vapor MUST reject an unknown size, remote inference or insufficient context.",
+      "version": 2,
       "was": []
     },
     "helper.tiers": {
@@ -27393,16 +27393,16 @@
         "test"
       ],
       "file": "behaviour/turns-and-summaries.md",
-      "hash": "sha256:680b040f0f6c2b3dffbbdca49b840ae8c7368ad9756e2fc162745a3da02d1927",
+      "hash": "sha256:88620ba0a51eb381f3cbbb8a25fba2b5f3db6a28c96bd139606776698f1cdde0",
       "line": 228,
       "note": [
         "Milestone MVP"
       ],
       "replaced-by": null,
-      "source": "owner 2026-12-08",
+      "source": "decisions/0916-local-summary-backup.md",
       "status": "accepted",
-      "text": "Vapor MUST summarize, classify, and extract a final response with a model run through a harness, and MUST NOT use a local model for it.",
-      "version": 1,
+      "text": "Vapor MUST summarize, classify and extract a final response through a harness. For automatic summaries, if Sonnet cannot start, Vapor MUST consider only the backups the person enabled, in order of Codex, Antigravity and local Ollama. Only that last option MAY run a local model directly on the same host. Once a call may have been sent, Vapor MUST NOT send the turn to another helper.",
+      "version": 2,
       "was": []
     },
     "summary.final.limits-enforced": {

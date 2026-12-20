@@ -1,6 +1,6 @@
 # Turns, activity, and summaries
 
-A session's turn is either working or paused, and Vapor says why. While a turn works, every surface shows one activity line built by rule. When a turn ends, one short helper call on a harness in the pool summarizes it, classifies its outcome, extracts what needs the person, and keeps the session's title current. This file covers turn states, the activity line, summaries, extracted needs-you items, titles, the helper call, where derived text is stored, and the removal of local models from the settings.
+A session's turn is either working or paused, and Vapor says why. While a turn works, every surface shows one activity line built by rule. When a turn ends, one short helper call summarizes it, classifies its outcome, extracts what needs the person, and keeps the session's title current. This file covers turn states, the activity line, summaries, extracted needs-you items, titles, the helper call, where derived text is stored, and the removal of local models from the settings.
 
 ## Turn states
 
@@ -225,10 +225,10 @@ Vapor MUST shorten a final response to a word limit, classify its outcome, and e
 - applies: core
 - evidence: test
 
-spec[summary.final.harness-model]
-Vapor MUST summarize, classify, and extract a final response with a model run through a harness, and MUST NOT use a local model for it.
+spec[summary.final.harness-model+2]
+Vapor MUST summarize, classify and extract a final response through a harness. For automatic summaries, if Sonnet cannot start, Vapor MUST consider only the backups the person enabled, in order of Codex, Antigravity and local Ollama. Only that last option MAY run a local model directly on the same host. Once a call may have been sent, Vapor MUST NOT send the turn to another helper.
 - status: accepted
-- source: owner 2026-12-08
+- source: decisions/0916-local-summary-backup.md
 - applies: core
 - evidence: test
 - critical: yes
@@ -548,18 +548,18 @@ Vapor MUST run derived-text and other helper calls headlessly in isolated direct
 - evidence: test
 - critical: yes
 
-spec[helper.no-tools+2]
-Vapor MUST run a helper call only on a qualified tool-free light-tier launch across Claude (Sonnet), Codex (Terra with web search and MCP servers disabled), or Antigravity (Hydrogen), aborting on any tool or MCP event. Helper selection MUST enforce the session's vendor restriction and MUST skip any exclusive-slot harness while a slot switch is in progress.
+spec[helper.no-tools+3]
+Vapor MUST run a helper call only on a qualified tool-free light-tier launch through Claude (Sonnet), Codex (Terra with web search and MCP servers disabled), Antigravity (Hydrogen) or the local Ollama backup allowed by summary.final.harness-model. Vapor MUST abort on a tool or MCP event, enforce the session's vendor restriction and skip any exclusive-slot harness during a slot switch. The local backup MUST connect only over loopback and MUST NOT launch OpenCode or use OpenRouter.
 - status: proposed
-- source: decisions/0908-helper-claude-tool-free.md
+- source: decisions/0916-local-summary-backup.md
 - applies: core
 - evidence: test
 - critical: yes
 
-spec[helper.small-tier]
-A helper call for summaries or titles MUST use a model from the small-tier model set.
+spec[helper.small-tier+2]
+A helper call for summaries or titles MUST use a model from the small-tier model set. Only for the last automatic summary backup, this set MAY include verified local Ollama weights of at most eight billion parameters already installed on the host. Vapor MUST reject an unknown size, remote inference or insufficient context.
 - status: accepted
-- source: owner 2026-12-08
+- source: decisions/0916-local-summary-backup.md
 - applies: core
 - evidence: test
 
@@ -605,10 +605,10 @@ A helper call MUST end with a result or with one of a fixed set of failures that
 - applies: core
 - evidence: test
 
-spec[helper.leased]
-A helper call MUST hold a lease on its harness while it runs.
+spec[helper.leased+2]
+A helper call through a harness MUST hold a lease on that harness while it runs. The local Ollama backup MUST verify permission and reserve the turn before inference.
 - status: proposed
-- source: decisions/0910-helper-is-not-a-session.md
+- source: decisions/0916-local-summary-backup.md
 - applies: core
 - evidence: test, model
 
