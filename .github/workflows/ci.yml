@@ -75,7 +75,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 2
       - name: Set up Cumulus
-        uses: vaportown/cumulus@43c55711116632afcaa6f7d65463e7020d6dd1f5 # v0.15.0
+        uses: vaportown/cumulus@c84f770b483947d68849d3aa53b49840bb871e01 # v0.15.0
       - name: Test which claims each edit affects
         run: cumulus test
       - name: Review documentation against its sources
