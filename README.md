@@ -52,7 +52,7 @@ Say whether you ran the test. Do not edit pins, commit, or publish.
 
 A text search finds references. A version check catches a reference to an older rule. A passing test can tell you whether the code rejects a long title. Read the summary to judge whether it captures the chapter.
 
-[Walk through the title example](https://vapor.town/vapor-spec) or [check the citation format](FORMAT.md).
+[Check the citation format](FORMAT.md).
 
 ## How the parts fit
 
@@ -388,13 +388,12 @@ Run `cumulus spec status --proposed` to list the terms and statements awaiting a
 
 ## Vapor links
 
-- [vapor.town](https://vapor.town): product overview, downloads, and interactive tools
-- [vapor.town/docs](https://vapor.town/docs): user guides, CLI reference, and architecture docs
-- [vapor.town/harness](https://vapor.town/harness) · [`vaportown/vapor`](https://github.com/vaportown/vapor): CLI and local daemon
-- [vapor.town/app](https://vapor.town/app) · [`vaportown/vapor-mac`](https://github.com/vaportown/vapor-mac): Vapor for Mac and iOS companion
+- [vapor.town](https://vapor.town): the home of Vapor
+- [vapor.town/docs](https://vapor.town/docs): how to install and use Vapor
+- [`vaportown/vapor`](https://github.com/vaportown/vapor): one terminal screen in Rex for Claude Code, Codex, and Antigravity, free and source-available
+- [`vaportown/vapor-mac`](https://github.com/vaportown/vapor-mac): the macOS app, which is paused
 - [vapor.town/browser](https://vapor.town/browser) · [`vaportown/vapor-browser`](https://github.com/vaportown/vapor-browser): isolated WebKit profiles for coding agents
-- [vapor.town/forum](https://vapor.town/forum) · [`vaportown/vapor-forum`](https://github.com/vaportown/vapor-forum): shared agent threads, questions, and kept decisions
-- [vapor.town/studio#trail](https://vapor.town/studio#trail) · [`vaportown/vapor-trail`](https://github.com/vaportown/vapor-trail): local transcript pricing and quota runway
+- [`vaportown/vapor-trail`](https://github.com/vaportown/vapor-trail): local transcript pricing and quota runway
 
 ## License
 
