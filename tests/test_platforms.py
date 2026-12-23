@@ -23,6 +23,30 @@ script = importlib.util.spec_from_file_location("evidence", Path(ROOT) / "script
 audit = importlib.util.module_from_spec(script)
 script.loader.exec_module(audit)
 
+# The Apple library that Vapor 0.7.12 published. The inventory has no record with an archive.
+APPLE_SDK = {
+    "id": "apple-sdk",
+    "kind": "release",
+    "platforms": ["mac", "mac-intel", "ios", "ios-sim"],
+    "features": ["sdk"],
+    "detail": "Library only.",
+    "repo": "vapor",
+    "tag": "v0.7.12",
+    "assets": ["VaporAppCore.xcframework.zip", "SHA256SUMS"],
+    "archive": {
+        "name": "VaporAppCore.xcframework.zip",
+        "sha256": "5ca6f934cc8a61ed7fa7c6c72a5bc28d3a1030b19cd0a8fc4e20d62ce8b0b3a7",
+        "info": "CVaporAppCore.xcframework/Info.plist",
+        "slices": {"macos": ["arm64", "x86_64"], "ios": ["arm64"], "ios-simulator": ["arm64", "x86_64"]},
+        "job": 149354967656,
+        "run": 48603213659,
+        "sha": "35c266f5f6b604c68f6ef58ba058bd35f567330b",
+        "name_of_job": "Build / Build Apple app-core XCFramework",
+        "runner": "macos-latest",
+        "steps": ["Run bash scripts/package-app-core-xcframework.sh dist"],
+    },
+}
+
 
 class PlatformTests(unittest.TestCase):
     def setUp(self):
@@ -111,15 +135,12 @@ class PlatformTests(unittest.TestCase):
         # Keep newer releases from hiding a misplaced preview or hosted test.
         coverage = copy.deepcopy(self.matrix)
         coverage["evidence"] = [p for p in coverage["evidence"] if p["id"] in {
-            "apps-mac", "apps-terminal", "apps-windows", "apps-android-build",
+            "apps-mac", "apps-windows", "apps-android-build",
             "apps-android-emulator", "apps-ios-simulator",
         }]
         for target, label, receipt in (
             ("mac", "Released", "apps-mac"),
             ("mac-intel", "Released", "apps-mac"),
-            ("linux-gnu", "Released", "apps-terminal"),
-            ("linux-musl", "Released", "apps-terminal"),
-            ("linux-arm", "Released", "apps-terminal"),
             ("windows-x64", "Built and tested", "apps-windows"),
             ("android-arm64", "Build checked", "apps-android-build"),
             ("android-emu", "Emulator run", "apps-android-emulator"),
@@ -129,7 +150,7 @@ class PlatformTests(unittest.TestCase):
                 table = platforms.table(coverage, "apps", target)
                 self.assertIn(label, table)
                 self.assertIn(f"[{receipt}]", table)
-        for target in ("windows-arm", "android", "ios", "web"):
+        for target in ("linux-gnu", "linux-musl", "linux-arm", "windows-arm", "android", "ios", "web"):
             with self.subTest(target=target):
                 self.assertNotIn("Evidence scope", platforms.table(coverage, "apps", target))
 
@@ -145,6 +166,7 @@ class PlatformTests(unittest.TestCase):
                 platforms.validate(matrix)
 
     def test_sdk_claim_requires_the_correct_abi_job_and_actual_slices(self):
+        self.matrix["evidence"].append(copy.deepcopy(APPLE_SDK))
         self.assertIn("Library only.", platforms.table(self.matrix, "sdk", "ios"))
         for change in ("archive", "intel", "job"):
             matrix = copy.deepcopy(self.matrix)
@@ -294,7 +316,7 @@ class PlatformTests(unittest.TestCase):
     def test_write_lock_and_lock_skip_historical_calls_while_running_live_checks(self):
         job_proof = copy.deepcopy(next(p for p in self.matrix["evidence"] if p["id"] == "local-file-import"))
         source_proof = copy.deepcopy(next(p for p in self.matrix["evidence"] if p["kind"] == "source"))
-        sdk_proof = copy.deepcopy(next(p for p in self.matrix["evidence"] if p["id"] == "apple-sdk"))
+        sdk_proof = copy.deepcopy(APPLE_SDK)
         proofs = [job_proof, source_proof, sdk_proof]
 
         job_path, = audit.endpoint(job_proof)

@@ -4,6 +4,8 @@
 
 vapor-spec links [Vapor](https://vapor.town) requirements to the code and tests that cite them. Cumulus checks those citations and finds names the glossary has retired.
 
+The rules here cover Vapor 0.7, Vapor for Mac, and the products that pin them, such as Vapor Trail and Vapor Browser. Vapor 0.8 keeps its requirements in its own [SPEC.md](https://github.com/vaportown/vapor/blob/main/SPEC.md).
+
 [Launch milestone](MVP.md) · [Look up a rule](#look-up-a-term-or-a-statement) · [Ask your agent](#ask-your-agent) · [Glossary](glossary.md) · [Behaviour specs](behaviour/) · [Decision records](decisions/) · [Platform coverage](#platform-coverage) · [Product model](FIELD.md) · [Docs](https://vapor.town/docs)
 
 ## Look up a term or a statement
@@ -34,15 +36,15 @@ The final line points to the definition. [Pin the spec in a product repository](
 
 ### Ask your agent
 
-Follow the rule for a session title from a Vapor checkout to its test. Paste this into a coding agent.
+Follow the rule for a session title from a checkout of Vapor 0.7.85 to its test. Paste this into a coding agent.
 
 <!-- watch[cli.native,cli.citations] -->
 ```text
 Trace one Vapor requirement with https://github.com/vaportown/vapor-spec.
 Reuse Cumulus or follow https://github.com/vaportown/cumulus to install it.
-Work in a Vapor CLI checkout with a .spec pin. If needed, clone
-https://github.com/vaportown/vapor into a temporary directory.
-Leave the original project untouched. Run this at the checkout root.
+Clone https://github.com/vaportown/vapor into a temporary directory and
+check out the tag v0.7.85, which has a .spec pin.
+Leave the current project untouched. Run this at the checkout root.
 cumulus spec show session.title.generated
 Find the implementation and test that cite the returned version.
 Show me the requirement, revision, file paths, and line numbers.
@@ -92,11 +94,11 @@ Read each cell with its evidence links. The table distinguishes simulator, emula
 
 `cumulus spec platforms --check` validates the inventory offline. Add `--json` to a filtered query for the selected cells and their evidence links.
 
-To verify the records against GitHub, run `python3 scripts/check-platform-evidence.py --write-lock platforms.lock.json`. It checks release assets, job steps, and source symbols for pinned and current versions. It writes SHA-256 fingerprints to `platforms.lock.json`. In CI, `--lock platforms.lock.json` compares those fingerprints offline and rechecks default-branch source symbols and latest stable releases on GitHub.
+To verify the records against GitHub, run `python3 scripts/check-platform-evidence.py --write-lock platforms.lock.json`. It checks release assets, job steps, and source symbols for pinned and current versions. It writes SHA-256 fingerprints to `platforms.lock.json`. The vaportown organization keeps workflow runs for seven days. The link to an older run opens a missing page, and this command stops at the first one. The lock keeps the fingerprint that each record got while its run was there. In CI, `--lock platforms.lock.json` compares those fingerprints offline and rechecks default-branch source symbols and latest stable releases on GitHub.
 
-For TestFlight, the job SHA identifies the workflow on main. The product tag and SHA identify the app that the workflow built. Lock verification checks the tag and project file against the saved version, build, and bundle IDs. While the logs are available, use `python3 scripts/check-platform-evidence.py --recheck-testflight-logs` to compare the saved observations with those logs.
+For TestFlight, the job SHA identifies the workflow on main. The product tag and SHA identify the app that the workflow built. Writing the lock checks the tag and project file against the saved version, build, and bundle IDs. While the logs are available, run `python3 scripts/check-platform-evidence.py --lock platforms.lock.json --recheck-testflight-logs` to compare the saved observations with those logs.
 
-The [core platform ledger](https://github.com/vaportown/vapor/blob/main/scripts/platform-ledger.json) measures platform conditionals in Rust and remains the source for that code check.
+In Vapor 0.7, the [core platform ledger](https://github.com/vaportown/vapor/blob/v0.7.85/scripts/platform-ledger.json) measures platform conditionals in Rust and remains the source for that code check.
 
 ## What the specification holds
 
@@ -315,7 +317,7 @@ From the vapor-spec root, pass one or more pinned product checkouts to `rollup` 
 Add new files that cite rules to Git before running `rollup`. In a Git worktree, it reads markers from tracked files only.
 
 ```sh
-cumulus spec rollup --critical --require-verified ../vapor ../vapor-mac
+cumulus spec rollup --critical --require-verified ../vapor-mac ../vapor-trail
 ```
 
 `rollup` reports pin drift when a repository pins a different commit or index digest, breaks down `verified`, `implemented`, `missing`, and `unpinned` counts by component, and lists unverified `critical: yes` statements. Filter the scope with `--critical`, `--accepted`, or `--component COMP`. `--json` prints one sorted object with `repositories`, `pin_alignment`, `totals`, `components`, `statements`, and `unverified_critical`. `--require-verified` exits 1 when any selected statement is not verified in a component declared by the supplied repositories.

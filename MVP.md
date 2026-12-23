@@ -1,5 +1,7 @@
 # Vapor launch milestone
 
+This milestone was written for Vapor 0.7 and for Vapor for Mac, which is paused. Vapor 0.8 is one terminal screen in Rex, and its own [SPEC.md](https://github.com/vaportown/vapor/blob/main/SPEC.md) holds its requirements. The commands below that name `../vapor` need a checkout of the tag v0.7.85, because 0.8 has no `.spec` pin.
+
 **Launch remains open.** A person following several agents needs to see what each is doing, read what changed, and reply without reopening a terminal. The [host can summarize new conversations after local opt-in](https://github.com/vaportown/vapor/blob/402da9db5559d2e67ac4e537794d5afaa19f29df/docs/prompt-history.md#automatically-summarize-new-conversations). Verify live accuracy and delivery time, paired access to saved work, and interactive Browser tabs on the shipping clients.
 
 ## What the MVP includes

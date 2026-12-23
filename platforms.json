@@ -609,52 +609,6 @@
       ]
     },
     {
-      "id": "apple-sdk",
-      "kind": "release",
-      "platforms": [
-        "mac",
-        "mac-intel",
-        "ios",
-        "ios-sim"
-      ],
-      "features": [
-        "sdk"
-      ],
-      "detail": "Library only. The immutable archive contains macOS arm64/x86-64, iOS device arm64 and iOS Simulator arm64/x86-64. No physical-device execution is asserted.",
-      "repo": "vapor",
-      "tag": "v0.7.12",
-      "assets": [
-        "VaporAppCore.xcframework.zip",
-        "SHA256SUMS"
-      ],
-      "archive": {
-        "name": "VaporAppCore.xcframework.zip",
-        "sha256": "5ca6f934cc8a61ed7fa7c6c72a5bc28d3a1030b19cd0a8fc4e20d62ce8b0b3a7",
-        "info": "CVaporAppCore.xcframework/Info.plist",
-        "slices": {
-          "macos": [
-            "arm64",
-            "x86_64"
-          ],
-          "ios": [
-            "arm64"
-          ],
-          "ios-simulator": [
-            "arm64",
-            "x86_64"
-          ]
-        },
-        "job": 149354967656,
-        "run": 48603213659,
-        "sha": "35c266f5f6b604c68f6ef58ba058bd35f567330b",
-        "name_of_job": "Build / Build Apple app-core XCFramework",
-        "runner": "macos-latest",
-        "steps": [
-          "Run bash scripts/package-app-core-xcframework.sh dist"
-        ]
-      }
-    },
-    {
       "id": "mac-surface",
       "kind": "runtime",
       "platforms": [
@@ -1390,29 +1344,6 @@
       ]
     },
     {
-      "id": "apps-terminal",
-      "kind": "release",
-      "features": [
-        "apps"
-      ],
-      "platforms": [
-        "mac",
-        "linux-gnu",
-        "linux-musl",
-        "linux-arm"
-      ],
-      "detail": "Run `vapor tui` in a local terminal and press `6` for Apps. Share a signed design, suggest edits, and apply updates while keeping your items private.",
-      "repo": "vapor",
-      "tag": "v0.7.28",
-      "assets": [
-        "vapor-{tag}-aarch64-apple-darwin.tar.gz",
-        "vapor-{tag}-x86_64-unknown-linux-gnu.tar.gz",
-        "vapor-{tag}-x86_64-unknown-linux-musl.tar.gz",
-        "vapor-{tag}-aarch64-unknown-linux-musl.tar.gz",
-        "SHA256SUMS"
-      ]
-    },
-    {
       "id": "apps-windows",
       "kind": "runtime",
       "features": [
@@ -1518,21 +1449,6 @@
       "steps": [
         "Run workspace tests & enforce performance budgets"
       ]
-    },
-    {
-      "id": "mac-plugin-sandbox-source",
-      "kind": "source",
-      "platforms": [
-        "mac"
-      ],
-      "features": [
-        "sandbox"
-      ],
-      "detail": "macOS confines Profile::NoNetwork native helpers with sandbox-exec Seatbelt profiles and blocks protected folders, firmlinked Data volume roots, and leading-dash parameter injection; Profile::NetworkClient remains unqualified and disabled.",
-      "repo": "vapor",
-      "sha": "b54c833a11ee9a04bdde1a8ccc0a33eb0ac5cb6b",
-      "path": "crates/vapor-os/src/sandbox.rs",
-      "symbol": "pub fn exec_confined"
     },
     {
       "id": "mac-voice-source",

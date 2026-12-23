@@ -1,5 +1,7 @@
 # The Field
 
+This page describes the plan for Vapor 0.7 and its apps. Vapor 0.8 has no Field, no Forum, and no apps. Its own [SPEC.md](https://github.com/vaportown/vapor/blob/main/SPEC.md) holds its requirements.
+
 Vapor is built on one belief: the computer of the future is the union of human and machine intelligence, and we call that union "vapor". A person and the agents that work for them share what they know and what they do, and both should be able to browse all of it. That body of knowledge and work is the person's Field, and Vapor is being built to keep it as one body for both.
 
 The [launch milestone](MVP.md) describes the planned [panel and apps](#apps-in-the-shared-panel). The inventory below records an earlier snapshot.

@@ -20,7 +20,7 @@ Use the Rust CLI in Cumulus to read Vapor requirements, check product citations,
 
 ## Check launch scope
 
-Start with the [MVP milestone](MVP.md). Run `cumulus spec find "Milestone MVP"` for the launch requirements. In a product checkout, check its pin first. A missing rule in an older pin says nothing about current scope. Name the relevant rule and client in the change, then exercise its success and recovery paths. Keep proposed designs separate from accepted requirements. Use `python3 scripts/mvp-coverage.py --critical ../vapor ../vapor-mac` to locate evidence gaps. Review rows with no client marker even when Cumulus reports verified. Use `--require-client-markers` to check for direct markers in the Apple and terminal targets. Replay each named client before reporting readiness.
+Vapor 0.8 keeps its requirements in its own [SPEC.md](https://github.com/vaportown/vapor/blob/main/SPEC.md). For Vapor 0.7 and Vapor for Mac, start with the [MVP milestone](MVP.md). Run `cumulus spec find "Milestone MVP"` for the launch requirements. In a product checkout, check its pin first. A missing rule in an older pin says nothing about current scope. Name the relevant rule and client in the change, then exercise its success and recovery paths. Keep proposed designs separate from accepted requirements. Use `python3 scripts/mvp-coverage.py --critical ../vapor-mac ../vapor-trail` to locate evidence gaps. Review rows with no client marker even when Cumulus reports verified. Use `--require-client-markers` to check for direct markers in the Apple and terminal targets. Replay each named client before reporting readiness.
 
 ## What must stay true
 
@@ -37,7 +37,7 @@ Install [Cumulus](https://github.com/vaportown/cumulus) 0.15 or later for reposi
 ```sh
 cumulus spec show trail.identity.one-per-session
 cumulus spec platforms --feature mobile --json
-cumulus spec rollup --critical --require-verified ../vapor ../vapor-mac
+cumulus spec rollup --critical --require-verified ../vapor-mac ../vapor-trail
 ```
 
 If `rollup` exits 1, look for critical rules that lack verification in a declared component. Compare the rule version with the test marker and run the test before changing the marker.

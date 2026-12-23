@@ -7,15 +7,15 @@
   },
   "ci.platforms": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "Inspected the CI lock step and check-platform-evidence.py at 96dcc8c. The 12 platform tests passed, including the wrong job, host, and release, TestFlight upload and group, historical lookup skips, and changed lock. Native platforms --check read 57 records offline. The Python workflow retains the live GitHub checks.",
-    "fingerprint": "455aa457e9b5981129a6b41444ab984f9d7258316b778d17f91b16648738de92"
+    "date": "2026-12-23",
+    "evidence": "vapor-spec 731d111 with the staged corrections. Read check-platform-evidence.py and the step in ci.yml. The step passes only --lock. The 12 tests in test_platforms.py passed, and I read the ones that refuse a wrong job, runner, step, commit, release, TestFlight tag, build, or bundle, and a changed lock. On a scratch copy, --lock compared 54 fingerprints, asked GitHub for 9 current files and latest releases, and exited 0. A changed fingerprint, an unknown entry, a missing lock, and a changed record each exited 1. --write-lock stopped at a run that GitHub had deleted, HTTP 404, and wrote no file. The organization keeps runs for 7 days. With --lock, --recheck-testflight-logs asked for the two TestFlight logs, which are deleted too. I corrected the README. The comparison with the product tag happens when the lock is written, and the log command needs --lock.",
+    "fingerprint": "0091a0856a873343c2f75c374e6a92236c3f7ad42ce662304b8572b7c4639a56"
   },
   "cli.citations": {
     "assessment": "supported",
-    "date": "2026-12-15",
-    "evidence": "vapor-spec 7122a2a, Cumulus 0.15.0, Vapor 0.7.37. The marker tests passed. A version 2 trail reference against a version 1 pin failed on citation.md line 1 with exit 1. Restoring the version 1 reference passed. Followed session.title.generated version 2 to the implementation and test in digest.rs and ran the test. It rejects a 13-word title. A reviewer judges whether a summary captures the latest chapter.",
-    "fingerprint": "abbf257639ae43a06ce38c067ca61c55302ec38ff5fb87a3b010da8996a8c56b"
+    "date": "2026-12-23",
+    "evidence": "vapor-spec 731d111 with the staged corrections, Cumulus 0.15.0. The 15 marker tests in test_product.py and test_hardening.py passed. In a throwaway product pinned to 731d111, trail.identity.one-per-session+2 failed at citation.md line 1 with exit 1 and named the version 1 marker as the fix, and that marker passed. session.title.generated without +2 failed with a different message, to review the code against the new text. An unknown ID failed. The index holds naming.rename.thorough as accepted, version 1, and its impl and verify markers passed. At the Vapor tag v0.7.85 (da094ad1f), I followed session.title.generated version 2 to digest.rs lines 67 and 385 and read the test there. It refuses a title of 13 words, of 97 characters, or with a line break. I did not run it. The hosted job 158284766276 for that commit ran the unit tests of the crate and succeeded, and its short output names no test.",
+    "fingerprint": "e46293f7f3eb9d75d6fc7e70711be729531d4de945b87dbd59208a20ba9aebeb"
   },
   "cli.diff": {
     "assessment": "supported",
@@ -61,9 +61,9 @@
   },
   "cli.native": {
     "assessment": "supported",
-    "date": "2026-12-15",
-    "evidence": "vapor-spec 7122a2a and Cumulus 0.15.0, action 43c55711. Verified the release asset and its SHA-256. Python 3.9 and 3.14 matched the documented trail lookup. The native comparison passed with 0.18.0. An exit error and differing output each stopped the script. Exercised the FORMAT commands with JSON on the spec and a temporary product. Both CLIs also returned version 2 for session.title.generated from the Vapor 0.7.37 pin.",
-    "fingerprint": "47e4ad8cbbcc5e36fd395e30b516ce96bfc0863f0f92d5e67af14d24737762ac"
+    "date": "2026-12-23",
+    "evidence": "vapor-spec 731d111 with the staged corrections, Cumulus 0.15.0. The action at 43c55711 lists the SHA-256 of the v0.15.0 release asset, and the binary I ran has it. scripts/check-native-spec.sh passed. A stand-in that fails terms and one that adds a line to its output each stopped the script with exit 1. Cumulus, Python 3.9.6, and Python 3.14 printed the README lookup identically. The eleven commands and their options in FORMAT.md match cumulus spec help, and each printed valid JSON in the spec checkout or in a throwaway product. In an export of the Vapor tag v0.7.85, the lookup from the agent prompt returned session.title.generated version 2 with both tools.",
+    "fingerprint": "d188832c6541d9ee660d72450dee11559c236ec44a6719722ba44dc837cd9a1d"
   },
   "cli.package": {
     "assessment": "supported",
@@ -91,9 +91,9 @@
   },
   "cli.rollup": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "Compared Rust and Python rollup text and JSON for two differently pinned products at 5246625. With --critical --accepted --component core --require-verified, 25 matching markers in untracked files yielded 0 verified and exit 1. Adding those files to Git yielded 25 verified and exit 0. A missing checkout exited 2. RollupTests passed.",
-    "fingerprint": "d54241c4502856fd5f65113f0ff859b3f696ec5f2d34aa9b9c2e6f05a2686978"
+    "date": "2026-12-23",
+    "evidence": "vapor-spec 731d111 with the staged corrections, Cumulus 0.15.0 and the Python tool. The 4 tests in test_rollup.py passed. Made two throwaway products, one pinned to 731d111 for core and one pinned to d424214 for tui. With markers for all 35 accepted, critical core statements in an untracked file, --critical --accepted --component core --require-verified counted 0 verified and exited 1. After git add it counted 35 verified and exited 0. With both products, both tools reported the drift of the two pins and printed the same text and JSON for --critical, --accepted, and --component tui, and --require-verified exited 1. A folder without .spec, a repeated product, an unknown component, and a wrong --spec-root each exited 2. The README command on vapor-mac 2d90d78 and vapor-trail 19060c1 exited 1 with 120 unverified statements, the same in both tools.",
+    "fingerprint": "ad20d668a31a69111760610b29edccadd3246f01c907d38fe5cc8bdf8631dc0a"
   },
   "cli.scan": {
     "assessment": "supported",
