@@ -963,11 +963,11 @@ The identity a person signs in with on vapor.town and on each of their devices, 
 - note: Statement ids cannot hold the word "account" or a dot, so statements about this identity start with the `identity` area.
 
 term[Vapor Pro]
-The paid plan on vapor.town, monthly or annual, that turns on the relay, push notifications, and sync for a vapor.town account.
+The name of the paid plan in earlier releases of Vapor.
 - status: proposed
 - since: 2026-12-09
 - source: decisions/1402-hosted-identity-and-vapor-pro.md
-- note: The owner's name for the plan. It waits for the owner to rule on it as a term.
+- note: Decision 1405 ends the offer. Older clients and historical rules use this name.
 
 term[device token]
 The credential vapor.town gives a device when the person pairs it with their vapor.town account. It stops working when revoked or after a long idle period.

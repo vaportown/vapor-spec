@@ -144,11 +144,26 @@ class PlatformTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 platforms.validate(matrix)
 
+    def test_current_inventory_excludes_retired_plugin_and_sdk_evidence(self):
+        # A new implementation can qualify again with new evidence.
+        self.assertNotIn(self.apple_sdk(), self.matrix["evidence"])
+        for proof in self.matrix["evidence"]:
+            if proof.get("repo") == "vapor" and "sandbox" in proof["features"]:
+                self.assertNotEqual(proof.get("job"), 149375475438)
+                self.assertNotEqual(proof.get("sha"), "b54c833a11ee9a04bdde1a8ccc0a33eb0ac5cb6b")
+
+    def apple_sdk(self):
+        # Exercise archive validation against the published v0.7.12 library, even
+        # though the v0.8.14 release omits the standalone XCFramework.
+        return json.loads((Path(__file__).parent / "apple-sdk-0.7.12.json").read_text())
+
     def test_sdk_claim_requires_the_correct_abi_job_and_actual_slices(self):
-        self.assertIn("Library only.", platforms.table(self.matrix, "sdk", "ios"))
+        historical = dict(self.matrix, evidence=[self.apple_sdk()])
+        platforms.validate(historical)
+        self.assertIn("Library only.", platforms.table(historical, "sdk", "ios"))
         for change in ("archive", "intel", "job"):
-            matrix = copy.deepcopy(self.matrix)
-            proof = next(p for p in matrix["evidence"] if p["id"] == "apple-sdk")
+            matrix = copy.deepcopy(historical)
+            proof = matrix["evidence"][0]
             if change == "archive":
                 del proof["archive"]
             elif change == "intel":
@@ -294,7 +309,7 @@ class PlatformTests(unittest.TestCase):
     def test_write_lock_and_lock_skip_historical_calls_while_running_live_checks(self):
         job_proof = copy.deepcopy(next(p for p in self.matrix["evidence"] if p["id"] == "local-file-import"))
         source_proof = copy.deepcopy(next(p for p in self.matrix["evidence"] if p["kind"] == "source"))
-        sdk_proof = copy.deepcopy(next(p for p in self.matrix["evidence"] if p["id"] == "apple-sdk"))
+        sdk_proof = self.apple_sdk()
         proofs = [job_proof, source_proof, sdk_proof]
 
         job_path, = audit.endpoint(job_proof)
@@ -390,6 +405,14 @@ class PlatformTests(unittest.TestCase):
                     patch.object(audit.subprocess, "run", side_effect=lambda cmd, **kw: subprocess.CompletedProcess(
                         cmd, 0, stdout=json.dumps({head_src: broken_head, latest_rel: sdk_release}[cmd[2]]))), \
                     contextlib.redirect_stdout(io.StringIO()):
+                audit.main()
+
+            missing_sdk = dict(sdk_release, tag_name="v0.8.14", assets=[])
+            with self.assertRaisesRegex(ValueError, "latest SDK"), \
+                    patch.object(audit, "read", return_value={"evidence": proofs}), \
+                    patch.object(audit.sys, "argv", [script.name, "--lock", str(lock_path)]), \
+                    patch.object(audit.subprocess, "run", side_effect=lambda cmd, **kw: subprocess.CompletedProcess(
+                        cmd, 0, stdout=json.dumps({head_src: src_blob, latest_rel: missing_sdk}[cmd[2]]))):
                 audit.main()
 
             # Mutating or adding a proof in platforms.json without refreshing platforms.lock.json fails closed.

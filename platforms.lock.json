@@ -16,10 +16,6 @@
       "kind": "vendor",
       "sha256": "b49590ce73b31bcbf06ffc89275c6cc887d4aa68621d6f085cb29be1406d93eb"
     },
-    "apple-sdk": {
-      "kind": "release",
-      "sha256": "495f2e0a5575f626633e86b9622d3739872041ed8d842be0a976b6c4e3b87538"
-    },
     "apple-webview": {
       "kind": "vendor",
       "sha256": "7482acf5fef797db0fdb1ba0263a7b46e579349e08e8135c427e2461aaa126de"
@@ -88,10 +84,6 @@
       "kind": "runtime",
       "sha256": "b8c1ca0c5e88f93e0247861725b51e1783294123fac2b800e35390b6e893ab89"
     },
-    "linux-plugin-sandbox": {
-      "kind": "runtime",
-      "sha256": "de300c6c12ee015f73d68358a21b16f4bcfb0c9c2fd94ec6724a3c56f403f0c2"
-    },
     "local-file-import": {
       "kind": "runtime",
       "sha256": "5dac1e2c0c356a187bd6474a37647ebbfa355a84ae2ce2e2e170bf7fa100e994"
@@ -115,10 +107,6 @@
     "mac-files-panel": {
       "kind": "source",
       "sha256": "ad9a2b6da97374784a9d31c7fb0c517e1f8d25460d87b73931870d22f47104dd"
-    },
-    "mac-plugin-sandbox-source": {
-      "kind": "source",
-      "sha256": "2344453a0f229668489e37c805c08d6c26f76cb536ba99d26da9b4a2f98a717c"
     },
     "mac-prompt-history": {
       "kind": "runtime",
