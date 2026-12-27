@@ -190,7 +190,7 @@ Run `cumulus spec status --json` for current status by statement. The index reco
 | [`naming.md`](behaviour/naming.md) | One name per concept, renames, wire formats, and old names that keep working |
 | [`telemetry.md`](behaviour/telemetry.md) | Telemetry: the notice and opt-outs, what an event may carry, identity, crash reports, and the proxy on vapor.town, and the privacy page |
 | [`updates.md`](behaviour/updates.md) | The update check, the signed release manifest and key ring, installing a release, how the apps update, and restarting the daemon |
-| [`vapor-town-account.md`](behaviour/vapor-town-account.md) | The vapor.town account and Vapor Pro: what needs a sign-in, plans and the trial, device tokens, deletion, and the iOS app |
+| [`vapor-town-account.md`](behaviour/vapor-town-account.md) | Free access, when to sign in, device tokens, deleting a vapor.town account, and mobile apps |
 | [`spec.md`](behaviour/spec.md) | This repository: the spec pin, the check, and how Vapor describes itself |
 | [`cryptography.md`](behaviour/cryptography.md) | Post-quantum cryptography: remote transport, device-group sealing, algorithm-agile signing, and symmetric and platform boundaries |
 | [`client-programs.md`](behaviour/client-programs.md) | Client programs: the typed client library and the MCP surface, their grant and tokens, delivery and failure |

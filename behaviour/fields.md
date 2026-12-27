@@ -436,3 +436,15 @@ Inspecting a workflow MUST NOT start a mission, grant a permission, or spend fue
 - source: decisions/1310-work-views-and-reusable-definitions.md
 - applies: core, tui, mac, ios, browser, web
 - evidence: test, journey
+
+## Project boards
+
+A project board holds the decisions and notes people and agents share on one computer. [Decision 1405](../decisions/1405-free-access-and-local-field-boards.md) leaves other records under their own sync rules.
+
+spec[field.boards.local]
+Vapor MUST keep project boards local. The website MUST NOT accept new Field boards or edits to saved boards.
+- status: accepted
+- source: owner 2026-12-27
+- applies: core, web
+- evidence: test
+- critical: yes
