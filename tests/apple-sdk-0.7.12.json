@@ -1,0 +1,46 @@
+{
+  "id": "apple-sdk",
+  "kind": "release",
+  "platforms": [
+    "mac",
+    "mac-intel",
+    "ios",
+    "ios-sim"
+  ],
+  "features": [
+    "sdk"
+  ],
+  "detail": "Library only. The immutable archive contains macOS arm64/x86-64, iOS device arm64 and iOS Simulator arm64/x86-64. No physical-device execution is asserted.",
+  "repo": "vapor",
+  "tag": "v0.7.12",
+  "assets": [
+    "VaporAppCore.xcframework.zip",
+    "SHA256SUMS"
+  ],
+  "archive": {
+    "name": "VaporAppCore.xcframework.zip",
+    "sha256": "5ca6f934cc8a61ed7fa7c6c72a5bc28d3a1030b19cd0a8fc4e20d62ce8b0b3a7",
+    "info": "CVaporAppCore.xcframework/Info.plist",
+    "slices": {
+      "macos": [
+        "arm64",
+        "x86_64"
+      ],
+      "ios": [
+        "arm64"
+      ],
+      "ios-simulator": [
+        "arm64",
+        "x86_64"
+      ]
+    },
+    "job": 149354967656,
+    "run": 48603213659,
+    "sha": "35c266f5f6b604c68f6ef58ba058bd35f567330b",
+    "name_of_job": "Build / Build Apple app-core XCFramework",
+    "runner": "macos-latest",
+    "steps": [
+      "Run bash scripts/package-app-core-xcframework.sh dist"
+    ]
+  }
+}
