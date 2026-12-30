@@ -10,7 +10,7 @@ import json
 import os
 import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Dict, Iterable, List, Optional
 
 from . import INDEX_FORMAT
 from .parse import (
@@ -331,6 +331,11 @@ def _statement_json(stmt: Statement, editorial: List[str]) -> dict:
     }
 
 
+def previous_ids(base: dict, sid: str, former: Iterable[str]) -> List[str]:
+    """A rename carries one version history, regardless of the order of was lines."""
+    return sorted(({sid} | set(former)) & base.keys())
+
+
 def build_index(spec: Spec, baseline: Optional[dict] = None, editorial: bool = False,
                 recorded: Optional[dict] = None):
     """Return (index, problems). Compares statement text with the baseline index.
@@ -350,15 +355,18 @@ def build_index(spec: Spec, baseline: Optional[dict] = None, editorial: bool = F
         h = text_hash(stmt.text)
         history = []
         label = stmt.id
-        old = base.get(stmt.id)
-        if old is None:
-            # A renamed statement answers to the rules of its former id.
-            for former, _ in stmt.was:
-                if isinstance(base.get(former), dict):
-                    old = base[former]
-                    label = "%s (was %s)" % (stmt.id, former)
-                    break
-        if old is None and has_baseline and stmt.version > 1:
+        predecessors = previous_ids(base, stmt.id, (name for name, _ in stmt.was))
+        old = None
+        if len(predecessors) > 1:
+            problems.append(Problem(
+                stmt.file, stmt.line, "statement %s combines previous ids %s" % (stmt.id, ", ".join(predecessors)),
+                "keep one predecessor and mark the others retired with '- replaced-by: %s'" % stmt.id))
+        elif predecessors:
+            previous = predecessors[0]
+            old = base[previous]
+            if previous != stmt.id:
+                label = "%s (was %s)" % (stmt.id, previous)
+        elif has_baseline and stmt.version > 1:
             problems.append(Problem(
                 stmt.file, stmt.line, "new statement %s starts at version %d" % (stmt.id, stmt.version),
                 "write spec[%s] with no suffix; a version counts changes of meaning after the statement "
@@ -396,12 +404,12 @@ def build_index(spec: Spec, baseline: Optional[dict] = None, editorial: bool = F
         entry = base[old_id]
         holder = by_id.get(old_id) or by_id.get(renamed.get(old_id, ""))
         for former in (entry.get("was", []) if isinstance(entry, dict) else []):
-            if former in renamed or former in current_ids:
+            if holder and renamed.get(former) == holder.id:
                 continue
             where = (holder.file, holder.line) if holder else ("index.json", 1)
             problems.append(Problem(
-                where[0], where[1], "former id %s, recorded under %s, is no longer recorded" % (former, old_id),
-                "keep '- was: %s' on spec[%s], so a marker that cites the oldest id still names the current one"
+                where[0], where[1], "former id %s must follow the statement recorded under %s" % (former, old_id),
+                "keep '- was: %s' on spec[%s] so older markers point to the same statement"
                 % (former, holder.id if holder else old_id)))
     index = {
         "areas": sorted(spec.areas),

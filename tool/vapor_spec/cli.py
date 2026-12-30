@@ -25,7 +25,7 @@ from .check import (
     require_lock,
     sync,
 )
-from .index import build_index, is_spec_repository, load_index_file, load_spec, render, validate_index
+from .index import build_index, is_spec_repository, load_index_file, load_spec, previous_ids, render, validate_index
 from .problems import Fatal, Problem, exit_code
 
 
@@ -124,14 +124,12 @@ def statement_changes(old: Optional[dict], new: dict, ref: str) -> List[dict]:
     report = []
     base = old["statements"]
     for sid, stmt in sorted(new["statements"].items()):
-        before, label = base.get(sid), sid
-        if before is None:
-            for former in stmt["was"]:
-                if former in base:
-                    before, label = base[former], "%s (was %s)" % (sid, former)
-                    break
-        if before is None:
+        predecessors = previous_ids(base, sid, stmt["was"])
+        if len(predecessors) != 1:
             continue
+        previous = predecessors[0]
+        before = base[previous]
+        label = sid if previous == sid else "%s (was %s)" % (sid, previous)
         if before["version"] == stmt["version"] and before["hash"] != stmt["hash"]:
             report.append({"kind": "wording", "id": sid, "old": before["text"], "new": stmt["text"],
                            "message": "wording-only edit of %s since %s: \"%s\" now reads \"%s\"" % (

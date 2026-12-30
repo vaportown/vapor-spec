@@ -416,7 +416,9 @@
         {"path": "scripts/check-native-spec.sh", "range": {"start": "grep -Fq \"differs from the index at $revision\" \"$work/report\"", "end": "diff -u \"$work/python\" \"$work/report\""}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "def _git_baseline(root: str, ref: str):", "end": "return validate_index(data, \"index.json@%s\" % ref)"}},
         {"path": "tool/vapor_spec/index.py", "range": {"start": "has_baseline = isinstance(baseline, dict)", "end": "base = baseline.get(\"statements\", {}) if has_baseline else {}"}},
-        {"path": "tool/vapor_spec/index.py", "line": "old = base.get(stmt.id)"},
+        {"path": "tool/vapor_spec/index.py", "line": "return sorted(({sid} | set(former)) & base.keys())"},
+        {"path": "tool/vapor_spec/index.py", "range": {"start": "predecessors = previous_ids(base, stmt.id, (name for name, _ in stmt.was))", "end": "old = base[previous]"}},
+        {"path": "tool/vapor_spec/index.py", "line": "if holder and renamed.get(former) == holder.id:"},
         {"path": "tool/vapor_spec/index.py", "range": {"start": "old_version = old.get(\"version\", 1)", "end": "\"versions only rise; write spec[%s+%d] or higher\" % (stmt.id, old_version)))"}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "if baseline_ref:", "end": "return index, problems, report"}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "def statement_changes(old: Optional[dict], new: dict, ref: str) -> List[dict]:", "end": "return report"}},
@@ -565,6 +567,7 @@
       "maxAgeDays": 365,
       "statement": "Changing meaning raises a statement version. An editorial build preserves the previous hash for a wording change, including after a rename.",
       "sources": [
+        {"path": "tool/vapor_spec/index.py", "line": "return sorted(({sid} | set(former)) & base.keys())"},
         {"path": "tool/vapor_spec/index.py", "range": {"start": "current_ids = {s.id for s in spec.statements}", "end": "% (former, holder.id if holder else old_id)))"}},
         {"path": "tool/vapor_spec/cli.py", "range": {"start": "def cmd_build(args, cwd, out) -> int:", "end": "index, problems, _ = spec_problems(root, editorial=args.editorial)"}},
         {"path": "tool/vapor_spec/cli.py", "line": "s.add_argument(\"--editorial\", action=\"store_true\", help=\"record text edits at the same version as wording-only changes\")"},

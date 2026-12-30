@@ -109,6 +109,50 @@ class EntrySyntax(TempDirTest):
 
 
 class Renames(TempDirTest):
+    def test_former_ids_follow_the_same_statement(self):
+        root = self.built_spec()
+        path = os.path.join(root, "index.json")
+        with open(path, "rb") as f:
+            before = f.read()
+        alias = "- was: session.budget.stop\n"
+        unclaimed = BEHAVIOUR.replace(alias, "")
+        for action, body in (
+            ("move", unclaimed + alias),
+            ("reuse", unclaimed + "\nspec[session.budget.stop]\nA session MUST start.\n" + FIELDS),
+            ("swap", BEHAVIOUR.replace("session.budget.stop", "session.fuel.stop").replace(
+                "session.fuel.stop+2", "session.budget.stop+2")),
+        ):
+            with self.subTest(action=action):
+                write(root, "behaviour/main.md", body)
+                code, out = run(["build", "--editorial"], root)
+                self.assertEqual(code, 1, out)
+                self.assertIn("former id session.budget.stop", out)
+                with open(path, "rb") as f:
+                    self.assertEqual(f.read(), before)
+        # Consolidation keeps the retired row and its own aliases.
+        retired = BEHAVIOUR.replace(
+            "the budget.\n- status: accepted", "the budget.\n- status: retired\n- replaced-by: naming.site.only")
+        write(root, "behaviour/main.md", retired)
+        code, out = run(["build"], root)
+        self.assertEqual(code, 0, out)
+
+    def test_consolidation_cannot_choose_a_predecessor_by_order(self):
+        root = self.built_spec()
+        without_site = BEHAVIOUR.split("spec[naming.site.only]")[0]
+        for current, former in (
+            ("session.fuel.stop", ["naming.site.only"]),
+            ("session.fuel.halt", ["session.fuel.stop", "naming.site.only"]),
+            ("session.fuel.halt", ["naming.site.only", "session.fuel.stop"]),
+        ):
+            with self.subTest(current=current, former=former):
+                body = without_site.replace("session.fuel.stop+2", current + "+2")
+                body = body.replace("- was: session.budget.stop", "- was: session.budget.stop\n" +
+                                    "\n".join("- was: " + name for name in former))
+                write(root, "behaviour/main.md", body)
+                code, out = run(["build", "--editorial"], root)
+                self.assertEqual(code, 1, out)
+                self.assertIn("naming.site.only, session.fuel.stop", out)
+
     def test_renamed_statement_keeps_its_version_rules(self):
         root = self.built_spec()
         renamed = BEHAVIOUR.replace(
@@ -143,6 +187,34 @@ class Renames(TempDirTest):
 
 
 class SpecDiffBase(TempDirTest):
+    def test_ambiguous_history_has_no_wording_or_field_report(self):
+        root = self.git_spec()
+        for first, second in (("session.fuel.stop", "naming.site.only"),
+                              ("naming.site.only", "session.fuel.stop")):
+            with self.subTest(first=first):
+                body = BEHAVIOUR.split("spec[naming.site.only]")[0]
+                body = body.replace("session.fuel.stop+2", "session.fuel.halt+2")
+                body = body.replace("the budget.", "the limit.").replace("core, tui", "tui")
+                body = body.replace("- was: session.budget.stop",
+                                    "- was: session.budget.stop\n- was: %s\n- was: %s" % (first, second))
+                write(root, "behaviour/main.md", body)
+                os.remove(os.path.join(root, "index.json"))
+                self.assertEqual(run(["build"], root)[0], 0)
+                code, out = run(["check", "--diff-base", "HEAD"], root)
+                self.assertEqual(code, 1, out)
+                self.assertIn("combines previous ids", out)
+                self.assertNotIn("report:", out)
+
+    def test_rebuilt_index_cannot_hide_an_alias_transfer(self):
+        root = self.git_spec()
+        os.remove(os.path.join(root, "index.json"))
+        alias = "- was: session.budget.stop\n"
+        write(root, "behaviour/main.md", BEHAVIOUR.replace(alias, "") + alias)
+        self.assertEqual(run(["build"], root)[0], 0)
+        code, out = run(["check", "--diff-base", "HEAD"], root)
+        self.assertEqual(code, 1, out)
+        self.assertIn("former id session.budget.stop", out)
+
     def git_spec(self):
         root = self.built_spec()
         git(root, "init", "-q")
