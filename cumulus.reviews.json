@@ -20,14 +20,14 @@
   "cli.diff": {
     "assessment": "supported",
     "date": "2026-12-30",
-    "evidence": "From 529b33f2, both checks passed a rebuilt version 1 without a base and rejected the downgrade from version 2 against HEAD^ with the version fix. The Rust summary kept the error and fix. Python diff and first-pin tests passed. scripts/check-native-spec.sh matched product JSON and exit codes, including a changed digest at the same commit. Required checks every dependency for success.",
-    "fingerprint": "443a26baeb7d47ebf53fad53667622ade144d95923095da3e9abfd6208785314"
+    "evidence": "From 529b33f2, both checks passed a rebuilt version 1 alone and rejected the downgrade against HEAD^ with the correction. Rust summary retained the error and fix. Python rejected ambiguous predecessors without reporting unrelated changes. First-pin tests passed. scripts/check-native-spec.sh matched product JSON and exit codes for altered digests. Required checks all dependency results.",
+    "fingerprint": "56a0ccfa9857c41ddb28b632701243e4ccbdc9db486181b2d08db0a9636c2664"
   },
   "cli.editorial": {
     "assessment": "supported",
     "date": "2026-12-30",
-    "evidence": "On base 529b33f2, Python and Cumulus 0.18.0 refused a same-version wording edit without writing the index. Both accepted build --editorial, retained the previous hash across a rename, and reported the edit against HEAD^. Python history tests also refused multiple predecessors in either order.",
-    "fingerprint": "9d0ea1045ca23c179ee8054140e365a6a0d4711d862718af34b520063b8462f5"
+    "evidence": "On 529b33f2, Python and Cumulus 0.18.0 refused a same-version wording edit without writing the index. Both accepted build --editorial, retained the previous hash across a rename, and reported the edit against HEAD^. Python tests rejected both predecessor orders without an editorial report.",
+    "fingerprint": "5b1f089f8781fd3cbd4b69fe8be7795ac2aa119909a96577bb52fb755103602c"
   },
   "cli.evidence": {
     "assessment": "supported",

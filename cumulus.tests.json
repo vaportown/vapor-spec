@@ -957,11 +957,25 @@
       "expect": ["cli.diff", "cli.editorial"],
       "expectBroken": []
     },
+    "diff.former-id": {
+      "path": "tool/vapor_spec/index.py",
+      "before": "return sorted(({sid} | set(former)) & base.keys())",
+      "after": "return sorted({sid} & base.keys())",
+      "expect": ["cli.diff", "cli.editorial"],
+      "expectBroken": ["cli.diff", "cli.editorial"]
+    },
+    "diff.ambiguous-report": {
+      "path": "tool/vapor_spec/cli.py",
+      "before": "if len(predecessors) != 1:",
+      "after": "if not predecessors:",
+      "expect": ["cli.diff"],
+      "expectBroken": []
+    },
     "diff.alias-comment": {
       "path": "tool/vapor_spec/index.py",
       "before": "A rename carries one version history",
       "after": "A statement keeps one version history",
-      "expect": ["cli.editorial"],
+      "expect": [],
       "expectBroken": []
     },
     "diff.version-decrease": {

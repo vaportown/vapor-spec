@@ -10,7 +10,7 @@ import json
 import os
 import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Dict, Iterable, List, Optional
 
 from . import INDEX_FORMAT
 from .parse import (
@@ -331,6 +331,11 @@ def _statement_json(stmt: Statement, editorial: List[str]) -> dict:
     }
 
 
+def previous_ids(base: dict, sid: str, former: Iterable[str]) -> List[str]:
+    """A rename carries one version history, regardless of the order of was lines."""
+    return sorted(({sid} | set(former)) & base.keys())
+
+
 def build_index(spec: Spec, baseline: Optional[dict] = None, editorial: bool = False,
                 recorded: Optional[dict] = None):
     """Return (index, problems). Compares statement text with the baseline index.
@@ -350,8 +355,7 @@ def build_index(spec: Spec, baseline: Optional[dict] = None, editorial: bool = F
         h = text_hash(stmt.text)
         history = []
         label = stmt.id
-        # A rename carries one version history, regardless of the order of was lines.
-        predecessors = sorted(({stmt.id} | {name for name, _ in stmt.was}) & base.keys())
+        predecessors = previous_ids(base, stmt.id, (name for name, _ in stmt.was))
         old = None
         if len(predecessors) > 1:
             problems.append(Problem(

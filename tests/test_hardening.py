@@ -187,6 +187,24 @@ class Renames(TempDirTest):
 
 
 class SpecDiffBase(TempDirTest):
+    def test_ambiguous_history_has_no_wording_or_field_report(self):
+        root = self.git_spec()
+        for first, second in (("session.fuel.stop", "naming.site.only"),
+                              ("naming.site.only", "session.fuel.stop")):
+            with self.subTest(first=first):
+                body = BEHAVIOUR.split("spec[naming.site.only]")[0]
+                body = body.replace("session.fuel.stop+2", "session.fuel.halt+2")
+                body = body.replace("the budget.", "the limit.").replace("core, tui", "tui")
+                body = body.replace("- was: session.budget.stop",
+                                    "- was: session.budget.stop\n- was: %s\n- was: %s" % (first, second))
+                write(root, "behaviour/main.md", body)
+                os.remove(os.path.join(root, "index.json"))
+                self.assertEqual(run(["build"], root)[0], 0)
+                code, out = run(["check", "--diff-base", "HEAD"], root)
+                self.assertEqual(code, 1, out)
+                self.assertIn("combines previous ids", out)
+                self.assertNotIn("report:", out)
+
     def test_rebuilt_index_cannot_hide_an_alias_transfer(self):
         root = self.git_spec()
         os.remove(os.path.join(root, "index.json"))
