@@ -19,15 +19,15 @@
   },
   "cli.diff": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "At 5246625, an index matched to a revision change from 2 to 1 passed both bare checks. Both CI commands rejected the change against the base. The Rust summary kept the fix. A revision 3 Git tree against HEAD at 2 failed until Python read HEAD instead, skipped the baseline, or dropped the version check. Rust rejected all three. Required rejected failure and skip. The history tests and product JSON comparisons covered the first pin, scope, verification, digest, and count changes.",
-    "fingerprint": "75b5e1446ef26dd5f78bd838bb1e4d686f323d6c68eeebcab910a9e085538dff"
+    "date": "2026-12-30",
+    "evidence": "From 529b33f2, both checks passed a rebuilt version 1 without a base and rejected the downgrade from version 2 against HEAD^ with the version fix. The Rust summary kept the error and fix. Python diff and first-pin tests passed. scripts/check-native-spec.sh matched product JSON and exit codes, including a changed digest at the same commit. Required checks every dependency for success.",
+    "fingerprint": "443a26baeb7d47ebf53fad53667622ade144d95923095da3e9abfd6208785314"
   },
   "cli.editorial": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "Reworded trail.identity.one-per-session at version 1 in a copy of 5246625. Both builds refused to write. Cumulus 0.15 build --editorial kept the old hash 0437847444ab. Both tools accepted the result. Build and SpecDiffBase passed.",
-    "fingerprint": "93ca46faf77b85d901bbba26493a7b79fae543cff9904b1d313ebb1dfaf261dd"
+    "date": "2026-12-30",
+    "evidence": "On base 529b33f2, Python and Cumulus 0.18.0 refused a same-version wording edit without writing the index. Both accepted build --editorial, retained the previous hash across a rename, and reported the edit against HEAD^. Python history tests also refused multiple predecessors in either order.",
+    "fingerprint": "9d0ea1045ca23c179ee8054140e365a6a0d4711d862718af34b520063b8462f5"
   },
   "cli.evidence": {
     "assessment": "supported",
