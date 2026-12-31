@@ -63,6 +63,31 @@ class LaunchScope(TempDirTest):
             self.assertEqual(self.rules[name]["status"], "proposed")
             self.assertNotIn(name, self.scope)
 
+    def test_retiring_custom_layouts_keeps_built_in_tabs_and_field_access_rules(self):
+        for name in ("app.panel.custom", "forum.view.documents", "field.view.user-owned",
+                     "field.mission.monitor", "field.session.dig", "widget.session.kinds",
+                     "ui.compose.layouts", "ui.region.redesign", "ui.region.session-row",
+                     "ui.copy.replay-independent", "ui.proposal.default"):
+            self.assertEqual(self.rules[name]["status"], "retired", name)
+            self.assertNotIn(name, self.scope)
+        for name in ("app.panel.built-ins", "app.panel.discovery", "forum.page.rich"):
+            self.assertLessEqual({"mac", "ios", "tui"}, self.scope[name], name)
+        for name in ("field.boards.local", "field.agents.visibility", "ui.screens.fixed"):
+            self.assertNotEqual(self.rules[name]["status"], "retired", name)
+            self.assertTrue(self.rules[name]["critical"], name)
+
+    def test_pinned_reader_can_cite_built_in_layouts_but_not_an_agent_redesign(self):
+        path = "screen.rs"
+        product = self.make_product(ROOT, files={path: "// spec[impl ui.layout.built-in]\n"})
+        code, result = self.check_json(product)
+        self.assertEqual(code, 0, result)
+        Path(product, path).write_text("// spec[impl ui.region.redesign]\n", encoding="utf-8")
+        code, result = self.check_json(product)
+        self.assertEqual(code, 1, result)
+        error, = result["errors"]
+        self.assertIn("retired statement ui.region.redesign", error["message"])
+        self.assertIn("spec[impl ui.layout.built-in]", error["fix"])
+
     def test_old_placements_point_to_the_launch_replacements(self):
         replacements = {
             "field.panel.beside-session": "field.panel.above-title",

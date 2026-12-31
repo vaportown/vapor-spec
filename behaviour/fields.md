@@ -1,6 +1,6 @@
-# The Field and Field views
+# The Field
 
-A Field is the knowledge and work that a person and the agents that work for them share, and both of them should be able to browse all of it. [`FIELD.md`](../FIELD.md) explains the idea. This file states what a Field holds, how each thing in it is addressed, the verbs a person and an agent use on it, what an agent may read, and what a Field leaves out. It then covers Field views: a person's own views of their Field, with widgets of different rectangular sizes on a grid, moved and resized by drag and drop, and updated live. The daemon stores Field views and syncs them between the person's hosts.
+A [Field](../FIELD.md) holds the knowledge and work a person shares with their agents. Each record has an address and access rules. [Project boards](#project-boards) keep decisions and notes on one computer.
 
 ## What a Field holds
 
@@ -223,97 +223,102 @@ A Field MUST NOT copy or sync a file of a project, and MAY name it by its projec
 - evidence: test
 - critical: yes
 
-## What a Field view is
+## Retired Field views
 
-The owner's two examples are a Field view that monitors a mission and a Field view that digs into a session.
+[Decision 0513](../decisions/0513-built-in-session-and-mission-layouts.md) retires the following rules for personal layouts. The records they displayed keep their access and retention rules.
 
 spec[field.view.user-owned]
 A Field view MUST belong to a person, who can reshape it.
-- status: accepted
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: owner 2026-12-07
 - applies: core, mac, ios, tui
 - evidence: test
 
 spec[field.mission.monitor]
 A person MUST be able to make a Field view that monitors one mission.
-- status: accepted
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: owner 2026-12-07
 - applies: core, ui, mac, ios, tui
 - evidence: test, journey
 
 spec[field.session.dig]
 A person MUST be able to make a Field view that digs into one session.
-- status: accepted
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: owner 2026-12-07
 - applies: core, ui, trail-ui, mac, ios, tui
 - evidence: test, journey
 
 spec[field.widget.sizes]
 A Field view MUST hold widgets of different rectangular sizes.
-- status: accepted
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: owner 2026-12-07
 - applies: ui, core, mac, ios, tui
 - evidence: test
 
-## Editing
-
-Pointer, keyboard, CLI, and agent edits use the same typed operations, and widgets never overlap.
+### Editing
 
 spec[field.edit.drag]
 A person MUST be able to move a widget in a Field view by drag and drop.
-- status: accepted
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: owner 2026-12-07
 - applies: mac, ios, tui
 - evidence: test, journey
 
 spec[field.edit.resize]
 A person MUST be able to resize a widget in a Field view.
-- status: accepted
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: owner 2026-12-07
 - applies: mac, ios, tui
 - evidence: test, journey
 
 spec[field.edit.authority]
 A Field view MUST change only through the person's edits, proposals the person applies, agent edits while the person has live edits on, or sync from the person's other hosts.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0503-agent-edits-are-proposals.md
 - applies: core
 - evidence: test
 
 spec[field.grid.no-overlap+2]
 Widgets in a Field view using the default `grid` layout mode MUST NOT overlap.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0512-field-view-layout-modes-grid-and-canvas.md
 - applies: ui, core, mac, ios, tui
 - evidence: test
 - note: Owner confirmed openness to infinite canvas layouts on 2026-12-13; Field views declare `grid` (default) or `canvas` (opt-in).
 
-## Live data and smoothness
-
-The owner asks that laying out a Field view stay smooth with live updates throughout. The frame and redraw numbers live in budgets.
+### Live data and smoothness
 
 spec[field.data.live]
 While a Field view is visible, its widgets MUST show live updates, including while a widget is being moved or resized.
-- status: accepted
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: owner 2026-12-07
 - applies: core, mac, ios, tui
 - evidence: test, journey
 
 spec[field.edit.smooth]
 While a person moves or resizes a widget, the widget MUST follow the pointer on every display frame, within the frame budget of the Field view benchmark.
-- status: accepted
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: owner 2026-12-07
 - applies: ui, mac, ios
 - evidence: budget, journey
 - note: The owner states the quality. The numbers are proposed and live in budgets.
 
-## Storage and sync
-
-Field views and the three shape-record kinds (`space`, `post` typed by `shape`, and `relation`) live in the core store rather than an optional plugin engine, so Field views and local apps work even when `@vapor/forum`'s UI data package is disabled.
+### Storage and sync
 
 spec[field.sync.converge+2]
 Two hosts that hold the same placement rows MUST draw the same layout: with no widgets overlapping in `grid` mode, and at identical integer logical world coordinates and deterministic stacking order in `canvas` mode.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0512-field-view-layout-modes-grid-and-canvas.md
 - applies: ui, core, mac, ios, tui
 - evidence: test
@@ -321,21 +326,24 @@ Two hosts that hold the same placement rows MUST draw the same layout: with no w
 
 spec[field.canvas.fallback-order]
 Surfaces without a 2D canvas MUST draw a `canvas` Field view using one deterministic ordered list or inspector fallback computed by the shared app-core library and MUST state that spatial layout is shown as a list.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0512-field-view-layout-modes-grid-and-canvas.md
 - applies: ui, core, ios, tui
 - evidence: test
 
 spec[field.subject.host]
 A Field view's reference to a mission MUST name the host that holds it, and a Field view's reference to a session MUST use the session's trail id.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0507-fields-are-core-records-on-a-grid.md
 - applies: core, ui
 - evidence: test
 
 spec[field.store.no-results]
 A stored Field view MUST hold bindings and literals, and MUST NOT hold query results.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0507-fields-are-core-records-on-a-grid.md
 - applies: core
 - evidence: test
@@ -343,7 +351,8 @@ A stored Field view MUST hold bindings and literals, and MUST NOT hold query res
 
 spec[field.store.without-forum]
 Field views MUST work when the Forum plugin is disabled.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0507-fields-are-core-records-on-a-grid.md
 - applies: core, mac, ios, tui
 - evidence: test

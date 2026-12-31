@@ -241,19 +241,21 @@ When Vapor could not price part of a session, a surface MUST mark the session's 
 - applies: trail-ui, tui, mac, ios
 - evidence: test
 
-## Session widgets
+## Retired session widgets
 
 spec[widget.session.kinds]
 A Field view MUST be able to hold a widget for a session's timeline, summary, open requests, changes, and fuel.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0609-session-widgets.md
 - applies: trail-ui, ui, mac
 - evidence: test, journey
-- note: Serves the accepted `field.session.dig`. The owner names no widget kinds, so this list is a design choice.
+- note: Decision 0513 retires these widgets alongside `field.session.dig`.
 
 spec[widget.session.resize-budget]
 While a person resizes a widget that shows a timeline, each frame MUST stay inside the frame budget.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0609-session-widgets.md
 - applies: mac, trail-ui, ui
 - evidence: budget

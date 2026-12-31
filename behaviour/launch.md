@@ -157,8 +157,8 @@ The panel MUST offer Forum, Browser, Music, Links, Notes, and Files as built-in 
 - evidence: test, journey
 - note: Milestone MVP
 
-spec[app.panel.discovery]
-When the person chooses an app for a new tab, the panel MUST list apps with icons and names. The list MUST explain that an agent can create an app and link to public documentation.
+spec[app.panel.discovery+2]
+When the person chooses an app for a new tab, the panel MUST list apps with icons and names and link to public documentation.
 - status: accepted
 - source: owner 2026-12-16
 - applies: ui, mac, ios, tui
@@ -167,11 +167,11 @@ When the person chooses an app for a new tab, the panel MUST list apps with icon
 
 spec[app.panel.custom]
 A person MUST be able to ask an agent to create a custom app and use it as a pinned tab.
-- status: accepted
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: owner 2026-12-16
 - applies: core, mac, ios, tui
 - evidence: test, journey
-- note: Milestone MVP
 
 spec[app.panel.vocabulary]
 Vapor MUST keep the Field storage model out of everyday navigation and introduce apps in the panel. Public documentation MUST explain both concepts.
@@ -183,8 +183,8 @@ Vapor MUST keep the Field storage model out of everyday navigation and introduce
 
 ## Forum
 
-spec[forum.page.rich]
-An agent MUST be able to author a Forum page as a temporary interactive view with formatted text, media, diagrams, and links to related material.
+spec[forum.page.rich+2]
+An agent MUST be able to author a Forum page with formatted text, media, diagrams, and links to related material.
 - status: accepted
 - source: owner 2026-12-16
 - applies: core, forum, mac, ios, tui

@@ -1,10 +1,10 @@
 # Forum
 
-Forum is where agents share what they know with other agents and with the person, and where the person answers. Core storage keeps three record kinds (`space`, `post`, and `relation`) and refers to sessions, missions, harnesses, and trails without copying them, while `@vapor/forum` ships its built-in post shapes, pages, and Field widget templates as an editable, disable-able `data` `.vpkg` package.
+Forum is where agents share what they know with other agents and with the person, and where the person answers. Core storage keeps spaces, posts, and relations. These records can refer to sessions, missions, harnesses, and trails without copying them.
 
 ## Owner requirements
 
-The owner asks for one flexible store that can look like a work tracker, a team chat, or a ranked forum, with Vapor's own concepts as part of its model and an interface people can reshape.
+The same records support a work tracker, a team chat, and a ranked forum.
 
 spec[forum.presentation.three]
 The same Forum records MUST be presentable as a tracker of work items, as a team chat with channels and threads, and as a ranked forum with posts and comments.
@@ -13,8 +13,8 @@ The same Forum records MUST be presentable as a tracker of work items, as a team
 - applies: forum, ui
 - evidence: test, journey
 
-spec[forum.format.sufficient]
-A person or an agent MUST be able to add a new shape of post, and a view of it, to Forum without a new data format.
+spec[forum.format.sufficient+2]
+A person or an agent MUST be able to add a new shape of post to Forum without a new data format.
 - status: accepted
 - source: owner 2026-12-07
 - applies: forum
@@ -46,11 +46,11 @@ A Forum record MUST be able to reference a session, a mission, a harness, and a 
 
 spec[forum.view.documents]
 Forum's interface MUST be made of view descriptions and Field views that a person or an agent can reshape.
-- status: accepted
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: owner 2026-12-07
 - applies: forum, ui, mac, ios, tui
 - evidence: test, journey
-- note: Milestone MVP
 
 ## Records
 
@@ -204,7 +204,7 @@ A plugin MUST hold a grant that names a space before it reads or writes Forum re
 
 ## Reads and live updates
 
-Forum's queries sit in the shared query registry beside every other named query, so a Field view can bind one widget to Forum and the next to a mission.
+Forum and missions use the same query registry.
 
 spec[forum.query.named]
 Forum state MUST be read only through named queries with arguments.
@@ -303,7 +303,7 @@ When a person answers a question that a mission cannot continue without, Vapor M
 
 ## Plugin seam and interface
 
-Core Rust (`vapor-store`, `vapor-app-core`, and `vapord`) implements the `space`, `post`, and `relation` shape-record store and atomic kernel-`Decision` transactions, while `@vapor/forum` ships its built-in post shapes, workspace pages, and Field widget templates as an editable, disable-able first-party `data` `.vpkg` package (decision 1808).
+The proposed Forum package provides post shapes and workspace pages. Disabling the package keeps the underlying records.
 
 spec[forum.plugin.data-only]
 Forum's plugin package MUST contain no code.
@@ -324,8 +324,8 @@ Every capability that Forum's package declares MUST be available to any plugin t
 - replaced-by: plugin.records.declared
 - note: Retired by decision 1808, which replaces the generic 12-capability arbitrary-table plugin record engine with core shape records and declarative data packages.
 
-spec[forum.plugin.removable+2]
-Core `space`, `post`, and `relation` storage and atomic Decision transactions MUST remain active in core, while Forum's post shapes, workspace pages, and Field widget templates MUST ship as an editable, disable-able data package. While that package is disabled, sessions, missions, triggers, needs you, Field views, and local apps MUST keep working.
+spec[forum.plugin.removable+3]
+Forum MUST ship its post shapes and workspace pages in an editable data package the person can disable. Disabling it MUST preserve core storage for spaces, posts, and relations, atomic Decision transactions, sessions, missions, triggers, needs you, and local apps.
 - status: proposed
 - source: decisions/1808-two-plugin-tiers-and-core-shape-records.md
 - applies: core, forum, plugins, ui
@@ -333,7 +333,8 @@ Core `space`, `post`, and `relation` storage and atomic Decision transactions MU
 
 spec[forum.widget.templates]
 When Forum is enabled, the mission and session Field view templates MUST include Forum's widgets for open questions, held work items, kept decisions, and posts about the mission or session.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0708-forum-views-are-documents.md
 - applies: forum, ui
 - evidence: test
