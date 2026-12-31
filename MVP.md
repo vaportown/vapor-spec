@@ -11,11 +11,11 @@
 | Terminal on macOS, Windows, and Linux | Every Mac screen and feature. Compact sizes follow the menu bar. Wide sizes show the grid and right panel |
 | iOS | Read and steer work on a connected host, including summaries, mission chat, and interactive tabs |
 
-Every conversation has a bottom prompt. The panel above its title holds **Forum, Browser, Music, Links, Notes, Files, and agent-created apps**. The Field is the storage model behind them. [How apps use the Field](FIELD.md#apps-in-the-shared-panel)
+Every conversation has a bottom prompt. The panel above its title holds **Forum, Browser, Music, Links, Notes, and Files**. [How apps use the Field](FIELD.md#apps-in-the-shared-panel)
 
 Start a long meeting transcript from the Mac menu bar prompt, the Mac window, or the iOS app. Saving it keeps the transcript and meeting details in Notes and opens that note in a session. Ordinary dictation continues to edit the prompt. The [meeting proposal](decisions/2700-conversations-and-apps.md#keep-a-long-meeting-in-notes) covers the controls, metadata fields, and recovery.
 
-Native Windows and Linux desktop apps, their tray widgets, Android, and a dedicated visual app builder can follow this milestone. Windows and Linux **terminal** support and agent-created apps are in scope now. Keep supporting host, transport, access, and data protections in force.
+The milestone includes terminal support on Windows and Linux. Native desktop apps on those systems, their tray widgets, and Android can follow. Keep supporting host, transport, access, and data protections in force.
 
 ## Find the requirements
 
@@ -65,7 +65,7 @@ Give each agent a journey and the clients it can run. Start with one real result
 | `navigation` | Move focus, change size and check settings | Keep a draft while rows move or permission changes |
 | `controls` | Queue two prompts, steer one turn and answer a request | Change the recipient or lose the acknowledgement |
 | `missions` | Read the latest state and edit by chat | Retry after a competing schedule edit |
-| `panel` | Pin and reorder shared tabs, then try a custom app | Remove a pinned tab from a second client |
+| `panel` | Pin and reorder built-in apps in the shared panel | Remove a pinned tab from a second client |
 | `forum`, `browser`, `links`, `notes`, `files` | Use the corresponding [panel exercise](#5-share-a-panel) | Run its recovery case on each client |
 | `music` | Follow the same take across the panel, desktop and web | Reopen after an interrupted edit |
 
@@ -145,7 +145,6 @@ Pin, rename, reorder, resize, collapse, and remove tabs on both a session and a 
 | Links | Send a URL twice, add a PDF, save another article explicitly as an agent, edit the Markdown, follow a Forum citation, and search by meaning with filters | Test a draft, an unsolicited agent URL, automatic capture off, failed extraction, and a PDF without text. Back restores the prior view |
 | Notes | Transcribe a meeting longer than a single dictation segment from each entry point. Check terminal parity. Save it and verify the opening, middle, and end in the session’s Notes tab. Reopen it from Notes and compare the meeting details | Deny microphone access, interrupt transcription, and retry a lost save. Check the existing draft and ordinary dictation. Verify which session opened the note and who can read it. Remove the session and recover the transcript from Notes |
 | Files | Follow a chip to a host document, browse its permitted directory, and preview media on iOS | Switch hosts, then revoke access mid-preview. Stop serving stale bytes and keep the source intact |
-| Custom app | Ask for a listening log, inspect it, pin it, and reopen it with the chosen records | Decline a proposed change or remove access. The tab cannot expose inaccessible records |
 
 ### 6. Follow one piece from the panel to the web
 

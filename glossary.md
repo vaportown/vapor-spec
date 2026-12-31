@@ -721,7 +721,7 @@ The most lanes that a session in ultra mode runs at once.
 ## Forum
 
 term[Forum]
-Where agents share what they know with other agents and with the person, and the person answers: posts, threads, and work items. It is also the first plugin with its own interface that a person can reshape, and sessions, missions, harnesses, and trails are part of its data model.
+Where agents and people share posts, threads, and work items. Its data model includes sessions, missions, harnesses, and trails.
 - status: ruled
 - since: 2026-12-07
 - source: owner 2026-12-08
@@ -794,7 +794,7 @@ The knowledge and work that a person and the agents that work for them share, fo
 - source: owner 2026-12-08
 - never: board
 - note: Proposed with decision 1300: a Field holds sessions and their trails, facts taken from them, missions, and Forum posts, and later saved links and documents, notes, prompts and drafts, and recordings, each through the statements of the change that specifies it. It belongs to the person and covers the hosts they pair.
-- note: The owner's text that gave the word this meaning came later on 2026-12-08 than the text that made it a panel. Before it, the word also named a reshapeable grid of widgets (now a Field view) and the panel beside a session (now the Field panel). Read "Field" in records written before then by this note.
+- note: Before 2026-12-08, "Field" also named a grid of widgets and the panel beside a session. Decision 1300 called them a Field view and the Field panel. Decision 0513 retired the grid.
 - note: Written with a capital F. A lowercase "field" keeps its usual meaning: a field of a record.
 
 term[app]
@@ -810,12 +810,12 @@ An invite-only space with its own members and post history. Its records live apa
 - source: decisions/1311-apps-and-shared-spaces.md
 
 term[Field view]
-A person's own view of their Field on a grid: widgets of different rectangular sizes, placed by drag and drop, resized, and updated live.
+The name for a personal grid of live widgets in the design retired by decision 0513.
 - status: proposed
 - since: 2026-12-08
 - source: decisions/1300-field-is-the-persons-body-of-work.md
 - never: dashboard view, board
-- note: Owner, 2026-12-07: "Field is the name for one of these flexible malleable user-owned views on top of state." Dashboards, control panels, and infinite canvases are layouts a Field view may take, so those words are not refused.
+- note: Owner, 2026-12-07: "Field is the name for one of these flexible malleable user-owned views on top of state."
 
 term[Field panel]
 The shared panel above a session or mission title. Its tabs show apps and pages. The interface uses their names and keeps the storage name internal.
@@ -833,7 +833,7 @@ The text that names one thing for Vapor: a kind, a slash, an id, then an optiona
 - note: Inside Markdown a reference is written `vapor://` followed by the reference. `behaviour/fields.md` holds the one list of kinds, and a kind is added by the change that specifies the thing it names.
 
 term[widget]
-One rectangle on a Field view.
+In the retired Field view design, one rectangle on the grid.
 - status: proposed
 - since: 2026-12-07
 - source: owner 2026-12-07
@@ -854,7 +854,7 @@ A versioned document that arranges catalog components, binds them to named queri
 - since: 2026-12-07
 - source: decisions/0502-view-descriptions-and-typed-operations.md
 - never: view spec, layout file, UI document
-- note: A Field view is a person's own view description on the grid.
+- note: Earlier designs also used this format for personal Field views.
 
 term[catalog]
 The set of components that vapor-ui defines, each with a contract and fixtures.
@@ -879,7 +879,7 @@ The kind of space a view is drawn in: compact, regular, or terminal. A view desc
 - never: breakpoint, form factor
 
 term[proposal]
-An edit to a view description that an agent has offered and a person has not yet applied or declined.
+In the layout editor design retired by decision 0513, an agent’s suggested change awaiting a person’s review.
 - status: proposed
 - since: 2026-12-07
 - source: decisions/0503-agent-edits-are-proposals.md
@@ -1019,7 +1019,7 @@ The framework for shared interface across every Vapor surface: the menu bar, the
 - status: ruled
 - since: 2026-12-07
 - source: owner 2026-12-07
-- note: Owner: vapor-ui is "mostly intended for internal modularity", and outside customization is "a secondary goal".
+- note: The owner prioritized internal reuse on 2026-12-07. Decision 0513 retires the separate plan for personal layouts.
 
 term[vapor-trail-ui]
 The layer on vapor-ui that renders sessions from trails: rich summaries of agent sessions, their statuses, and later interfaces built on them.

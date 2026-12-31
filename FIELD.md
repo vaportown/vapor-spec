@@ -51,7 +51,7 @@ The [panel proposal](decisions/2700-conversations-and-apps.md#share-a-panel-with
 
 ### Give someone a page to read
 
-Use a Forum page for a result that needs room. Start with what changed and what needs a decision. Put the evidence beside the claim it supports. Link to saved reading material and the relevant turn. A page can serve as a temporary app, for example a comparison with selectable takes, a chart, and a discussion of one section.
+Use a Forum page for a result that needs room. Start with what changed and what needs a decision. Put the evidence beside the claim it supports. Link to saved reading material and the relevant turn.
 
 The proposed authoring flow for an agent is to find the relevant project thread, update its page, preview the compact and wide forms, then pin it. Give the tab a short descriptive name. Reuse a pin when the result changes. Keep an alternative in text for each visual and give every interactive control a name. Show what changed since the previous revision. Keep replies and references attached to the version people discussed.
 
@@ -74,12 +74,6 @@ After stopping, review the transcript and choose **Save to Notes**. Give the mee
 If the save response is lost, use **Retry save and open**. Closing the tab keeps the note. With the 0.7.45 host, press **a** in the terminal’s Notes list to open **All notes**. You can recover a meeting there after removing its session. If no sessions remain, the local person can use [the Notes library command](https://github.com/vaportown/vapor/blob/402da9db5559d2e67ac4e537794d5afaa19f29df/crates/vapor/src/guide.md#meeting-notes). The iPhone keeps its own local copy when you save there. An iPhone save does not transfer the meeting to the Mac.
 
 See the [launch checks](MVP.md#what-has-been-checked) for the versions and the remaining recording and pairing tests.
-
-### Ask an agent for a reusable app
-
-Try “Make a listening log with a song, a take, and a note for each entry. Pin it as Listening log here.” The proposed flow lets you preview the design with sample entries and choose which records it can use. A new app starts empty by default. Pinning it elsewhere keeps that choice separate from the tab title and position.
-
-Use a reusable [app definition](behaviour/apps-and-shared-spaces.md) when the same view should work on other collections. A shared design carries no private entries. The [launch milestone](MVP.md) includes agent creation and use in tabs. A dedicated visual app builder can come later.
 
 ## How Vapor describes itself
 

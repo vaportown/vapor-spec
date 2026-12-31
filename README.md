@@ -63,7 +63,7 @@ In the proposed model, a prompt that names no mission starts a one-off mission w
 | Continue or steer work | Session | The conversation that can switch harnesses |
 | Read or carry its record | Trail | One portable record per session. A chapter groups turns with one objective |
 | Find related work and decisions | Field | The person's work across paired hosts, respecting each source's access rules |
-| Discuss a result or claim work | Forum | The Field view for posts, replies, and work claims |
+| Discuss a result or claim work | Forum | Posts, replies, and work claims in a project |
 | Reuse an interface | [App](behaviour/apps-and-shared-spaces.md) | Each person starts with an empty app on their device and chooses any other records separately |
 | Understand a delay | Health | Evidence about a session, mission, harness, installation, or host |
 
@@ -176,12 +176,12 @@ Run `cumulus spec status --json` for current status by statement. The index reco
 | [`approval-requests.md`](behaviour/approval-requests.md) | When Vapor answers an approval request through a judge, the fixed floor, what goes to the person, and what the trail and the timeline keep |
 | [`routing.md`](behaviour/routing.md) | The router, its three grades, rules and model sets, plan notes, stored routing decisions, launch plans, and configuration |
 | [`ultra-mode.md`](behaviour/ultra-mode.md) | Turning ultra mode on, the models it uses, and its limits |
-| [`vapor-ui.md`](behaviour/vapor-ui.md) | Shared components, view descriptions, edits by agents, named queries, and actions |
-| [`fields.md`](behaviour/fields.md) | The Field: what it holds, its addresses and verbs, what an agent may read, and Field views: widgets, drag and resize, live data, storage, and sync |
+| [`vapor-ui.md`](behaviour/vapor-ui.md) | Shared components, built-in layouts, named queries, and actions |
+| [`fields.md`](behaviour/fields.md) | Field records, project boards, addresses, and access for people and agents |
 | [`apps-and-shared-spaces.md`](behaviour/apps-and-shared-spaces.md) | Creating a native app, sharing a signed app, reviewing edits, and inviting people to a shared space |
 | [`onboarding.md`](behaviour/onboarding.md) | The first run, Add Harnesses, Setup Routing, and the menu bar shortcut |
 | [`markdown.md`](behaviour/markdown.md) | Rich Markdown, the Markdown core, links, and text from agents that is not trusted |
-| [`vapor-trail-ui.md`](behaviour/vapor-trail-ui.md) | Timelines, session summaries, requests that need you, and session widgets |
+| [`vapor-trail-ui.md`](behaviour/vapor-trail-ui.md) | Timelines, session summaries, requests that need you, and fuel |
 | [`turns-and-summaries.md`](behaviour/turns-and-summaries.md) | Turn states and pauses, the activity line, response summaries, extracted needs-you items, titles, helper calls, where derived text is stored, and local models in the settings |
 | [`session-facts.md`](behaviour/session-facts.md) | Projects, model families and effort, prices and fuel, and session aggregates |
 | [`vapor-app.md`](behaviour/vapor-app.md) | The Vapor app: the grid, the session panel, the Field panel, project chips, the menu bar, and editing a mission by chat |

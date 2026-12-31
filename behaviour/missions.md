@@ -435,7 +435,7 @@ Journal entries older than the mission's journal retention setting MUST be reduc
 
 ## Interfaces and compatibility
 
-Mission data reaches every surface and Field view through named queries, and released apps and earlier CLI verbs keep working.
+Apps read mission data through named queries. Earlier clients and CLI commands keep working.
 
 spec[mission.status.needs-you-first]
 When a mission both needs you and is paused for fuel, every surface MUST show needs you.
@@ -444,8 +444,8 @@ When a mission both needs you and is paused for fuel, every surface MUST show ne
 - applies: core, tui, mac, ios
 - evidence: test
 
-spec[mission.data.named+2]
-Mission state, journal, and fuel MUST be offered as named queries, and mission commands as named actions, so that a Field view can use them.
+spec[mission.data.named+3]
+Vapor MUST offer mission state, journal, and fuel as named queries and mission commands as named actions.
 - status: proposed
 - source: decisions/1600-every-session-in-a-mission.md
 - applies: core, ui

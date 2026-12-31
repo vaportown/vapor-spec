@@ -2,7 +2,7 @@
 
 vapor-ui is the shared interface of every Vapor surface: tokens, component contracts, view descriptions, and registries of named queries and actions, which each surface draws with its own native toolkit. These statements cover what the surfaces, the daemon, plugins, and the relay rely on.
 
-The owner sets the priority: vapor-ui is "mostly intended for internal modularity", and outside customization is "a secondary goal" to giving the suite the right seam for reuse. The owner also treats this work as a chance to revisit every component, layout, and interaction and to "hillclimb closer to optimality". That aim guides the catalog and is not a statement, because no check can show it was met.
+Sharing components lets the apps reuse their design. [Decision 0513](../decisions/0513-built-in-session-and-mission-layouts.md) retires the separate plan to let agents and people redesign Vapor while using it.
 
 ## The framework
 
@@ -46,9 +46,17 @@ Vapor Browser MUST draw its own browser controls with the same tokens, glyphs, a
 - evidence: test
 - note: Owner: vapor-ui should "bring the design language of vapor-browser more in line with vapor". Using the same tokens, glyphs, and variants goes further than that and waits on the owner.
 
+spec[ui.layout.built-in]
+Vapor MUST use built-in layouts for sessions and missions, without personal row layouts or generated panels. Agents MUST NOT be able to redesign Vapor’s interface.
+- status: accepted
+- source: owner 2026-12-31
+- applies: core, ui, mac, ios, tui
+- evidence: test, journey
+
 spec[ui.compose.layouts]
 vapor-ui MUST let a person or an agent compose catalog components into dashboards, control panels, infinite canvases, and other layouts around agentic work.
-- status: accepted
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: owner 2026-12-07
 - applies: ui, core, mac, ios, tui
 - evidence: test, journey
@@ -64,7 +72,7 @@ Every component, layout, and interaction that a Vapor surface draws MUST be revi
 - source: owner 2026-12-07
 - applies: ui, mac, ios, tui, browser
 - evidence: none
-- note: Retired because the owner calls this "an opportunity" and no check can show it was met. The aim stays in the commentary at the top of this file.
+- note: Retired because the owner calls this "an opportunity" and no check can show it was met.
 
 spec[ui.component.contract]
 Every shared component MUST have a contract that states its props, children, events, sizes for each size class, terminal form, fallback, and accessibility role.
@@ -97,11 +105,12 @@ Tokens and view descriptions MUST identify icons by named semantic glyph IDs and
 
 ## View descriptions
 
-A view description is data. The daemon checks every write, and surfaces draw what they can.
+Packages can describe their own content as data. Validation and fallback rules apply to those descriptions.
 
 spec[ui.view.document+3]
 Every region, record inspector, Field view, and app interface MUST be one view description contributed by a person, a definition, or a data package. It MUST hold catalog components, zero or more named query bindings with literal or host-bound arguments, a layout per size class, and optional actions.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0502-view-descriptions-and-typed-operations.md
 - applies: ui, core
 - evidence: test
@@ -150,13 +159,14 @@ Every change to a view description MUST be a batch of typed operations against a
 - applies: core, ui
 - evidence: test
 
-## Agent edits and fixed surfaces
+## Retired layout proposals
 
-An agent may change how the app is laid out while a person uses it. The proposed design limits this to regions and views, has edits arrive as proposals, and keeps the screens that ask a person for approval out of reach. Those limits narrow the owner's statement and wait on the owner.
+The following entries record the proposal to edit the app through a conversation.
 
 spec[ui.region.redesign]
 An agent MAY change how the app is laid out while a person uses it.
-- status: accepted
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: owner 2026-12-07
 - applies: core, ui, mac, ios, tui
 - evidence: test, journey
@@ -164,7 +174,8 @@ An agent MAY change how the app is laid out while a person uses it.
 
 spec[ui.edit.token-required]
 The daemon MUST refuse a view edit that carries no token Vapor issued.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0503-agent-edits-are-proposals.md
 - applies: core
 - evidence: test
@@ -172,7 +183,8 @@ The daemon MUST refuse a view edit that carries no token Vapor issued.
 
 spec[ui.edit.origin-from-token+2]
 The daemon MUST record a view edit's origin from verified ingress credentials rather than the caller's claim. A person origin requires either a same-host local token whose peer process lies outside every session's process tree, or an isolated paired-surface or device credential.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0503-agent-edits-are-proposals.md
 - applies: core
 - evidence: test
@@ -180,7 +192,8 @@ The daemon MUST record a view edit's origin from verified ingress credentials ra
 
 spec[ui.proposal.default]
 An edit from a caller that holds a session or plugin token MUST enter as a proposal unless the person has turned on live edits for that view.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0503-agent-edits-are-proposals.md
 - applies: core
 - evidence: test
@@ -190,12 +203,15 @@ An edit from a caller that holds a session or plugin token MUST enter as a propo
 
 spec[ui.proposal.person-applies+2]
 The daemon MUST refuse to apply a proposal, turn on live edits, reset a region or page, or delete a view unless the caller authenticates as the person through a peer-verified local token outside every session's process tree or an isolated paired-surface or device credential.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0503-agent-edits-are-proposals.md
 - applies: core
 - evidence: test
 - critical: yes
 - note: Same-host session subprocesses cannot escalate by dropping `VAPOR_SESSION_TOKEN` and reading `local-token`, while Flatpak, WSL 2, and remote paired surfaces authenticate through their isolated paired credentials without same-host peer-PID lookup.
+
+## Fixed controls
 
 spec[ui.screens.fixed+2]
 Approval and attention cards, prompt composers, sign-in, permission, confirmation, onboarding, and Settings MUST be drawn by fixed native shell code. They MUST NOT be exposed as malleable regions or altered by a view description.
@@ -205,11 +221,11 @@ Approval and attention cards, prompt composers, sign-in, permission, confirmatio
 - evidence: test
 - critical: yes
 - was: ui.host-surface.fixed
-- note: Prunes `session.detail.attention_card` and `composer.*` from malleable regions, narrowing `ui.region.redesign`. The owner decides.
 
 spec[ui.region.reset]
 A person MUST be able to restore any region to its shipped default from a control that no view description can change.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0504-fixed-shell-and-composed-regions.md
 - applies: core, mac, ios, tui
 - evidence: test
@@ -217,7 +233,8 @@ A person MUST be able to restore any region to its shipped default from a contro
 
 spec[ui.copy.own]
 Editing a shipped region or page MUST make the person's own copy, and a later release MUST NOT overwrite that copy.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0504-fixed-shell-and-composed-regions.md
 - applies: core, ui
 - evidence: test
@@ -330,25 +347,28 @@ The daemon MUST compose each region from the data that plugins contribute to it.
 
 spec[ui.region.session-row]
 Session row regions (`leading_visual`, `badges`, `trailing_actions`, and `context_menu`) MAY accept declarative view-description facet and action bindings composed from data.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0504-fixed-shell-and-composed-regions.md
 - applies: core, ui, plugins, mac, ios, tui
 - evidence: test
 
-## Views on the substrate
+## Record displays
 
-Every record kind has an inspector view that Vapor generates, and definitions and packages contribute more small views per kind. A view holds no code.
+Vapor supplies its own record displays. A package that presents records can use only the parameters the host supplies.
 
 spec[view.inspector.every-kind]
 Every record kind MUST have a view Vapor generates from its declared shape, showing its fields, references both ways, recent events, description, and allowed actions.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/1804-views-are-queries-and-layouts.md
 - applies: core, ui
 - evidence: test
 
 spec[view.contributed.per-kind]
 A definition or a data package MUST be able to contribute further views for any record kind, and a person MUST be able to choose among them on each record.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/1804-views-are-queries-and-layouts.md
 - applies: core, ui
 - evidence: test
@@ -433,21 +453,25 @@ The project palette MUST start with a colour distinct from status and provider c
 - applies: ui, mac, ios, tui, web
 - evidence: test
 
-## Personal updates and saved selections
+## Retired personal layout updates
 
 spec[ui.copy.replay-independent]
 When a shipped view changes, Vapor SHOULD preserve compatible personal edits to components whose identity and binding still agree.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0510-personal-view-updates-and-selection-sources.md
 - applies: core, ui
 - evidence: test
 
 spec[ui.copy.conflict-keeps-revision]
 If a personal edit conflicts with a shipped change, Vapor MUST keep the last working personal layout until the person resolves the conflict. Its data and actions remain subject to current grants.
-- status: proposed
+- status: retired
+- replaced-by: ui.layout.built-in
 - source: decisions/0510-personal-view-updates-and-selection-sources.md
 - applies: core, ui
 - evidence: test, journey
+
+## Saved selections
 
 spec[ui.selection.exact-source+2]
 Opening a saved selection MUST resolve `(view_id, structural_view_rev)` and each target's canonical Field reference and string `record_rev` under the viewer's current access. Session targets MUST use `trail/<id>`, refusing portable Field citations until `trail/<id>` is known, and a hidden source MUST match an unknown source for agents and plugins.
@@ -464,15 +488,15 @@ A selection receipt digest MUST bind `(view_id, structural_view_rev)` and each t
 - applies: ui, mac, ios, tui, web
 - evidence: test, journey
 
-## Implementation evidence for personal views
+## Historical examples
 
-The Vapor UI 0.1.4 session-panel example keeps each fork bound to its publisher. Two host-approved publishers can use the same view ID and revision for different documents. Compatible personal edits survive updates. A conflict keeps the previous edition active. Restoring an older edition advances the generation, so an editor holding the old generation cannot overwrite it. Two writers at the same generation can commit only one change in this local SQLite database. Five process-kill tests recover a complete edition. [Fork and recovery tests](https://github.com/vaportown/vapor-ui/blob/2918fe77236981645c834f81410a71a3d31d0648/Tests/panel-store.test.mjs)
+The Vapor UI 0.1.4 example kept each personal layout with its publisher. A conflicting edit preserved the previous revision. Its tests covered simultaneous updates and recovery after an interrupted write. [Fork and recovery tests](https://github.com/vaportown/vapor-ui/blob/2918fe77236981645c834f81410a71a3d31d0648/Tests/panel-store.test.mjs)
 
-In a Forum post, a complete `vapor-view-v1` block can display a key/value card or a vertical stack of cards. The Mac window, iPhone simulator, and terminal tests switch between the cards and their source. Unsupported content stays readable as text. The block executes no queries or actions. [Supported nodes](https://github.com/vaportown/vapor-mac/blob/00d7eb36fc30658aec500b10abc5b392c26991d3/Sources/VaporMacCore/ForumInlinePanel.swift) · [Mac window](https://github.com/vaportown/vapor-mac/blob/00d7eb36fc30658aec500b10abc5b392c26991d3/Tests/VaporAppTests/ForumPanelInteractionTests.swift) · [iPhone](https://github.com/vaportown/vapor-mac/blob/00d7eb36fc30658aec500b10abc5b392c26991d3/ios/UITests/ForumInlinePanelTests.swift) · [Terminal](https://github.com/vaportown/vapor/blob/fd189b96092e15eec403ddcae76c188988e758a5/crates/vapor-tui/tests/session_journey.rs)
+The Forum examples displayed read-only cards from a `vapor-view-v1` block. The Mac, iPhone, and terminal tests switched between the cards and their source. Unsupported content stayed readable as text. [Supported nodes](https://github.com/vaportown/vapor-mac/blob/00d7eb36fc30658aec500b10abc5b392c26991d3/Sources/VaporMacCore/ForumInlinePanel.swift) · [Mac window](https://github.com/vaportown/vapor-mac/blob/00d7eb36fc30658aec500b10abc5b392c26991d3/Tests/VaporAppTests/ForumPanelInteractionTests.swift) · [iPhone](https://github.com/vaportown/vapor-mac/blob/00d7eb36fc30658aec500b10abc5b392c26991d3/ios/UITests/ForumInlinePanelTests.swift) · [Terminal](https://github.com/vaportown/vapor/blob/fd189b96092e15eec403ddcae76c188988e758a5/crates/vapor-tui/tests/session_journey.rs)
 
-On Mac, a person can preview a proposed Sessions table edit from chat or Forum and choose Apply. Field annotations on Forum passages require the local person's authority. Vapor 0.7.18 stores the comment and a UTF-8 byte range against the source revision. It rereads the passage from the post and refuses agent and plugin credentials. [Mac review](https://github.com/vaportown/vapor-mac/blob/00d7eb36fc30658aec500b10abc5b392c26991d3/Sources/VaporApp/MainWindow/SessionTableProposalReview.swift) · [Field storage](https://github.com/vaportown/vapor/blob/fd189b96092e15eec403ddcae76c188988e758a5/crates/vapor-store/src/forum_quotes.rs) · [Local person check](https://github.com/vaportown/vapor/blob/fd189b96092e15eec403ddcae76c188988e758a5/crates/vapord/src/http.rs#L78-L93)
+The Mac table editor previewed changes from chat or Forum. A separate feature in Vapor 0.7.18 stored a comment and a byte range against a post revision. It required the local person’s permission. [Mac review](https://github.com/vaportown/vapor-mac/blob/00d7eb36fc30658aec500b10abc5b392c26991d3/Sources/VaporApp/MainWindow/SessionTableProposalReview.swift) · [Field storage](https://github.com/vaportown/vapor/blob/fd189b96092e15eec403ddcae76c188988e758a5/crates/vapor-store/src/forum_quotes.rs) · [Local person check](https://github.com/vaportown/vapor/blob/fd189b96092e15eec403ddcae76c188988e758a5/crates/vapord/src/http.rs#L78-L93)
 
-Wider acceptance still needs a host-installed personal view that survives a release update and reconciles edits from independent hosts. General view proposals and selection-based agent dispatch also need end-to-end checks. Those checks cover reopening components under current source access and reviewing the recipient and excerpt before sending. [Agent proposals](../decisions/0503-agent-edits-are-proposals.md) · [Selection and update rules](../decisions/0510-personal-view-updates-and-selection-sources.md)
+The examples above predate decision 0513. The [selection rules](../decisions/0510-personal-view-updates-and-selection-sources.md) require a fresh access check when opening a saved source.
 
 ## Action hierarchy and recovery
 
